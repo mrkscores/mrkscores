@@ -367,7 +367,7 @@ woodBump.wrapS = woodBump.wrapT = THREE.RepeatWrapping; woodBump.repeat.set(1.6,
 function scorePageTex(mirror) {
   return canvasTex(768, 1020, (g, w, h) => {
     const pg = g.createLinearGradient(0, 0, w, h);
-    pg.addColorStop(0, '#faf2de'); pg.addColorStop(.55, '#f6ecd2'); pg.addColorStop(1, '#efe0bd');
+    pg.addColorStop(0, '#f4e8c8'); pg.addColorStop(.55, '#eedfb8'); pg.addColorStop(1, '#e6d3a2');
     g.fillStyle = pg; g.fillRect(0, 0, w, h);
     for (let i = 0; i < 1500; i++) {
       g.strokeStyle = `rgba(160,130,80,${rnd(.03,.12)})`; g.lineWidth = .7;
@@ -391,19 +391,19 @@ function scorePageTex(mirror) {
     for (let s = 0; s < 4; s++) {
       const top = 178 + s * 212;
       g.save(); g.translate(74, top - 52); g.rotate(-.012);
-      g.fillStyle = '#0d8a3e'; g.font = '600 27px "Noto Sans TC",sans-serif'; g.textAlign = 'left';
+      g.fillStyle = '#00662a'; g.font = '700 29px "Noto Sans TC",sans-serif'; g.textAlign = 'left';
       g.fillText(green[s], 0, 0); g.restore();
       g.save(); g.translate(w / 2, top - 14); g.rotate(.008);
-      g.fillStyle = '#006ee6'; g.font = '700 34px "Noto Sans TC",sans-serif'; g.textAlign = 'center';
+      g.fillStyle = '#004fb8'; g.font = '700 37px "Noto Sans TC",sans-serif'; g.textAlign = 'center';
       g.fillText(blue[s], 0, 0); g.restore();
       for (let staff = 0; staff < 2; staff++) {
         const y0 = top + staff * 86;
-        g.strokeStyle = 'rgba(28,26,24,.88)'; g.lineWidth = 1.7;
+        g.strokeStyle = 'rgba(16,14,12,.96)'; g.lineWidth = 2.5;
         for (let l = 0; l < 5; l++) {
           g.beginPath(); g.moveTo(64, y0 + l * 10); g.lineTo(w - 64, y0 + l * 10); g.stroke();
         }
         [64, w/2, w - 64].forEach(x => { g.beginPath(); g.moveTo(x, y0); g.lineTo(x, y0 + 40); g.stroke(); });
-        g.fillStyle = '#201d1a'; g.font = staff ? '52px Georgia,serif' : '58px Georgia,serif'; g.textAlign = 'left';
+        g.fillStyle = '#12100e'; g.font = staff ? '52px Georgia,serif' : '58px Georgia,serif'; g.textAlign = 'left';
         g.fillText(staff ? '𝄢' : '𝄞', 68, y0 + 42);
         g.font = '700 26px Georgia,serif'; g.fillText('3', 112, y0 + 18); g.fillText('4', 112, y0 + 42);
         const notes = [];
@@ -417,15 +417,15 @@ function scorePageTex(mirror) {
             g.quadraticCurveTo(x + 22, y - 30, x + 9, y - 13); g.fill(); }
           if (Math.random() < .3) { g.beginPath(); g.arc(x + 15, y - 2, 2.4, 0, 7); g.fill(); }
         }
-        g.strokeStyle = 'rgba(32,29,26,.75)'; g.lineWidth = 2;
+        g.strokeStyle = 'rgba(18,16,14,.9)'; g.lineWidth = 2.6;
         g.beginPath(); g.moveTo(notes[1][0], notes[1][1] - 18);
         g.quadraticCurveTo(w / 2, y0 - 34, notes[11][0], notes[11][1] - 18); g.stroke();
         if (staff === 0) {
-          g.fillStyle = '#3d382f'; g.font = 'italic 25px Georgia,serif'; g.textAlign = 'left';
+          g.fillStyle = '#241f18'; g.font = 'italic 700 26px Georgia,serif'; g.textAlign = 'left';
           g.fillText(lyrics[s], 84, y0 + 76);
           g.font = 'italic 700 28px Georgia,serif'; g.fillStyle = '#26221c';
           g.fillText(dyn[s], w - 150, y0 + 76);
-          g.strokeStyle = 'rgba(0,110,230,.55)'; g.lineWidth = 2.4;
+          g.strokeStyle = 'rgba(0,79,184,.85)'; g.lineWidth = 3.2;
           g.beginPath(); g.ellipse(w * .62, y0 + 16, 58, 30, -.06, 0, 7); g.stroke();
         }
       }
@@ -441,18 +441,60 @@ const paperBump = bumpTex(256, 256, (g, w, h) => {
 paperBump.wrapS = paperBump.wrapT = THREE.RepeatWrapping;
 
 const notebookTex = canvasTex(512, 680, (g, w, h) => {
-  g.fillStyle = '#fdf6e3'; g.fillRect(0, 0, w, h);
-  g.strokeStyle = 'rgba(120,150,190,.5)'; g.lineWidth = 1;
-  for (let y = 70; y < h - 30; y += 34) { g.beginPath(); g.moveTo(28, y); g.lineTo(w - 28, y); g.stroke(); }
-  g.strokeStyle = 'rgba(210,110,110,.6)';
-  g.beginPath(); g.moveTo(56, 20); g.lineTo(56, h - 20); g.stroke();
-  g.fillStyle = '#1e4a3c'; g.font = '700 30px "Noto Serif TC",serif'; g.textAlign = 'left';
-  g.fillText('抄譜流程', 72, 52);
-  g.font = '500 23px "Noto Sans TC",sans-serif'; g.fillStyle = '#33413a';
-  ['一、交譜估價', '二、報價信＋付款連結', '三、付款後開抄', '四、成品寄回信箱', '', '一小時內交件，', '收到就能唱。'].forEach((t, i) =>
-    g.fillText(t, 72, 104 + i * 34));
-  g.fillStyle = '#b08a3e'; g.font = '700 20px "Noto Serif TC",serif';
-  g.fillText('— 凱爺', w - 130, h - 44);
+  const pg = g.createLinearGradient(0, 0, w, h);
+  pg.addColorStop(0, '#f8eed2'); pg.addColorStop(1, '#f1e2ba');
+  g.fillStyle = pg; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 900; i++) { // 紙纖維
+    g.strokeStyle = `rgba(160,130,80,${rnd(.04,.13)})`; g.lineWidth = .7;
+    const x = rnd(0, w), y = rnd(0, h), a = rnd(0, 7);
+    g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * rnd(3, 8), y + Math.sin(a) * rnd(3, 8)); g.stroke();
+  }
+  g.strokeStyle = 'rgba(84,118,168,.65)'; g.lineWidth = 1.6;
+  for (let y = 86; y < h - 26; y += 52) { g.beginPath(); g.moveTo(24, y); g.lineTo(w - 24, y); g.stroke(); }
+  g.strokeStyle = 'rgba(196,84,84,.75)'; g.lineWidth = 2;
+  g.beginPath(); g.moveTo(58, 16); g.lineTo(58, h - 16); g.stroke();
+  // 標題（深綠墨＋金色底線，手寫微傾）
+  g.save(); g.translate(76, 58); g.rotate(-.014);
+  g.fillStyle = '#123a2b'; g.font = '700 42px "Noto Serif TC",serif'; g.textAlign = 'left';
+  g.fillText('抄譜流程', 0, 0);
+  g.strokeStyle = '#b08a3e'; g.lineWidth = 3.4;
+  g.beginPath(); g.moveTo(2, 14); g.quadraticCurveTo(96, 20, 196, 12); g.stroke();
+  g.restore();
+  g.save(); g.translate(300, 54); g.rotate(.02);
+  g.fillStyle = '#00702e'; g.font = '700 24px "Noto Sans TC",sans-serif';
+  g.fillText('(照這四步走)', 0, 0); g.restore();
+  // 四步：勾選框＋深墨手寫字＋藍綠註記
+  const steps = [
+    ['交譜估價', '先看頁數報價', '#0057c8'],
+    ['報價信＋付款連結', '沒收到？翻垃圾信箱', '#00702e'],
+    ['付款後開抄', '一小時內交件！', '#0057c8'],
+    ['成品寄回信箱', '收到就能唱', '#00702e'],
+  ];
+  steps.forEach(([t, note, ink], i) => {
+    const y = 138 + i * 104;
+    g.save(); g.translate(80, y); g.rotate(rnd(-.012, .012));
+    g.strokeStyle = '#26332c'; g.lineWidth = 3;
+    g.strokeRect(0, -30, 34, 34); // 勾選框
+    if (i < 3) { // 已勾（藍筆）
+      g.strokeStyle = '#0057c8'; g.lineWidth = 5; g.lineCap = 'round';
+      g.beginPath(); g.moveTo(4, -14); g.lineTo(14, -2); g.lineTo(32, -34); g.stroke();
+    }
+    g.fillStyle = '#1c2620'; g.font = '700 37px "Noto Sans TC",sans-serif'; g.textAlign = 'left';
+    g.fillText(`${'一二三四'[i]}、${t}`, 52, 2);
+    g.fillStyle = ink; g.font = '700 26px "Noto Sans TC",sans-serif';
+    g.fillText(note, 56, 42);
+    g.restore();
+  });
+  // 底部藍筆圈記＋落款
+  g.save(); g.translate(84, h - 96); g.rotate(-.01);
+  g.fillStyle = '#0057c8'; g.font = '700 30px "Noto Sans TC",sans-serif';
+  g.fillText('藍字歌詞・綠字術語，都齊！', 0, 0);
+  g.strokeStyle = 'rgba(0,87,200,.8)'; g.lineWidth = 3;
+  g.beginPath(); g.ellipse(196, -10, 208, 34, -.01, 0, 7); g.stroke();
+  g.restore();
+  g.fillStyle = '#8a6414'; g.font = '700 28px "Noto Serif TC",serif'; g.textAlign = 'right';
+  g.fillText('— 凱爺', w - 44, h - 36);
+  grain(g, w, h, 700, .05);
 });
 
 const corkTex = canvasTex(768, 576, (g, w, h) => {
@@ -712,7 +754,7 @@ notebookGroup.rotation.y = 0.38;
   notebookGroup.add(box(.045, .012, 1.8, M.greenDark, .52, .095, 0));
   const page = new THREE.Mesh(new THREE.PlaneGeometry(1.26, 1.7),
     new THREE.MeshStandardMaterial({ map: notebookTex, bumpMap: paperBump, bumpScale: .18, roughness: .9 }));
-  page.rotation.x = -Math.PI / 2; page.position.y = .075; page.receiveShadow = true;
+  page.rotation.x = -Math.PI / 2; page.position.y = .087; page.receiveShadow = true; // 高於紙張盒頂 .0845，否則整頁被白紙蓋住
   notebookGroup.add(page);
   for (let i = 0; i < 9; i++) { // 螺旋圈
     const ring = new THREE.Mesh(new THREE.TorusGeometry(.045, .012, 24, 56), M.brass);
