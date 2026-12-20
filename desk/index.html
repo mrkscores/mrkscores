@@ -211,6 +211,21 @@ const IS_DESKTOP_SAFARI = /AppleWebKit/i.test(UA) && /Safari\//i.test(UA)
   && !/Chrome|Chromium|CriOS|EdgiOS|FxiOS|OPiOS|Android/i.test(UA);
 const IS_WEBKIT = IS_IOS_WEBKIT || IS_DESKTOP_SAFARI;
 
+/* 黑塊第三輪二分排查（WebKit 安全鏈部署後 iPad 仍有階梯黑塊，形狀同光錐輪廓）：
+   改判元兇為體積光錐 shader / 輝光 sprite 在 WebKit 與 HalfFloat+MSAA
+   framebuffer 組合下混合異常、直接渲染成黑面。WebKit 一次全關：
+   光錐+輝光 sprite 停用、composer 改 UnsignedByteType、MSAA 0，Bloom 保留；
+   非 WebKit 全開不變。黑塊消失後再逐項加回定位。
+   ?debug=1 顯示開關面板；亦可直接帶參數 ?bloom=0/1&cone=0/1&msaa=0/4/8&half=0/1 */
+const Q = new URLSearchParams(location.search);
+const DEBUG = Q.get('debug') === '1';
+const qflag = (k, d) => Q.has(k) ? Q.get(k) !== '0' : d;
+const CONE_ON = qflag('cone', !IS_WEBKIT);
+const BLOOM_ON = qflag('bloom', true);
+const HALF_ON = qflag('half', !IS_WEBKIT);
+const MSAA = Q.has('msaa') ? (parseInt(Q.get('msaa'), 10) || 0) : (IS_WEBKIT ? 0 : 8);
+const GLOW_OBJECTS = []; // 體積光錐 + 輝光 sprite，debug 面板即時開關用
+
 const loadbar = document.getElementById('loadbar');
 const loadtext = document.getElementById('loadtext');
 const setProgress = (p, t) => { loadbar.style.width = p + '%'; if (t) loadtext.textContent = t; };
@@ -853,6 +868,8 @@ let bulbMat;
   cone.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0),
     bulbPos.clone().sub(targetPos).normalize());
   cone.renderOrder = 5;
+  cone.visible = CONE_ON;
+  GLOW_OBJECTS.push(cone);
   world.add(cone);
   const glowTex = canvasTex(256, 256, (g, w, h) => {
     const grad = g.createRadialGradient(w/2, h/2, 2, w/2, h/2, w/2);
@@ -866,6 +883,8 @@ let bulbMat;
       map: glowTex, transparent: true, opacity, depthWrite: false,
       blending: THREE.AdditiveBlending }));
     sp.position.copy(bulbPos); sp.scale.setScalar(scale); sp.renderOrder = 6;
+    sp.visible = CONE_ON;
+    GLOW_OBJECTS.push(sp);
     world.add(sp);
   });
 }
@@ -1073,15 +1092,16 @@ scene.traverse(o => {
 function depthSafe(pass) {
   const origRender = pass.render.bind(pass);
   pass.render = (...args) => {
+    const prev = DEPTH_EXEMPT.map(o => o.visible);
     DEPTH_EXEMPT.forEach(o => { o.visible = false; });
     try { origRender(...args); }
-    finally { DEPTH_EXEMPT.forEach(o => { o.visible = true; }); }
+    finally { DEPTH_EXEMPT.forEach((o, i) => { o.visible = prev[i]; }); }
   };
   return pass;
 }
 const composer = new EffectComposer(renderer,
   new THREE.WebGLRenderTarget(innerWidth, innerHeight,
-    { type: THREE.HalfFloatType, samples: IS_WEBKIT ? 4 : 8 }));
+    { type: HALF_ON ? THREE.HalfFloatType : THREE.UnsignedByteType, samples: MSAA }));
 composer.setPixelRatio(DPR);
 composer.setSize(innerWidth, innerHeight);
 composer.addPass(new RenderPass(scene, camera));
@@ -1093,6 +1113,7 @@ if (!IS_WEBKIT) {
 }
 const bloom = new UnrealBloomPass(
   new THREE.Vector2(innerWidth, innerHeight), .55, .62, .82);
+bloom.enabled = BLOOM_ON;
 composer.addPass(bloom);
 let bokeh = null;
 if (!IS_WEBKIT) {
@@ -1121,6 +1142,30 @@ const gradePass = new ShaderPass({
 });
 composer.addPass(gradePass);
 composer.addPass(new OutputPass());
+
+/* ?debug=1 後處理開關面板（實機二分定位用）：bloom/cone 即時切換，
+   msaa/half 需重載（framebuffer 建立時決定） */
+if (DEBUG) {
+  const panel = document.createElement('div');
+  panel.style.cssText = 'position:fixed;left:10px;bottom:10px;z-index:99;background:rgba(10,20,16,.88);' +
+    'color:#f2e8d2;font:13px/1.9 system-ui;padding:10px 14px;border-radius:12px;border:1px solid #d9b87766';
+  const reloadWith = (k, v) => { const q = new URLSearchParams(location.search);
+    q.set('debug', '1'); q.set(k, v); location.search = q.toString(); };
+  panel.innerHTML = '<b>debug</b> ' + (IS_WEBKIT ? 'WebKit' : 'non-WebKit') + '<br>' +
+    '<label><input type="checkbox" id="dbg-bloom"> bloom</label> ' +
+    '<label><input type="checkbox" id="dbg-cone"> cone+glow</label><br>' +
+    'msaa: ' + [0, 4, 8].map(n => '<a href="#" data-msaa="' + n + '" style="color:' +
+      (MSAA === n ? '#ffd98a' : '#9fc') + '">' + n + '</a>').join(' ') +
+    '　half: <a href="#" id="dbg-half" style="color:#9fc">' + (HALF_ON ? 'on' : 'off') + '</a>';
+  document.body.appendChild(panel);
+  const cbBloom = panel.querySelector('#dbg-bloom'), cbCone = panel.querySelector('#dbg-cone');
+  cbBloom.checked = BLOOM_ON; cbCone.checked = CONE_ON;
+  cbBloom.onchange = () => { bloom.enabled = cbBloom.checked; };
+  cbCone.onchange = () => GLOW_OBJECTS.forEach(o => { o.visible = cbCone.checked; });
+  panel.querySelectorAll('[data-msaa]').forEach(a =>
+    a.onclick = e => { e.preventDefault(); reloadWith('msaa', a.dataset.msaa); });
+  panel.querySelector('#dbg-half').onclick = e => { e.preventDefault(); reloadWith('half', HALF_ON ? '0' : '1'); };
+}
 
 /* ============================================================
    鏡頭：全景 / 推近，呼吸微動 + 視差
