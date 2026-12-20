@@ -1047,20 +1047,30 @@ world.traverse(o => {
    後處理拉滿：GTAO 環境遮蔽 + 全解析度 Bloom + Bokeh 景深
    + 暗角/底片顆粒，MSAA 8
    ============================================================ */
+/* Safari/iOS WebGL 深度紋理相容問題：GTAO/Bokeh 會出現黑色階梯遮擋，
+   Safari 停用這兩者（其餘拉滿保留），MSAA 降 4；非 Safari 全開 */
+const IS_SAFARI = /AppleWebKit/i.test(navigator.userAgent)
+  && !/Chrome|Chromium|CriOS|EdgiOS|FxiOS|OPiOS/i.test(navigator.userAgent);
 const composer = new EffectComposer(renderer,
-  new THREE.WebGLRenderTarget(innerWidth, innerHeight, { type: THREE.HalfFloatType, samples: 8 }));
+  new THREE.WebGLRenderTarget(innerWidth, innerHeight,
+    { type: THREE.HalfFloatType, samples: IS_SAFARI ? 4 : 8 }));
 composer.setPixelRatio(DPR);
 composer.setSize(innerWidth, innerHeight);
 composer.addPass(new RenderPass(scene, camera));
-const gtao = new GTAOPass(scene, camera, innerWidth, innerHeight);
-gtao.blendIntensity = .9;
-gtao.updateGtaoMaterial({ radius: .35, distanceExponent: 1, thickness: 1, scale: 1, samples: 32 });
-composer.addPass(gtao);
+if (!IS_SAFARI) {
+  const gtao = new GTAOPass(scene, camera, innerWidth, innerHeight);
+  gtao.blendIntensity = .9;
+  gtao.updateGtaoMaterial({ radius: .35, distanceExponent: 1, thickness: 1, scale: 1, samples: 32 });
+  composer.addPass(gtao);
+}
 const bloom = new UnrealBloomPass(
   new THREE.Vector2(innerWidth, innerHeight), .55, .62, .82);
 composer.addPass(bloom);
-const bokeh = new BokehPass(scene, camera, { focus: 9.5, aperture: .0018, maxblur: .0085 });
-composer.addPass(bokeh);
+let bokeh = null;
+if (!IS_SAFARI) {
+  bokeh = new BokehPass(scene, camera, { focus: 9.5, aperture: .0018, maxblur: .0085 });
+  composer.addPass(bokeh);
+}
 const gradePass = new ShaderPass({
   uniforms: { tDiffuse: { value: null }, uTime: { value: 0 } },
   vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
@@ -1262,7 +1272,7 @@ function animate() {
   arr.needsUpdate = true;
 
   gradePass.uniforms.uTime.value = t;
-  bokeh.uniforms['focus'].value = camera.position.distanceTo(camTgt);
+  if (bokeh) bokeh.uniforms['focus'].value = camera.position.distanceTo(camTgt);
   composer.render();
 
   if (firstFrame) {
