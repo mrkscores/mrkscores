@@ -110,9 +110,15 @@
     50%{box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 5px 0 #6d5216,0 16px 34px rgba(0,0,0,.55),0 0 34px rgba(217,184,119,.5)}}
   @media (prefers-reduced-motion:reduce){.cta-enter{animation:none}}
   @media (max-width:560px){
-    .lang-switch button{padding:6px 8px;font-size:12.5px}
-    .back-home{display:none}
+    .topbar{gap:8px;padding-left:12px;padding-right:12px}
+    .top-right{gap:6px}
+    .lang-switch button{padding:6px 7px;font-size:12px}
+    .back-home{display:inline-block;padding:7px 10px;font-size:12.5px;white-space:nowrap}
     .cta-enter{font-size:15px;padding:12px 24px}
+  }
+  @media (max-width:430px){
+    .brand{gap:7px}.brand img{width:34px;height:34px}
+    .top-right{flex-direction:column;align-items:flex-end;gap:6px}
   }
   @media (max-width:560px){
     .brand b{font-size:16px}.brand small{display:none}
@@ -149,7 +155,7 @@
   <button class="chip" data-go="score"><span class="dot"></span><span data-i18n="chipScore">摊开的乐谱</span></button>
   <button class="chip" data-go="cork"><span class="dot"></span><span data-i18n="chipCork">墙上的软木板</span></button>
   <div style="width:100%;text-align:center;margin-top:6px">
-    <a class="cta-enter" href="home/#try" data-i18n="ctaEnter">进入凯爷抄谱 →</a>
+    <a class="cta-enter" href="home/#try" data-i18n="ctaEnter">去主页 →</a>
   </div>
 </nav>
 
@@ -215,7 +221,7 @@
       brand:'凯爷抄谱',backHome:'去主页',sceneLabel:'凯爷的抄谱书桌 3D 场景',
       hint:'夜深了，凯爷还在抄。点桌上的东西看看——',
       chipNotebook:'桌上的笔记本',chipScore:'摊开的乐谱',chipCork:'墙上的软木板',
-      ctaEnter:'进入凯爷抄谱 →',
+      ctaEnter:'去主页 →',
       scoreTitle:'交谱给凯爷',scoreTitleEn:'SEND YOUR SCORE',
       scoreBody:'桌上这份，蓝字是歌词翻译、绿字是速度与表情术语，一句一句抄在乐句上方。你的谱交过来，凯爷照样抄——标注语言你选，PDF 基础版，可加 forScore／GoodNotes 可编辑版。',
       flowTitle:'抄谱流程',flowTitleEn:'HOW IT WORKS',
@@ -236,7 +242,7 @@
       brand:'凱爺抄譜',backHome:'去主頁',sceneLabel:'凱爺的抄譜書桌 3D 場景',
       hint:'夜深了，凱爺還在抄。點桌上的東西看看——',
       chipNotebook:'桌上的筆記本',chipScore:'攤開的樂譜',chipCork:'牆上的軟木板',
-      ctaEnter:'進入凱爺抄譜 →',
+      ctaEnter:'去主頁 →',
       scoreTitle:'交譜給凱爺',scoreTitleEn:'SEND YOUR SCORE',
       scoreBody:'桌上這份，藍字是歌詞翻譯、綠字是速度與表情術語，一句一句抄在樂句上方。你的譜交過來，凱爺照樣抄——標注語言你選，PDF 基礎版，可加 forScore／GoodNotes 可編輯版。',
       flowTitle:'抄譜流程',flowTitleEn:'HOW IT WORKS',
@@ -257,7 +263,7 @@
       brand:'Mr. K Scores',backHome:'Main site',sceneLabel:"Mr. K's copying desk, a 3D scene",
       hint:"It's late, and Mr. K is still copying. Tap something on the desk —",
       chipNotebook:'Notebook on the desk',chipScore:'Open score',chipCork:'Corkboard on the wall',
-      ctaEnter:'Enter Mr. K Scores →',
+      ctaEnter:'Main site →',
       scoreTitle:'Send your score',scoreTitleEn:'交譜給凱爺',
       scoreBody:'See the blue words above every phrase? That is the lyric translation, copied phrase by phrase; the green is tempo and expression markings. Send your score over and Mr. K will do the same for you — annotation language your choice, PDF as standard, native forScore or editable GoodNotes if you like.',
       flowTitle:'How it works',flowTitleEn:'抄譜流程',
