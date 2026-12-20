@@ -1176,16 +1176,20 @@ function homeView() {
     ? { pos: new THREE.Vector3(0, 5.4, 12.4), tgt: new THREE.Vector3(0, .55, -.4), fov: 54 }
     : { pos: new THREE.Vector3(0, 3.9, 9.2), tgt: new THREE.Vector3(0, .75, -.4), fov: 42 };
 }
+/* 軟木板在 (3.15, 2.35, -2.98)，檯燈燈罩中心約 (2.13, 2.32, .57)、半徑 .62，
+   正好擋在舊鏡頭→軟木板的視線上。cork 鏡頭改抬高越過燈罩上方、
+   略偏左並拉遠：視線在燈罩平面 (z=.57) 的通過點距燈罩中心約 .75–.8，
+   燈罩只剩畫面下緣一小部分；target y 略低於板心，讓板子完整落在面板上方。 */
 const focusViews = {
   score: () => isPortrait()
-    ? { pos: new THREE.Vector3(.1, 3.1, 6.4), tgt: new THREE.Vector3(.15, .95, .35), fov: 50 }
-    : { pos: new THREE.Vector3(.1, 2.5, 5.4), tgt: new THREE.Vector3(.15, .95, .3), fov: 42 },
+    ? { pos: new THREE.Vector3(.1, 3.3, 6.9), tgt: new THREE.Vector3(.15, .85, .35), fov: 50 }
+    : { pos: new THREE.Vector3(.1, 2.7, 5.9), tgt: new THREE.Vector3(.15, .85, .3), fov: 42 },
   notebook: () => isPortrait()
-    ? { pos: new THREE.Vector3(-2.1, 3.4, 5.6), tgt: new THREE.Vector3(-2.3, .15, .9), fov: 50 }
-    : { pos: new THREE.Vector3(-2.2, 2.9, 4.9), tgt: new THREE.Vector3(-2.32, .1, .92), fov: 42 },
+    ? { pos: new THREE.Vector3(-2.05, 3.6, 6.0), tgt: new THREE.Vector3(-2.32, .05, .9), fov: 50 }
+    : { pos: new THREE.Vector3(-2.15, 3.1, 5.3), tgt: new THREE.Vector3(-2.32, .05, .9), fov: 42 },
   cork: () => isPortrait()
-    ? { pos: new THREE.Vector3(2.2, 2.9, 3.4), tgt: new THREE.Vector3(3.1, 2.3, -2.9), fov: 52 }
-    : { pos: new THREE.Vector3(1.9, 2.75, 2.6), tgt: new THREE.Vector3(3.12, 2.32, -2.95), fov: 42 },
+    ? { pos: new THREE.Vector3(1.3, 3.8, 3.0), tgt: new THREE.Vector3(3.05, 2.05, -2.95), fov: 52 }
+    : { pos: new THREE.Vector3(1.0, 3.7, 2.9), tgt: new THREE.Vector3(3.05, 1.95, -2.95), fov: 42 },
 };
 
 let cur = homeView();
@@ -1274,12 +1278,15 @@ renderer.domElement.addEventListener('pointermove', e => {
 /* ============================================================
    Resize（直式構圖調整）
    ============================================================ */
+let wasPortrait = isPortrait();
 function onResize() {
   renderer.setSize(innerWidth, innerHeight);
   composer.setSize(innerWidth, innerHeight);
   camera.aspect = innerWidth / innerHeight;
   camera.updateProjectionMatrix();
   if (!focused) { const v = homeView(); camPos.copy(v.pos); camTgt.copy(v.tgt); camFov = v.fov; }
+  else if (isPortrait() !== wasPortrait) flyTo(focusViews[focused](), 600); // 旋轉裝置時換橫/直式參數
+  wasPortrait = isPortrait();
 }
 addEventListener('resize', onResize);
 onResize();
