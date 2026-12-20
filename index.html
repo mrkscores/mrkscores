@@ -357,20 +357,25 @@ const IS_IOS_WEBKIT = /AppleWebKit/i.test(UA) && !/Android/i.test(UA) && (
 const IS_DESKTOP_SAFARI = /AppleWebKit/i.test(UA) && /Safari\//i.test(UA)
   && !/Chrome|Chromium|CriOS|EdgiOS|FxiOS|OPiOS|Android/i.test(UA);
 const IS_WEBKIT = IS_IOS_WEBKIT || IS_DESKTOP_SAFARI;
+/* Android（三星等）GPU 上非 WebKit 全開路徑（GTAO/Bokeh/HalfFloat/MSAA8/
+   體積光錐+輝光）同樣出現階梯大黑塊（2026-12-20 Ting-Yi 媽媽三星手機實測，
+   iPhone 安全路徑正常）：Android 比照 WebKit 安全路徑，桌面 Chrome 維持全開。 */
+const IS_ANDROID = /Android/i.test(UA);
+const IS_SAFE_RENDER = IS_WEBKIT || IS_ANDROID;
 
 /* 黑塊第三輪二分排查（WebKit 安全鏈部署後 iPad 仍有階梯黑塊，形狀同光錐輪廓）：
    改判元兇為體積光錐 shader / 輝光 sprite 在 WebKit 與 HalfFloat+MSAA
-   framebuffer 組合下混合異常、直接渲染成黑面。WebKit 一次全關：
+   framebuffer 組合下混合異常、直接渲染成黑面。安全路徑一次全關：
    光錐+輝光 sprite 停用、composer 改 UnsignedByteType、MSAA 0，Bloom 保留；
-   非 WebKit 全開不變。黑塊消失後再逐項加回定位。
+   桌面 Chrome 全開不變。黑塊消失後再逐項加回定位。
    ?debug=1 顯示開關面板；亦可直接帶參數 ?bloom=0/1&cone=0/1&msaa=0/4/8&half=0/1 */
 const Q = new URLSearchParams(location.search);
 const DEBUG = Q.get('debug') === '1';
 const qflag = (k, d) => Q.has(k) ? Q.get(k) !== '0' : d;
-const CONE_ON = qflag('cone', !IS_WEBKIT);
+const CONE_ON = qflag('cone', !IS_SAFE_RENDER);
 const BLOOM_ON = qflag('bloom', true);
-const HALF_ON = qflag('half', !IS_WEBKIT);
-const MSAA = Q.has('msaa') ? (parseInt(Q.get('msaa'), 10) || 0) : (IS_WEBKIT ? 0 : 8);
+const HALF_ON = qflag('half', !IS_SAFE_RENDER);
+const MSAA = Q.has('msaa') ? (parseInt(Q.get('msaa'), 10) || 0) : (IS_SAFE_RENDER ? 0 : 8);
 const GLOW_OBJECTS = []; // 體積光錐 + 輝光 sprite，debug 面板即時開關用
 
 const loadbar = document.getElementById('loadbar');
@@ -394,7 +399,7 @@ renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = IS_WEBKIT ? 0.9 : 1.22; // WebKit Byte framebuffer 無 HDR 餘裕，降曝光防樂譜死白
+renderer.toneMappingExposure = IS_SAFE_RENDER ? 0.9 : 1.22; // 安全路徑 Byte framebuffer 無 HDR 餘裕，降曝光防樂譜死白
 document.getElementById('scene').appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
@@ -422,8 +427,8 @@ scene.add(moon);
 /* 三臂燭台主火焰位置（燭台建模在下方，火焰中心與此對齊）；
    燭光比檯燈遠離樂譜，強度上調補距離衰減，曝光維持樂譜可讀 */
 const FLAME_POS = new THREE.Vector3(2.75, 2.34, -0.05);
-const CANDLE_POINT = IS_WEBKIT ? 24 : 38;
-const CANDLE_SPOT = IS_WEBKIT ? 46 : 80;
+const CANDLE_POINT = IS_SAFE_RENDER ? 24 : 38;
+const CANDLE_SPOT = IS_SAFE_RENDER ? 46 : 80;
 const candleLight = new THREE.PointLight(0xffa64d, CANDLE_POINT, 13, 1.9);
 candleLight.position.copy(FLAME_POS);
 scene.add(candleLight);
@@ -432,7 +437,7 @@ const candleSpot = new THREE.SpotLight(0xffb45e, CANDLE_SPOT, 14, 1.0, 0.85, 1.5
 candleSpot.position.copy(FLAME_POS);
 candleSpot.target.position.set(0.1, 0, 0.45);
 candleSpot.castShadow = true;
-candleSpot.shadow.mapSize.set(IS_WEBKIT ? 2048 : 4096, IS_WEBKIT ? 2048 : 4096); // iOS 4096 陰影可能超限出黑塊
+candleSpot.shadow.mapSize.set(IS_SAFE_RENDER ? 2048 : 4096, IS_SAFE_RENDER ? 2048 : 4096); // 行動裝置 4096 陰影可能超限出黑塊
 candleSpot.shadow.bias = -0.00025;
 candleSpot.shadow.normalBias = .012;
 candleSpot.shadow.radius = 3;
@@ -1714,7 +1719,7 @@ let dust, dustBase;
 /* 環境反射強度壓低，保住夜色 */
 world.traverse(o => {
   if (o.isMesh && o.material && 'envMapIntensity' in o.material)
-    o.material.envMapIntensity = o.userData.envKeep ?? (IS_WEBKIT ? .32 : .65);
+    o.material.envMapIntensity = o.userData.envKeep ?? (IS_SAFE_RENDER ? .32 : .65);
 });
 
 /* ============================================================
@@ -1748,18 +1753,18 @@ const composer = new EffectComposer(renderer,
 composer.setPixelRatio(DPR);
 composer.setSize(innerWidth, innerHeight);
 composer.addPass(new RenderPass(scene, camera));
-if (!IS_WEBKIT) {
+if (!IS_SAFE_RENDER) {
   const gtao = new GTAOPass(scene, camera, innerWidth, innerHeight);
   gtao.blendIntensity = .9;
   gtao.updateGtaoMaterial({ radius: .35, distanceExponent: 1, thickness: 1, scale: 1, samples: 32 });
   composer.addPass(depthSafe(gtao));
 }
 const bloom = new UnrealBloomPass(
-  new THREE.Vector2(innerWidth, innerHeight), IS_WEBKIT ? .26 : .55, IS_WEBKIT ? .45 : .62, IS_WEBKIT ? .95 : .82);
+  new THREE.Vector2(innerWidth, innerHeight), IS_SAFE_RENDER ? .26 : .55, IS_SAFE_RENDER ? .45 : .62, IS_SAFE_RENDER ? .95 : .82);
 bloom.enabled = BLOOM_ON;
 composer.addPass(bloom);
 let bokeh = null;
-if (!IS_WEBKIT) {
+if (!IS_SAFE_RENDER) {
   bokeh = new BokehPass(scene, camera, { focus: 9.5, aperture: .0018, maxblur: .0085 });
   composer.addPass(depthSafe(bokeh));
 }
@@ -1794,7 +1799,7 @@ if (DEBUG) {
     'color:#f2e8d2;font:13px/1.9 system-ui;padding:10px 14px;border-radius:12px;border:1px solid #d9b87766';
   const reloadWith = (k, v) => { const q = new URLSearchParams(location.search);
     q.set('debug', '1'); q.set(k, v); location.search = q.toString(); };
-  panel.innerHTML = '<b>debug</b> ' + (IS_WEBKIT ? 'WebKit' : 'non-WebKit') + '<br>' +
+  panel.innerHTML = '<b>debug</b> ' + (IS_ANDROID ? 'Android-safe' : IS_WEBKIT ? 'WebKit-safe' : 'desktop-full') + '<br>' +
     '<label><input type="checkbox" id="dbg-bloom"> bloom</label> ' +
     '<label><input type="checkbox" id="dbg-cone"> cone+glow</label><br>' +
     'msaa: ' + [0, 4, 8].map(n => '<a href="#" data-msaa="' + n + '" style="color:' +
