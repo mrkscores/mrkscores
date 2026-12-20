@@ -35,7 +35,9 @@
   "，凱爺先回信確認工錢與交期，確認後開抄，抄好寄回你的信箱。想先估工錢？": "，凱爺先回信確認工錢與交期，確認後開抄，抄好寄回你的信箱。想先估工錢？",
   "往下選檔試算 ↓": "往下選檔試算 ↓",
   "凱爺": "凱爺",
-  "「譜放這兒吧。抄好了叫你——唱之前，先看懂自己在唱什麼。」": "「譜放這兒吧。抄好了叫你——唱之前，先看懂自己在唱什麼。」",
+  "「譜放這兒吧。": "「譜放這兒吧。",
+  "抄好了叫你—": "抄好了叫你—",
+  "唱之前，先看懂自己在唱什麼。」": "唱之前，先看懂自己在唱什麼。」",
   "Schumann — Dichterliebe《詩人之戀》・凱爺抄好了": "Schumann — Dichterliebe《詩人之戀》・凱爺抄好了",
   "凱爺抄好了": "凱爺抄好了",
   "凱爺的中文：看得見": "凱爺的中文：看得見",
@@ -289,7 +291,9 @@
   "沒收到凱爺的回信？先去垃圾信箱翻一翻，別讓報價信躺在那兒。": "沒收到凱爺的回信？先去垃圾信箱翻一翻，別讓報價信躺在那兒。",
   "回信語言": "回信語言",
   "凱爺用這個語言寫信給你": "凱爺用這個語言寫信給你",
-  "其他母語（在附註註明）": "其他母語（在附註註明）"
+  "其他母語（在附註註明）": "其他母語（在附註註明）",
+  "試營運・一鍵交譜，或寄到": "試營運・一鍵交譜，或寄到",
+  "（記得附上 PDF）・工錢先確認再開抄": "（記得附上 PDF）・工錢先確認再開抄"
  },
  "sc": {
   "流程": "流程",
@@ -327,7 +331,9 @@
   "，凱爺先回信確認工錢與交期，確認後開抄，抄好寄回你的信箱。想先估工錢？": "，凯爷先回信确认工钱与交期，确认后开抄，抄好寄回你的邮箱。想先估工钱？",
   "往下選檔試算 ↓": "往下选文件试算 ↓",
   "凱爺": "凯爷",
-  "「譜放這兒吧。抄好了叫你——唱之前，先看懂自己在唱什麼。」": "「谱放这儿吧。抄好了叫你——唱之前，先看懂自己在唱什么。」",
+  "「譜放這兒吧。": "「谱放这儿吧。",
+  "抄好了叫你—": "抄好了叫你—",
+  "唱之前，先看懂自己在唱什麼。」": "唱之前，先看懂自己在唱什么。」",
   "Schumann — Dichterliebe《詩人之戀》・凱爺抄好了": "Schumann — Dichterliebe《诗人之恋》・凯爷抄好了",
   "凱爺抄好了": "凯爷抄好了",
   "凱爺的中文：看得見": "凯爷的中文：看得见",
@@ -579,7 +585,9 @@
   "沒收到凱爺的回信？先去垃圾信箱翻一翻，別讓報價信躺在那兒。": "没收到凯爷的回信？先去垃圾邮箱翻一翻，别让报价信躺在那儿。",
   "回信語言": "回信语言",
   "凱爺用這個語言寫信給你": "凯爷用这个语言写信给你",
-  "其他母語（在附註註明）": "其他母语（在附注注明）"
+  "其他母語（在附註註明）": "其他母语（在附注注明）",
+  "試營運・一鍵交譜，或寄到": "试运营・一键交谱，或寄到",
+  "（記得附上 PDF）・工錢先確認再開抄": "（记得附上 PDF）・工钱先确认再开抄"
  },
  "en": {
   "流程": "How it works",
@@ -617,7 +625,9 @@
   "，凱爺先回信確認工錢與交期，確認後開抄，抄好寄回你的信箱。想先估工錢？": ". Mr. K replies with a price and a date before he touches a note — no surprises — then sends the finished score back to your inbox. Curious what it’ll cost? ",
   "往下選檔試算 ↓": "Estimate it below ↓",
   "凱爺": "Mr. K",
-  "「譜放這兒吧。抄好了叫你——唱之前，先看懂自己在唱什麼。」": "“Leave it with me. I’ll give you a shout when it’s done — know what you’re singing before you sing it.”",
+  "「譜放這兒吧。": "“Leave your score here.",
+  "抄好了叫你—": "I’ll call you when it’s copied —",
+  "唱之前，先看懂自己在唱什麼。」": "know what you’re singing first.”",
   "Schumann — Dichterliebe《詩人之戀》・凱爺抄好了": "Schumann — Dichterliebe (A Poet’s Love) · Mr. K’s handiwork",
   "凱爺抄好了": "Mr. K’s done",
   "凱爺的中文：看得見": "Mr. K’s English: on",
@@ -870,6 +880,8 @@
   "沒收到凱爺的回信？先去垃圾信箱翻一翻，別讓報價信躺在那兒。": "No reply in your inbox? Check your spam folder — quote emails love hiding there.",
   "回信語言": "Reply language",
   "凱爺用這個語言寫信給你": "Mr. K writes back to you in this language",
-  "其他母語（在附註註明）": "Another language (note it below)"
+  "其他母語（在附註註明）": "Another language (note it below)",
+  "試營運・一鍵交譜，或寄到": "Soft launch · one-click submission, or email",
+  "（記得附上 PDF）・工錢先確認再開抄": "(attach the PDF) · price confirmed before he starts"
  }
 }
