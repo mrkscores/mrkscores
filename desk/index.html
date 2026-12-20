@@ -758,7 +758,6 @@ notebookGroup.rotation.y = 0.38;
   paperBlock.position.set(.015, .062, 0);
   paperBlock.castShadow = true; paperBlock.receiveShadow = true;
   notebookGroup.add(paperBlock);
-  notebookGroup.add(box(.045, .012, 1.8, M.greenDark, .52, .095, 0));
   for (let i = 0; i < 9; i++) { // 螺旋圈
     const ring = new THREE.Mesh(new THREE.TorusGeometry(.045, .012, 24, 56), M.brass);
     ring.position.set(-.68, .07, -.72 + i * .18);
@@ -1099,13 +1098,20 @@ let pendulum;
   const rimM = new THREE.MeshStandardMaterial({ color: 0x8a6a34, roughness: .3, metalness: .85 });
   const lensM = new THREE.MeshPhysicalMaterial({ color: 0xbcd4e8, transparent: true, opacity: .18,
     roughness: .05, metalness: 0 });
-  [-.21, .21].forEach(x => {
+  [-.21, .21].forEach((x, i) => {
     const rim = new THREE.Mesh(new THREE.TorusGeometry(.17, .016, 32, 112), rimM);
     rim.rotation.x = Math.PI / 2; rim.position.x = x; rim.castShadow = true; glasses.add(rim);
     const lens = new THREE.Mesh(new THREE.CircleGeometry(.16, 112), lensM);
     lens.rotation.x = -Math.PI / 2; lens.position.x = x; glasses.add(lens);
-    const temple = cyl(.011, .011, .62, rimM, x * 1.75, .01, -.3, 6);
-    temple.rotation.x = Math.PI / 2.15; glasses.add(temple);
+    // 鏡腿摺疊平放：鉸鏈在鏡框外緣，鏡腿向內摺、與桌面平行疊在鏡片上方，不懸空斜插
+    const side = Math.sign(x), hingeX = x + side * .17;
+    const hinge = cyl(.02, .02, .05, rimM, hingeX, .01, 0, 12);
+    glasses.add(hinge);
+    const templeY = i === 0 ? .032 : .058, templeZ = i === 0 ? -.055 : .055;
+    const temple = cyl(.013, .011, .56, rimM, hingeX - side * .28, templeY, templeZ, 12);
+    temple.rotation.z = Math.PI / 2; temple.castShadow = true; glasses.add(temple);
+    const tip = new THREE.Mesh(new THREE.SphereGeometry(.017, 24, 16), rimM);
+    tip.position.set(hingeX - side * .56, templeY, templeZ); glasses.add(tip);
   });
   const bridge = cyl(.012, .012, .12, rimM, 0, .015, .02, 6);
   bridge.rotation.z = Math.PI / 2; glasses.add(bridge);
