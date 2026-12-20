@@ -633,6 +633,16 @@ html[lang="en"] .logo{font-size:17px;letter-spacing:.01em}
           </div>
 
           <div class="field">
+            <label for="replyLangSel">回信語言<span class="hint">凱爺用這個語言寫信給你</span></label>
+            <select id="replyLangSel" name="回信語言">
+              <option value="簡體中文">简体中文</option>
+              <option value="繁體中文">繁體中文</option>
+              <option value="English">English</option>
+              <option value="其他母語（在附註註明）">其他母語（在附註註明）</option>
+            </select>
+          </div>
+
+          <div class="field">
             <label for="custNote">附註<span class="hint">曲名／作曲家、急件、譯法偏好，想說的都寫這裡</span></label>
             <textarea id="custNote" name="附註" rows="4"></textarea>
           </div>
@@ -669,7 +679,7 @@ html[lang="en"] .logo{font-size:17px;letter-spacing:.01em}
     <p class="lede">不用猜、不用等得心慌：從交譜到收到成品，每一步凱爺都會在信裡跟你講清楚。</p>
     <div class="steps">
       <div class="step-card"><div class="step-num">1</div><h3>交譜估價</h3><p>選好樂譜 PDF，上面立刻估給你看；填稱呼與 email，一鍵把譜寄給凱爺。</p></div>
-      <div class="step-card"><div class="step-num">2</div><h3>收到報價信與付款連結</h3><p>凱爺收到譜，回信報確定價與交期，付款連結同信附上，金額就是談好的那個數。價格不合意，隨時可以喊停，不收一毛錢。</p></div>
+      <div class="step-card"><div class="step-num">2</div><h3>收到報價信與付款連結</h3><p>凱爺收到譜，回信報確定價與交期，付款連結同信附上，金額就是談好的那個數。價格不合意，隨時可以喊停，不收一毛錢。<br><span>沒收到凱爺的回信？先去垃圾信箱翻一翻，別讓報價信躺在那兒。</span></p></div>
       <div class="step-card"><div class="step-num">3</div><h3>付款後開抄</h3><p>付完款凱爺才動筆，一句一句譯好抄上譜，藍字歌詞、綠字術語。</p></div>
       <div class="step-card"><div class="step-num">4</div><h3>成品寄回信箱</h3><p>抄好的樂譜寄回你的 email，PDF 基礎版，或你選的 forScore／GoodNotes 可編輯版，收到就能唱。</p></div>
     </div>
@@ -767,6 +777,8 @@ var DYN = {
       var lines=['凱爺好，我想把樂譜交給你抄'+o.annoWord+'。',''];
       if(o.name)lines.push('怎麼稱呼我：'+o.name);
       if(o.email)lines.push('我的 email：'+o.email);
+      if(o.replyLang)lines.push('回信语言：'+o.replyLang);
+      if(o.replyLang)lines.push('回信語言：'+o.replyLang);
       lines.push('曲名／作曲家：'+(o.hasFile?o.title+'（請確認曲名與作曲家）':''),
         '想要的格式：'+o.fmt,
         '歌詞語言：'+o.lang,
@@ -855,6 +867,7 @@ var DYN = {
       var lines=['Hi Mr. K — I’d like '+(o.annoWord==='your language'?'words in your language':('the '+o.annoWord+' translation'))+' written onto my score.',''];
       if(o.name)lines.push('Call me: '+o.name);
       if(o.email)lines.push('My email: '+o.email);
+      if(o.replyLang)lines.push('Reply to me in: '+o.replyLang);
       lines.push('Title / composer: '+(o.hasFile?o.title+' (please confirm title and composer)':''),
         'Format I’d like: '+o.fmt,
         'Language of the text: '+o.lang,
@@ -1238,12 +1251,21 @@ document.querySelectorAll('#fmtPick .pick').forEach(function(btn){
   });
 });
 
+// reply language: defaults to the page language, manual pick holds until the page language switches
+var replyLangSel=document.getElementById('replyLangSel');
+var REPLY_LANG_DEFAULT={sc:'簡體中文',tc:'繁體中文',en:'English'};
+var REPLY_LANG_LABEL={
+  tc:{'簡體中文':'簡體中文','繁體中文':'繁體中文','English':'English','其他母語（在附註註明）':'其他母語（在附註註明）'},
+  sc:{'簡體中文':'简体中文','繁體中文':'繁体中文','English':'English','其他母語（在附註註明）':'其他母语（在附注注明）'},
+  en:{'簡體中文':'Simplified Chinese','繁體中文':'Traditional Chinese','English':'English','其他母語（在附註註明）':'another language (noted below)'}};
+function replyLangLabel(){return REPLY_LANG_LABEL[currentLang][replyLangSel.value]||replyLangSel.value;}
+replyLangSel.addEventListener('change',function(){updateMailto();});
 function fieldVal(id){var el=document.getElementById(id);return el?el.value.trim():'';}
 function updateMailto(){
   var d=dyn(),est=chosen?estimate(chosen.pages):null;
   var title=chosen?chosen.name.replace(/\.pdf$/i,''):d.titlePlaceholder;
   var mail=d.mail({title:title,hasFile:!!chosen,fmt:d.fmtLabel[fmt],lang:d.langLabel[langSel.value],annoWord:annoWord(),annoLabel:annoLabel(),
-    name:fieldVal('custName'),email:fieldVal('custEmail'),note:fieldVal('custNote'),
+    name:fieldVal('custName'),email:fieldVal('custEmail'),note:fieldVal('custNote'),replyLang:replyLangLabel(),
     fileName:chosen?chosen.name:'',pages:chosen?chosen.pages:null,estTxt:est?est.txt:d.estUnknownPrice});
   mailBtn.href='mailto:mrkscores@gmail.com?subject='+
     encodeURIComponent(mail.subject)+'&body='+encodeURIComponent(mail.body);
@@ -1276,6 +1298,7 @@ window.refreshDynamicUI=function(){
     fMeta.textContent=fmtSize(chosen.size)+(chosen.counting?dyn().counting:(chosen.pages?dyn().pagesMeta(chosen.pages):dyn().pagesUnknown));
   }
   refreshEstimate();
+  replyLangSel.value=REPLY_LANG_DEFAULT[currentLang];
   var cm=document.getElementById('copyMsg');if(cm)cm.textContent='';
   clearErr();
   if(window.refreshFieldUI)window.refreshFieldUI();
@@ -1480,6 +1503,20 @@ drop.addEventListener('drop',function(e){
 document.getElementById('removeFile').addEventListener('click',function(){syncFormFields();});
 ['custName','custEmail','custNote'].forEach(function(id){
   document.getElementById(id).addEventListener('input',syncFormFields);
+});
+
+// spam-folder reminder + reply-language field copy
+Object.assign(I18N.sc,{
+  "沒收到凱爺的回信？先去垃圾信箱翻一翻，別讓報價信躺在那兒。":"没收到凯爷的回信？先去垃圾邮箱翻一翻，别让报价信躺在那儿。",
+  "回信語言":"回信语言",
+  "凱爺用這個語言寫信給你":"凯爷用这个语言写信给你",
+  "其他母語（在附註註明）":"其他母语（在附注注明）"
+});
+Object.assign(I18N.en,{
+  "沒收到凱爺的回信？先去垃圾信箱翻一翻，別讓報價信躺在那兒。":"No reply in your inbox? Check your spam folder — quote emails love hiding there.",
+  "回信語言":"Reply language",
+  "凱爺用這個語言寫信給你":"Mr. K writes back to you in this language",
+  "其他母語（在附註註明）":"Another language (note it below)"
 });
 
 applyLang(currentLang);
