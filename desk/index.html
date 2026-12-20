@@ -750,12 +750,15 @@ notebookGroup.position.set(-2.35, 0.03, 0.95);
 notebookGroup.rotation.y = 0.38;
 {
   notebookGroup.add(box(1.35, .07, 1.8, M.red, 0, .035, 0));
-  notebookGroup.add(box(1.28, .045, 1.72, M.paper, .015, .062, 0));
+  // 內容貼圖直接做紙張盒體頂面材質（material array 第 3 面 = +y），
+  // 不用獨立平面：平面與盒頂間隙僅 .0025，深度精度下整頁被白紙吞掉（iPad 實測全白）
+  const pageTop = new THREE.MeshStandardMaterial({ map: notebookTex, bumpMap: paperBump, bumpScale: .18, roughness: .9 });
+  const paperBlock = new THREE.Mesh(new THREE.BoxGeometry(1.28, .045, 1.72),
+    [M.paper, M.paper, pageTop, M.paper, M.paper, M.paper]);
+  paperBlock.position.set(.015, .062, 0);
+  paperBlock.castShadow = true; paperBlock.receiveShadow = true;
+  notebookGroup.add(paperBlock);
   notebookGroup.add(box(.045, .012, 1.8, M.greenDark, .52, .095, 0));
-  const page = new THREE.Mesh(new THREE.PlaneGeometry(1.26, 1.7),
-    new THREE.MeshStandardMaterial({ map: notebookTex, bumpMap: paperBump, bumpScale: .18, roughness: .9 }));
-  page.rotation.x = -Math.PI / 2; page.position.y = .087; page.receiveShadow = true; // 高於紙張盒頂 .0845，否則整頁被白紙蓋住
-  notebookGroup.add(page);
   for (let i = 0; i < 9; i++) { // 螺旋圈
     const ring = new THREE.Mesh(new THREE.TorusGeometry(.045, .012, 24, 56), M.brass);
     ring.position.set(-.68, .07, -.72 + i * .18);
