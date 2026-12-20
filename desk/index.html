@@ -1000,12 +1000,29 @@ const steamSprites = [];
   const books = new THREE.Group(); books.position.set(2.5, 0, -1.25); books.rotation.y = -.18;
   const cols = [0x8a3b34, 0x2c4460, 0x1e4a3c, 0x6d4a2f];
   let y = 0;
+  const pageEdgeTex = canvasTex(256, 64, (g, w, h) => { // 書口頁紋：米黃底＋細頁線
+    g.fillStyle = '#eadfc2'; g.fillRect(0, 0, w, h);
+    for (let ly = 2; ly < h; ly += 3) {
+      g.fillStyle = `rgba(150,128,88,${.25 + Math.random() * .3})`;
+      g.fillRect(0, ly, w, 1);
+    }
+  });
+  const pageEdge = new THREE.MeshStandardMaterial({ map: pageEdgeTex, roughness: .95 });
   cols.forEach((c, i) => {
     const hgt = .17 + (i % 2) * .05, wid = 1.15 - i * .09;
-    const b = box(wid, hgt, .82, new THREE.MeshStandardMaterial({ color: c, roughness: .7 }),
-      rnd(-.04, .04), y + hgt / 2, rnd(-.03, .03));
-    b.rotation.y = rnd(-.09, .09); books.add(b);
-    books.add(box(wid * .96, hgt * .72, .84, M.paper, b.position.x + .03, y + hgt / 2, b.position.z));
+    const book = new THREE.Group(); // 整本書同組旋轉，封面/頁塊/書脊不錯位
+    book.position.set(rnd(-.04, .04), y + hgt / 2, rnd(-.03, .03));
+    book.rotation.y = rnd(-.09, .09); books.add(book);
+    const coverMat = new THREE.MeshStandardMaterial({ color: c, roughness: .7 });
+    // 封面＝上下板＋書脊板（非實心盒），頁塊夾在中間
+    book.add(box(wid, .028, .82, coverMat, 0, hgt / 2 - .014, 0));
+    book.add(box(wid, .028, .82, coverMat, 0, -hgt / 2 + .014, 0));
+    book.add(box(wid, hgt, .032, coverMat, 0, 0, .394));
+    // 頁塊縮進封面內：往書口（-z）偏移，書脊面（+z）絕不穿出，書口三面微內縮可見頁紋
+    const pages = new THREE.Mesh(new THREE.BoxGeometry(wid - .06, hgt - .056, .77),
+      [pageEdge, pageEdge, M.cream, M.cream, M.cream, pageEdge]);
+    pages.position.set(0, 0, -.015); pages.castShadow = pages.receiveShadow = true;
+    book.add(pages);
     const titles = ['冬之旅', '歌劇選粹', '巴赫手稿', '聲樂文獻'];
     const spineTex = canvasTex(384, 64, (g, w, h) => {
       g.fillStyle = '#' + c.toString(16).padStart(6, '0'); g.fillRect(0, 0, w, h);
@@ -1013,10 +1030,9 @@ const steamSprites = [];
       g.textAlign = 'center'; g.font = '700 34px "Noto Serif TC",serif';
       g.fillText(titles[i], w / 2, h / 2 + 12);
     });
-    const spine = new THREE.Mesh(new THREE.PlaneGeometry(wid * .94, hgt * .9),
+    const spine = new THREE.Mesh(new THREE.PlaneGeometry(wid * .98, hgt * .96),
       new THREE.MeshStandardMaterial({ map: spineTex, roughness: .65 }));
-    spine.position.set(b.position.x, y + hgt / 2, b.position.z + .425);
-    spine.rotation.y = b.rotation.y; books.add(spine);
+    spine.position.set(0, 0, .412); book.add(spine);
     y += hgt + .012;
   });
   world.add(books);
