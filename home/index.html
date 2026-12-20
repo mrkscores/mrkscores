@@ -259,8 +259,17 @@ textarea{resize:vertical;line-height:1.7}
 .final{margin:84px 0 0;background:var(--green);border-radius:30px;padding:clamp(40px,7vw,68px) 26px;text-align:center;color:#f0e8d4}
 .final h2{color:#fff}
 .final p{color:#c8d6cc;line-height:1.85;max-width:540px;margin:0 auto 30px}
-footer{padding:44px 0 56px;text-align:center;color:var(--muted);font-size:13.5px;line-height:2}
-footer .serif{font-weight:900;color:var(--green);font-size:16px}
+footer{padding:52px 0 60px;text-align:center;color:var(--muted)}
+footer .serif{font-weight:900;color:var(--green);font-size:20px;letter-spacing:.14em;margin:2px 0 0}
+.foot-rule{display:flex;align-items:center;justify-content:center;gap:12px;margin:16px auto 18px;max-width:280px}
+.foot-rule::before,.foot-rule::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--brass2))}
+.foot-rule::after{background:linear-gradient(90deg,var(--brass2),transparent)}
+.foot-rule span{color:var(--brass);font-size:13px;line-height:1}
+.foot-intro{font-size:14px;line-height:1.85;text-wrap:balance;max-width:640px;margin:0 auto}
+.foot-service{font-size:14.5px;line-height:1.85;font-weight:700;color:var(--green2);text-wrap:balance;max-width:680px;margin:6px auto 0}
+.foot-contact{display:inline-block;margin-top:20px;background:var(--paper2);border:1px solid var(--line);border-radius:999px;padding:11px 24px;font-size:13.5px;line-height:1.75;color:var(--muted);text-wrap:balance;max-width:100%}
+.foot-contact a{color:var(--green);font-weight:700;text-decoration:none;white-space:nowrap;border-bottom:1.5px solid var(--brass2);padding-bottom:1px}
+.foot-contact a:hover{color:var(--brass);border-bottom-color:var(--brass)}
 
 /* Mr. K character */
 .logo-badge{overflow:hidden}
@@ -273,17 +282,23 @@ footer .serif{font-weight:900;color:var(--green);font-size:16px}
 .hero-copy .hero-note{margin-top:16px}
 .kaiye-fig{margin:0;position:relative}
 .kaiye-fig>img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;display:block;border-radius:28px;border:1px solid var(--line);box-shadow:var(--shadow)}
-.bubble{position:absolute;left:16px;right:16px;bottom:16px;background:rgba(255,253,248,.95);border:1px solid var(--line);border-radius:18px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start;box-shadow:0 12px 30px rgba(20,52,43,.18);text-align:left}
-.bubble img{width:46px;height:46px;border-radius:50%;object-fit:cover;flex:none;border:2px solid var(--brass2)}
-.bubble b{display:block;font-size:13px;color:var(--brass);letter-spacing:.08em;margin-bottom:3px}
-.hero .bubble p{margin:0;font-size:15.5px;line-height:1.65;color:var(--ink);max-width:none}
+.bubble{position:absolute;left:16px;right:16px;bottom:16px;background:rgba(255,253,248,.96);border:1px solid var(--line);border-radius:18px;padding:14px 18px 16px;box-shadow:0 14px 34px rgba(20,52,43,.22),inset 0 1px 0 #fff;text-align:left}
+.bubble-head{display:flex;align-items:center;gap:10px;margin-bottom:9px;padding-bottom:9px;border-bottom:1px solid var(--line)}
+.bubble img{width:38px;height:38px;border-radius:50%;object-fit:cover;flex:none;border:2px solid var(--brass2);box-shadow:0 3px 10px rgba(20,52,43,.18)}
+.bubble b{font-size:13px;color:var(--brass);letter-spacing:.14em}
+.bubble-head::after{content:"♪";margin-left:auto;color:var(--brass2);font-size:15px}
+.hero .bubble p{margin:0;padding-left:1em;font-family:"Noto Serif TC","Noto Serif SC",Georgia,serif;font-weight:600;font-size:16px;line-height:1.7;color:var(--ink);max-width:none}
+.hero .bubble p span{display:block;white-space:nowrap}
+.hero .bubble p span:first-child{margin-left:-1em}
+html[lang="en"] .hero .bubble p{padding-left:.45em}
+html[lang="en"] .hero .bubble p span:first-child{margin-left:-.45em}
 @media(max-width:840px){
   .hero{padding-top:28px}
   .hero-grid{grid-template-columns:1fr;gap:24px;text-align:center}
   .kaiye-fig{order:-1;max-width:300px;margin:0 auto;width:100%}
-  .bubble{left:10px;right:10px;bottom:10px;padding:10px 12px}
-  .bubble img{width:38px;height:38px}
-  .hero .bubble p{font-size:14px}
+  .bubble{left:10px;right:10px;bottom:10px;padding:12px 14px 13px}
+  .bubble img{width:34px;height:34px}
+  .hero .bubble p{font-size:14.5px}
   .hero-copy .langrow{justify-content:center;margin-bottom:20px}
   .hero-copy>p{margin-left:auto;margin-right:auto}
 }
@@ -314,7 +329,7 @@ footer .serif{font-weight:900;color:var(--green);font-size:16px}
 .pay-note{margin:0 auto 16px;max-width:520px;color:var(--muted);font-size:14.5px;line-height:1.75}
 .btn.paypal{background:#ffc439;color:#003087;box-shadow:0 5px 0 #cf9a1d}
 .btn.paypal:active{box-shadow:0 2px 0 #cf9a1d}
-footer img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid var(--brass2);display:block;margin:0 auto 10px}
+footer img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid var(--brass2);box-shadow:0 8px 20px rgba(20,52,43,.16);display:block;margin:0 auto 12px}
 
 .audience-badge{display:inline-flex;align-items:center;gap:8px;max-width:100%;text-align:center;background:var(--green);color:#f6e8c8;border:1px solid var(--brass);border-radius:999px;padding:9px 18px;font-weight:900;font-size:15px;letter-spacing:.04em;margin-bottom:20px;box-shadow:0 8px 20px rgba(20,52,43,.22)}
 .audience-badge .note-ic{color:var(--brass2);font-size:17px}
@@ -430,10 +445,13 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .hero-grid{gap:5vw}
   .kaiye-fig{max-width:61vw}
   .kaiye-fig>img{border-radius:6vw}
-  .bubble{left:2.6vw;right:2.6vw;bottom:2.6vw;padding:2.6vw 3.1vw;border-radius:4.1vw;gap:2.6vw}
-  .bubble img{width:9.2vw;height:9.2vw}
-  .bubble b{font-size:2.8vw}
-  .hero .bubble p{font-size:3.3vw;line-height:1.55}
+  .bubble{left:2.6vw;right:2.6vw;bottom:2.6vw;padding:3.1vw 3.6vw 3.3vw;border-radius:4.1vw}
+  .bubble-head{gap:2.3vw;margin-bottom:2.3vw;padding-bottom:2.3vw}
+  .bubble img{width:8.2vw;height:8.2vw}
+  .bubble b{font-size:3vw}
+  .bubble-head::after{font-size:3.6vw}
+  .hero .bubble p{font-size:3.15vw;line-height:1.65}
+  html[lang="en"] .hero .bubble p{font-size:2.9vw}
   .hero-copy .langrow{margin-bottom:4.6vw}
   .langrow{margin-bottom:6vw}
   .langrow span{width:10.5vw;height:10.5vw;font-size:4.1vw;border-width:.6vw;margin:0 -1vw}
@@ -584,9 +602,14 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .final{margin:14vw 0 0;border-radius:6.2vw;padding:9vw 5.6vw}
   .final-ava{width:20vw;height:20vw;margin:0 auto 4.6vw}
   .final p{line-height:1.7;margin:0 auto 6vw;font-size:3.5vw}
-  footer{padding:9vw 0 11vw;font-size:3.1vw;line-height:1.9}
-  footer img{width:12vw;height:12vw;margin:0 auto 2vw}
-  footer .serif{font-size:3.7vw}
+  footer{padding:10vw 0 12vw}
+  footer img{width:14vw;height:14vw;margin:0 auto 2.6vw}
+  footer .serif{font-size:4.6vw}
+  .foot-rule{gap:2.6vw;margin:3.6vw auto 4vw;max-width:56vw}
+  .foot-rule span{font-size:3vw}
+  .foot-intro{font-size:3.15vw;line-height:1.8}
+  .foot-service{font-size:3.25vw;line-height:1.8;margin-top:1.6vw}
+  .foot-contact{margin-top:4.6vw;border-radius:5vw;padding:2.8vw 5vw;font-size:3.05vw;line-height:1.75}
 }
 
 /* no ugly wraps: topbar one line + slogan no orphan + chips/buttons nowrap (all phones, vw proportion) */
@@ -620,7 +643,7 @@ h1,h2,h3,h4,.fx-card .big,.stat .sub,.anno-picker-head b,.kaiye-say b,
 .trial h4,.about .sig,.about .en,.score-title,.pay-note,.wall-note,
 .pick b,.estimate .lab{text-wrap:balance}
 p,li,.lede,.faq .a,.quote p,.final p,.about p,.scene p,.who-card p,
-.hero-note,.bubble p,.kaiye-say span,
+.hero-note,.kaiye-say span,
 .fx-card p,.fmt p,.step-card p,.drop p,.result p,.trial p,.price-note,
 .mail-note,.field>label,.field>.flabel,.plist li,.anno span,.marking,
 .lyric,footer{text-wrap:pretty}
@@ -679,8 +702,8 @@ p,li,.lede,.faq .a,.quote p,.final p,.about p,.scene p,.who-card p,
       <figure class="kaiye-fig">
         <img src="../assets/img-2bef93f9.webp" alt="凱爺：圓眼鏡、假髮綁綠緞帶、手指沾墨，燭光下伏案抄譜的老抄譜員" width="1200" height="1200">
         <figcaption class="bubble">
-          <img src="../assets/img-4c460909.webp" alt="" aria-hidden="true">
-          <div><b>凱爺</b><p>「譜放這兒吧。抄好了叫你——唱之前，先看懂自己在唱什麼。」</p></div>
+          <div class="bubble-head"><img src="../assets/img-4c460909.webp" alt="" aria-hidden="true"><b>凱爺</b></div>
+          <p><span>「譜放這兒吧。</span><span>抄好了叫你—</span><span>唱之前，先看懂自己在唱什麼。」</span></p>
         </figcaption>
       </figure>
     </div>
@@ -980,9 +1003,10 @@ p,li,.lede,.faq .a,.quote p,.final p,.about p,.scene p,.who-card p,
   <footer>
     <img src="../assets/img-4c460909.webp" alt="凱爺">
     <div class="serif">凱爺抄譜</div>
-    凱爺（Johann Peter Kellner，1705–1772）・巴哈的抄譜員，三百年後還在抄<br>
-    聲樂樂譜歌詞翻譯，逐句寫在樂句上方・PDF 基礎版，可加 forScore／GoodNotes<br>
-    試營運・一鍵交譜，或寄到 mrkscores@gmail.com（記得附上 PDF）・工錢先確認再開抄
+    <div class="foot-rule" aria-hidden="true"><span>♪</span></div>
+    <p class="foot-intro">凱爺（Johann Peter Kellner，1705–1772）・巴哈的抄譜員，三百年後還在抄</p>
+    <p class="foot-service">聲樂樂譜歌詞翻譯，逐句寫在樂句上方・PDF 基礎版，可加 forScore／GoodNotes</p>
+    <div class="foot-contact">試營運・一鍵交譜，或寄到 <a href="mailto:mrkscores@gmail.com">mrkscores@gmail.com</a>（記得附上 PDF）・工錢先確認再開抄</div>
   </footer>
 </div>
 </main>
@@ -997,6 +1021,10 @@ fetch('../content.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json(
   I18N={tc:c.tc||{},sc:c.sc||{},en:c.en||{}};
   if(I18N.sc['回凱爺書桌']===undefined)I18N.sc['回凱爺書桌']='回凯爷书桌';
   if(I18N.en['回凱爺書桌']===undefined)I18N.en['回凱爺書桌']="Mr. K's Desk";
+  if(I18N.sc['試營運・一鍵交譜，或寄到']===undefined)I18N.sc['試營運・一鍵交譜，或寄到']='试运营・一键交谱，或寄到';
+  if(I18N.en['試營運・一鍵交譜，或寄到']===undefined)I18N.en['試營運・一鍵交譜，或寄到']='Soft launch · one-click submission, or email';
+  if(I18N.sc['（記得附上 PDF）・工錢先確認再開抄']===undefined)I18N.sc['（記得附上 PDF）・工錢先確認再開抄']='（记得附上 PDF）・工钱先确认再开抄';
+  if(I18N.en['（記得附上 PDF）・工錢先確認再開抄']===undefined)I18N.en['（記得附上 PDF）・工錢先確認再開抄']='(attach the PDF) · price confirmed before he starts';
   if(window.__applyLangReady)applyLang(currentLang);
 }).catch(function(){});
 var TITLES = {
