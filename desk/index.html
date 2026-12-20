@@ -812,9 +812,14 @@ corkGroup.rotation.y = -0.05;
       new THREE.MeshStandardMaterial({ color: 0xe8dcc0, transparent: true, opacity: .72, roughness: .5 }));
     tape.position.set(x - .18, y + .35, .07); tape.rotation.z = r + .7; corkGroup.add(tape);
     corkGroup.add(ph);
+    // 圖釘維持原本頂部中央；只有第 5 張的圖釘會壓到中央紙條文字，改釘右下角
+    const pinOff = i === 4 ? [.27, -.365] : [0, .365];
     const pin = new THREE.Mesh(new THREE.SphereGeometry(.038, 40, 32),
       new THREE.MeshStandardMaterial({ color: [0xc94f4f, 0xd9b877, 0x4a7ab5][i % 3], roughness: .4 }));
-    pin.position.set(x, y + .31, .085); pin.castShadow = true;
+    pin.position.set(
+      x + pinOff[0] * Math.cos(r) - pinOff[1] * Math.sin(r),
+      y + pinOff[0] * Math.sin(r) + pinOff[1] * Math.cos(r), .085);
+    pin.castShadow = true;
     corkGroup.add(pin);
   });
   // 中央小紙條
@@ -823,13 +828,22 @@ corkGroup.rotation.y = -0.05;
       map: canvasTex(256, 168, (g, w, h) => {
         g.fillStyle = '#fdf3cf'; g.fillRect(0, 0, w, h);
         g.fillStyle = '#1e4a3c'; g.textAlign = 'center';
-        g.font = '700 44px "Noto Serif TC",serif'; g.fillText('收到就能唱', w / 2, 78);
-        g.font = '500 30px "Noto Sans TC",sans-serif'; g.fillStyle = '#7a6a45';
-        g.fillText('— 凱爺', w / 2, 128);
+        g.save(); g.translate(w / 2, 72); g.rotate(-.015);
+        g.font = '700 40px "Noto Serif TC",serif'; g.fillText('抄完這頁就睡', 0, 0); g.restore();
+        g.font = '500 25px "Noto Sans TC",sans-serif'; g.fillStyle = '#7a6a45';
+        g.fillText('（騙你的，還有三頁）—凱爺', w / 2, 126);
       }), roughness: .9
     }));
   note.position.set(.02, .02, .06); note.rotation.z = -.04;
   corkGroup.add(note);
+  // 紙條圖釘釘左上角空白處，不壓任何文字
+  const notePin = new THREE.Mesh(new THREE.SphereGeometry(.038, 40, 32),
+    new THREE.MeshStandardMaterial({ color: 0xd9b877, roughness: .4 }));
+  notePin.position.set(
+    .02 + (-.26) * Math.cos(-.04) - .16 * Math.sin(-.04),
+    .02 + (-.26) * Math.sin(-.04) + .16 * Math.cos(-.04), .085);
+  notePin.castShadow = true;
+  corkGroup.add(notePin);
 }
 world.add(corkGroup);
 markClickable(corkGroup, 'cork');
