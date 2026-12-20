@@ -189,11 +189,14 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
+import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
 
 /* ============================================================
    凱爺抄譜 3D 書桌原型
-   程序化低多邊形建模，零外部模型檔；手機同場景優化不降級：
-   pixelRatio 上限 2、低面數幾何、單盞投影燈、觸控點擊。
+   程序化建模，零外部模型檔；畫質拉滿版（Ting-Yi 明令不顧流暢度）：
+   pixelRatio 上限 3、4096 陰影、GTAO + 全解析度 Bloom + Bokeh 景深、
+   貼圖 ×2、幾何高段數、體積光束、MSAA 8。
    ============================================================ */
 
 const loadbar = document.getElementById('loadbar');
@@ -210,7 +213,7 @@ try {
   document.getElementById('fallback').style.display = 'flex';
   throw e;
 }
-const DPR = Math.min(window.devicePixelRatio || 1, innerWidth < 760 ? 1.6 : 1.85);
+const DPR = Math.min(window.devicePixelRatio || 1, 3);
 renderer.setPixelRatio(DPR);
 renderer.setSize(innerWidth, innerHeight);
 renderer.shadowMap.enabled = true;
@@ -234,6 +237,12 @@ const camera = new THREE.PerspectiveCamera(42, innerWidth / innerHeight, 0.1, 60
 scene.add(new THREE.HemisphereLight(0x49688c, 0x2a1c12, 0.72));
 const moon = new THREE.DirectionalLight(0x86b4e6, 1.05);
 moon.position.set(-7, 6, -1);
+moon.castShadow = true;
+moon.shadow.mapSize.set(2048, 2048);
+moon.shadow.camera.left = -8; moon.shadow.camera.right = 8;
+moon.shadow.camera.top = 8; moon.shadow.camera.bottom = -8;
+moon.shadow.camera.near = 1; moon.shadow.camera.far = 25;
+moon.shadow.bias = -0.0004; moon.shadow.normalBias = .03; moon.shadow.radius = 4;
 scene.add(moon);
 
 const lampLight = new THREE.PointLight(0xffb45e, 26, 13, 1.9);
@@ -244,10 +253,10 @@ const lampSpot = new THREE.SpotLight(0xffc27a, 55, 14, 0.95, 0.65, 1.6);
 lampSpot.position.copy(lampLight.position);
 lampSpot.target.position.set(0.2, 0, 0.4);
 lampSpot.castShadow = true;
-lampSpot.shadow.mapSize.set(innerWidth < 760 ? 1024 : 2048, innerWidth < 760 ? 1024 : 2048);
+lampSpot.shadow.mapSize.set(4096, 4096);
 lampSpot.shadow.bias = -0.00025;
-lampSpot.shadow.normalBias = .022;
-lampSpot.shadow.radius = 7;
+lampSpot.shadow.normalBias = .012;
+lampSpot.shadow.radius = 3;
 lampSpot.shadow.camera.near = .4; lampSpot.shadow.camera.far = 16;
 scene.add(lampSpot, lampSpot.target);
 
@@ -258,10 +267,12 @@ scene.add(fill);
 /* ============================================================
    Canvas 貼圖（全部程序化繪製）
    ============================================================ */
-const MAX_ANISO = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+const MAX_ANISO = renderer.capabilities.getMaxAnisotropy();
 function canvasTex(w, h, draw, linear = false) {
-  const c = document.createElement('canvas'); c.width = w; c.height = h;
-  draw(c.getContext('2d'), w, h);
+  const SS = 2; // 貼圖解析度翻倍（木桌 2048、樂譜 1536），繪圖座標不變
+  const c = document.createElement('canvas'); c.width = w * SS; c.height = h * SS;
+  const g = c.getContext('2d'); g.scale(SS, SS);
+  draw(g, w, h);
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = linear ? THREE.NoColorSpace : THREE.SRGBColorSpace;
   t.anisotropy = MAX_ANISO;
@@ -510,10 +521,10 @@ wallTex.wrapS = wallTex.wrapT = THREE.RepeatWrapping; wallTex.repeat.set(4, 2);
    材質與小工具
    ============================================================ */
 const M = {
-  wood: new THREE.MeshStandardMaterial({ map: woodTex, bumpMap: woodBump, bumpScale: .28, roughness: .72 }),
+  wood: new THREE.MeshStandardMaterial({ map: woodTex, bumpMap: woodBump, bumpScale: .28, roughness: .55 }),
   woodDark: new THREE.MeshStandardMaterial({ color: 0x4a3220, roughness: .85 }),
-  brass: new THREE.MeshStandardMaterial({ color: 0xc49a4a, roughness: .27, metalness: .92 }),
-  green: new THREE.MeshPhysicalMaterial({ color: 0x1e4a3c, roughness: .42, clearcoat: .55, clearcoatRoughness: .35 }),
+  brass: new THREE.MeshStandardMaterial({ color: 0xc49a4a, roughness: .14, metalness: 1 }),
+  green: new THREE.MeshPhysicalMaterial({ color: 0x1e4a3c, roughness: .42, clearcoat: 1, clearcoatRoughness: .18 }),
   greenDark: new THREE.MeshStandardMaterial({ color: 0x14342b, roughness: .6 }),
   paper: new THREE.MeshStandardMaterial({ color: 0xf7efdb, bumpMap: paperBump, bumpScale: .12, roughness: .92 }),
   cream: new THREE.MeshStandardMaterial({ color: 0xf3e9d2, roughness: .8 }),
@@ -522,12 +533,12 @@ const M = {
 };
 function box(w, h, d, mat, x = 0, y = 0, z = 0) {
   const r = Math.min(.035, Math.min(w, h, d) * .22);
-  const m = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 2, r), mat);
+  const m = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 6, r), mat);
   m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true;
   return m;
 }
-function cyl(rt, rb, h, mat, x = 0, y = 0, z = 0, seg = 18) {
-  const m = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg), mat);
+function cyl(rt, rb, h, mat, x = 0, y = 0, z = 0, seg = 64) {
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, Math.max(48, seg * 3)), mat);
   m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true;
   return m;
 }
@@ -569,7 +580,7 @@ world.add(floor);
   win.add(pot);
   const leafM = new THREE.MeshStandardMaterial({ color: 0x3d7a4e, roughness: .8, flatShading: true });
   for (let i = 0; i < 7; i++) {
-    const leaf = new THREE.Mesh(new THREE.ConeGeometry(.07, .42, 6), leafM);
+    const leaf = new THREE.Mesh(new THREE.ConeGeometry(.07, .42, 36), leafM);
     const a = i / 7 * Math.PI * 2;
     leaf.position.set(.85 + Math.cos(a) * .08, -1.28, .16 + Math.sin(a) * .08);
     leaf.rotation.set(Math.sin(a) * .5, 0, Math.cos(a) * .5);
@@ -598,13 +609,13 @@ world.add(floor);
   // 抽屜面 + 把手
   [-2.3, 0, 2.3].forEach(x => {
     desk.add(box(1.95, .36, .05, M.wood, x, -.47, 1.55));
-    const knob = new THREE.Mesh(new THREE.SphereGeometry(.055, 12, 10), M.brass);
+    const knob = new THREE.Mesh(new THREE.SphereGeometry(.055, 48, 40), M.brass);
     knob.position.set(x, -.47, 1.62); knob.castShadow = true; desk.add(knob);
   });
   [[-3.45, -1.45], [3.45, -1.45], [-3.45, 1.45], [3.45, 1.45]].forEach(([x, z]) =>
     desk.add(box(.24, 1.65, .24, M.woodDark, x, -1.55, z)));
   const mat = box(4.5, .035, 2.35, new THREE.MeshPhysicalMaterial({
-    color: 0x173d31, roughness: .58, clearcoat: .25, clearcoatRoughness: .6 }), -.15, .018, .42);
+    color: 0x173d31, roughness: .58, clearcoat: .85, clearcoatRoughness: .3 }), -.15, .018, .42);
   desk.add(mat);
   world.add(desk);
 }
@@ -620,7 +631,7 @@ scoreGroup.rotation.y = -0.06;
   const stand = new THREE.Group(); stand.rotation.x = -0.32; scoreGroup.add(stand);
   const cover = box(3.35, 2.3, .07, M.greenDark, 0, 1.12, -.05);
   stand.add(cover);
-  const pageGeo = new THREE.PlaneGeometry(1.58, 2.14, 8, 1);
+  const pageGeo = new THREE.PlaneGeometry(1.58, 2.14, 64, 8);
   const mkPage = (tex, side) => {
     const geo = pageGeo.clone();
     const pos = geo.attributes.position;
@@ -654,7 +665,7 @@ scoreGroup.rotation.y = -0.06;
   const pencil = new THREE.Group(); pencil.position.set(.9, .06, .62); pencil.rotation.y = .5;
   const body = cyl(.035, .035, .95, new THREE.MeshStandardMaterial({ color: 0xd9a441, roughness: .6 }), 0, 0, 0, 8);
   body.rotation.z = Math.PI / 2;
-  const tip = new THREE.Mesh(new THREE.ConeGeometry(.035, .14, 8), M.cream);
+  const tip = new THREE.Mesh(new THREE.ConeGeometry(.035, .14, 48), M.cream);
   tip.rotation.z = -Math.PI / 2; tip.position.x = .55; tip.castShadow = true;
   pencil.add(body, tip);
   scoreGroup.add(pencil);
@@ -677,7 +688,7 @@ notebookGroup.rotation.y = 0.38;
   page.rotation.x = -Math.PI / 2; page.position.y = .075; page.receiveShadow = true;
   notebookGroup.add(page);
   for (let i = 0; i < 9; i++) { // 螺旋圈
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(.045, .012, 6, 14), M.brass);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(.045, .012, 24, 56), M.brass);
     ring.position.set(-.68, .07, -.72 + i * .18);
     ring.rotation.y = Math.PI / 2; ring.castShadow = true;
     notebookGroup.add(ring);
@@ -685,7 +696,7 @@ notebookGroup.rotation.y = 0.38;
   // 鋼筆
   const pen = new THREE.Group(); pen.position.set(.25, .12, .2); pen.rotation.y = -.7;
   const pb = cyl(.032, .038, .8, M.greenDark, 0, 0, 0, 10); pb.rotation.z = Math.PI / 2;
-  const nib = new THREE.Mesh(new THREE.ConeGeometry(.032, .16, 10), M.brass);
+  const nib = new THREE.Mesh(new THREE.ConeGeometry(.032, .16, 60), M.brass);
   nib.rotation.z = -Math.PI / 2; nib.position.x = .47; nib.scale.set(1, 1, .38); nib.castShadow = true;
   pen.add(box(.1, .006, .012, M.greenDark, .45, .012, 0));
   pen.add(pb, nib); notebookGroup.add(pen);
@@ -724,7 +735,7 @@ corkGroup.rotation.y = -0.05;
       new THREE.MeshStandardMaterial({ color: 0xe8dcc0, transparent: true, opacity: .72, roughness: .5 }));
     tape.position.set(x - .18, y + .35, .07); tape.rotation.z = r + .7; corkGroup.add(tape);
     corkGroup.add(ph);
-    const pin = new THREE.Mesh(new THREE.SphereGeometry(.038, 10, 8),
+    const pin = new THREE.Mesh(new THREE.SphereGeometry(.038, 40, 32),
       new THREE.MeshStandardMaterial({ color: [0xc94f4f, 0xd9b877, 0x4a7ab5][i % 3], roughness: .4 }));
     pin.position.set(x, y + .31, .085); pin.castShadow = true;
     corkGroup.add(pin);
@@ -757,41 +768,94 @@ let bulbMat;
   const arm2 = cyl(.045, .045, 1.15, M.brass, -.42, 1.85, .18, 10);
   arm2.rotation.z = .62; arm2.rotation.x = -.3;
   lamp.add(arm1, arm2);
-  const baseJoint = new THREE.Mesh(new THREE.SphereGeometry(.1, 14, 12), M.brass);
+  const baseJoint = new THREE.Mesh(new THREE.SphereGeometry(.1, 56, 48), M.brass);
   baseJoint.position.set(-.02, .16, 0); baseJoint.castShadow = true; lamp.add(baseJoint);
   for (let i = 0; i < 7; i++) {
-    const coil = new THREE.Mesh(new THREE.TorusGeometry(.055, .011, 6, 16), M.brass);
+    const coil = new THREE.Mesh(new THREE.TorusGeometry(.055, .011, 24, 64), M.brass);
     coil.position.set(-.2 + i * .035, 1.06 + i * .075, -.07);
     coil.rotation.x = Math.PI / 2.4; lamp.add(coil);
   }
   const cordCurve = new THREE.CatmullRomCurve3([
     new THREE.Vector3(.3, .08, -.1), new THREE.Vector3(.75, .03, -.55),
     new THREE.Vector3(1.05, .02, -1.15), new THREE.Vector3(.8, -.5, -1.62)]);
-  const cordMesh = new THREE.Mesh(new THREE.TubeGeometry(cordCurve, 32, .022, 7), M.greenDark);
+  const cordMesh = new THREE.Mesh(new THREE.TubeGeometry(cordCurve, 160, .022, 24), M.greenDark);
   cordMesh.castShadow = true; lamp.add(cordMesh);
-  const joint = new THREE.Mesh(new THREE.SphereGeometry(.09, 12, 10), M.brass);
+  const joint = new THREE.Mesh(new THREE.SphereGeometry(.09, 48, 40), M.brass);
   joint.position.set(-.24, 1.52, .02); joint.castShadow = true; lamp.add(joint);
   const shade = new THREE.Mesh(
-    new THREE.CylinderGeometry(.3, .62, .72, 22, 1, true),
-    new THREE.MeshPhysicalMaterial({ color: 0x1e4a3c, roughness: .38, clearcoat: .6,
-      clearcoatRoughness: .3, side: THREE.DoubleSide }));
+    new THREE.CylinderGeometry(.3, .62, .72, 96, 1, true),
+    new THREE.MeshPhysicalMaterial({ color: 0x1e4a3c, roughness: .38, clearcoat: 1,
+      clearcoatRoughness: .15, side: THREE.DoubleSide }));
   shade.position.set(-.72, 2.32, .42); shade.rotation.z = .5; shade.rotation.x = -.35;
   shade.castShadow = true; lamp.add(shade);
-  const shadeInner = new THREE.Mesh(new THREE.CylinderGeometry(.27, .56, .66, 22, 1, true),
+  const shadeInner = new THREE.Mesh(new THREE.CylinderGeometry(.27, .56, .66, 96, 1, true),
     new THREE.MeshStandardMaterial({ color: 0xffdfae, emissive: 0xff9c3f, emissiveIntensity: .85,
       roughness: .5, side: THREE.BackSide }));
   shadeInner.position.copy(shade.position); shadeInner.rotation.copy(shade.rotation); lamp.add(shadeInner);
-  const shadeJoint = new THREE.Mesh(new THREE.SphereGeometry(.085, 14, 12), M.brass);
+  const shadeJoint = new THREE.Mesh(new THREE.SphereGeometry(.085, 56, 48), M.brass);
   shadeJoint.position.set(-.58, 2.52, .3); shadeJoint.castShadow = true; lamp.add(shadeJoint);
   bulbMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(0xffd9a0).multiplyScalar(2.6) });
-  const bulb = new THREE.Mesh(new THREE.SphereGeometry(.13, 14, 12), bulbMat);
+  const bulb = new THREE.Mesh(new THREE.SphereGeometry(.13, 56, 48), bulbMat);
   bulb.position.set(-.82, 2.22, .5); lamp.add(bulb);
   // 燈罩內側輝光片
-  const glowDisc = new THREE.Mesh(new THREE.CircleGeometry(.5, 22),
+  const glowDisc = new THREE.Mesh(new THREE.CircleGeometry(.5, 88),
     new THREE.MeshBasicMaterial({ color: 0xffbe78, transparent: true, opacity: .35, side: THREE.DoubleSide }));
   glowDisc.position.copy(bulb.position); glowDisc.rotation.x = Math.PI / 2.6; glowDisc.rotation.z = .5;
   lamp.add(glowDisc);
   world.add(lamp);
+}
+
+/* ============================================================
+   體積光：燈泡到桌面的光束錐體 + 輝光 sprite 疊加
+   ============================================================ */
+{
+  const bulbPos = new THREE.Vector3(2.03, 2.22, 0.65);
+  const targetPos = new THREE.Vector3(0.2, 0, 0.4);
+  const dir = targetPos.clone().sub(bulbPos);
+  const len = dir.length();
+  const coneMat = new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    side: THREE.DoubleSide,
+    uniforms: { uColor: { value: new THREE.Color(0xffbe78) }, uStrength: { value: .34 } },
+    vertexShader: `
+      varying vec2 vUv; varying vec3 vNormal; varying vec3 vView;
+      void main(){
+        vUv = uv;
+        vec4 mv = modelViewMatrix * vec4(position, 1.0);
+        vNormal = normalMatrix * normal;
+        vView = -mv.xyz;
+        gl_Position = projectionMatrix * mv;
+      }`,
+    fragmentShader: `
+      uniform vec3 uColor; uniform float uStrength;
+      varying vec2 vUv; varying vec3 vNormal; varying vec3 vView;
+      void main(){
+        float axial = smoothstep(0.0, 0.25, vUv.y) * pow(vUv.y, 1.6);
+        float rim = abs(dot(normalize(vNormal), normalize(vView)));
+        float soft = pow(rim, 1.5);
+        gl_FragColor = vec4(uColor, axial * soft * uStrength);
+      }`
+  });
+  const cone = new THREE.Mesh(new THREE.CylinderGeometry(.16, 1.55, len, 64, 1, true), coneMat);
+  cone.position.copy(bulbPos).add(targetPos).multiplyScalar(.5);
+  cone.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0),
+    bulbPos.clone().sub(targetPos).normalize());
+  cone.renderOrder = 5;
+  world.add(cone);
+  const glowTex = canvasTex(256, 256, (g, w, h) => {
+    const grad = g.createRadialGradient(w/2, h/2, 2, w/2, h/2, w/2);
+    grad.addColorStop(0, 'rgba(255,226,170,.9)');
+    grad.addColorStop(.35, 'rgba(255,190,110,.38)');
+    grad.addColorStop(1, 'rgba(255,170,80,0)');
+    g.fillStyle = grad; g.fillRect(0, 0, w, h);
+  });
+  [[1.5, .5], [2.9, .22], [5.2, .09]].forEach(([scale, opacity]) => {
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({
+      map: glowTex, transparent: true, opacity, depthWrite: false,
+      blending: THREE.AdditiveBlending }));
+    sp.position.copy(bulbPos); sp.scale.setScalar(scale); sp.renderOrder = 6;
+    world.add(sp);
+  });
 }
 
 /* ============================================================
@@ -810,13 +874,13 @@ const steamSprites = [];
     grain(g, w, h, 700, .05);
   });
   const cupM = new THREE.MeshPhysicalMaterial({ map: mugTex, roughness: .18,
-    clearcoat: .9, clearcoatRoughness: .12 });
+    clearcoat: 1, clearcoatRoughness: .06 });
   const saucer = cyl(.36, .24, .045, cupM, 0, .022, 0, 24); mug.add(saucer);
   mug.add(cyl(.24, .2, .46, cupM, 0, .23, 0, 20));
-  const coffee = new THREE.Mesh(new THREE.CircleGeometry(.21, 20),
+  const coffee = new THREE.Mesh(new THREE.CircleGeometry(.21, 80),
     new THREE.MeshStandardMaterial({ color: 0x3a2415, roughness: .25 }));
   coffee.rotation.x = -Math.PI / 2; coffee.position.y = .43; mug.add(coffee);
-  const handle = new THREE.Mesh(new THREE.TorusGeometry(.15, .04, 10, 20, Math.PI), cupM);
+  const handle = new THREE.Mesh(new THREE.TorusGeometry(.15, .04, 40, 80, Math.PI), cupM);
   handle.position.set(.26, .24, 0); handle.rotation.z = -Math.PI / 2; handle.castShadow = true;
   mug.add(handle);
   const spoon = cyl(.018, .018, .55, M.brass, .42, .05, .3, 8);
@@ -877,7 +941,7 @@ frameGroup.rotation.y = 0.42;
 }
 world.add(frameGroup);
 new THREE.TextureLoader().load('../assets/img-4c460909.webp', tex => {
-  tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+  tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = MAX_ANISO;
   const img = new THREE.Mesh(new THREE.PlaneGeometry(.86, 1.1),
     new THREE.MeshStandardMaterial({ map: tex, roughness: .6 }));
   img.position.set(0, .72, .055);
@@ -924,9 +988,9 @@ let pendulum;
   const lensM = new THREE.MeshPhysicalMaterial({ color: 0xbcd4e8, transparent: true, opacity: .18,
     roughness: .05, metalness: 0 });
   [-.21, .21].forEach(x => {
-    const rim = new THREE.Mesh(new THREE.TorusGeometry(.17, .016, 8, 28), rimM);
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(.17, .016, 32, 112), rimM);
     rim.rotation.x = Math.PI / 2; rim.position.x = x; rim.castShadow = true; glasses.add(rim);
-    const lens = new THREE.Mesh(new THREE.CircleGeometry(.16, 28), lensM);
+    const lens = new THREE.Mesh(new THREE.CircleGeometry(.16, 112), lensM);
     lens.rotation.x = -Math.PI / 2; lens.position.x = x; glasses.add(lens);
     const temple = cyl(.011, .011, .62, rimM, x * 1.75, .01, -.3, 6);
     temple.rotation.x = Math.PI / 2.15; glasses.add(temple);
@@ -940,8 +1004,8 @@ let pendulum;
 {
   const kb = new THREE.Group(); kb.position.set(1.0, .035, 1.42); kb.rotation.y = -.07;
   kb.add(box(2.25, .07, .72, new THREE.MeshPhysicalMaterial({
-    color: 0x22282e, roughness: .42, clearcoat: .35 })));
-  const keyGeo = new RoundedBoxGeometry(.128, .045, .128, 2, .018);
+    color: 0x22282e, roughness: .3, clearcoat: .85, clearcoatRoughness: .2 })));
+  const keyGeo = new RoundedBoxGeometry(.128, .045, .128, 5, .018);
   const keyM = new THREE.MeshStandardMaterial({ color: 0xe9e2d2, roughness: .5 });
   const keys = new THREE.InstancedMesh(keyGeo, keyM, 52);
   const dummy = new THREE.Object3D(); let ki = 0;
@@ -958,7 +1022,7 @@ let pendulum;
 /* 燈光下浮塵 */
 let dust, dustBase;
 {
-  const N = 240, posArr = new Float32Array(N * 3); dustBase = [];
+  const N = 960, posArr = new Float32Array(N * 3); dustBase = [];
   for (let i = 0; i < N; i++) {
     const bt = Math.random();
     const x = 2.1 + (.1 - 2.1) * bt + rnd(-.55, .55) * (0.35 + bt);
@@ -969,27 +1033,34 @@ let dust, dustBase;
   const geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.BufferAttribute(posArr, 3));
   dust = new THREE.Points(geo, new THREE.PointsMaterial({
-    color: 0xffe2b0, size: .03, transparent: true, opacity: .62,
+    color: 0xffe2b0, size: .022, transparent: true, opacity: .62,
     depthWrite: false, blending: THREE.AdditiveBlending }));
   world.add(dust);
 }
 
 /* 環境反射強度壓低，保住夜色 */
 world.traverse(o => {
-  if (o.isMesh && o.material && 'envMapIntensity' in o.material) o.material.envMapIntensity = .28;
+  if (o.isMesh && o.material && 'envMapIntensity' in o.material) o.material.envMapIntensity = .65;
 });
 
 /* ============================================================
-   後處理：Bloom 輝光 + 暗角/底片顆粒（解析度節制保手機流暢）
+   後處理拉滿：GTAO 環境遮蔽 + 全解析度 Bloom + Bokeh 景深
+   + 暗角/底片顆粒，MSAA 8
    ============================================================ */
 const composer = new EffectComposer(renderer,
-  new THREE.WebGLRenderTarget(innerWidth, innerHeight, { type: THREE.HalfFloatType, samples: 4 }));
+  new THREE.WebGLRenderTarget(innerWidth, innerHeight, { type: THREE.HalfFloatType, samples: 8 }));
 composer.setPixelRatio(DPR);
 composer.setSize(innerWidth, innerHeight);
 composer.addPass(new RenderPass(scene, camera));
+const gtao = new GTAOPass(scene, camera, innerWidth, innerHeight);
+gtao.blendIntensity = .9;
+gtao.updateGtaoMaterial({ radius: .35, distanceExponent: 1, thickness: 1, scale: 1, samples: 32 });
+composer.addPass(gtao);
 const bloom = new UnrealBloomPass(
-  new THREE.Vector2(Math.ceil(innerWidth / 2), Math.ceil(innerHeight / 2)), .5, .62, .82);
+  new THREE.Vector2(innerWidth, innerHeight), .55, .62, .82);
 composer.addPass(bloom);
+const bokeh = new BokehPass(scene, camera, { focus: 9.5, aperture: .0018, maxblur: .0085 });
+composer.addPass(bokeh);
 const gradePass = new ShaderPass({
   uniforms: { tDiffuse: { value: null }, uTime: { value: 0 } },
   vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
@@ -1191,6 +1262,7 @@ function animate() {
   arr.needsUpdate = true;
 
   gradePass.uniforms.uTime.value = t;
+  bokeh.uniforms['focus'].value = camera.position.distanceTo(camTgt);
   composer.render();
 
   if (firstFrame) {
