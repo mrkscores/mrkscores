@@ -247,7 +247,7 @@ renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.22;
+renderer.toneMappingExposure = IS_WEBKIT ? 0.9 : 1.22; // WebKit Byte framebuffer 無 HDR 餘裕，降曝光防樂譜死白
 document.getElementById('scene').appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
@@ -272,11 +272,11 @@ moon.shadow.camera.near = 1; moon.shadow.camera.far = 25;
 moon.shadow.bias = -0.0004; moon.shadow.normalBias = .03; moon.shadow.radius = 4;
 scene.add(moon);
 
-const lampLight = new THREE.PointLight(0xffb45e, 26, 13, 1.9);
+const lampLight = new THREE.PointLight(0xffb45e, IS_WEBKIT ? 16 : 26, 13, 1.9);
 lampLight.position.set(2.55, 2.35, 0.55);
 scene.add(lampLight);
 
-const lampSpot = new THREE.SpotLight(0xffc27a, 55, 14, 0.95, 0.65, 1.6);
+const lampSpot = new THREE.SpotLight(0xffc27a, IS_WEBKIT ? 32 : 55, 14, 0.95, 0.65, 1.6);
 lampSpot.position.copy(lampLight.position);
 lampSpot.target.position.set(0.2, 0, 0.4);
 lampSpot.castShadow = true;
@@ -1071,7 +1071,7 @@ let dust, dustBase;
 
 /* 環境反射強度壓低，保住夜色 */
 world.traverse(o => {
-  if (o.isMesh && o.material && 'envMapIntensity' in o.material) o.material.envMapIntensity = .65;
+  if (o.isMesh && o.material && 'envMapIntensity' in o.material) o.material.envMapIntensity = IS_WEBKIT ? .32 : .65;
 });
 
 /* ============================================================
@@ -1112,7 +1112,7 @@ if (!IS_WEBKIT) {
   composer.addPass(depthSafe(gtao));
 }
 const bloom = new UnrealBloomPass(
-  new THREE.Vector2(innerWidth, innerHeight), .55, .62, .82);
+  new THREE.Vector2(innerWidth, innerHeight), IS_WEBKIT ? .26 : .55, IS_WEBKIT ? .45 : .62, IS_WEBKIT ? .95 : .82);
 bloom.enabled = BLOOM_ON;
 composer.addPass(bloom);
 let bokeh = null;
