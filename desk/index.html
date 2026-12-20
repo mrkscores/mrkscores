@@ -730,14 +730,6 @@ scoreGroup.rotation.y = -0.06;
   const legL = box(.09, .95, .09, M.woodDark, -1.35, .42, -.42); legL.rotation.x = .5;
   const legR = legL.clone(); legR.position.x = 1.35;
   scoreGroup.add(legL, legR);
-  // 鉛筆擱在譜前
-  const pencil = new THREE.Group(); pencil.position.set(.9, .06, .62); pencil.rotation.y = .5;
-  const body = cyl(.035, .035, .95, new THREE.MeshStandardMaterial({ color: 0xd9a441, roughness: .6 }), 0, 0, 0, 8);
-  body.rotation.z = Math.PI / 2;
-  const tip = new THREE.Mesh(new THREE.ConeGeometry(.035, .14, 48), M.cream);
-  tip.rotation.z = -Math.PI / 2; tip.position.x = .55; tip.castShadow = true;
-  pencil.add(body, tip);
-  scoreGroup.add(pencil);
 }
 world.add(scoreGroup);
 markClickable(scoreGroup, 'score');
@@ -764,21 +756,60 @@ notebookGroup.rotation.y = 0.38;
     ring.rotation.y = Math.PI / 2; ring.castShadow = true;
     notebookGroup.add(ring);
   }
-  // 鋼筆
-  const pen = new THREE.Group(); pen.position.set(.25, .12, .2); pen.rotation.y = -.7;
-  const pb = cyl(.032, .038, .8, M.greenDark, 0, 0, 0, 10); pb.rotation.z = Math.PI / 2;
-  const nib = new THREE.Mesh(new THREE.ConeGeometry(.032, .16, 60), M.brass);
-  nib.rotation.z = -Math.PI / 2; nib.position.x = .47; nib.scale.set(1, 1, .38); nib.castShadow = true;
-  pen.add(box(.1, .006, .012, M.greenDark, .45, .012, 0));
-  pen.add(pb, nib); notebookGroup.add(pen);
 }
 world.add(notebookGroup);
 markClickable(notebookGroup, 'notebook');
 
-{ // 墨水瓶
-  const ink = new THREE.Group(); ink.position.set(-1.35, 0, 1.35);
-  ink.add(cyl(.14, .16, .24, new THREE.MeshStandardMaterial({ color: 0x1a2436, roughness: .25 }), 0, .12, 0, 14));
-  ink.add(cyl(.09, .09, .07, M.brass, 0, .28, 0, 14));
+{ // 古式墨水瓶＋羽毛筆斜插（古歐洲抄譜配置）
+  const ink = new THREE.Group(); ink.position.set(-1.35, 0, 1.3);
+  const glassM = new THREE.MeshPhysicalMaterial({ color: 0x2a3d2e, roughness: .12,
+    transparent: true, opacity: .88, clearcoat: 1, clearcoatRoughness: .1 });
+  ink.add(cyl(.19, .22, .07, M.brass, 0, .035, 0, 24));            // 銅座
+  const bottle = cyl(.13, .185, .26, glassM, 0, .2, 0, 24); ink.add(bottle); // 玻璃瓶身
+  ink.add(cyl(.085, .12, .09, glassM, 0, .36, 0, 24));             // 瓶頸
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(.085, .018, 24, 64), M.brass);
+  rim.rotation.x = Math.PI / 2; rim.position.y = .405; rim.castShadow = true; ink.add(rim); // 銅口
+  const inkSurf = new THREE.Mesh(new THREE.CircleGeometry(.07, 48),
+    new THREE.MeshStandardMaterial({ color: 0x0a0d18, roughness: .05 }));
+  inkSurf.rotation.x = -Math.PI / 2; inkSurf.position.y = .39; ink.add(inkSurf); // 墨面
+  const cap = cyl(.1, .11, .06, M.brass, .3, .03, .12, 24);        // 銅蓋擱在一旁
+  cap.rotation.z = .18; ink.add(cap);
+  const capKnob = new THREE.Mesh(new THREE.SphereGeometry(.04, 32, 24), M.brass);
+  capKnob.position.set(.3, .085, .12); capKnob.castShadow = true; ink.add(capKnob);
+
+  // 羽毛筆：筆桿斜插入瓶，白色羽片向上展開
+  const quill = new THREE.Group(); quill.position.set(0, .34, 0);
+  quill.rotation.z = .42; quill.rotation.y = -.35;
+  const shaftCurve = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(0, -.14, 0), new THREE.Vector3(.01, .25, 0),
+    new THREE.Vector3(.05, .65, 0), new THREE.Vector3(.12, 1.02, 0)]);
+  const shaft = new THREE.Mesh(new THREE.TubeGeometry(shaftCurve, 48, .016, 12),
+    new THREE.MeshStandardMaterial({ color: 0xf1e6cc, roughness: .55 }));
+  shaft.castShadow = true; quill.add(shaft);
+  const nibTip = new THREE.Mesh(new THREE.ConeGeometry(.02, .12, 32),
+    new THREE.MeshStandardMaterial({ color: 0xd8c49a, roughness: .5 }));
+  nibTip.position.set(0, -.16, 0); nibTip.rotation.x = Math.PI; quill.add(nibTip);
+  // 羽片：葉形 Shape，雙面，帶細羽紋貼圖
+  const vaneTex = canvasTex(256, 512, (g, w, h) => {
+    g.fillStyle = '#f7f1de'; g.fillRect(0, 0, w, h);
+    g.strokeStyle = 'rgba(190,170,130,.55)'; g.lineWidth = 1.6;
+    for (let i = 0; i < 46; i++) { const y = 14 + i * 11;
+      g.beginPath(); g.moveTo(w / 2, y); g.lineTo(8, y + 58); g.stroke();
+      g.beginPath(); g.moveTo(w / 2, y); g.lineTo(w - 8, y + 58); g.stroke(); }
+    g.strokeStyle = 'rgba(160,140,100,.8)'; g.lineWidth = 5;
+    g.beginPath(); g.moveTo(w / 2, 0); g.lineTo(w / 2, h); g.stroke();
+  });
+  const vaneShape = new THREE.Shape();
+  vaneShape.moveTo(0, 0);
+  vaneShape.bezierCurveTo(.34, .12, .4, .5, .16, .92);
+  vaneShape.bezierCurveTo(.08, 1.02, .02, 1.06, 0, 1.08);
+  vaneShape.bezierCurveTo(-.05, .72, -.06, .3, 0, 0);
+  const vane = new THREE.Mesh(new THREE.ShapeGeometry(vaneShape, 24),
+    new THREE.MeshStandardMaterial({ map: vaneTex, side: THREE.DoubleSide, roughness: .85 }));
+  vane.position.set(.015, .18, 0); vane.rotation.y = .18; vane.castShadow = true;
+  quill.add(vane);
+  const vane2 = vane.clone(); vane2.scale.x = -.72; vane2.rotation.y = -.3; quill.add(vane2);
+  ink.add(quill);
   world.add(ink);
 }
 
@@ -1119,23 +1150,81 @@ let pendulum;
   world.add(glasses);
 }
 
-/* 矮軸鍵盤（桌面前緣） */
+/* 古歐洲桌面小物（原鍵盤位置）：羊皮紙捲、懷錶、蠟封印章 */
 {
-  const kb = new THREE.Group(); kb.position.set(1.0, .035, 1.42); kb.rotation.y = -.07;
-  kb.add(box(2.25, .07, .72, new THREE.MeshPhysicalMaterial({
-    color: 0x22282e, roughness: .3, clearcoat: .85, clearcoatRoughness: .2 })));
-  const keyGeo = new RoundedBoxGeometry(.128, .045, .128, 5, .018);
-  const keyM = new THREE.MeshStandardMaterial({ color: 0xe9e2d2, roughness: .5 });
-  const keys = new THREE.InstancedMesh(keyGeo, keyM, 52);
-  const dummy = new THREE.Object3D(); let ki = 0;
-  for (let row = 0; row < 4; row++) for (let col = 0; col < 13; col++) {
-    dummy.position.set(-.98 + col * .163 + (row % 2) * .03, .055, -.24 + row * .163);
-    dummy.updateMatrix(); keys.setMatrixAt(ki++, dummy.matrix);
-  }
-  keys.castShadow = true; keys.receiveShadow = true; kb.add(keys);
-  kb.add(box(.78, .045, .13, keyM, -.1, .055, .27));
-  const esc = box(.128, .045, .128, M.green, -1.0, .055, -.24); kb.add(esc);
-  world.add(kb);
+  // 羊皮紙捲（紅緞帶束起）
+  const scroll = new THREE.Group(); scroll.position.set(.42, .145, 1.5); scroll.rotation.y = -.32;
+  const parchTex = canvasTex(512, 256, (g, w, h) => {
+    g.fillStyle = '#e8d5a8'; g.fillRect(0, 0, w, h);
+    grain(g, w, h, 900, .12);
+    g.strokeStyle = 'rgba(90,64,36,.5)'; g.lineWidth = 2;
+    for (let r = 0; r < 6; r++) { g.beginPath();
+      for (let x = 30; x < w - 30; x += 14) g.lineTo(x, 42 + r * 34 + Math.sin(x * .09 + r) * 3);
+      g.stroke(); }
+  });
+  const parchM = new THREE.MeshStandardMaterial({ map: parchTex, roughness: .92 });
+  const roll = cyl(.11, .11, 1.5, parchM, 0, 0, 0, 32); roll.rotation.z = Math.PI / 2; scroll.add(roll);
+  [-.75, .75].forEach(x => { // 卷端螺旋
+    const endCap = new THREE.Mesh(new THREE.TorusGeometry(.07, .022, 20, 64), parchM);
+    endCap.position.x = x; endCap.rotation.y = Math.PI / 2; endCap.castShadow = true; scroll.add(endCap);
+    const core = cyl(.035, .035, .04, M.woodDark, x, 0, 0, 16); core.rotation.z = Math.PI / 2; scroll.add(core);
+  });
+  const ribbon = new THREE.Mesh(new THREE.TorusGeometry(.115, .028, 20, 64),
+    new THREE.MeshStandardMaterial({ color: 0x7e2230, roughness: .55 }));
+  ribbon.rotation.y = Math.PI / 2; ribbon.castShadow = true; scroll.add(ribbon);
+  const knot = new THREE.Mesh(new THREE.SphereGeometry(.045, 28, 20), ribbon.material);
+  knot.position.set(0, .12, .03); knot.castShadow = true; scroll.add(knot);
+  world.add(scroll);
+
+  // 懷錶（黃銅殼、羅馬數字面、錶鏈蜿蜒桌面）
+  const watch = new THREE.Group(); watch.position.set(1.78, .045, 1.52); watch.rotation.y = .5;
+  watch.add(cyl(.24, .24, .07, M.brass, 0, .035, 0, 48));
+  const faceTex = canvasTex(256, 256, (g, w, h) => {
+    g.fillStyle = '#f4ead2'; g.beginPath(); g.arc(128, 128, 126, 0, 7); g.fill();
+    g.strokeStyle = '#8a6a34'; g.lineWidth = 4;
+    g.beginPath(); g.arc(128, 128, 112, 0, 7); g.stroke();
+    g.fillStyle = '#3a2c18'; g.font = '700 30px Georgia,serif';
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    const rn = ['XII','I','II','III','IIII','V','VI','VII','VIII','IX','X','XI'];
+    rn.forEach((t, i) => { const a = i / 12 * Math.PI * 2 - Math.PI / 2;
+      g.fillText(t, 128 + Math.cos(a) * 88, 128 + Math.sin(a) * 88); });
+    g.strokeStyle = '#2c2114'; g.lineCap = 'round';
+    g.lineWidth = 9; g.beginPath(); g.moveTo(128, 128); g.lineTo(128 + 52, 128 - 30); g.stroke(); // 時針近十點
+    g.lineWidth = 6; g.beginPath(); g.moveTo(128, 128); g.lineTo(128 + 18, 128 - 82); g.stroke(); // 分針
+    g.fillStyle = '#8a6a34'; g.beginPath(); g.arc(128, 128, 9, 0, 7); g.fill();
+  });
+  const face = new THREE.Mesh(new THREE.CircleGeometry(.205, 72),
+    new THREE.MeshStandardMaterial({ map: faceTex, roughness: .4 }));
+  face.rotation.x = -Math.PI / 2; face.position.y = .072; watch.add(face);
+  const glass = new THREE.Mesh(new THREE.CircleGeometry(.205, 72),
+    new THREE.MeshPhysicalMaterial({ color: 0xdceaf2, transparent: true, opacity: .16, roughness: .05 }));
+  glass.rotation.x = -Math.PI / 2; glass.position.y = .082; watch.add(glass);
+  const crown = cyl(.045, .045, .07, M.brass, 0, .04, -.27, 20); crown.rotation.x = Math.PI / 2; watch.add(crown);
+  const bow = new THREE.Mesh(new THREE.TorusGeometry(.075, .016, 20, 64), M.brass);
+  bow.position.set(0, .04, -.37); bow.castShadow = true; watch.add(bow);
+  const chainCurve = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(0, .03, -.44), new THREE.Vector3(-.34, .02, -.52),
+    new THREE.Vector3(-.58, .02, -.3), new THREE.Vector3(-.52, .02, -.02),
+    new THREE.Vector3(-.3, .02, .1)]);
+  const chain = new THREE.Mesh(new THREE.TubeGeometry(chainCurve, 72, .013, 10), M.brass);
+  chain.castShadow = true; watch.add(chain);
+  world.add(watch);
+
+  // 蠟封印章＋紅蠟條＋一枚已蓋好的蠟封
+  const seal = new THREE.Group(); seal.position.set(-.62, 0, 1.52); seal.rotation.y = .4;
+  seal.add(cyl(.085, .1, .05, M.brass, 0, .025, 0, 32));                    // 章頭
+  seal.add(cyl(.035, .055, .1, M.brass, 0, .1, 0, 24));                     // 章頸
+  const handle = cyl(.045, .065, .24, M.woodDark, 0, .27, 0, 24); seal.add(handle); // 木柄
+  const knobTop = new THREE.Mesh(new THREE.SphereGeometry(.062, 36, 28), M.woodDark);
+  knobTop.position.y = .42; knobTop.castShadow = true; seal.add(knobTop);
+  const waxM = new THREE.MeshStandardMaterial({ color: 0x8e2432, roughness: .38 });
+  const waxStick = cyl(.035, .035, .42, waxM, .24, .04, .1, 20);
+  waxStick.rotation.z = Math.PI / 2; waxStick.rotation.y = .5; seal.add(waxStick);
+  const waxSeal = cyl(.085, .095, .025, waxM, .3, .045, -.18, 32); seal.add(waxSeal);
+  const waxRing = new THREE.Mesh(new THREE.TorusGeometry(.058, .01, 16, 56),
+    new THREE.MeshStandardMaterial({ color: 0xa83240, roughness: .35 }));
+  waxRing.rotation.x = Math.PI / 2; waxRing.position.set(.3, .06, -.18); seal.add(waxRing);
+  world.add(seal);
 }
 
 /* 燈光下浮塵：少量、細小、圓形柔邊，只在光束附近淡淡可見 */
