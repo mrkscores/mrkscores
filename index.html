@@ -128,6 +128,14 @@
     .brand b{font-size:16px}.brand small{display:none}
     .chip{padding:8px 13px;font-size:13px}
   }
+
+  /* ---------- orphan-wrap sweep (same rule as home, 2026-12-20) ----------
+     Short labels never wrap; headings balance; body copy pretty
+     (browser pulls words down, no <=4-char orphan tail). */
+  .brand b,.brand small,.back-home,.chip,.cta-enter,.btn,.panel h2 .en{white-space:nowrap}
+  .panel h2,.overlay h1,.hint-text{text-wrap:balance}
+  .panel p,.panel ol li,.panel .note,.overlay p{text-wrap:pretty}
+  html[lang="en"] .hint-text{font-size:11.5px}
 </style>
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
