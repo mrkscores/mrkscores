@@ -1,0 +1,1421 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>凯爷抄谱 — 专为歌手把歌词翻译抄上乐谱</title>
+<meta name="description" content="专为歌手做的乐谱歌词翻译：凯爷（Johann Peter Kellner，巴赫的抄谱员）三百年后还在抄，把歌词翻译一句一句抄到乐句上方，绿字译好速度与表情术语，标注语言可自选，PDF 基础版，可加 forScore／GoodNotes 可编辑版。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+SC:wght@600;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#fbf8f1; --paper2:#f4ecdd; --ink:#1d2a24; --muted:#68766d;
+  --green:#14342b; --green2:#1e4a3c; --brass:#b08a3e; --brass2:#d9b877;
+  --blue:#007aff; --mark:#159947; --card:#fffdf8; --line:#e7dcc6;
+  --radius:22px; --shadow:0 18px 44px rgba(20,52,43,.13);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Noto Sans TC",-apple-system,"PingFang TC",sans-serif;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  -webkit-font-smoothing:antialiased}
+button,input,select,textarea,summary{font:inherit}
+button{min-height:44px;cursor:pointer}
+h1,h2,h3,.serif{font-family:"Noto Serif TC","Songti TC",serif}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+section{padding:72px 0 8px}
+h2{font-size:clamp(28px,5.4vw,44px);line-height:1.25;text-align:center;margin:0 0 14px;font-weight:900;letter-spacing:.01em}
+.lede{text-align:center;color:var(--muted);max-width:640px;margin:0 auto 36px;line-height:1.8;font-size:16px}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(251,248,241,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1080px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;white-space:nowrap;font-family:"Noto Serif TC",serif;font-weight:900;font-size:18px;color:var(--green);text-decoration:none}
+.logo-badge{width:38px;height:38px;border-radius:50%;background:var(--green);color:var(--brass2);display:grid;place-items:center;font-size:19px;flex:none}
+.topnav{margin-left:auto;display:flex;gap:4px;align-items:center}
+.topnav a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:500;padding:10px 10px;border-radius:999px}
+.topnav a:hover{color:var(--green)}
+@media(max-width:640px){.topnav a:not(.cta){display:none}}
+.cta{background:var(--green);color:#fff!important;font-weight:700;padding:11px 18px!important;box-shadow:0 4px 0 #0b211a}
+.cta:active{transform:translateY(2px);box-shadow:0 2px 0 #0b211a}
+
+/* hero */
+.hero{padding:64px 0 10px;text-align:center}
+.langrow{display:flex;justify-content:center;align-items:center;margin-bottom:30px}
+.langrow span{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-family:"Noto Serif TC",serif;font-weight:900;font-size:20px;border:3px solid var(--paper);margin:0 -5px;box-shadow:0 6px 16px rgba(20,52,43,.16)}
+.langrow .l1{background:#e9d8ae;color:#6d5216}.langrow .l2{background:#cfe3d6;color:#1e4a3c}
+.langrow .l3{background:#f2d7c4;color:#8a4b1d}.langrow .l4{background:#d7e4f5;color:#24507e}
+.langrow .arrow{background:var(--paper);color:var(--brass);font-size:22px;box-shadow:none}
+.langrow .zh{background:var(--blue);color:#fff;width:62px;height:62px;font-size:24px;z-index:1}
+.hero h1{font-size:clamp(34px,7.2vw,62px);line-height:1.28;margin:0 auto 18px;max-width:760px;font-weight:900}
+.hero h1 em{font-style:normal;color:var(--blue)}
+.hero p{color:var(--muted);font-size:clamp(15px,2.6vw,18px);line-height:1.85;max-width:620px;margin:0 auto 30px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:#fff;border:0;border-radius:16px;
+  padding:16px 38px;font-size:18px;font-weight:700;text-decoration:none;box-shadow:0 5px 0 #0058b8;transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #0058b8}
+.btn.green{background:var(--green);box-shadow:0 5px 0 #0b211a}
+.btn.green:active{box-shadow:0 2px 0 #0b211a}
+.hero-note{margin-top:16px;font-size:13px;color:var(--muted)}
+.hero-note b{color:var(--brass)}
+
+/* score demo */
+.demo{max-width:760px;margin:52px auto 0;background:var(--card);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);overflow:hidden;text-align:left}
+.demo-head{display:flex;align-items:center;gap:8px;padding:14px 18px;border-bottom:1px solid var(--line);background:var(--paper2)}
+.dot{width:11px;height:11px;border-radius:50%}
+.demo-head .t{margin-left:6px;font-size:13px;color:var(--muted);font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.demo-head .tag{margin-left:auto;flex:none;background:var(--green);color:var(--brass2);font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px}
+.score{position:relative;padding:26px 22px 8px;background:
+  repeating-linear-gradient(0deg,transparent,transparent 27px,rgba(176,138,62,.05) 28px)}
+.score-title{text-align:center;font-family:"Noto Serif TC",serif;margin-bottom:4px}
+.score-title .zh-t{color:var(--blue);font-weight:700;font-size:15px}
+.score-title .orig{font-style:italic;color:#444;font-size:17px}
+.sys{margin:22px 0 4px}
+.marking{color:var(--mark);font-size:13px;font-weight:700;margin:0 0 8px 44px;transition:opacity .45s}
+.marking i{font-style:italic;color:#333;font-weight:400}
+.anno{display:grid;grid-template-columns:repeat(4,1fr);margin:0 0 30px 44px;color:var(--blue);font-weight:700;font-size:clamp(12px,2.6vw,15px);transition:opacity .45s,transform .45s}
+.anno span{text-align:center;padding:0 2px}
+.staff{position:relative;height:46px;margin-left:0}
+.staff::before{content:"";position:absolute;left:0;right:0;top:8px;height:44px;background:repeating-linear-gradient(0deg,#9aa79e 0,#9aa79e 1px,transparent 1px,transparent 11px)}
+.clef{position:absolute;left:2px;top:-6px;font-size:54px;line-height:1;color:#2c3a33}
+.notes{position:absolute;left:44px;right:0;top:0;height:46px;display:grid;grid-template-columns:repeat(8,1fr)}
+.note{position:relative;width:13px;height:10px;background:#22312a;border-radius:50%;transform:rotate(-18deg);margin:var(--y,10px) auto 0}
+.note::after{content:"";position:absolute;right:0;bottom:4px;width:1.6px;height:26px;background:#22312a}
+.lyric{display:grid;grid-template-columns:repeat(8,1fr);margin:10px 0 0 44px;font-style:italic;color:#3c4a42;font-size:clamp(11px,2.6vw,15px)}
+.lyric span{text-align:center;padding:0 1px;overflow-wrap:anywhere}
+.demo.off .anno,.demo.off .marking,.demo.off .zh-t{opacity:0;transform:translateY(6px)}
+.demo-foot{display:flex;align-items:center;gap:14px;padding:16px 18px 20px;flex-wrap:wrap}
+.switch{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:15px;background:none;border:0;color:var(--green);padding:6px 0}
+.track{width:56px;height:32px;border-radius:999px;background:var(--blue);position:relative;transition:background .3s;flex:none}
+.track::after{content:"";position:absolute;top:3px;left:27px;width:26px;height:26px;border-radius:50%;background:#fff;transition:left .3s;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.demo.off .track{background:#c9cfc9}.demo.off .track::after{left:3px}
+.legend{display:flex;gap:16px;margin-left:auto;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.legend b{font-weight:700}.legend .b{color:var(--blue)}.legend .g{color:var(--mark)}
+
+/* scenario cards */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:680px){.grid2{grid-template-columns:1fr}}
+.scene{border-radius:var(--radius);padding:28px 26px;min-height:210px;display:flex;flex-direction:column;box-shadow:var(--shadow)}
+.scene .pill{align-self:flex-start;background:rgba(255,255,255,.75);border-radius:999px;padding:5px 13px;font-size:13px;font-weight:700;margin-bottom:auto}
+.scene h3{font-size:23px;margin:26px 0 8px;line-height:1.4}
+.scene p{margin:0;line-height:1.75;font-size:15px;opacity:.88}
+.s1{background:linear-gradient(150deg,#e8dcc0,#dcc493);color:#4a3a14}
+.s2{background:linear-gradient(150deg,#1e4a3c,#14342b);color:#f0e8d4}
+.s3{background:linear-gradient(150deg,#d9e6f2,#b9cfe6);color:#1d3a57}
+.s4{background:linear-gradient(150deg,#f0d9c8,#e3bfa4);color:#5c3418}
+
+/* stats */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:680px){.stats{grid-template-columns:1fr}}
+.stat{border-radius:var(--radius);padding:34px 28px 28px;text-align:center;box-shadow:var(--shadow)}
+.stat.dark{background:var(--green);color:#f0e8d4}
+.stat.light{background:#e4dccb;color:var(--green)}
+.stat .cap{font-size:14px;letter-spacing:.25em;font-weight:700;opacity:.75}
+.stat .num{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(42px,8vw,64px);line-height:1.15;margin:6px 0 2px}
+.stat .num small{font-size:.42em;font-weight:700}
+.stat .sub{font-size:14px;opacity:.8}
+.works{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px}
+.works span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:500}
+.works b{color:var(--brass)}
+
+/* side effects */
+.fx{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:820px){.fx{grid-template-columns:1fr}}
+.fx-card{border-radius:var(--radius);padding:26px;box-shadow:var(--shadow);min-height:230px;display:flex;flex-direction:column}
+.fx-card .pill{align-self:flex-start;background:rgba(255,255,255,.65);border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:700}
+.fx-card .big{font-family:"Noto Serif TC",serif;font-weight:900;font-size:30px;margin:20px 0 8px;line-height:1.35}
+.fx-card p{margin:0;line-height:1.8;font-size:15px;opacity:.9}
+.f1{background:#cdbfe0;color:#3d2c57}.f2{background:#f2cf7e;color:#5c430a}.f3{background:#f0bd93;color:#63350f}
+
+/* formats */
+.formats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:820px){.formats{grid-template-columns:1fr}}
+.fmt{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px 28px;box-shadow:var(--shadow)}
+.fmt .ic{width:60px;height:60px;border-radius:16px;display:grid;place-items:center;font-weight:900;font-size:15px;margin-bottom:18px}
+.fmt.pdf .ic{background:#f6e3e0;color:#b03a2e}
+.fmt.gn .ic{background:#dff2f5;color:#0e7d96}
+.fmt.fs .ic{background:#e3ebfb;color:#2b5aa8}
+.fmt h3{margin:0 0 10px;font-size:22px}
+.fmt p{margin:0 0 14px;color:var(--muted);line-height:1.8;font-size:15px}
+.fmt ul{margin:0;padding:0;list-style:none}
+.fmt li{padding:7px 0 7px 26px;position:relative;font-size:15px;border-top:1px dashed var(--line)}
+.fmt li::before{content:"♪";position:absolute;left:2px;color:var(--brass);font-weight:700}
+
+/* estimate + email submission */
+.flow{background:var(--green);border-radius:30px;padding:clamp(26px,5vw,48px);color:#f0e8d4;box-shadow:var(--shadow)}
+.flow h2{color:#fff}
+.flow .lede{color:#c8d6cc}
+.steps{display:flex;justify-content:center;gap:0;margin:0 auto 34px;flex-wrap:wrap}
+.step{display:flex;align-items:center;gap:9px;font-size:14.5px;font-weight:700;color:#93ab9c;padding:6px 4px}
+.step .n{width:30px;height:30px;border-radius:50%;border:2px solid #4a6a5c;display:grid;place-items:center;font-size:14px;flex:none;transition:all .3s}
+.step.on{color:#fff}.step.on .n{background:var(--brass);border-color:var(--brass);color:#fff}
+.step.done{color:var(--brass2)}.step.done .n{background:var(--brass2);border-color:var(--brass2);color:var(--green)}
+.step-line{width:34px;height:2px;background:#3c5a4d;margin:0 8px;align-self:center}
+@media(max-width:560px){.step-line{display:none}.steps{gap:14px}}
+.panel{background:var(--card);color:var(--ink);border-radius:22px;padding:clamp(20px,4vw,34px)}
+.drop{border:2.5px dashed #cdbd97;border-radius:18px;padding:40px 20px;text-align:center;background:#fdfaf2;transition:all .2s;cursor:pointer;width:100%}
+.drop:hover,.drop.over{border-color:var(--brass);background:#faf3e0}
+.drop .big-ic{font-size:44px;line-height:1}
+.drop h3{margin:14px 0 6px;font-size:20px}
+.drop p{margin:0;color:var(--muted);font-size:14px;line-height:1.7}
+.fileinfo{display:none;align-items:center;gap:14px;background:#f4ecdd;border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-top:16px;flex-wrap:wrap}
+.fileinfo.show{display:flex}
+.fileinfo .fic{width:46px;height:46px;border-radius:12px;background:#f6e3e0;color:#b03a2e;display:grid;place-items:center;font-weight:900;font-size:13px;flex:none}
+.fileinfo .fname{font-weight:700;word-break:break-all}
+.fileinfo .fmeta{color:var(--muted);font-size:13.5px;margin-top:2px}
+.fileinfo .rm{margin-left:auto;background:none;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px;color:var(--muted)}
+.field{margin-top:24px}
+.field>label,.field>.flabel{display:block;font-weight:700;font-size:15px;margin-bottom:10px}
+.field .hint{font-weight:400;color:var(--muted);font-size:13px;margin-left:6px}
+select,input[type=text],input[type=email],textarea{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:13px 15px;background:#fff;color:var(--ink);font-size:16px;min-height:50px}
+select:focus,input:focus,textarea:focus{outline:2px solid var(--brass2);border-color:var(--brass)}
+.fmt-pick{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:900px){.fmt-pick{grid-template-columns:1fr 1fr}}
+@media(max-width:680px){.fmt-pick{grid-template-columns:1fr}}
+.pick{border:2px solid var(--line);border-radius:16px;padding:18px;background:#fff;text-align:left;width:100%;transition:all .15s}
+.pick b{font-size:16.5px;display:block;margin-bottom:4px}
+.pick span{font-size:13.5px;color:var(--muted);line-height:1.6;display:block}
+.pick.sel{border-color:var(--green);background:#eef4ef;box-shadow:inset 0 0 0 1px var(--green)}
+.pick .plan-tag{display:inline-block;vertical-align:2px;background:var(--brass);color:#fff;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:999px;margin-left:6px}
+.pick .plan-price{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-weight:900;color:var(--brass);font-size:15px}
+.pick.sel .plan-price{color:var(--green)}
+.estimate{display:flex;align-items:center;gap:14px;background:var(--paper2);border-radius:16px;padding:16px 18px;margin-top:24px;flex-wrap:wrap}
+.estimate .lab{font-size:14px;color:var(--muted)}
+.estimate .price{font-family:"Noto Serif TC",serif;font-weight:900;font-size:26px;color:var(--green);overflow-wrap:break-word}
+.estimate .est-note{font-size:12.5px;color:var(--muted);width:100%}
+.submit-row{margin-top:24px;text-align:center}
+.submit-row .btn{width:100%;justify-content:center}
+.progress{display:none;margin-top:8px}
+.progress.show{display:block}
+.pbar{height:12px;background:var(--paper2);border-radius:999px;overflow:hidden}
+.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brass),var(--brass2));border-radius:999px;transition:width .6s ease}
+.plist{list-style:none;margin:20px 0 0;padding:0}
+.plist li{display:flex;gap:12px;align-items:center;padding:10px 2px;font-size:15.5px;color:#a9b3ab;border-top:1px dashed var(--line)}
+.plist li:first-child{border-top:0}
+.plist .st{width:26px;height:26px;border-radius:50%;border:2px solid #d8d2c0;display:grid;place-items:center;font-size:13px;flex:none}
+.plist li.run{color:var(--ink);font-weight:700}
+.plist li.run .st{border-color:var(--brass);animation:pulse 1s infinite}
+.plist li.ok{color:var(--green)}
+.plist li.ok .st{background:var(--mark);border-color:var(--mark);color:#fff}
+@keyframes pulse{50%{transform:scale(1.18)}}
+@media(prefers-reduced-motion:reduce){.plist li.run .st{animation:none}html{scroll-behavior:auto}}
+.result{display:none;margin-top:8px;text-align:center}
+.result.show{display:block}
+.result .check{width:72px;height:72px;border-radius:50%;background:#e3f4e8;color:var(--mark);display:grid;place-items:center;font-size:36px;margin:6px auto 16px}
+.result h3{font-size:24px;margin:0 0 8px}
+.result p{color:var(--muted);line-height:1.8;margin:0 auto 20px;max-width:480px;font-size:15px}
+.result .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn.ghost{background:#fff;color:var(--green);border:2px solid var(--green);box-shadow:none}
+.trial{margin-top:28px;border-top:1px dashed var(--line);padding-top:24px;text-align:left}
+.trial h4{margin:0 0 6px;font-size:18px;font-family:"Noto Serif TC",serif}
+.trial p{margin:0 0 16px;color:var(--muted);font-size:14px;line-height:1.7}
+.trial .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.trial .row{grid-template-columns:1fr}}
+.trial .field{margin-top:12px}
+.trial-done{display:none;background:#eef4ef;border:1px solid #cfe3d6;border-radius:16px;padding:20px;text-align:center;line-height:1.8}
+.trial-done.show{display:block}
+.err{display:none;background:#fbeeec;color:#9c3428;border-radius:12px;padding:12px 16px;font-size:14px;margin-top:16px;line-height:1.6}
+.err.show{display:block}
+
+/* email submission fields (values feed the pre-filled email) */
+.contact-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:640px){.contact-row{grid-template-columns:1fr}}
+textarea{resize:vertical;line-height:1.7}
+
+/* process steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;align-items:stretch}
+.step-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px 20px;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.step-num{width:38px;height:38px;border-radius:50%;background:var(--green);color:#f0e8d4;display:grid;place-items:center;font-family:"Noto Serif TC",serif;font-weight:900;font-size:18px;margin-bottom:14px}
+.step-card h3{margin:0 0 8px;font-size:18px}
+.step-card p{margin:0;font-size:14.5px;line-height:1.7;opacity:.85}
+.steps-cta{text-align:center;margin-top:26px}
+.steps-cta .btn{justify-content:center;padding:14px 28px;font-size:16px}
+.price-note{text-align:center;color:var(--muted);font-size:13.5px;margin-top:20px;line-height:1.8}
+
+/* reactions */
+.wall{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:820px){.wall{grid-template-columns:1fr}}
+.quote{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 10px 26px rgba(20,52,43,.08)}
+.quote .stars{color:var(--brass);letter-spacing:3px;font-size:15px}
+.quote p{line-height:1.85;font-size:15.5px;margin:12px 0 16px}
+.quote .who{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--muted)}
+.quote .ava{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-family:"Noto Serif TC",serif;font-weight:900;color:#fff;flex:none}
+.wall-note{text-align:center;color:var(--muted);font-size:13px;margin-top:18px}
+
+/* faq */
+.faq{max-width:760px;margin:0 auto}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-bottom:12px;overflow:hidden}
+.faq summary{padding:19px 22px;font-weight:700;font-size:16px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:56px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"＋";color:var(--brass);font-weight:900;flex:none}
+.faq details[open] summary::after{content:"－"}
+.faq .a{padding:0 22px 20px;color:var(--muted);line-height:1.85;font-size:15px}
+.faq .a b{color:var(--ink)}
+
+/* final */
+.final{margin:84px 0 0;background:var(--green);border-radius:30px;padding:clamp(40px,7vw,68px) 26px;text-align:center;color:#f0e8d4}
+.final h2{color:#fff}
+.final p{color:#c8d6cc;line-height:1.85;max-width:540px;margin:0 auto 30px}
+footer{padding:44px 0 56px;text-align:center;color:var(--muted);font-size:13.5px;line-height:2}
+footer .serif{font-weight:900;color:var(--green);font-size:16px}
+
+/* Mr. K character */
+.logo-badge{overflow:hidden}
+.logo-badge img{width:100%;height:100%;object-fit:cover;display:block}
+.hero{padding-top:48px}
+.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:38px;align-items:center;text-align:left}
+.hero-copy .langrow{justify-content:flex-start;margin-bottom:26px}
+.hero-copy h1{margin:0 0 18px;max-width:none;font-size:clamp(32px,4.8vw,50px)}
+.hero-copy>p{margin:0 0 28px;max-width:540px}
+.hero-copy .hero-note{margin-top:16px}
+.kaiye-fig{margin:0;position:relative}
+.kaiye-fig>img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;display:block;border-radius:28px;border:1px solid var(--line);box-shadow:var(--shadow)}
+.bubble{position:absolute;left:16px;right:16px;bottom:16px;background:rgba(255,253,248,.95);border:1px solid var(--line);border-radius:18px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start;box-shadow:0 12px 30px rgba(20,52,43,.18);text-align:left}
+.bubble img{width:46px;height:46px;border-radius:50%;object-fit:cover;flex:none;border:2px solid var(--brass2)}
+.bubble b{display:block;font-size:13px;color:var(--brass);letter-spacing:.08em;margin-bottom:3px}
+.hero .bubble p{margin:0;font-size:15.5px;line-height:1.65;color:var(--ink);max-width:none}
+@media(max-width:840px){
+  .hero{padding-top:28px}
+  .hero-grid{grid-template-columns:1fr;gap:24px;text-align:center}
+  .kaiye-fig{order:-1;max-width:300px;margin:0 auto;width:100%}
+  .bubble{left:10px;right:10px;bottom:10px;padding:10px 12px}
+  .bubble img{width:38px;height:38px}
+  .hero .bubble p{font-size:14px}
+  .hero-copy .langrow{justify-content:center;margin-bottom:20px}
+  .hero-copy>p{margin-left:auto;margin-right:auto}
+}
+.about{display:grid;grid-template-columns:300px 1fr;gap:36px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:30px;padding:clamp(24px,4vw,42px);box-shadow:var(--shadow)}
+.about>img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 16%;border-radius:22px;display:block}
+.about h2{text-align:left;margin-bottom:6px}
+.about .en{color:var(--brass);font-weight:700;font-size:14px;letter-spacing:.06em;margin-bottom:16px}
+.about p{color:var(--muted);line-height:1.9;font-size:15.5px;margin:0 0 14px}
+.about p b{color:var(--ink)}
+.about .sig{font-family:"Noto Serif TC",serif;font-weight:900;color:var(--green);font-size:17px;margin-top:4px}
+.facts{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0 4px}
+.facts span{background:var(--paper2);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13.5px;font-weight:700;color:var(--green)}
+@media(max-width:760px){.about{grid-template-columns:1fr}.about>img{aspect-ratio:16/10;object-position:50% 22%}.about h2{text-align:center}.about .en{text-align:center}.facts{justify-content:center}}
+.kaiye-say{display:flex;gap:14px;align-items:flex-start;background:#fdf6e7;border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin-bottom:22px;text-align:left}
+.kaiye-say img{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none;border:2px solid var(--brass2)}
+.kaiye-say b{display:block;color:var(--green);font-size:16.5px;margin-bottom:3px}
+.kaiye-say span{color:var(--muted);font-size:14px;line-height:1.7;display:block}
+.drop-ava{width:78px;height:78px;border-radius:50%;object-fit:cover;border:3px solid var(--brass2);display:block;margin:0 auto}
+.result-ava{width:88px;height:88px;border-radius:50%;object-fit:cover;border:3px solid var(--brass2);display:block;margin:6px auto 16px}
+.final-ava{width:100px;height:100px;border-radius:50%;object-fit:cover;border:3px solid var(--brass2);display:block;margin:0 auto 22px}
+.mail-addr{display:inline-block;font-weight:700;color:var(--green);word-break:break-all}
+.hero-note a{color:var(--brass);font-weight:700}
+.mail-note{margin-top:18px;background:#fdf6e7;border:1px solid var(--line);border-radius:16px;padding:16px 18px;text-align:left;line-height:1.8;font-size:14.5px;color:var(--muted)}
+.mail-note b{color:var(--ink)}
+.copy-row{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:14px;font-size:14px;color:var(--muted)}
+.copy-btn{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:9px 18px;font-weight:700;color:var(--green);min-height:44px}
+.pay-row{margin-top:24px;border-top:1px dashed var(--line);padding-top:24px;text-align:center}
+.pay-note{margin:0 auto 16px;max-width:520px;color:var(--muted);font-size:14.5px;line-height:1.75}
+.btn.paypal{background:#ffc439;color:#003087;box-shadow:0 5px 0 #cf9a1d}
+.btn.paypal:active{box-shadow:0 2px 0 #cf9a1d}
+footer img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid var(--brass2);display:block;margin:0 auto 10px}
+
+.audience-badge{display:inline-flex;align-items:center;gap:8px;max-width:100%;text-align:center;background:var(--green);color:#f6e8c8;border:1px solid var(--brass);border-radius:999px;padding:9px 18px;font-weight:900;font-size:15px;letter-spacing:.04em;margin-bottom:20px;box-shadow:0 8px 20px rgba(20,52,43,.22)}
+.audience-badge .note-ic{color:var(--brass2);font-size:17px}
+.hero-copy .audience-badge{margin-bottom:22px}
+@media(max-width:840px){.audience-badge{font-size:14px;padding:8px 15px}}
+.who-grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:18px}
+@media(max-width:820px){.who-grid{grid-template-columns:1fr}}
+.who-card{border-radius:var(--radius);padding:28px 26px;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.who-card .pill{align-self:flex-start;background:rgba(255,255,255,.7);border-radius:999px;padding:5px 13px;font-size:13px;font-weight:700}
+.who-card h3{font-size:22px;margin:20px 0 8px;line-height:1.4}
+.who-card p{margin:0;line-height:1.8;font-size:15px;opacity:.92}
+.who-main{background:linear-gradient(150deg,#1e4a3c,#14342b);color:#f0e8d4}
+.who-main .pill{background:var(--brass);color:#fff}
+.who-teach{background:linear-gradient(150deg,#e8dcc0,#dcc493);color:#4a3a14}
+.who-inst{background:var(--card);border:1.5px dashed #cdbd97;color:var(--ink)}
+.who-inst p{color:var(--muted);opacity:1}
+.who-note{text-align:center;margin-top:22px;font-family:"Noto Serif TC",serif;font-weight:900;color:var(--green);font-size:17px;line-height:1.7}
+html[lang="zh-Hans"] .who-note{font-family:"Noto Serif SC","Songti SC",serif}
+
+/* annotation language picker */
+.anno-picker{max-width:760px;margin:44px auto 0;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:20px 22px;text-align:left}
+.anno-picker-head b{display:block;font-size:17px;color:var(--green)}
+.anno-picker-head span{display:block;color:var(--muted);font-size:14px;line-height:1.75;margin-top:4px}
+.anno-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.anno-chip{border:1.5px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;padding:9px 15px;font-size:14.5px;font-weight:700;min-height:44px;transition:background .18s,color .18s,border-color .18s}
+.anno-chip:hover{color:var(--green);border-color:var(--brass2)}
+.anno-chip.on{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 4px 12px rgba(0,122,255,.28)}
+.anno-chip:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+.anno-picker+.demo{margin-top:18px}
+.langrow .zh.latin{font-size:19px}
+.anno span{overflow-wrap:break-word}
+.demo[data-anno="en"] .anno,.demo[data-anno="de"] .anno,.demo[data-anno="fr"] .anno,
+.demo[data-anno="es"] .anno,.demo[data-anno="it"] .anno,.demo[data-anno="pt"] .anno,
+.demo[data-anno="ru"] .anno{font-size:clamp(11px,2.2vw,13.5px);line-height:1.45}
+.i18n-pending body{visibility:hidden}
+
+/* language switcher */
+.lang-switch{display:flex;align-items:center;background:rgba(255,255,255,.65);border:1.5px solid var(--line);border-radius:999px;padding:3px;flex:none;margin-left:6px}
+.lang-switch button{border:0;background:transparent;color:var(--muted);font-size:13.5px;font-weight:700;padding:7px 11px;border-radius:999px;min-height:36px;line-height:1;white-space:nowrap;transition:background .2s,color .2s}
+.lang-switch button:hover{color:var(--green)}
+.lang-switch button.on{background:var(--green);color:#fff;box-shadow:0 2px 8px rgba(20,52,43,.25)}
+.lang-switch button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+.cta-short{display:none}
+@media(max-width:760px){.lang-more{display:none}.lang-switch button{padding:7px 9px}}
+@media(max-width:640px){
+  .topbar-in{padding:10px 12px;gap:8px}
+  .logo{font-size:16px;gap:8px}
+  .logo-badge{width:34px;height:34px}
+  .cta-long{display:none}.cta-short{display:inline}
+  .cta{padding:10px 13px!important;font-size:13.5px}
+  .lang-switch{margin-left:0}
+}
+/* simplified / english typography */
+html[lang="zh-Hans"] body{font-family:"Noto Sans SC",-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+html[lang="zh-Hans"] h1,html[lang="zh-Hans"] h2,html[lang="zh-Hans"] h3,html[lang="zh-Hans"] .serif,
+html[lang="zh-Hans"] .logo,html[lang="zh-Hans"] .langrow span,html[lang="zh-Hans"] .score-title,
+html[lang="zh-Hans"] .stat .num,html[lang="zh-Hans"] .fx-card .big,html[lang="zh-Hans"] .estimate .price,
+html[lang="zh-Hans"] .price-card .amt,html[lang="zh-Hans"] .quote .ava,html[lang="zh-Hans"] .about .sig,
+html[lang="zh-Hans"] .trial h4{font-family:"Noto Serif SC","Songti SC",serif}
+html[lang="en"] .langrow span{font-size:15px}
+html[lang="en"] .langrow .zh{font-size:24px}
+html[lang="en"] .hero-copy h1{font-size:clamp(30px,4.4vw,46px)}
+html[lang="en"] h2{letter-spacing:0}
+html[lang="en"] .topnav a{padding:10px 8px}
+html[lang="en"] .stat .cap{letter-spacing:.12em}
+html[lang="en"] .logo{font-size:17px;letter-spacing:.01em}
+@media(max-width:640px){html[lang="en"] .logo{font-size:15px}}
+#submitForm .submit-row{display:grid;gap:14px}
+/* dimensional submit buttons */
+#submitBtn,#mailBtn{position:relative;border-radius:18px;padding:19px 28px;line-height:1.45;letter-spacing:.02em;
+  transition:transform .12s ease,box-shadow .12s ease,filter .12s ease;-webkit-tap-highlight-color:transparent}
+#submitBtn{color:#f7efdb;border:1px solid rgba(217,184,119,.55);
+  background:linear-gradient(180deg,#2a5c4a 0%,#1e4a3c 42%,#14342b 100%);
+  box-shadow:inset 0 1px 0 rgba(255,244,214,.45),inset 0 -2px 0 rgba(0,0,0,.28),inset 0 0 0 1px rgba(255,255,255,.04),
+    0 6px 0 #0a1f18,0 14px 26px rgba(20,52,43,.34),0 4px 10px rgba(20,52,43,.22);
+  text-shadow:0 1px 2px rgba(0,0,0,.35)}
+#submitBtn:hover{filter:brightness(1.06)}
+#submitBtn:active{transform:translateY(4px);
+  box-shadow:inset 0 1px 0 rgba(255,244,214,.35),inset 0 -1px 0 rgba(0,0,0,.25),
+    0 2px 0 #0a1f18,0 7px 16px rgba(20,52,43,.30),0 2px 6px rgba(20,52,43,.20)}
+#mailBtn{color:var(--green);border:1.5px solid rgba(30,74,60,.55);
+  background:linear-gradient(180deg,#ffffff 0%,#fdfaf2 55%,#f4ecdd 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -2px 0 rgba(176,138,62,.16),
+    0 5px 0 rgba(20,52,43,.20),0 12px 24px rgba(20,52,43,.16),0 3px 8px rgba(20,52,43,.10)}
+#mailBtn:hover{filter:brightness(1.015);border-color:rgba(176,138,62,.75)}
+#mailBtn:active{transform:translateY(3px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(176,138,62,.12),
+    0 2px 0 rgba(20,52,43,.20),0 6px 14px rgba(20,52,43,.14),0 2px 5px rgba(20,52,43,.08)}
+#submitBtn:focus-visible,#mailBtn:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){#submitBtn,#mailBtn{transition:none}}
+</style>
+<script>document.documentElement.classList.add('i18n-pending');setTimeout(function(){document.documentElement.classList.remove('i18n-pending')},1500);</script>
+<noscript><style>.i18n-pending body{visibility:visible}</style></noscript>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="logo" href="#top"><span class="logo-badge"><img src="../assets/img-4c460909.webp" alt="凱爺"></span>凱爺抄譜</a>
+    <nav class="topnav">
+      <a href="#about">凱爺是誰</a><a href="#formats">格式</a><a href="#pricing">流程</a><a href="#faq">問凱爺</a>
+      <a class="cta" href="#try"><span class="cta-long">交譜給凱爺 →</span><span class="cta-short">交譜 →</span></a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="語言 / 语言 / Language">
+      <button type="button" data-lang="sc" class="on" aria-pressed="true" title="简体中文" lang="zh-Hans">简<span class="lang-more">体</span></button>
+      <button type="button" data-lang="tc" aria-pressed="false" title="繁體中文" lang="zh-Hant">繁<span class="lang-more">體</span></button>
+      <button type="button" data-lang="en" aria-pressed="false" title="English" lang="en">En<span class="lang-more">glish</span></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<div class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <div class="langrow" aria-hidden="true">
+          <span class="l1">德</span><span class="l2">義</span><span class="l3">法</span><span class="l4">英</span>
+          <span class="arrow">→</span><span class="zh" id="annoCircle">中</span>
+        </div>
+        <div><span class="audience-badge"><span class="note-ic">♪</span>專為歌手而抄，聲樂樂譜的歌詞以及音樂術語翻譯。</span></div>
+        <h1>把樂譜交給凱爺，<br>他幫你把<em id="annoHeroWord">中文</em>抄上去。</h1>
+        <p>這是專為歌手做的服務——凱爺是巴哈的抄譜員，三百年後還在抄，抄的是你唱的歌詞翻譯，抄上譜的語言由你選。他把歌詞一句一句譯好，亮藍色翻譯就寫在每一句樂句上方，速度與表情術語用綠字。你手工查詞標注一首要半小時起，這段時間，留給唱歌。</p>
+        <a class="btn mailto-generic" href="mailto:mrkscores@gmail.com?subject=%E4%BA%A4%E8%B0%B1%E7%BB%99%E5%87%AF%E7%88%B7%EF%BC%9A%EF%BC%BB%E6%9B%B2%E5%90%8D%EF%BC%BD&body=%E5%87%AF%E7%88%B7%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E6%8A%8A%E4%B9%90%E8%B0%B1%E4%BA%A4%E7%BB%99%E4%BD%A0%E6%8A%84%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87%E3%80%82%0A%0A%E6%A0%87%E6%B3%A8%E8%AF%AD%E8%A8%80%EF%BC%88%E6%8A%84%E4%B8%8A%E8%B0%B1%E7%9A%84%E5%AD%97%EF%BC%89%EF%BC%9A%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87%0A%E6%9B%B2%E5%90%8D%EF%BC%8F%E4%BD%9C%E6%9B%B2%E5%AE%B6%EF%BC%9A%0A%E6%83%B3%E8%A6%81%E7%9A%84%E6%A0%BC%E5%BC%8F%EF%BC%9APDF%20%E6%A0%87%E6%B3%A8%E7%89%88%EF%BC%88%E5%9F%BA%E7%A1%80%E7%89%88%EF%BC%89%EF%BC%8FPDF%EF%BC%8BforScore%EF%BC%8FPDF%EF%BC%8BGoodNotes%EF%BC%8F%E4%B8%89%E7%89%88%E5%85%A8%E8%A6%81%EF%BC%88%E8%AF%B7%E5%88%A0%E6%8E%89%E4%B8%8D%E8%A6%81%E7%9A%84%EF%BC%89%0A%E5%A4%87%E6%B3%A8%EF%BC%88%E8%AF%AD%E8%A8%80%E3%80%81%E6%80%A5%E4%BB%B6%E3%80%81%E8%AF%91%E6%B3%95%E5%81%8F%E5%A5%BD%E7%AD%89%EF%BC%89%EF%BC%9A%0A%0A%E2%80%BB%20%E8%AE%B0%E5%BE%97%E9%99%84%E4%B8%8A%E4%B9%90%E8%B0%B1%20PDF%20%E6%96%87%E4%BB%B6%E5%86%8D%E5%AF%84%E5%87%BA%E3%80%82%0A%E2%80%BB%20%E5%87%AF%E7%88%B7%E6%94%B6%E5%88%B0%E8%B0%B1%E5%90%8E%E4%BC%9A%E5%85%88%E5%9B%9E%E4%BF%A1%E7%A1%AE%E8%AE%A4%E5%B7%A5%E9%92%B1%E4%B8%8E%E4%BA%A4%E6%9C%9F%EF%BC%8C%E7%A1%AE%E8%AE%A4%E5%90%8E%E6%89%8D%E5%BC%80%E6%8A%84%EF%BC%9B%E6%8A%84%E5%A5%BD%E5%AF%84%E5%9B%9E%E8%BF%99%E4%B8%AA%E9%82%AE%E7%AE%B1%E3%80%82">交譜給凱爺 →</a>
+        <div class="hero-note"><b>試營運・正在收譜</b>：附上樂譜 PDF 寄到 <span class="mail-addr">mrkscores@gmail.com</span>，凱爺先回信確認工錢與交期，確認後開抄，抄好寄回你的信箱。想先估工錢？<a href="#try">往下選檔試算 ↓</a></div>
+      </div>
+      <figure class="kaiye-fig">
+        <img src="../assets/img-2bef93f9.webp" alt="凱爺：圓眼鏡、假髮綁綠緞帶、手指沾墨，燭光下伏案抄譜的老抄譜員" width="1200" height="1200">
+        <figcaption class="bubble">
+          <img src="../assets/img-4c460909.webp" alt="" aria-hidden="true">
+          <div><b>凱爺</b><p>「譜放這兒吧。抄好了叫你——唱之前，先看懂自己在唱什麼。」</p></div>
+        </figcaption>
+      </figure>
+    </div>
+
+    <!-- annotation language picker -->
+    <div class="anno-picker" id="annoPicker">
+      <div class="anno-picker-head"><b id="annoPickerTitle"></b><span id="annoPickerNote"></span></div>
+      <div class="anno-chips" id="annoChips" role="group" aria-label="Annotation language"></div>
+    </div>
+
+    <!-- score demo -->
+    <div class="demo" id="demo">
+      <div class="demo-head">
+        <span class="dot" style="background:#e0655a"></span><span class="dot" style="background:#e8b84b"></span><span class="dot" style="background:#57b368"></span>
+        <span class="t">Schumann — Dichterliebe《詩人之戀》・凱爺抄好了</span>
+        <span class="tag">凱爺抄好了</span>
+      </div>
+      <div class="score" aria-label="標注效果示意：藍色翻譯逐句置於德文歌詞上方，綠色為速度術語翻譯" id="demoScore">
+        <div class="score-title"><span class="zh-t">《在美麗的五月》</span><br><span class="orig">Im wunderschönen Monat Mai</span></div>
+        <div class="sys">
+          <div class="marking"><i>Zart, innig</i><span class="mark-anno">（柔和、深情地）</span></div>
+          <div class="anno"><span>在美麗的五月裡</span><span>當所有花苞綻放</span><span>我心中升起了</span><span>愛情</span></div>
+          <div class="staff"><span class="clef">𝄞</span>
+            <div class="notes">
+              <span class="note" style="--y:16px"></span><span class="note" style="--y:10px"></span><span class="note" style="--y:14px"></span><span class="note" style="--y:6px"></span>
+              <span class="note" style="--y:12px"></span><span class="note" style="--y:18px"></span><span class="note" style="--y:10px"></span><span class="note" style="--y:4px"></span>
+            </div>
+          </div>
+          <div class="lyric"><span>Im</span><span>wun-der-schö-nen</span><span>Mo-nat</span><span>Mai,</span><span>als</span><span>al-le</span><span>Knos-pen</span><span>spran-gen</span></div>
+        </div>
+        <div class="sys">
+          <div class="marking"><i>rit.</i><span class="mark-anno">（漸慢）</span></div>
+          <div class="anno"><span>那時，我的心裡</span><span>也升起了</span><span>愛情</span><span>與渴望</span></div>
+          <div class="staff"><span class="clef">𝄞</span>
+            <div class="notes">
+              <span class="note" style="--y:12px"></span><span class="note" style="--y:8px"></span><span class="note" style="--y:14px"></span><span class="note" style="--y:10px"></span>
+              <span class="note" style="--y:6px"></span><span class="note" style="--y:12px"></span><span class="note" style="--y:18px"></span><span class="note" style="--y:14px"></span>
+            </div>
+          </div>
+          <div class="lyric"><span>da</span><span>ist</span><span>in</span><span>mei-nem</span><span>Her-zen</span><span>die</span><span>Lie-be</span><span>auf-ge-gan-gen</span></div>
+        </div>
+      </div>
+      <div class="demo-foot">
+        <button class="switch" id="toggleBtn" aria-pressed="true"><span class="track"></span><span id="toggleLabel">凱爺的中文：看得見</span></button>
+        <div class="legend"><span><b class="b">藍字</b> 歌詞逐句翻譯</span><span><b class="g">綠字</b> 速度／表情術語</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- who it's for: singers first -->
+  <section id="who">
+    <h2>這是為歌手抄的譜</h2>
+    <p class="lede">凱爺抄的不是音符，是歌詞的意思——所以他的客人，是要開口唱的人。器樂譜上沒有歌詞，自然用不上藍字；但只要你的譜上有字要唱，這裡就是為你開的。</p>
+    <div class="who-grid">
+      <div class="who-card who-main"><span class="pill">歌手・主角</span><h3>你唱的每一句，他都譯好</h3><p>詠嘆調、藝術歌曲、宣敘調、重唱——只要譜上有歌詞，凱爺把每一句的意思抄在樂句上方。背譜、排練、上台前，你都知道自己在唱什麼。</p></div>
+      <div class="who-card who-teach"><span class="pill">聲樂老師・伴奏</span><h3>學生先看懂，課堂花在音樂上</h3><p>老師與伴奏也能交譜：學生課前先讀懂歌詞，課堂上不用逐句口譯，時間留給聲音與音樂本身。</p></div>
+      <div class="who-card who-inst"><span class="pill">器樂朋友</span><h3>沒有歌詞？綠字一樣幫得上</h3><p>器樂譜上沒有歌詞，藍字自然用不上；但速度、表情與指示術語，凱爺一樣能用綠字譯好抄上譜。想抄術語，照樣寄來。</p></div>
+    </div>
+    <p class="who-note">一句話：有歌詞的譜，是凱爺的主場；只有術語的譜，他也接。</p>
+  </section>
+
+  <!-- about Mr. K -->
+  <section id="about">
+    <div class="about">
+      <img src="../assets/img-2bef93f9.webp" alt="凱爺在燭光下抄譜，桌上有墨水瓶、羽毛筆與樂譜" width="1200" height="1200" loading="lazy">
+      <div>
+        <h2>凱爺是誰？</h2>
+        <div class="en">Johann Peter Kellner（1705–1772）</div>
+        <p>三百年前，巴哈寫好的手稿要流傳下去，靠的是抄譜員一筆一畫謄寫。<b>Johann Peter Kellner 是巴哈最信任的抄譜員之一</b>——巴哈許多作品的手稿，正是經他的手抄寫，才留傳到今天。</p>
+        <p>三百年後，凱爺還在抄。只是現在他抄的不是音符，是<b>歌詞翻譯</b>：你把外文樂譜交給他，他在燭光下把歌詞一句一句譯好，整齊寫在每一句樂句上方，一眼就對得上你正唱的那句。抄什麼語言，你說了算——你的母語是什麼，他就抄什麼。譯到傷心處他會停筆嘆氣；偶爾抱怨現代人的譜都用印的、沒人手抄了——但接了你的譜，他就熬夜抄完。</p>
+        <div class="facts"><span>巴哈的抄譜員</span><span>手指永遠沾著墨</span><span>藍字抄歌詞</span><span>綠字抄術語</span></div>
+        <p class="sig">「年輕人，譜拿來。唱之前，先看懂自己在唱什麼。」</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- scenarios -->
+  <section>
+    <h2>歌手的什麼譜，都能交給凱爺？</h2>
+    <p class="lede">不管是下週要交的詠嘆調，還是整套歌曲集，流程都一樣：交譜、選格式、等凱爺抄好拿回來。</p>
+    <div class="grid2">
+      <div class="scene s1"><span class="pill">歌劇詠嘆調</span><h3>甄選前一晚才定曲目？</h3><p>「急件啊？放著，我今晚抄。」一首詠嘆調幾頁譜，逐句翻譯＋術語翻譯一次到位，背譜時直接對照著唱。</p></div>
+      <div class="scene s2"><span class="pill">藝術歌曲</span><h3>德文藝術歌曲，詩意最難懂</h3><p>詩人寫得跳躍、句子常常沒頭沒尾，凱爺會把意思補完整——每一句單看都讀得懂，連起來又通順，唱的時候知道自己在唱什麼。</p></div>
+      <div class="scene s3"><span class="pill">整套歌曲集</span><h3>Dichterliebe 全 16 首</h3><p>整套一次交給他：42 頁、447 條翻譯，每一條都避開音符、不擋譜。開音樂會前，整本就緒。</p></div>
+      <div class="scene s4"><span class="pill">歌劇全角色</span><h3>宣敘調也不放過</h3><p>所有角色的台詞凱爺都譯，誰在說話、說給誰聽，一看就明白——排練桌上直接跟得上劇情。</p></div>
+    </div>
+  </section>
+
+  <!-- proof -->
+  <section>
+    <h2>凱爺已經抄好的譜</h2>
+    <p class="lede">凱爺的手藝不是紙上談兵——下面這些，都是他真正抄過、交付過的曲目。</p>
+    <div class="stats">
+      <div class="stat dark"><div class="cap">單套最多抄了</div><div class="num">447<small> 條</small></div><div class="sub">Schumann《Dichterliebe》全 16 首・42 頁，凱爺一條沒漏</div></div>
+      <div class="stat light"><div class="cap">你省下的手工時間</div><div class="num">30<small> 分鐘起／首</small></div><div class="sub">查詞、翻譯、寫字——全部交給凱爺</div></div>
+    </div>
+    <div class="works">
+      <span>Mahler《青年流浪者之歌》<b>207 條</b></span>
+      <span>Mozart《Così fan tutte》Guglielmo <b>141 條</b></span>
+      <span>Korngold《我的渴望，我的幻想》<b>93 條</b></span>
+      <span>Bellini《I puritani》節選 <b>31 條</b></span>
+    </div>
+  </section>
+
+  <!-- side effects -->
+  <section>
+    <h2>凱爺的碎念</h2>
+    <p class="lede">交譜之前，先聽凱爺唸幾句。唸歸唸，譜他照抄，而且抄得比誰都認真。</p>
+    <div class="fx">
+      <div class="fx-card f1"><span class="pill">凱爺唸你</span><div class="big">「唱之前，先看懂在唱什麼」</div><p>以前靠語感硬背的段落，凱爺逐句譯好貼在音符上方。老師問「這句你在想什麼」，你答得出來。</p></div>
+      <div class="fx-card f2"><span class="pill">凱爺心疼你</span><div class="big">「查字典的半小時，拿去練聲」</div><p>查字典、逐句翻譯、自己手寫標注，半小時起跳，交給凱爺就好。省下的時間拿去背譜、睡覺，聲音顧好。</p></div>
+      <div class="fx-card f3"><span class="pill">凱爺交代你</span><div class="big">「不合意，自己改，我不介意」</div><p>forScore／GoodNotes 版每一條藍字都能改：點選、拖動、改字隨你。譯法想調整？你的譜，你作主。</p></div>
+    </div>
+  </section>
+
+  <!-- formats -->
+  <section id="formats">
+    <h2>凱爺抄好，怎麼交給你？</h2>
+    <p class="lede">你在交譜區選好 PDF 估工錢，按「一鍵交給凱爺」把譜寄給他（或用自己的信箱寄）；他抄好後寄回你的信箱。PDF 是每一份都有的基礎版，想在 iPad 上改字，再加 forScore 或 GoodNotes。</p>
+    <div class="formats">
+      <div class="fmt pdf"><div class="ic">PDF</div><h3>PDF 標注版</h3>
+        <p>凱爺的字直接排進頁面，任何裝置打開就能看、能印，適合排練與演出當天使用。</p>
+        <ul><li>藍字就寫在每一句樂句上方</li><li>綠字翻譯速度與表情術語</li><li>每一條都避開音符，不擋譜</li></ul></div>
+      <div class="fmt fs"><div class="ic">4SC</div><h3>forScore 原生版</h3>
+        <p>.4sc 檔匯入 forScore，就在你的譜庫裡——翻譜、排練、演出都用你慣用的那套。</p>
+        <ul><li>每一條翻譯都能點選修改</li><li>你要唱的樂句，黃色高光先幫你標好</li><li>藍字綠字照樣分明</li></ul></div>
+      <div class="fmt gn"><div class="ic">GN</div><h3>GoodNotes 可編輯版</h3>
+        <p>匯入 iPad 就能在 GoodNotes 裡直接打開——凱爺的字，你還能自己挪。</p>
+        <ul><li>每條標注可點選、拖動、改字</li><li>真正的文字，不是圖片，改字不用重抄</li><li>手寫筆記、畫記號照常疊加</li></ul></div>
+    </div>
+  </section>
+
+  <!-- estimate + email submission -->
+  <section id="try">
+    <div class="flow">
+      <h2>交譜給凱爺</h2>
+      <p class="lede">試營運中。先選樂譜 PDF 估頁數與工錢，再填稱呼、email 與附註，按下「一鍵交給凱爺」——樂譜 PDF 會隨表單一起寄到凱爺信箱，他收到後親手抄寫，抄好寄回你的信箱。檔案超過 10MB 的話，下方也有用自己的信箱寄的預填 email。</p>
+      <div class="steps" id="steps">
+        <div class="step on" data-s="1"><span class="n">1</span>選譜估價</div><div class="step-line"></div>
+        <div class="step" data-s="2"><span class="n">2</span>一鍵交出</div><div class="step-line"></div>
+        <div class="step" data-s="3"><span class="n">3</span>抄好寄回信箱</div>
+      </div>
+
+      <div class="panel">
+        <form id="submitForm" action="https://formsubmit.co/mrkscores@gmail.com" method="POST" enctype="multipart/form-data">
+        <div id="submitView">
+          <div class="kaiye-say">
+            <img src="../assets/img-4c460909.webp" alt="凱爺">
+            <div><b>「譜放這兒吧。」</b><span>凱爺推了推圓眼鏡，蘸了蘸墨水。選好樂譜 PDF、填好稱呼與附註，按下「一鍵交給凱爺」，譜就隨表單寄到他桌上，他親自收。</span></div>
+          </div>
+          <button type="button" class="drop" id="drop">
+            <img class="drop-ava" src="../assets/img-4c460909.webp" alt="" aria-hidden="true">
+            <h3>點這裡，選樂譜 PDF</h3>
+            <p>或把檔案拖到他桌上<br>聲樂譜最佳：歌詞越清晰，凱爺抄得越準</p>
+          </button>
+          <input type="file" id="fileInput" name="attachment" accept="application/pdf,.pdf" hidden>
+          <div class="fileinfo" id="fileInfo">
+            <div class="fic">PDF</div>
+            <div><div class="fname" id="fName"></div><div class="fmeta" id="fMeta"></div></div>
+            <button type="button" class="rm" id="removeFile">換一份</button>
+          </div>
+          <div class="err" id="fileErr"></div>
+
+          <div class="field">
+            <label for="lang">歌詞是什麼語言？<span class="hint">不確定就讓凱爺自己看</span></label>
+            <select id="lang">
+              <option value="auto">自動判斷</option>
+              <option value="it">義大利文（歌劇／詠嘆調）</option>
+              <option value="de">德文（Lied）</option>
+              <option value="fr">法文（Mélodie）</option>
+              <option value="en">英文</option>
+              <option value="other">其他／多語言</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="annoLangSel"><span id="annoFieldLabel"></span><span class="hint" id="annoFieldHint"></span></label>
+            <select id="annoLangSel"></select>
+          </div>
+
+          <div class="field">
+            <span class="flabel">交付方案（PDF 是基礎版）</span>
+            <div class="fmt-pick" id="fmtPick">
+              <button type="button" class="pick sel" data-fmt="pdf"><b>PDF 標注版（基礎版）</b><span>標注排進頁面，任何裝置打開就能看、能印</span><span class="plan-price" data-plan-price="pdf">選檔後顯示預估</span></button>
+              <button type="button" class="pick" data-fmt="pdf-forscore"><b>PDF＋forScore</b><span>多一份 .4sc 檔，匯入 forScore 後每條標注可編輯、高光可擦</span><span class="plan-price" data-plan-price="pdf-forscore">選檔後顯示預估</span></button>
+              <button type="button" class="pick" data-fmt="pdf-goodnotes"><b>PDF＋GoodNotes</b><span>多一份 .goodnotes 檔，匯入 iPad 後每條標注可拖動改字</span><span class="plan-price" data-plan-price="pdf-goodnotes">選檔後顯示預估</span></button>
+              <button type="button" class="pick" data-fmt="all"><b>三版全要<span class="plan-tag">最划算</span></b><span>PDF、forScore、GoodNotes 一次拿齊，排練演出都順手</span><span class="plan-price" data-plan-price="all">選檔後顯示預估</span></button>
+            </div>
+          </div>
+
+          <div class="estimate" aria-live="polite">
+            <span class="lab">凱爺的工錢（預估）</span><span class="price" id="estPrice">選檔後估給你看</span>
+            <span class="est-note" id="estNote">選一份樂譜 PDF，凱爺先給你一個預估區間。按實際標注量計價，收到譜先報確定價，確認才開抄。選檔估價只在你的瀏覽器裡數頁數，檔案不會上傳；按下「一鍵交給凱爺」時，PDF 才會隨表單寄出。</span>
+          </div>
+
+          <div class="contact-row">
+            <div class="field">
+              <label for="custName">怎麼稱呼你？<span class="hint">凱爺回信時這樣叫你</span></label>
+              <input type="text" id="custName" name="稱呼" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="custEmail">你的 email<span class="hint">凱爺回信寄到這裡</span></label>
+              <input type="email" id="custEmail" name="email" autocomplete="email" required>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="replyLangSel">回信語言<span class="hint">凱爺用這個語言寫信給你</span></label>
+            <select id="replyLangSel" name="回信語言">
+              <option value="簡體中文">简体中文</option>
+              <option value="繁體中文">繁體中文</option>
+              <option value="English">English</option>
+              <option value="其他母語（在附註註明）">其他母語（在附註註明）</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="custNote">附註<span class="hint">曲名／作曲家、急件、譯法偏好，想說的都寫這裡</span></label>
+            <textarea id="custNote" name="附註" rows="4"></textarea>
+          </div>
+
+          <input type="hidden" name="_subject" id="fsSubject" value="交譜給凱爺">
+          <input type="hidden" name="_replyto" id="fsReplyto" value="">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="歌詞語言" id="fsLang" value="">
+          <input type="hidden" name="標注語言" id="fsAnno" value="">
+          <input type="hidden" name="交付方案" id="fsPlan" value="">
+          <input type="hidden" name="預估工錢" id="fsEstimate" value="">
+          <input type="hidden" name="樂譜檔案" id="fsFile" value="">
+          <input type="hidden" name="頁數" id="fsPages" value="">
+          <div class="err" id="formErr" role="alert"></div>
+          <div class="submit-row">
+            <button type="submit" class="btn green" id="submitBtn">一鍵交給凱爺（PDF 隨表單寄出）→</button>
+            <a class="btn ghost" id="mailBtn" href="mailto:mrkscores@gmail.com?subject=%E4%BA%A4%E8%B0%B1%E7%BB%99%E5%87%AF%E7%88%B7%EF%BC%9A%EF%BC%BB%E6%9B%B2%E5%90%8D%EF%BC%BD&body=%E5%87%AF%E7%88%B7%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E6%8A%8A%E4%B9%90%E8%B0%B1%E4%BA%A4%E7%BB%99%E4%BD%A0%E6%8A%84%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87%E3%80%82%0A%0A%E6%A0%87%E6%B3%A8%E8%AF%AD%E8%A8%80%EF%BC%88%E6%8A%84%E4%B8%8A%E8%B0%B1%E7%9A%84%E5%AD%97%EF%BC%89%EF%BC%9A%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87%0A%E6%9B%B2%E5%90%8D%EF%BC%8F%E4%BD%9C%E6%9B%B2%E5%AE%B6%EF%BC%9A%0A%E6%83%B3%E8%A6%81%E7%9A%84%E6%A0%BC%E5%BC%8F%EF%BC%9APDF%20%E6%A0%87%E6%B3%A8%E7%89%88%EF%BC%88%E5%9F%BA%E7%A1%80%E7%89%88%EF%BC%89%EF%BC%8FPDF%EF%BC%8BforScore%EF%BC%8FPDF%EF%BC%8BGoodNotes%EF%BC%8F%E4%B8%89%E7%89%88%E5%85%A8%E8%A6%81%EF%BC%88%E8%AF%B7%E5%88%A0%E6%8E%89%E4%B8%8D%E8%A6%81%E7%9A%84%EF%BC%89%0A%E5%A4%87%E6%B3%A8%EF%BC%88%E8%AF%AD%E8%A8%80%E3%80%81%E6%80%A5%E4%BB%B6%E3%80%81%E8%AF%91%E6%B3%95%E5%81%8F%E5%A5%BD%E7%AD%89%EF%BC%89%EF%BC%9A%0A%0A%E2%80%BB%20%E8%AE%B0%E5%BE%97%E9%99%84%E4%B8%8A%E4%B9%90%E8%B0%B1%20PDF%20%E6%96%87%E4%BB%B6%E5%86%8D%E5%AF%84%E5%87%BA%E3%80%82%0A%E2%80%BB%20%E5%87%AF%E7%88%B7%E6%94%B6%E5%88%B0%E8%B0%B1%E5%90%8E%E4%BC%9A%E5%85%88%E5%9B%9E%E4%BF%A1%E7%A1%AE%E8%AE%A4%E5%B7%A5%E9%92%B1%E4%B8%8E%E4%BA%A4%E6%9C%9F%EF%BC%8C%E7%A1%AE%E8%AE%A4%E5%90%8E%E6%89%8D%E5%BC%80%E6%8A%84%EF%BC%9B%E6%8A%84%E5%A5%BD%E5%AF%84%E5%9B%9E%E8%BF%99%E4%B8%AA%E9%82%AE%E7%AE%B1%E3%80%82">檔案超過 10MB？用自己的信箱寄</a>
+          </div>
+          <div class="mail-note"><b>一鍵交譜</b>：按下綠色按鈕，樂譜 PDF 會隨表單寄到凱爺信箱（附檔上限 10MB）；樂譜檔案超過 10MB，就用自己的信箱寄——主旨與內文都預填好了，記得手動附上同一份 PDF。<br>凱爺收到譜後會<b>先回信確認工錢與交期，確認後才開抄</b>；抄好後把成品寄回你的信箱。目前試營運，工錢不先斬後奏。</div>
+          <div class="copy-row">信箱打不開？直接寄到 <span class="mail-addr">mrkscores@gmail.com</span><button type="button" class="copy-btn" id="copyMail">複製信箱</button><span id="copyMsg" aria-live="polite"></span></div>
+          <div class="pay-row">
+            <p class="pay-note">先寄譜確認報價，再點此付款，金額填報價信中的金額</p>
+            <a class="btn paypal" href="https://www.paypal.com/ncp/payment/F3WKV6XYMD9BA" target="_blank" rel="noopener noreferrer">PayPal 付款</a>
+          </div>
+        </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- process -->
+  <section id="pricing">
+    <h2>交給凱爺之後，會發生什麼？</h2>
+    <p class="lede">不用猜、不用等得心慌：從交譜到收到成品，每一步凱爺都會在信裡跟你講清楚。</p>
+    <div class="steps">
+      <div class="step-card"><div class="step-num">1</div><h3>交譜估價</h3><p>選好樂譜 PDF，上面立刻估給你看；填稱呼與 email，一鍵把譜寄給凱爺。</p></div>
+      <div class="step-card"><div class="step-num">2</div><h3>收到報價信與付款連結</h3><p>凱爺收到譜，回信報確定價與交期，付款連結同信附上，金額就是談好的那個數。價格不合意，隨時可以喊停，不收一毛錢。<br><span>沒收到凱爺的回信？先去垃圾信箱翻一翻，別讓報價信躺在那兒。</span></p></div>
+      <div class="step-card"><div class="step-num">3</div><h3>付款後開抄</h3><p>付完款凱爺才動筆，一句一句譯好抄上譜，藍字歌詞、綠字術語。</p></div>
+      <div class="step-card"><div class="step-num">4</div><h3>成品寄回信箱</h3><p>抄好的樂譜寄回你的 email，PDF 基礎版，或你選的 forScore／GoodNotes 可編輯版，收到就能唱。</p></div>
+    </div>
+    <div class="steps-cta"><a class="btn" href="#try" style="text-decoration:none">交譜給凱爺</a></div>
+    <p class="price-note">按實際標注量計價，收到譜先報確定價，確認才開抄。交譜時選的方案（PDF／加 forScore／加 GoodNotes／三版）預估價即時算給你看；確切工錢與交期以回信為準，你點頭、付款，凱爺才動筆。</p>
+  </section>
+
+  <!-- reactions -->
+  <section>
+    <h2>把譜交給凱爺的人，會怎麼說？</h2>
+    <p class="lede">還在試營運階段，先不編造好評——以下是我們最想聽到的三種反應，收到真實回饋後換上。</p>
+    <div class="wall">
+      <div class="quote"><div class="stars">★★★★★</div><p>「以前標一首德文歌要查半小時字典，現在把譜交給凱爺，去泡杯茶回來整首已經抄好，還能直接在 GoodNotes 裡改字。」</p><div class="who"><span class="ava" style="background:#b08a3e">高</span>女高音・音樂系學生（情境示意）</div></div>
+      <div class="quote"><div class="stars">★★★★★</div><p>「凱爺連宣敘調每一句都譯，誰在說話一看就懂。排練時終於跟得上別人在唱什麼，不用再偷翻劇本。」</p><div class="who"><span class="ava" style="background:#1e4a3c">男</span>男中音・歌劇製作（情境示意）</div></div>
+      <div class="quote"><div class="stars">★★★★★</div><p>「整套 Dichterliebe 一次交給凱爺，譯法前後一致。學生上課前先看懂歌詞，課堂時間終於能花在音樂上。」</p><div class="who"><span class="ava" style="background:#24507e">師</span>聲樂教師（情境示意）</div></div>
+    </div>
+    <p class="wall-note">※ 以上為情境示意，非真實使用者評價。試營運收到實際回饋後將以真話取代——凱爺說，假話他不抄。</p>
+  </section>
+
+  <!-- faq -->
+  <section id="faq">
+    <h2>問凱爺</h2>
+    <p class="lede">你最可能想問的，凱爺親自答。他答得慢，但答得實在。</p>
+    <div class="faq">
+      <details><summary>凱爺，你抄的字會不會擋住音符？</summary><div class="a">「不會，你放心。」藍字寫在每一句樂句<b>上方</b>的空白處，每一條都對準你正唱的那句，又避開音符與譜線。字大小剛剛好，清楚但不搶戲。</div></details>
+      <details><summary>翻譯是逐字直譯嗎？</summary><div class="a">「逐字譯，那叫查字典，不叫抄譜。」凱爺是<b>一句一句譯意思</b>：詩人沒寫完的句子，他把意思補完整，單看一句也讀得懂，連起來又通順。難懂的詞會加小字說明，速度與表情術語（Allegro、espress.、rit. 等）用綠字譯好——「綠字是術語，別跟藍字搞混。」</div></details>
+      <details><summary>forScore／GoodNotes 版真的可以編輯嗎？</summary><div class="a">「可以，不合意你自己改，我不介意。」每一條翻譯都是<b>真正的文字</b>，不是圖片：GoodNotes 版是 .goodnotes 檔、forScore 版是 .4sc 檔，都能點選、拖動、改字，你的手寫筆記也能照常疊加。兩種都在 iPad 上實測可用。</div></details>
+      <details><summary>工錢怎麼算？多要一個格式貴多少？</summary><div class="a">「基礎版就是 PDF，工錢按實際標注量算。」想多要 forScore 或 GoodNotes 可編輯版，工錢會多一點；三版全要一次拿齊，比分別加兩版划算。交譜時選好方案，預估價會即時算給你看；凱爺收到譜後先報確定價，你確認才開抄。</div></details>
+      <details><summary>凱爺看得懂哪些語言？抄上譜的又能用什麼語言？</summary><div class="a">「德文、義大利文，我年輕時在萊比錫天天聽。」目前以<b>德文、義大利文</b>抄得最順手（藝術歌曲與歌劇），法文、英文也陸續在抄。抄上譜的語言由你選：這個頁面預設繁體中文，也能改成簡體、英文、日文、韓文等任何你的母語——交譜時註明就好，凱爺照抄。</div></details>
+      <details><summary>我的樂譜交給凱爺，會被留下來嗎？</summary><div class="a">「抄完就還你，我留你的譜做什麼。」抄完就<b>把你的檔案刪掉</b>，不留底、不拿去做其他用途。你用 email 交自己的譜、拿回抄好的版本，自己練唱用，沒有版權疑慮。</div></details>
+      <details><summary>現在就能把譜交給凱爺了嗎？怎麼交？</summary><div class="a">「能，燭台我都擦好了。」目前<b>試營運</b>：在上面的交譜區選好樂譜 PDF 估工錢、填稱呼與 email、寫好附註，按「一鍵交給凱爺」，樂譜 PDF 就隨表單寄到凱爺信箱（附檔上限 10MB，超過就改用自己的信箱寄到 <b>mrkscores@gmail.com</b>）。凱爺收到後<b>先回信確認工錢與交期，確認後才開抄</b>，抄好把成品寄回你的信箱。交期依頁數在回信裡講清楚，凱爺不亂保證。</div></details>
+    </div>
+  </section>
+
+  <!-- final -->
+  <div class="final">
+    <img class="final-ava" src="../assets/img-4c460909.webp" alt="凱爺">
+    <h2>下一首新曲目，<br>交給凱爺就好。</h2>
+    <p>「譜放這兒吧，抄好了叫你。」附上 PDF 寄到 mrkscores@gmail.com，把查字典的半小時，還給音樂本身。</p>
+    <a class="btn mailto-generic" href="mailto:mrkscores@gmail.com?subject=%E4%BA%A4%E8%B0%B1%E7%BB%99%E5%87%AF%E7%88%B7%EF%BC%9A%EF%BC%BB%E6%9B%B2%E5%90%8D%EF%BC%BD&body=%E5%87%AF%E7%88%B7%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E6%8A%8A%E4%B9%90%E8%B0%B1%E4%BA%A4%E7%BB%99%E4%BD%A0%E6%8A%84%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87%E3%80%82%0A%0A%E6%A0%87%E6%B3%A8%E8%AF%AD%E8%A8%80%EF%BC%88%E6%8A%84%E4%B8%8A%E8%B0%B1%E7%9A%84%E5%AD%97%EF%BC%89%EF%BC%9A%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87%0A%E6%9B%B2%E5%90%8D%EF%BC%8F%E4%BD%9C%E6%9B%B2%E5%AE%B6%EF%BC%9A%0A%E6%83%B3%E8%A6%81%E7%9A%84%E6%A0%BC%E5%BC%8F%EF%BC%9APDF%20%E6%A0%87%E6%B3%A8%E7%89%88%EF%BC%88%E5%9F%BA%E7%A1%80%E7%89%88%EF%BC%89%EF%BC%8FPDF%EF%BC%8BforScore%EF%BC%8FPDF%EF%BC%8BGoodNotes%EF%BC%8F%E4%B8%89%E7%89%88%E5%85%A8%E8%A6%81%EF%BC%88%E8%AF%B7%E5%88%A0%E6%8E%89%E4%B8%8D%E8%A6%81%E7%9A%84%EF%BC%89%0A%E5%A4%87%E6%B3%A8%EF%BC%88%E8%AF%AD%E8%A8%80%E3%80%81%E6%80%A5%E4%BB%B6%E3%80%81%E8%AF%91%E6%B3%95%E5%81%8F%E5%A5%BD%E7%AD%89%EF%BC%89%EF%BC%9A%0A%0A%E2%80%BB%20%E8%AE%B0%E5%BE%97%E9%99%84%E4%B8%8A%E4%B9%90%E8%B0%B1%20PDF%20%E6%96%87%E4%BB%B6%E5%86%8D%E5%AF%84%E5%87%BA%E3%80%82%0A%E2%80%BB%20%E5%87%AF%E7%88%B7%E6%94%B6%E5%88%B0%E8%B0%B1%E5%90%8E%E4%BC%9A%E5%85%88%E5%9B%9E%E4%BF%A1%E7%A1%AE%E8%AE%A4%E5%B7%A5%E9%92%B1%E4%B8%8E%E4%BA%A4%E6%9C%9F%EF%BC%8C%E7%A1%AE%E8%AE%A4%E5%90%8E%E6%89%8D%E5%BC%80%E6%8A%84%EF%BC%9B%E6%8A%84%E5%A5%BD%E5%AF%84%E5%9B%9E%E8%BF%99%E4%B8%AA%E9%82%AE%E7%AE%B1%E3%80%82">交譜給凱爺 →</a>
+  </div>
+
+  <footer>
+    <img src="../assets/img-4c460909.webp" alt="凱爺">
+    <div class="serif">凱爺抄譜</div>
+    凱爺（Johann Peter Kellner，1705–1772）・巴哈的抄譜員，三百年後還在抄<br>
+    聲樂樂譜歌詞翻譯，逐句寫在樂句上方・PDF 基礎版，可加 forScore／GoodNotes<br>
+    試營運・一鍵交譜，或寄到 mrkscores@gmail.com（記得附上 PDF）・工錢先確認再開抄
+  </footer>
+</div>
+</main>
+
+
+<script>
+// ---------- i18n: 繁體中文 / 简体中文 / English ----------
+var I18N = {tc:{},sc:{},en:{}};
+// 文字內容由 content.json 載入（可用 /admin 編輯）；載入失敗時保留頁面原文，不白屏。
+fetch('../content.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).then(function(c){
+  if(!c)return;
+  I18N={tc:c.tc||{},sc:c.sc||{},en:c.en||{}};
+  if(window.__applyLangReady)applyLang(currentLang);
+}).catch(function(){});
+var TITLES = {
+  tc:'凱爺抄譜 — 專為歌手把歌詞翻譯抄上樂譜',
+  sc:'凯爷抄谱 — 专为歌手把歌词翻译抄上乐谱',
+  en:'Mr. K Scores — Lyric translation for singers, written above the notes'
+};
+var DESCS = {
+  tc:'專為歌手做的樂譜歌詞翻譯：凱爺（Johann Peter Kellner，巴哈的抄譜員）三百年後還在抄，把歌詞翻譯一句一句抄到樂句上方，綠字譯好速度與表情術語，PDF 基礎版，可加 forScore／GoodNotes 可編輯版。',
+  sc:'专为歌手做的乐谱歌词翻译：凯爷（Johann Peter Kellner，巴赫的抄谱员）三百年后还在抄，把歌词翻译一句一句抄到乐句上方，绿字译好速度与表情术语，标注语言可自选，PDF 基础版，可加 forScore／GoodNotes 可编辑版。',
+  en:'Lyric translation made for singers: Mr. K, Bach’s copyist, writes what the words mean (English) above every phrase of your vocal score — blue for the lyrics, green for tempo and expression markings. Annotated PDF base — add native forScore or editable GoodNotes.'
+};
+var DYN = {
+  tc:{
+    toggleOn:'凱爺的中文：看得見', toggleOff:'凱爺的中文：藏起來',
+    tagOn:'凱爺抄好了', tagOff:'還沒交給凱爺',
+    notPdf:'凱爺推了推眼鏡：「這不是 PDF 啊。」請選一份樂譜 PDF（.pdf）再交給他。',
+    counting:'・凱爺正在數頁數…',
+    pagesMeta:function(p){return '・共 '+p+' 頁，凱爺點點頭';},
+    pagesUnknown:'・頁數未能自動讀取，凱爺收到信親自數',
+    pagesUnknownShort:'・頁數未能自動讀取',
+    estDefaultPrice:'選檔後估給你看', estUnknownPrice:'收到譜後報確定價',
+    estDefaultNote:'選一份樂譜 PDF，凱爺先給你一個預估區間。按實際標注量計價，收到譜先報確定價，確認才開抄。選檔估價只在你的瀏覽器裡數頁數，檔案不會上傳；寄信時記得在信箱裡附上同一份 PDF。',
+    estUnknownNote:'頁數未能自動讀取，這次先估不準——按實際標注量計價，收到譜先報確定價，確認才開抄。',
+    estNote:function(p,plan){return '凱爺翻了翻：共 '+p+' 頁，選的是「'+plan+'」，以上是預估區間。按實際標注量計價，確定價收到譜後回覆，確認才開抄。';},
+    copyDone:'凱爺點點頭：信箱複製好了。', copyFail:'複製失敗，請手動輸入上面的信箱。',
+    titlePlaceholder:'［曲名］',
+    fmtLabel:{pdf:'PDF 標注版（基礎版）','pdf-forscore':'PDF＋forScore 版','pdf-goodnotes':'PDF＋GoodNotes 版',all:'三版全要（PDF＋forScore＋GoodNotes）'},
+    planEstDefault:'選檔後顯示預估', planEstUnknown:'收到譜後報價',
+    langLabel:{auto:'自動判斷',de:'德文',it:'義大利文',fr:'法文',en:'英文',other:'其他／多語言'},
+    genericMail:function(annoWord,annoLabel){return{
+      subject:'交譜給凱爺：［曲名］',
+      body:['凱爺好，我想把樂譜交給你抄'+annoWord+'。','',
+        '標注語言（抄上譜的字）：'+annoLabel,
+        '曲名／作曲家：',
+        '想要的格式：PDF 標注版（基礎版）／PDF＋forScore／PDF＋GoodNotes／三版全要（請刪掉不要的）',
+        '備註（語言、急件、譯法偏好等）：','',
+        '※ 記得附上樂譜 PDF 檔案再寄出。',
+        '※ 凱爺收到譜後會先回信確認工錢與交期，確認後才開抄；抄好寄回這個信箱。'].join('\n')};},
+    mail:function(o){
+      var lines=['凱爺好，我想把樂譜交給你抄'+o.annoWord+'。',''];
+      if(o.name)lines.push('怎麼稱呼我：'+o.name);
+      if(o.email)lines.push('我的 email：'+o.email);
+      if(o.replyLang)lines.push('回信语言：'+o.replyLang);
+      if(o.replyLang)lines.push('回信語言：'+o.replyLang);
+      lines.push('曲名／作曲家：'+(o.hasFile?o.title+'（請確認曲名與作曲家）':''),
+        '想要的格式：'+o.fmt,
+        '歌詞語言：'+o.lang,
+        '標注語言（抄上譜的字）：'+o.annoLabel);
+      if(o.hasFile){
+        lines.push('樂譜檔案：'+o.fileName+(o.pages?'（共 '+o.pages+' 頁）':'（頁數未能自動讀取）'));
+        lines.push('工錢預估：'+o.estTxt+'（預估區間，確定價收到譜後回覆）');
+      }
+      lines.push('附註（急件、譯法偏好等）：'+(o.note||''),'',
+        '※ 記得附上樂譜 PDF 檔案再寄出。',
+        '※ 凱爺收到譜後會先回信確認工錢與交期，確認後才開抄；抄好寄回這個信箱。');
+      return{subject:'交譜給凱爺：'+o.title,body:lines.join('\n')};
+    }
+  },
+  sc:{
+    toggleOn:'凯爷的中文：看得见', toggleOff:'凯爷的中文：藏起来',
+    tagOn:'凯爷抄好了', tagOff:'还没交给凯爷',
+    notPdf:'凯爷推了推眼镜：「这不是 PDF 啊。」请选一份乐谱 PDF（.pdf）再交给他。',
+    counting:'・凯爷正在数页数…',
+    pagesMeta:function(p){return '・共 '+p+' 页，凯爷点点头';},
+    pagesUnknown:'・页数未能自动读取，凯爷收到信亲自数',
+    pagesUnknownShort:'・页数未能自动读取',
+    estDefaultPrice:'选文件后估给你看', estUnknownPrice:'收到谱后报确定价',
+    estDefaultNote:'选一份乐谱 PDF，凯爷先给你一个预估区间。按实际标注量计价，收到谱先报确定价，确认才开抄。选文件估价只在你的浏览器里数页数，文件不会上传；寄信时记得在邮箱里附上同一份 PDF。',
+    estUnknownNote:'页数未能自动读取，这次先估不准——按实际标注量计价，收到谱先报确定价，确认才开抄。',
+    estNote:function(p,plan){return '凯爷翻了翻：共 '+p+' 页，选的是「'+plan+'」，以上是预估区间。按实际标注量计价，确定价收到谱后回复，确认才开抄。';},
+    copyDone:'凯爷点点头：邮箱复制好了。', copyFail:'复制失败，请手动输入上面的邮箱。',
+    titlePlaceholder:'［曲名］',
+    fmtLabel:{pdf:'PDF 标注版（基础版）','pdf-forscore':'PDF＋forScore 版','pdf-goodnotes':'PDF＋GoodNotes 版',all:'三版全要（PDF＋forScore＋GoodNotes）'},
+    planEstDefault:'选文件后显示预估', planEstUnknown:'收到谱后报价',
+    langLabel:{auto:'自动判断',de:'德文',it:'意大利文',fr:'法文',en:'英文',other:'其他／多语言'},
+    genericMail:function(annoWord,annoLabel){return{
+      subject:'交谱给凯爷：［曲名］',
+      body:['凯爷好，我想把乐谱交给你抄'+annoWord+'。','',
+        '标注语言（抄上谱的字）：'+annoLabel,
+        '曲名／作曲家：',
+        '想要的格式：PDF 标注版（基础版）／PDF＋forScore／PDF＋GoodNotes／三版全要（请删掉不要的）',
+        '备注（语言、急件、译法偏好等）：','',
+        '※ 记得附上乐谱 PDF 文件再寄出。',
+        '※ 凯爷收到谱后会先回信确认工钱与交期，确认后才开抄；抄好寄回这个邮箱。'].join('\n')};},
+    mail:function(o){
+      var lines=['凯爷好，我想把乐谱交给你抄'+o.annoWord+'。',''];
+      if(o.name)lines.push('怎么称呼我：'+o.name);
+      if(o.email)lines.push('我的 email：'+o.email);
+      lines.push('曲名／作曲家：'+(o.hasFile?o.title+'（请确认曲名与作曲家）':''),
+        '想要的格式：'+o.fmt,
+        '歌词语言：'+o.lang,
+        '标注语言（抄上谱的字）：'+o.annoLabel);
+      if(o.hasFile){
+        lines.push('乐谱文件：'+o.fileName+(o.pages?'（共 '+o.pages+' 页）':'（页数未能自动读取）'));
+        lines.push('工钱预估：'+o.estTxt+'（预估区间，确定价收到谱后回复）');
+      }
+      lines.push('附注（急件、译法偏好等）：'+(o.note||''),'',
+        '※ 记得附上乐谱 PDF 文件再寄出。',
+        '※ 凯爷收到谱后会先回信确认工钱与交期，确认后才开抄；抄好寄回这个邮箱。');
+      return{subject:'交谱给凯爷：'+o.title,body:lines.join('\n')};
+    }
+  },
+  en:{
+    toggleOn:'Mr. K’s English: on', toggleOff:'Mr. K’s English: off',
+    tagOn:'Mr. K’s done', tagOff:'Not sent yet',
+    notPdf:'Mr. K squints over his spectacles: “That’s not a PDF.” Pick a score PDF (.pdf) and try again.',
+    counting:' · Mr. K is counting pages…',
+    pagesMeta:function(p){return ' · '+p+' pages. Mr. K nods.';},
+    pagesUnknown:' · couldn’t count the pages automatically — Mr. K will count them himself',
+    pagesUnknownShort:' · couldn’t count the pages automatically',
+    estDefaultPrice:'Pick a file for an estimate', estUnknownPrice:'Exact price after he sees it',
+    estDefaultNote:'Pick a score PDF and Mr. K will give you an estimated range. Pricing follows the actual amount of annotation; once he receives your score he replies with the exact price, and copying starts only after you confirm. Picking a file only counts pages in your browser — nothing is uploaded; remember to attach the same PDF in your mail app before sending.',
+    estUnknownNote:'Couldn’t count the pages automatically, so no estimate this time — pricing follows the actual amount of annotation, and Mr. K replies with the exact price once he receives your score.',
+    estNote:function(p,plan){return 'Mr. K flips through it: '+p+' pages, on the “'+plan+'” plan. That’s an estimated range — pricing follows the actual amount of annotation, and he’ll reply with the exact price once he receives your score. Copying starts only after you confirm.';},
+    copyDone:'Copied. Mr. K nods approvingly.', copyFail:'Copy didn’t work — type the address above by hand.',
+    titlePlaceholder:'[Title]',
+    fmtLabel:{pdf:'Annotated PDF (base)','pdf-forscore':'PDF + forScore','pdf-goodnotes':'PDF + GoodNotes',all:'All three (PDF + forScore + GoodNotes)'},
+    planEstDefault:'Estimate after you pick a file', planEstUnknown:'Quoted after he sees it',
+    langLabel:{auto:'Detect it for me',de:'German',it:'Italian',fr:'French',en:'English',other:'Something else / a mix'},
+    genericMail:function(annoWord,annoLabel){return{
+      subject:'Score for Mr. K: [Title]',
+      body:['Hi Mr. K — I’d like '+(annoWord==='your language'?'words in your language':('the '+annoWord+' translation'))+' written onto my score.','',
+        'Annotation language (words written on the score): '+annoLabel,
+        'Title / composer:',
+        'Format I’d like: annotated PDF (base) / PDF + forScore / PDF + GoodNotes / all three (delete the ones I don’t want)',
+        'Notes (rush job, phrasing preferences, anything else):','',
+        '※ I’ll attach the score PDF before sending.',
+        '※ I understand Mr. K replies with price and turnaround first, and copying starts once I confirm.'].join('\n')};},
+    mail:function(o){
+      var lines=['Hi Mr. K — I’d like '+(o.annoWord==='your language'?'words in your language':('the '+o.annoWord+' translation'))+' written onto my score.',''];
+      if(o.name)lines.push('Call me: '+o.name);
+      if(o.email)lines.push('My email: '+o.email);
+      if(o.replyLang)lines.push('Reply to me in: '+o.replyLang);
+      lines.push('Title / composer: '+(o.hasFile?o.title+' (please confirm title and composer)':''),
+        'Format I’d like: '+o.fmt,
+        'Language of the text: '+o.lang,
+        'Annotation language (words written on the score): '+o.annoLabel);
+      if(o.hasFile){
+        lines.push('Score file: '+o.fileName+(o.pages?' ('+o.pages+' pages)':' (page count couldn’t be read automatically)'));
+        lines.push('Price estimate from the site: '+o.estTxt+' (estimated range — exact price once Mr. K receives the score)');
+      }
+      lines.push('Notes (rush job, phrasing preferences, anything else): '+(o.note||''),'',
+        '※ I’ll attach the score PDF before sending.',
+        '※ I understand Mr. K replies with price and turnaround first, and copying starts once I confirm.');
+      return{subject:'Score for Mr. K: '+o.title,body:lines.join('\n')};
+    }
+  }
+};
+var currentLang='sc';
+function dyn(){return DYN[currentLang];}
+
+// ---------- annotation language: the language Mr. K writes ON the score ----------
+// Follows the page language by default (简体页→简体中文, 繁體頁→繁體中文,
+// English page→English translation): switching the page language resets it, so
+// an English reader always lands on English. A manual pick holds until then.
+var ANNO_LANGS=[
+  {id:'zh-Hans',native:'简体中文',circle:'中',
+   word:{tc:'簡體中文',sc:'简体中文',en:'Simplified Chinese'},
+   hero:{tc:'中文',sc:'中文',en:'Simplified Chinese'},
+   label:{tc:'簡體中文',sc:'简体中文',en:'Simplified Chinese'}},
+  {id:'zh-Hant',native:'繁體中文',circle:'中',
+   word:{tc:'繁體中文',sc:'繁体中文',en:'Traditional Chinese'},
+   hero:{tc:'中文',sc:'中文',en:'Traditional Chinese'},
+   label:{tc:'繁體中文',sc:'繁体中文',en:'Traditional Chinese'}},
+  {id:'en',native:'English',circle:'En',
+   word:{tc:'英文',sc:'英文',en:'English'},
+   hero:{tc:'英文',sc:'英文',en:'English translation'},
+   label:{tc:'英文',sc:'英文',en:'English'}},
+  {id:'ja',native:'日本語',circle:'日',
+   word:{tc:'日文',sc:'日文',en:'Japanese'},
+   hero:{tc:'日文',sc:'日文',en:'Japanese'},
+   label:{tc:'日文',sc:'日文',en:'Japanese'}},
+  {id:'ko',native:'한국어',circle:'한',
+   word:{tc:'韓文',sc:'韩文',en:'Korean'},
+   hero:{tc:'韓文',sc:'韩文',en:'Korean'},
+   label:{tc:'韓文',sc:'韩文',en:'Korean'}},
+  {id:'de',native:'Deutsch',circle:'De',
+   word:{tc:'德文',sc:'德文',en:'German'},
+   hero:{tc:'德文',sc:'德文',en:'German'},
+   label:{tc:'德文',sc:'德文',en:'German'}},
+  {id:'fr',native:'Français',circle:'Fr',
+   word:{tc:'法文',sc:'法文',en:'French'},
+   hero:{tc:'法文',sc:'法文',en:'French'},
+   label:{tc:'法文',sc:'法文',en:'French'}},
+  {id:'es',native:'Español',circle:'Es',
+   word:{tc:'西班牙文',sc:'西班牙文',en:'Spanish'},
+   hero:{tc:'西班牙文',sc:'西班牙文',en:'Spanish'},
+   label:{tc:'西班牙文',sc:'西班牙文',en:'Spanish'}},
+  {id:'it',native:'Italiano',circle:'It',
+   word:{tc:'義大利文',sc:'意大利文',en:'Italian'},
+   hero:{tc:'義大利文',sc:'意大利文',en:'Italian'},
+   label:{tc:'義大利文',sc:'意大利文',en:'Italian'}},
+  {id:'pt',native:'Português',circle:'Pt',
+   word:{tc:'葡萄牙文',sc:'葡萄牙文',en:'Portuguese'},
+   hero:{tc:'葡萄牙文',sc:'葡萄牙文',en:'Portuguese'},
+   label:{tc:'葡萄牙文',sc:'葡萄牙文',en:'Portuguese'}},
+  {id:'ru',native:'Русский',circle:'Ru',
+   word:{tc:'俄文',sc:'俄文',en:'Russian'},
+   hero:{tc:'俄文',sc:'俄文',en:'Russian'},
+   label:{tc:'俄文',sc:'俄文',en:'Russian'}},
+  {id:'other',native:'',circle:'?',
+   word:{tc:'你的母語',sc:'你的母语',en:'your language'},
+   hero:{tc:'你的母語',sc:'你的母语',en:'words in your language'},
+   label:{tc:'其他語言（在附註註明）',sc:'其他语言（在附注注明）',en:'Other language (note it in the notes)'}}
+];
+var ANNO_DEFAULT={sc:'zh-Hans',tc:'zh-Hant',en:'en'};
+var annoId=ANNO_DEFAULT[currentLang], annoManual=false;
+function annoById(id){for(var i=0;i<ANNO_LANGS.length;i++)if(ANNO_LANGS[i].id===id)return ANNO_LANGS[i];return ANNO_LANGS[0];}
+function annoWord(){return annoById(annoId).word[currentLang];}
+function annoHeroWord(){return annoById(annoId).hero[currentLang];}
+function annoLabel(){return annoById(annoId).label[currentLang];}
+function setAnno(id,manual){
+  annoId=id; if(manual)annoManual=true;
+  updateGenericMailto();
+  if(window.refreshDynamicUI)window.refreshDynamicUI();
+}
+function updateGenericMailto(){
+  var mail=dyn().genericMail(annoWord(),annoLabel());
+  document.querySelectorAll('a.mailto-generic').forEach(function(a){
+    a.href='mailto:mrkscores@gmail.com?subject='+encodeURIComponent(mail.subject)+'&body='+encodeURIComponent(mail.body);
+  });
+}
+function annoTitle(lang){
+  var hero=annoById(annoId).hero[lang];
+  if(lang==='sc')return '凯爷抄谱 — 把乐谱交给凯爷，他帮你把'+hero+'抄上去';
+  if(lang==='tc')return '凱爺抄譜 — 把樂譜交給凱爺，他幫你把'+hero+'抄上去';
+  return 'Mr. K Scores — Send your score, get the '+hero+' written above the notes';
+}
+function annoDesc(lang){
+  var word=annoById(annoId).word[lang];
+  if(lang==='sc')return '专为歌手做的乐谱歌词翻译：凯爷（Johann Peter Kellner，巴赫的抄谱员）三百年后还在抄，把歌词翻译（'+word+'）一句一句抄到乐句上方，绿字译好速度与表情术语，标注语言可自选，PDF 基础版，可加 forScore／GoodNotes 可编辑版。';
+  if(lang==='tc')return '專為歌手做的樂譜歌詞翻譯：凱爺（Johann Peter Kellner，巴哈的抄譜員）三百年後還在抄，把歌詞翻譯（'+word+'）一句一句抄到樂句上方，綠字譯好速度與表情術語，標注語言可自選，PDF 基礎版，可加 forScore／GoodNotes 可編輯版。';
+  return 'Mr. K, Bach’s copyist, now writes what the words mean ('+word+') above every phrase of your vocal score — blue for the lyrics, green for tempo and expression markings. Annotated PDF base — add native forScore or editable GoodNotes.';
+}
+var ANNO_UI={
+  tc:{pickerTitle:'抄上譜的語言，你選',
+      pickerNote:'原文是德、義、法、英都行；抄出來的字用你的母語，預設繁體中文。選好之後，標題與下面的示範立刻換給你看，交譜信件也會註明。沒列到的語言選「其他母語」，在附註裡寫明就好。',
+      fieldLabel:'譜上要抄什麼語言？',fieldHint:'不選的話，凱爺就抄繁體中文',otherChip:'其他母語'},
+  sc:{pickerTitle:'抄上谱的语言，你选',
+      pickerNote:'原文是德、意、法、英都行；抄出来的字用你的母语，默认简体中文。选好之后，标题与下面的示范立刻换给你看，交谱信件也会注明。没列到的语言选「其他母语」，在附注里写明就好。',
+      fieldLabel:'谱上要抄什么语言？',fieldHint:'不选的话，凯爷就抄简体中文',otherChip:'其他母语'},
+  en:{pickerTitle:'What language should he write in?',
+      pickerNote:'The original can be German, Italian, French, English — the words on your score can be in whatever language you think in. English is the default here; pick another and the headline and demo below change on the spot, and your email to Mr. K will say so. Language not listed? Choose “Other” and name it in the notes.',
+      fieldLabel:'Language Mr. K writes on your score',fieldHint:'English, unless you pick another',otherChip:'Other'}
+};
+function annoToggleText(off){
+  var w=annoWord();
+  if(currentLang==='sc')return annoId==='other'?(off?'凯爷抄的母语字：藏起来':'凯爷抄的母语字：看得见'):(off?'凯爷的'+w+'：藏起来':'凯爷的'+w+'：看得见');
+  if(currentLang==='tc')return annoId==='other'?(off?'凱爺抄的母語字：藏起來':'凱爺抄的母語字：看得見'):(off?'凱爺的'+w+'：藏起來':'凱爺的'+w+'：看得見');
+  return annoId==='other'?(off?'Mr. K’s words in your language: off':'Mr. K’s words in your language: on'):(off?'Mr. K’s '+w+': off':'Mr. K’s '+w+': on');
+}
+function annoDemoAria(){
+  var w=annoId==='other'?{tc:'翻譯',sc:'翻译',en:'translation'}[currentLang]:annoWord();
+  if(currentLang==='sc')return '标注效果示意：蓝色'+w+'逐句置于德文歌词上方，绿色为速度术语翻译';
+  if(currentLang==='tc')return '標注效果示意：藍色'+w+'逐句置於德文歌詞上方，綠色為速度術語翻譯';
+  return 'Annotation demo: blue '+w+' phrase by phrase above the German text, green for tempo markings';
+}
+// demo annotations (Schumann, Dichterliebe No.1) in each annotation language
+var ANNO_DEMO={
+  'zh-Hans':{title:'《在美丽的五月》',marks:['（柔和、深情地）','（渐慢）'],
+    lines:['在美丽的五月里','当所有花苞绽放','我心中升起了','爱情','那时，我的心里','也升起了','爱情','与渴望']},
+  'zh-Hant':{title:'《在美麗的五月》',marks:['（柔和、深情地）','（漸慢）'],
+    lines:['在美麗的五月裡','當所有花苞綻放','我心中升起了','愛情','那時，我的心裡','也升起了','愛情','與渴望']},
+  'en':{title:'“In the Lovely Month of May”',marks:[' (tenderly, with feeling)',' (slowing down)'],
+    lines:['In the lovely month of May','when all the buds were opening','there rose in my heart','love','then, in my heart,','there rose as well','love','and longing']},
+  'ja':{title:'《美しい五月に》',marks:['（柔らかく、心を込めて）','（だんだん遅く）'],
+    lines:['美しい五月に','すべての蕾が開くとき','私の心に芽生えたのは','愛','そのとき私の心にも','芽生えた','愛が','そして憧れが']},
+  'ko':{title:'《아름다운 오월에》',marks:['（부드럽고 정성스럽게）','（점점 느리게）'],
+    lines:['아름다운 오월에','모든 꽃봉오리가 필 때','내 마음속에 피어난 것은','사랑','그때 내 마음속에도','피어났다','사랑이','그리고 그리움이']},
+  'de':{title:'„Im wunderschönen Monat Mai“',marks:[' (zart und innig)',' (langsamer werdend)'],
+    lines:['Im wunderschönen Monat Mai','als alle Knospen sprangen','da ist in meinem Herzen','die Liebe','da ist in meinem Herzen','auch aufgegangen','die Liebe','und die Sehnsucht']},
+  'fr':{title:'« Au beau mois de mai »',marks:[' (tendrement, avec âme)',' (en ralentissant)'],
+    lines:['Au beau mois de mai','quand tous les bourgeons s’ouvraient','dans mon cœur s’est levé','l’amour','alors, dans mon cœur aussi,','s’est levé','l’amour','et le désir']},
+  'es':{title:'«En el hermoso mes de mayo»',marks:[' (con ternura y sentimiento)',' (frenando poco a poco)'],
+    lines:['En el hermoso mes de mayo','cuando todos los capullos se abrían','en mi corazón nació','el amor','entonces, en mi corazón también','nació','el amor','y el anhelo']},
+  'it':{title:'«Nel bellissimo mese di maggio»',marks:[' (teneramente, con sentimento)',' (rallentando)'],
+    lines:['Nel bellissimo mese di maggio','quando tutte le gemme si aprivano','nel mio cuore è nato','l’amore','allora anche nel mio cuore','è nato','l’amore','e il desiderio']},
+  'pt':{title:'«No belo mês de maio»',marks:[' (com ternura e sentimento)',' (desacelerando)'],
+    lines:['No belo mês de maio','quando todos os botões se abriam','no meu coração nasceu','o amor','então, também no meu coração,','nasceu','o amor','e o desejo']},
+  'ru':{title:'«В прекрасном мае»',marks:[' (нежно, с чувством)',' (замедляя)'],
+    lines:['В прекрасном мае,','когда все почки раскрывались,','в моём сердце родилась','любовь','тогда и в моём сердце','родилась','любовь','и тоска']}
+};
+
+
+// capture every visible text node + translatable attribute once, keyed by its original (Traditional Chinese) text
+var i18nNodes=[], i18nAttrs=[];
+(function(){
+  var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{
+    acceptNode:function(node){
+      if(!node.nodeValue.trim())return NodeFilter.FILTER_REJECT;
+      var p=node.parentElement;
+      if(!p||p.closest('.lang-switch,script,style,.anno-picker,#annoFieldLabel,#annoFieldHint,#annoLangSel,.demo .anno,.demo .marking,.score-title .zh-t,#toggleLabel,#annoHeroWord,#annoCircle'))return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT;
+    }});
+  var n;
+  while((n=walker.nextNode())){
+    var raw=n.nodeValue, lead=raw.match(/^\s*/)[0], trail=raw.match(/\s*$/)[0];
+    i18nNodes.push({node:n,key:raw.trim(),lead:lead,trail:trail});
+  }
+  document.querySelectorAll('[alt],[aria-label]').forEach(function(el){
+    if(el.closest('.lang-switch'))return;
+    ['alt','aria-label'].forEach(function(attr){
+      var v=el.getAttribute(attr);
+      if(v&&v.trim())i18nAttrs.push({el:el,attr:attr,key:v.trim()});
+    });
+  });
+})();
+
+function applyLang(lang){
+  currentLang=lang;
+  annoId=ANNO_DEFAULT[lang]; annoManual=false;
+  document.documentElement.lang={tc:'zh-Hant',sc:'zh-Hans',en:'en'}[lang];
+  var dict=I18N[lang]||null;
+  i18nNodes.forEach(function(item){
+    var txt=dict&&dict[item.key]!==undefined?dict[item.key]:item.key;
+    item.node.nodeValue=item.lead+txt+item.trail;
+  });
+  i18nAttrs.forEach(function(item){
+    item.el.setAttribute(item.attr,dict&&dict[item.key]!==undefined?dict[item.key]:item.key);
+  });
+  document.title=annoTitle(lang);
+  var meta=document.querySelector('meta[name="description"]');
+  if(meta)meta.setAttribute('content',annoDesc(lang));
+  updateGenericMailto();
+  document.querySelectorAll('.lang-switch button').forEach(function(btn){
+    var on=btn.getAttribute('data-lang')===lang;
+    btn.classList.toggle('on',on);
+    btn.setAttribute('aria-pressed',String(on));
+  });
+  if(window.refreshDynamicUI)window.refreshDynamicUI();
+  document.documentElement.classList.remove('i18n-pending');
+}
+document.querySelectorAll('.lang-switch button').forEach(function(btn){
+  btn.addEventListener('click',function(){applyLang(btn.getAttribute('data-lang'));});
+});
+</script>
+
+<script>
+// demo toggle
+var demo=document.getElementById('demo'),toggleBtn=document.getElementById('toggleBtn'),toggleLabel=document.getElementById('toggleLabel');
+toggleBtn.addEventListener('click',function(){
+  var off=demo.classList.toggle('off');
+  toggleBtn.setAttribute('aria-pressed',String(!off));
+  toggleLabel.textContent=annoToggleText(off);
+  demo.querySelector('.tag').textContent=off?dyn().tagOff:dyn().tagOn;
+});
+
+// estimate + email submission flow
+var drop=document.getElementById('drop'),fileInput=document.getElementById('fileInput'),
+    fileInfo=document.getElementById('fileInfo'),fName=document.getElementById('fName'),fMeta=document.getElementById('fMeta'),
+    fileErr=document.getElementById('fileErr'),mailBtn=document.getElementById('mailBtn'),
+    estPrice=document.getElementById('estPrice'),estNote=document.getElementById('estNote'),
+    langSel=document.getElementById('lang');
+langSel.addEventListener('change',function(){updateMailto();});
+
+// annotation-language controls: picker chips above the demo + select in the submission area, kept in sync
+var annoSel=document.getElementById('annoLangSel'), annoChips=document.getElementById('annoChips');
+ANNO_LANGS.forEach(function(a){
+  var chip=document.createElement('button');
+  chip.type='button';chip.className='anno-chip';chip.setAttribute('data-anno',a.id);
+  chip.setAttribute('aria-pressed','false');chip.textContent=a.native||'Other';
+  if(a.id!=='other')chip.lang=a.id;
+  chip.addEventListener('click',function(){setAnno(a.id,true);});
+  annoChips.appendChild(chip);
+});
+annoSel.addEventListener('change',function(){setAnno(annoSel.value,true);});
+function refreshAnnoUI(){
+  var ui=ANNO_UI[currentLang], a=annoById(annoId);
+  document.getElementById('annoHeroWord').textContent=annoHeroWord();
+  var circle=document.getElementById('annoCircle');
+  circle.textContent=a.circle;
+  circle.classList.toggle('latin',/^[A-Za-z?]+$/.test(a.circle));
+  document.getElementById('annoPickerTitle').textContent=ui.pickerTitle;
+  document.getElementById('annoPickerNote').textContent=ui.pickerNote;
+  annoChips.setAttribute('aria-label',ui.pickerTitle);
+  annoChips.querySelectorAll('.anno-chip').forEach(function(chip){
+    var on=chip.getAttribute('data-anno')===annoId;
+    chip.classList.toggle('on',on);
+    chip.setAttribute('aria-pressed',String(on));
+    if(chip.getAttribute('data-anno')==='other')chip.textContent=ui.otherChip;
+  });
+  document.getElementById('annoFieldLabel').textContent=ui.fieldLabel;
+  document.getElementById('annoFieldHint').textContent=ui.fieldHint;
+  annoSel.innerHTML='';
+  ANNO_LANGS.forEach(function(x){
+    var opt=document.createElement('option');
+    opt.value=x.id;
+    opt.textContent=x.label[currentLang]+((x.native&&x.native!==x.label[currentLang])?' · '+x.native:'');
+    annoSel.appendChild(opt);
+  });
+  annoSel.value=annoId;
+  var d=ANNO_DEMO[annoId]||ANNO_DEMO[ANNO_DEFAULT[currentLang]];
+  demo.setAttribute('data-anno',annoId);
+  demo.querySelector('.zh-t').textContent=d.title;
+  demo.querySelectorAll('.mark-anno').forEach(function(el,i){el.textContent=d.marks[i];});
+  demo.querySelectorAll('.anno span').forEach(function(el,i){el.textContent=d.lines[i];});
+  document.getElementById('demoScore').setAttribute('aria-label',annoDemoAria());
+}
+
+var chosen=null; // {name,size,pages}
+var fmt='pdf';
+
+function setStep(n){
+  document.querySelectorAll('#steps .step').forEach(function(el){
+    var s=+el.getAttribute('data-s');
+    el.classList.toggle('on',s===n);
+    el.classList.toggle('done',s<n);
+    el.querySelector('.n').textContent=s<n?'✓':s;
+  });
+}
+function fmtSize(b){return b<1048576?Math.max(1,Math.round(b/1024))+' KB':(b/1048576).toFixed(1)+' MB';}
+// Estimate only: expected annotation volume scales with page count.
+// The exact price follows the actual annotation amount and is quoted by email.
+// Delivery plans: the annotated PDF is the base; adding an editable
+// forScore / GoodNotes version costs a little more, all three together
+// is better value than adding both separately. Customers only ever see
+// the plan and its estimate, never the multiplier.
+var PLAN_FACTOR={pdf:1,'pdf-forscore':1.25,'pdf-goodnotes':1.25,all:1.4};
+function estimate(pages,plan){
+  if(!pages)return null;
+  plan=plan||fmt;
+  function priceFor(lines){
+    var rate=lines>=300?0.68:(lines>=100?0.8:1);
+    return Math.max(3,lines*0.11*rate);
+  }
+  function fmtAmt(v){
+    var r=Math.round(v*10)/10;
+    return r%1===0?String(Math.round(r)):r.toFixed(1);
+  }
+  var f=PLAN_FACTOR[plan]||1;
+  var lo=fmtAmt(priceFor(pages*8)*f),hi=fmtAmt(priceFor(pages*15)*f);
+  return{txt:'US$'+lo+(lo===hi?'':'–'+hi),note:dyn().estNote(pages,dyn().fmtLabel[plan])};
+}
+// one place renders the estimate: headline price, note, and the price on
+// every plan card, so switching plans reprices everything instantly
+function refreshEstimate(){
+  var d=dyn();
+  if(chosen&&chosen.pages){
+    var est=estimate(chosen.pages);
+    estPrice.textContent=est.txt;estNote.textContent=est.note;
+    document.querySelectorAll('[data-plan-price]').forEach(function(el){
+      el.textContent=estimate(chosen.pages,el.getAttribute('data-plan-price')).txt;
+    });
+  }else if(chosen&&!chosen.counting){
+    estPrice.textContent=d.estUnknownPrice;estNote.textContent=d.estUnknownNote;
+    document.querySelectorAll('[data-plan-price]').forEach(function(el){el.textContent=d.planEstUnknown;});
+  }else{
+    estPrice.textContent=d.estDefaultPrice;estNote.textContent=d.estDefaultNote;
+    document.querySelectorAll('[data-plan-price]').forEach(function(el){el.textContent=d.planEstDefault;});
+  }
+}
+function showErr(msg){fileErr.textContent=msg;fileErr.classList.add('show');}
+function clearErr(){fileErr.classList.remove('show');}
+
+function countPages(buf){
+  try{
+    var bytes=new Uint8Array(buf),s='',chunk=32768;
+    for(var i=0;i<bytes.length;i+=chunk){
+      s+=String.fromCharCode.apply(null,bytes.subarray(i,Math.min(i+chunk,bytes.length)));
+    }
+    var m=s.match(/\/Type\s*\/Page(?![a-zA-Z])/g);
+    if(m&&m.length)return m.length;
+    var c=s.match(/\/Count\s+(\d+)/g);
+    if(c){var max=0;c.forEach(function(x){var n=parseInt(x.replace(/\D+/g,''),10);if(n>max)max=n;});if(max)return max;}
+  }catch(e){}
+  return null;
+}
+
+function acceptFile(file){
+  clearErr();
+  if(!file)return;
+  if(!/\.pdf$/i.test(file.name)&&file.type!=='application/pdf'){
+    showErr(dyn().notPdf);return;
+  }
+  // estimate only: the file is read locally to count pages, never uploaded
+  chosen={name:file.name,size:file.size,pages:null,counting:true};
+  fName.textContent=file.name;
+  fMeta.textContent=fmtSize(file.size)+dyn().counting;
+  fileInfo.classList.add('show');
+  setStep(2);updateMailto();
+  file.arrayBuffer().then(function(buf){
+    var p=countPages(buf);
+    if(chosen&&chosen.name===file.name){
+      chosen.pages=p;chosen.counting=false;
+      fMeta.textContent=fmtSize(file.size)+(p?dyn().pagesMeta(p):dyn().pagesUnknown);
+      refreshEstimate();
+      updateMailto();
+    }
+  }).catch(function(){
+    if(chosen)chosen.counting=false;
+    fMeta.textContent=fmtSize(file.size)+dyn().pagesUnknownShort;
+    refreshEstimate();
+    updateMailto();
+  });
+}
+
+drop.addEventListener('click',function(){fileInput.click();});
+fileInput.addEventListener('change',function(){acceptFile(fileInput.files[0]);});
+['dragover','dragenter'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('over');});});
+['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('over');});});
+drop.addEventListener('drop',function(e){
+  var f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];
+  if(f)acceptFile(f);
+});
+document.getElementById('removeFile').addEventListener('click',function(){
+  chosen=null;fileInput.value='';fileInfo.classList.remove('show');clearErr();
+  refreshEstimate();
+  setStep(1);updateMailto();
+});
+document.querySelectorAll('#fmtPick .pick').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    document.querySelectorAll('#fmtPick .pick').forEach(function(b){b.classList.remove('sel');});
+    btn.classList.add('sel');fmt=btn.getAttribute('data-fmt');refreshEstimate();updateMailto();
+  });
+});
+
+// reply language: defaults to the page language, manual pick holds until the page language switches
+var replyLangSel=document.getElementById('replyLangSel');
+var REPLY_LANG_DEFAULT={sc:'簡體中文',tc:'繁體中文',en:'English'};
+var REPLY_LANG_LABEL={
+  tc:{'簡體中文':'簡體中文','繁體中文':'繁體中文','English':'English','其他母語（在附註註明）':'其他母語（在附註註明）'},
+  sc:{'簡體中文':'简体中文','繁體中文':'繁体中文','English':'English','其他母語（在附註註明）':'其他母语（在附注注明）'},
+  en:{'簡體中文':'Simplified Chinese','繁體中文':'Traditional Chinese','English':'English','其他母語（在附註註明）':'another language (noted below)'}};
+function replyLangLabel(){return REPLY_LANG_LABEL[currentLang][replyLangSel.value]||replyLangSel.value;}
+replyLangSel.addEventListener('change',function(){updateMailto();});
+function fieldVal(id){var el=document.getElementById(id);return el?el.value.trim():'';}
+function updateMailto(){
+  var d=dyn(),est=chosen?estimate(chosen.pages):null;
+  var title=chosen?chosen.name.replace(/\.pdf$/i,''):d.titlePlaceholder;
+  var mail=d.mail({title:title,hasFile:!!chosen,fmt:d.fmtLabel[fmt],lang:d.langLabel[langSel.value],annoWord:annoWord(),annoLabel:annoLabel(),
+    name:fieldVal('custName'),email:fieldVal('custEmail'),note:fieldVal('custNote'),replyLang:replyLangLabel(),
+    fileName:chosen?chosen.name:'',pages:chosen?chosen.pages:null,estTxt:est?est.txt:d.estUnknownPrice});
+  mailBtn.href='mailto:mrkscores@gmail.com?subject='+
+    encodeURIComponent(mail.subject)+'&body='+encodeURIComponent(mail.body);
+}
+['custName','custEmail','custNote'].forEach(function(id){
+  document.getElementById(id).addEventListener('input',updateMailto);
+});
+updateMailto();
+
+document.getElementById('copyMail').addEventListener('click',function(){
+  var msg=document.getElementById('copyMsg'),addr='mrkscores@gmail.com';
+  function done(){msg.textContent=dyn().copyDone;}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(addr).then(done,function(){msg.textContent=dyn().copyFail;});
+  }else{
+    var ta=document.createElement('textarea');ta.value=addr;document.body.appendChild(ta);
+    ta.select();try{document.execCommand('copy');done();}catch(e){msg.textContent=dyn().copyFail;}
+    ta.remove();
+  }
+});
+
+// re-render stateful/dynamic text in the newly selected language
+window.refreshDynamicUI=function(){
+  refreshAnnoUI();
+  var off=demo.classList.contains('off');
+  toggleLabel.textContent=annoToggleText(off);
+  demo.querySelector('.tag').textContent=off?dyn().tagOff:dyn().tagOn;
+  setStep(chosen?2:1);
+  if(chosen){
+    fMeta.textContent=fmtSize(chosen.size)+(chosen.counting?dyn().counting:(chosen.pages?dyn().pagesMeta(chosen.pages):dyn().pagesUnknown));
+  }
+  refreshEstimate();
+  replyLangSel.value=REPLY_LANG_DEFAULT[currentLang];
+  var cm=document.getElementById('copyMsg');if(cm)cm.textContent='';
+  clearErr();
+  if(window.refreshFieldUI)window.refreshFieldUI();
+  updateMailto();
+};
+
+// ---------- email submission copy ----------
+// No external form service: picking a file only estimates locally, and the
+// button opens the reader's own mailbox with subject and body pre-filled
+// (name / email / notes included). The reader attaches the PDF there.
+
+// delivery-plan pricing: four plans, PDF base (see PLAN_FACTOR above)
+
+var FIELD_UI={
+  tc:{namePh:'例：小明、Ms. Lee',emailPh:'you@example.com',
+    notePh:'例：《Dichterliebe》No.1，Schumann。下週甄選要用，麻煩凱爺了。'},
+  sc:{namePh:'例：小明、Ms. Lee',emailPh:'you@example.com',
+    notePh:'例：《Dichterliebe》No.1，Schumann。下周甄选要用，麻烦凯爷了。'},
+  en:{namePh:'e.g. Alex, Ms. Lee',emailPh:'you@example.com',
+    notePh:'e.g. Dichterliebe No. 1 by Schumann — needed for an audition next week. Thank you, Mr. K!'}
+};
+function fieldUI(){return FIELD_UI[currentLang];}
+var custName=document.getElementById('custName'),custEmail=document.getElementById('custEmail'),
+    custNote=document.getElementById('custNote');
+window.refreshFieldUI=function(){
+  custName.placeholder=fieldUI().namePh;
+  custEmail.placeholder=fieldUI().emailPh;
+  custNote.placeholder=fieldUI().notePh;
+};
+window.refreshFieldUI();
+
+
+// ---------- one-click submission form (FormSubmit) ----------
+// Self-hosted build only: the form posts the score PDF + fields to
+// mrkscores@gmail.com via FormSubmit. Picking a file still only estimates
+// locally; the file leaves the browser only when the form is submitted.
+// The pre-filled email button stays as a fallback (e.g. files over 10MB).
+var FORM_UI={
+  tc:{noFile:'凱爺桌上還沒有譜——先選一份樂譜 PDF，再按一鍵交給他。',
+      tooBig:'這份 PDF 超過 10MB，表單附不上去。請用下方「檔案超過 10MB？用自己的信箱寄」，把 PDF 附在信裡寄到 mrkscores@gmail.com。',
+      badEmail:'email 好像填錯了，凱爺回信會寄不到——檢查一下再送。',
+      noName:'先告訴凱爺怎麼稱呼你，他回信才叫得出口。'},
+  sc:{noFile:'凯爷桌上还没有谱——先选一份乐谱 PDF，再按一键交给他。',
+      tooBig:'这份 PDF 超过 10MB，表单附不上去。请用下方「文件超过 10MB？用自己的邮箱寄」，把 PDF 附在信里寄到 mrkscores@gmail.com。',
+      badEmail:'email 好像填错了，凯爷回信会寄不到——检查一下再送。',
+      noName:'先告诉凯爷怎么称呼你，他回信才叫得出口。'},
+  en:{noFile:'Nothing on Mr. K’s desk yet — pick a score PDF first, then send it.',
+      tooBig:'This PDF is over 10MB, too big for the form. Use “Over 10MB? Email it yourself” below and attach the PDF to an email to mrkscores@gmail.com.',
+      badEmail:'That email doesn’t look right — Mr. K’s reply would never reach you. Check it and try again.',
+      noName:'Tell Mr. K what to call you first, so he can greet you in his reply.'}
+};
+var submitForm=document.getElementById('submitForm'),formErr=document.getElementById('formErr');
+function syncFormFields(){
+  var d=DYN.tc,est=chosen?estimate(chosen.pages):null; // hidden fields always Traditional Chinese for the inbox
+  document.getElementById('fsReplyto').value=fieldVal('custEmail');
+  document.getElementById('fsSubject').value='交譜給凱爺：'+(chosen?chosen.name.replace(/\.pdf$/i,''):d.titlePlaceholder);
+  document.getElementById('fsPlan').value=d.fmtLabel[fmt];
+  document.getElementById('fsEstimate').value=est?est.txt:d.estUnknownPrice;
+  document.getElementById('fsFile').value=chosen?chosen.name:'';
+  document.getElementById('fsPages').value=chosen&&chosen.pages?String(chosen.pages):'';
+  document.getElementById('fsLang').value=d.langLabel[langSel.value]||langSel.value;
+  document.getElementById('fsAnno').value=annoById(annoId).label.tc;
+}
+var _updateMailto=updateMailto;
+updateMailto=function(){_updateMailto();syncFormFields();};
+submitForm.addEventListener('submit',function(e){
+  syncFormFields();
+  var ui=FORM_UI[currentLang],msg='';
+  if(!fieldVal('custName'))msg=ui.noName;
+  else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fieldVal('custEmail')))msg=ui.badEmail;
+  else if(!fileInput.files||!fileInput.files.length)msg=ui.noFile;
+  else if(fileInput.files[0].size>10*1024*1024)msg=ui.tooBig;
+  if(msg){e.preventDefault();formErr.textContent=msg;formErr.classList.add('show');
+    if(formErr.scrollIntoView)formErr.scrollIntoView({behavior:'smooth',block:'center'});}
+  else{formErr.classList.remove('show');}
+});
+// drag-and-drop estimate must also fill the form's file input
+drop.addEventListener('drop',function(e){
+  var f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];
+  if(f&&window.DataTransfer){try{var dt=new DataTransfer();dt.items.add(f);fileInput.files=dt.files;}catch(err){}}
+});
+document.getElementById('removeFile').addEventListener('click',function(){syncFormFields();});
+['custName','custEmail','custNote'].forEach(function(id){
+  document.getElementById(id).addEventListener('input',syncFormFields);
+});
+
+// spam-folder reminder + reply-language field copy
+
+window.__applyLangReady=true;applyLang(currentLang);
+</script>
+</body>
+</html>
