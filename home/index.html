@@ -612,6 +612,31 @@ h1,h2,h3,.lede,.audience-badge,.faq summary{text-wrap:balance}
   .who-note{font-size:3.1vw;white-space:nowrap}
   html[lang="en"] .who-note{font-size:3.5vw;white-space:normal;text-wrap:balance}
 }
+
+/* orphan sweep: no last line of <=4 chars anywhere on phones.
+   Headings/emphasis balance (2nd line >4 chars) or shrink to one line;
+   body copy pretty (browser pulls words down, no orphan tail). */
+h1,h2,h3,h4,.fx-card .big,.stat .sub,.anno-picker-head b,.kaiye-say b,
+.trial h4,.about .sig,.about .en,.score-title,.pay-note,.wall-note,
+.pick b,.estimate .lab{text-wrap:balance}
+p,li,.lede,.faq .a,.quote p,.final p,.about p,.scene p,.who-card p,
+.hero-note,.bubble p,.kaiye-say span,
+.fx-card p,.fmt p,.step-card p,.drop p,.result p,.trial p,.price-note,
+.mail-note,.field>label,.field>.flabel,.plist li,.anno span,.marking,
+.lyric,footer{text-wrap:pretty}
+@media(max-width:640px){
+  /* fx quotes: longest zh 14 full-width chars; 14 x 5.5vw = 77vw < 81.6vw card inner */
+  .fx-card .big{font-size:5.5vw;white-space:nowrap}
+  /* en longest ~17.6em: balance two lines, each >>4 chars */
+  html[lang="en"] .fx-card .big{font-size:5vw;white-space:normal}
+  /* stat sub: zh longest 26.4em; 26.4 x 3vw = 79.2vw < 80.6vw inner, one line */
+  .stat .sub{font-size:3vw;white-space:nowrap}
+  html[lang="en"] .stat .sub{font-size:3.2vw;white-space:normal}
+  /* drop title: en 14.7em needs 4.1vw to fit 65.2vw inner on one line */
+  .drop h3{white-space:nowrap}
+  html[lang="en"] .drop h3{font-size:4.1vw}
+  .about .en,.pick b,.estimate .lab,.kaiye-say b{white-space:nowrap}
+}
 </style>
 <script>document.documentElement.classList.add('i18n-pending');setTimeout(function(){document.documentElement.classList.remove('i18n-pending')},1500);</script>
 <noscript><style>.i18n-pending body{visibility:visible}</style></noscript>
