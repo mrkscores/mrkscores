@@ -874,8 +874,9 @@ let bulbMat;
   joint.position.set(-.24, 1.52, .02); joint.castShadow = true; lamp.add(joint);
   const shade = new THREE.Mesh(
     new THREE.CylinderGeometry(.3, .62, .72, 96, 1, true),
-    new THREE.MeshPhysicalMaterial({ color: 0x1e4a3c, roughness: .38, clearcoat: 1,
-      clearcoatRoughness: .15, side: THREE.DoubleSide }));
+    new THREE.MeshPhysicalMaterial({ color: 0x1e4a3c, roughness: .62, clearcoat: .25,
+      clearcoatRoughness: .55, envMapIntensity: .12, side: THREE.DoubleSide }));
+  shade.userData.envKeep = .12; // 燈罩專屬低反射，避免銳利白色高光條（見下方 traverse）
   shade.position.set(-.72, 2.32, .42); shade.rotation.z = .5; shade.rotation.x = -.35;
   shade.castShadow = true; lamp.add(shade);
   const shadeInner = new THREE.Mesh(new THREE.CylinderGeometry(.27, .56, .66, 96, 1, true),
@@ -1137,28 +1138,39 @@ let pendulum;
   world.add(kb);
 }
 
-/* 燈光下浮塵 */
+/* 燈光下浮塵：少量、細小、圓形柔邊，只在光束附近淡淡可見 */
 let dust, dustBase;
 {
-  const N = 960, posArr = new Float32Array(N * 3); dustBase = [];
+  const N = 220, posArr = new Float32Array(N * 3); dustBase = [];
   for (let i = 0; i < N; i++) {
     const bt = Math.random();
-    const x = 2.1 + (.1 - 2.1) * bt + rnd(-.55, .55) * (0.35 + bt);
-    const y = 2.25 + (.75 - 2.25) * bt + rnd(-.4, .4) * (0.35 + bt);
-    const z = .6 + (.45 - .6) * bt + rnd(-.5, .5) * (0.35 + bt);
+    const spread = 0.18 + bt * 0.45; // 收窄分布，貼近燈泡→桌面光束軸線
+    const x = 2.1 + (.1 - 2.1) * bt + rnd(-.32, .32) * spread;
+    const y = 2.25 + (.75 - 2.25) * bt + rnd(-.24, .24) * spread;
+    const z = .6 + (.45 - .6) * bt + rnd(-.3, .3) * spread;
     posArr.set([x, y, z], i * 3); dustBase.push([x, y, z, rnd(0, 7)]);
   }
   const geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.BufferAttribute(posArr, 3));
+  // 圓形柔邊貼圖（徑向漸層），避免方形光點
+  const dc = document.createElement('canvas'); dc.width = dc.height = 64;
+  const dg = dc.getContext('2d');
+  const grad = dg.createRadialGradient(32, 32, 0, 32, 32, 32);
+  grad.addColorStop(0, 'rgba(255,255,255,1)');
+  grad.addColorStop(.4, 'rgba(255,255,255,.45)');
+  grad.addColorStop(1, 'rgba(255,255,255,0)');
+  dg.fillStyle = grad; dg.fillRect(0, 0, 64, 64);
+  const dustTex = new THREE.CanvasTexture(dc);
   dust = new THREE.Points(geo, new THREE.PointsMaterial({
-    color: 0xffe2b0, size: .022, transparent: true, opacity: .62,
+    color: 0xffe2b0, size: .012, map: dustTex, transparent: true, opacity: .18,
     depthWrite: false, blending: THREE.AdditiveBlending }));
   world.add(dust);
 }
 
 /* 環境反射強度壓低，保住夜色 */
 world.traverse(o => {
-  if (o.isMesh && o.material && 'envMapIntensity' in o.material) o.material.envMapIntensity = IS_WEBKIT ? .32 : .65;
+  if (o.isMesh && o.material && 'envMapIntensity' in o.material)
+    o.material.envMapIntensity = o.userData.envKeep ?? (IS_WEBKIT ? .32 : .65);
 });
 
 /* ============================================================
@@ -1432,9 +1444,9 @@ function animate() {
   for (let i = 0; i < dustBase.length; i++) {
     const [x, y, z, ph] = dustBase[i];
     arr.setXYZ(i,
-      x + Math.sin(t * .18 + ph) * .16,
-      y + Math.sin(t * .13 + ph * 1.7) * .13,
-      z + Math.cos(t * .15 + ph) * .12);
+      x + Math.sin(t * .18 + ph) * .07,
+      y + Math.sin(t * .13 + ph * 1.7) * .06,
+      z + Math.cos(t * .15 + ph) * .05);
   }
   arr.needsUpdate = true;
 
