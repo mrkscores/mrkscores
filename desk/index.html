@@ -1,0 +1,925 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>凱爺的抄譜書桌 — Mr. K Scores</title>
+<meta name="description" content="夜裡走進凱爺的抄譜書桌：點樂譜交譜、點筆記本看流程、點軟木板認識凱爺。">
+<style>
+  :root{
+    --ink:#f7ecd4; --muted:#cbbd9d; --gold:#d9b877; --brass:#b08a3e;
+    --green:#14342b; --green2:#1e4a3c; --panel:rgba(16,34,28,.88);
+    --line:rgba(217,184,119,.38);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%;overflow:hidden;background:#0a1420;color:var(--ink);
+    font-family:"Noto Sans TC",-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif}
+  #scene{position:fixed;inset:0;touch-action:none;cursor:grab}
+  #scene:active{cursor:grabbing}
+  canvas{display:block}
+
+  /* ---------- top bar ---------- */
+  .topbar{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;align-items:center;
+    justify-content:space-between;gap:12px;padding:calc(12px + env(safe-area-inset-top,0px)) 16px 12px;
+    pointer-events:none;background:linear-gradient(180deg,rgba(6,12,20,.55),transparent)}
+  .brand{pointer-events:auto;display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+  .brand img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);
+    box-shadow:0 4px 14px rgba(0,0,0,.5)}
+  .brand b{font-family:"Noto Serif TC","Songti TC",serif;font-size:19px;letter-spacing:.04em;display:block;line-height:1.15}
+  .brand small{color:var(--muted);font-size:11px;letter-spacing:.14em}
+  .back-home{pointer-events:auto;color:var(--ink);text-decoration:none;font-size:13px;
+    border:1px solid var(--line);border-radius:999px;padding:8px 14px;background:rgba(10,20,32,.55);
+    backdrop-filter:blur(6px)}
+  .back-home:active{transform:translateY(1px)}
+
+  /* ---------- hint chips ---------- */
+  .hints{position:fixed;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:10;
+    display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:0 12px;pointer-events:none;
+    transition:opacity .4s,transform .4s}
+  .hints.hide{opacity:0;transform:translateY(10px);pointer-events:none}
+  .chip{pointer-events:auto;border:1px solid var(--line);background:rgba(10,20,32,.62);color:var(--ink);
+    border-radius:999px;padding:9px 16px;font-size:14px;cursor:pointer;backdrop-filter:blur(6px);
+    box-shadow:0 6px 18px rgba(0,0,0,.4);transition:transform .15s,background .15s}
+  .chip:hover{background:rgba(30,74,60,.75)}
+  .chip:active{transform:translateY(2px)}
+  .chip .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--gold);
+    margin-right:7px;vertical-align:2px;box-shadow:0 0 8px var(--gold)}
+  .hint-text{width:100%;text-align:center;color:rgba(247,236,212,.75);font-size:12.5px;
+    text-shadow:0 1px 6px rgba(0,0,0,.8);margin-bottom:2px}
+
+  /* ---------- info panel ---------- */
+  .panel{position:fixed;z-index:20;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));
+    transform:translate(-50%,140%);width:min(520px,calc(100vw - 24px));
+    background:var(--panel);border:1px solid var(--line);border-radius:20px;
+    padding:20px 22px 18px;box-shadow:0 24px 60px rgba(0,0,0,.6);backdrop-filter:blur(10px);
+    transition:transform .55s cubic-bezier(.22,1,.36,1)}
+  .panel.open{transform:translate(-50%,0)}
+  .panel h2{margin:0 0 8px;font-family:"Noto Serif TC","Songti TC",serif;font-size:23px;letter-spacing:.03em}
+  .panel h2 .en{color:var(--gold);font-size:13px;letter-spacing:.18em;margin-left:8px;font-family:inherit}
+  .panel p{margin:0 0 12px;color:#e9dcbd;line-height:1.75;font-size:15px}
+  .panel ol{margin:0 0 12px;padding-left:22px;color:#e9dcbd;line-height:1.9;font-size:15px}
+  .panel ol b{color:var(--ink)}
+  .panel .note{font-size:13px;color:var(--muted)}
+  .panel .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+  .btn{display:inline-block;text-decoration:none;border-radius:14px;padding:12px 20px;font-size:15px;
+    font-weight:700;cursor:pointer;border:1px solid transparent;transition:transform .12s,box-shadow .12s}
+  .btn:active{transform:translateY(2px)}
+  .btn-primary{color:#fff8e7;background:linear-gradient(180deg,#2a5c4a,#1e4a3c 55%,#14342b);
+    border-color:rgba(217,184,119,.65);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 5px 0 #0c241d,0 12px 24px rgba(0,0,0,.45)}
+  .btn-primary:active{box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 2px 0 #0c241d,0 6px 14px rgba(0,0,0,.45)}
+  .btn-ghost{color:var(--ink);background:rgba(247,236,212,.08);border-color:var(--line)}
+  .panel .close{position:absolute;top:10px;right:12px;width:36px;height:36px;border-radius:50%;
+    border:1px solid var(--line);background:rgba(247,236,212,.08);color:var(--ink);
+    font-size:17px;cursor:pointer;line-height:1}
+
+  /* ---------- loading / fallback ---------- */
+  .overlay{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;
+    justify-content:center;gap:16px;background:radial-gradient(120% 100% at 50% 30%,#16283c,#0a1420 70%);
+    text-align:center;padding:24px;transition:opacity .7s}
+  .overlay.done{opacity:0;pointer-events:none}
+  .overlay img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid var(--gold);
+    box-shadow:0 0 44px rgba(217,184,119,.35);animation:pulse 1.8s ease-in-out infinite}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+  .overlay h1{margin:0;font-family:"Noto Serif TC","Songti TC",serif;font-size:24px;letter-spacing:.06em}
+  .overlay p{margin:0;color:var(--muted);font-size:14px;line-height:1.8;max-width:420px}
+  .bar{width:min(280px,70vw);height:6px;border-radius:99px;background:rgba(247,236,212,.15);overflow:hidden}
+  .bar i{display:block;height:100%;width:0%;border-radius:99px;
+    background:linear-gradient(90deg,var(--brass),var(--gold));transition:width .3s}
+  .overlay a{color:var(--gold)}
+  #fallback{display:none}
+  @media (max-width:560px){
+    .brand b{font-size:16px}.brand small{display:none}
+    .panel{padding:16px 18px 14px}.panel h2{font-size:20px}
+    .chip{padding:8px 13px;font-size:13px}
+  }
+</style>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
+</script>
+</head>
+<body>
+
+<div id="scene" aria-label="凱爺的抄譜書桌 3D 場景"></div>
+
+<header class="topbar">
+  <a class="brand" href="../">
+    <img src="../assets/img-4c460909.webp" alt="凱爺">
+    <span><b>凱爺抄譜</b><small>MR. K SCORES</small></span>
+  </a>
+  <a class="back-home" href="../">回主站</a>
+</header>
+
+<nav class="hints" id="hints">
+  <div class="hint-text">夜深了，凱爺還在抄。點桌上的東西看看——</div>
+  <button class="chip" data-go="score"><span class="dot"></span>攤開的樂譜</button>
+  <button class="chip" data-go="notebook"><span class="dot"></span>筆記本</button>
+  <button class="chip" data-go="cork"><span class="dot"></span>軟木板</button>
+</nav>
+
+<section class="panel" id="panel-score" aria-hidden="true">
+  <button class="close" data-close aria-label="返回書桌">✕</button>
+  <h2>交譜給凱爺<span class="en">SEND YOUR SCORE</span></h2>
+  <p>桌上這份，藍字是歌詞翻譯、綠字是速度與表情術語，一句一句抄在樂句上方。你的譜交過來，凱爺照樣抄——標注語言你選，PDF 基礎版，可加 forScore／GoodNotes 可編輯版。</p>
+  <div class="row">
+    <a class="btn btn-primary" href="../#try">交譜給凱爺 →</a>
+    <button class="btn btn-ghost" data-close>返回書桌</button>
+  </div>
+</section>
+
+<section class="panel" id="panel-notebook" aria-hidden="true">
+  <button class="close" data-close aria-label="返回書桌">✕</button>
+  <h2>抄譜流程<span class="en">HOW IT WORKS</span></h2>
+  <ol>
+    <li><b>交譜估價</b>——選好樂譜 PDF，立刻估給你看</li>
+    <li><b>收到報價信與付款連結</b>——確定價與交期寫清楚</li>
+    <li><b>付款後開抄</b>——付款後一小時內交件</li>
+    <li><b>成品寄回信箱</b>——收到就能唱</li>
+  </ol>
+  <p class="note">沒收到凱爺的回信？先去垃圾信箱翻一翻，別讓報價信躺在那兒。</p>
+  <div class="row">
+    <a class="btn btn-primary" href="../#try">交譜給凱爺 →</a>
+    <button class="btn btn-ghost" data-close>返回書桌</button>
+  </div>
+</section>
+
+<section class="panel" id="panel-cork" aria-hidden="true">
+  <button class="close" data-close aria-label="返回書桌">✕</button>
+  <h2>凱爺是誰<span class="en">WHO IS MR. K</span></h2>
+  <p>凱爺本名 Johann Peter Kellner，三百年前巴赫的抄譜員——巴赫的譜，多少是他一筆一筆抄下來的。三百年後他還在抄，只是換了客人：專為歌手把歌詞翻譯抄上樂譜，讓你拿到譜就能唱，不用先花一晚上查字典。</p>
+  <div class="row">
+    <a class="btn btn-primary" href="../#who">認識凱爺 →</a>
+    <button class="btn btn-ghost" data-close>返回書桌</button>
+  </div>
+</section>
+
+<div class="overlay" id="loading">
+  <img src="../assets/img-4c460909.webp" alt="凱爺">
+  <h1>凱爺的抄譜書桌</h1>
+  <div class="bar"><i id="loadbar"></i></div>
+  <p id="loadtext">點燈中…</p>
+</div>
+
+<div class="overlay" id="fallback">
+  <img src="../assets/img-4c460909.webp" alt="凱爺">
+  <h1>書桌今晚點不亮</h1>
+  <p>你的瀏覽器不支援 WebGL，或網路載不到 3D 場景。沒關係，凱爺照常抄譜——</p>
+  <p><a href="../">前往凱爺抄譜主站 →</a></p>
+</div>
+
+<script>
+  // 若 module / CDN 載入失敗，12 秒後顯示 fallback，不讓客人卡在載入畫面
+  window.__deskBooted = false;
+  setTimeout(function () {
+    if (!window.__deskBooted) {
+      document.getElementById('loading').style.display = 'none';
+      document.getElementById('fallback').style.display = 'flex';
+    }
+  }, 12000);
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+
+/* ============================================================
+   凱爺抄譜 3D 書桌原型
+   程序化低多邊形建模，零外部模型檔；手機同場景優化不降級：
+   pixelRatio 上限 2、低面數幾何、單盞投影燈、觸控點擊。
+   ============================================================ */
+
+const loadbar = document.getElementById('loadbar');
+const loadtext = document.getElementById('loadtext');
+const setProgress = (p, t) => { loadbar.style.width = p + '%'; if (t) loadtext.textContent = t; };
+setProgress(15, '點燈中…');
+
+/* ---------- WebGL 檢查 ---------- */
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+} catch (e) {
+  document.getElementById('loading').style.display = 'none';
+  document.getElementById('fallback').style.display = 'flex';
+  throw e;
+}
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.12;
+document.getElementById('scene').appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0a1420);
+scene.fog = new THREE.Fog(0x0a1420, 14, 26);
+
+const camera = new THREE.PerspectiveCamera(42, innerWidth / innerHeight, 0.1, 60);
+
+/* ---------- 燈光：深藍夜色 + 琥珀檯燈 ---------- */
+scene.add(new THREE.AmbientLight(0x33455e, 0.85));
+const moon = new THREE.DirectionalLight(0x7fa8d8, 0.55);
+moon.position.set(-6, 5, 2);
+scene.add(moon);
+
+const lampLight = new THREE.PointLight(0xffb45e, 26, 13, 1.9);
+lampLight.position.set(2.55, 2.35, 0.55);
+scene.add(lampLight);
+
+const lampSpot = new THREE.SpotLight(0xffc27a, 55, 14, 0.95, 0.65, 1.6);
+lampSpot.position.copy(lampLight.position);
+lampSpot.target.position.set(0.2, 0, 0.4);
+lampSpot.castShadow = true;
+lampSpot.shadow.mapSize.set(1024, 1024);
+lampSpot.shadow.bias = -0.0004;
+scene.add(lampSpot, lampSpot.target);
+
+const fill = new THREE.PointLight(0x4a6a96, 5, 16, 1.8);
+fill.position.set(-3.5, 3.2, 5);
+scene.add(fill);
+
+/* ============================================================
+   Canvas 貼圖（全部程序化繪製）
+   ============================================================ */
+function canvasTex(w, h, draw) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  draw(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 4;
+  return t;
+}
+const rnd = (a, b) => a + Math.random() * (b - a);
+
+const woodTex = canvasTex(512, 256, (g, w, h) => {
+  g.fillStyle = '#6d4a2f'; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 90; i++) {
+    g.strokeStyle = `rgba(${40 + rnd(0, 60)},${24 + rnd(0, 34)},${12 + rnd(0, 18)},${rnd(.12, .4)})`;
+    g.lineWidth = rnd(1, 3.4); g.beginPath();
+    const y = rnd(0, h); g.moveTo(0, y);
+    for (let x = 0; x <= w; x += 32) g.lineTo(x, y + Math.sin(x / 60 + i) * 3 + rnd(-1.5, 1.5));
+    g.stroke();
+  }
+  for (let i = 0; i < 7; i++) { // 木節
+    const x = rnd(30, w - 30), y = rnd(20, h - 20);
+    g.strokeStyle = 'rgba(46,28,14,.55)';
+    for (let r = 3; r < 13; r += 3) { g.beginPath(); g.ellipse(x, y, r * 1.7, r, 0, 0, 7); g.stroke(); }
+  }
+});
+woodTex.wrapS = woodTex.wrapT = THREE.RepeatWrapping;
+
+function scorePageTex(mirror) {
+  return canvasTex(512, 680, (g, w, h) => {
+    g.fillStyle = '#f7efdb'; g.fillRect(0, 0, w, h);
+    const grad = g.createLinearGradient(mirror ? w : 0, 0, mirror ? 0 : w, 0);
+    grad.addColorStop(0, 'rgba(120,90,40,.28)'); grad.addColorStop(.25, 'rgba(120,90,40,0)');
+    g.fillStyle = grad; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#2a2a2a'; g.textAlign = 'center';
+    g.font = '700 30px "Noto Serif TC",serif';
+    g.fillText(mirror ? '《菩提樹》' : 'Der Lindenbaum', w / 2, 52);
+    const blue = ['在井邊的大門前', '立著一棵菩提樹', '我在夢裡', '常在它蔭下安歇'];
+    const green = ['(稍快地)', '(表情豐富地)', '(漸慢)', '(回到原速)'];
+    for (let s = 0; s < 4; s++) {
+      const top = 105 + s * 145;
+      g.fillStyle = '#159947'; g.font = '600 19px "Noto Sans TC",sans-serif'; g.textAlign = 'left';
+      g.fillText(green[s], 52, top - 34);
+      g.fillStyle = '#007aff'; g.font = '700 23px "Noto Sans TC",sans-serif'; g.textAlign = 'center';
+      g.fillText(blue[s], w / 2, top - 8);
+      for (let staff = 0; staff < 2; staff++) {
+        const y0 = top + staff * 58;
+        g.strokeStyle = 'rgba(30,30,30,.85)'; g.lineWidth = 1.4;
+        for (let l = 0; l < 5; l++) {
+          g.beginPath(); g.moveTo(44, y0 + l * 7); g.lineTo(w - 44, y0 + l * 7); g.stroke();
+        }
+        g.fillStyle = '#222';
+        for (let n = 0; n < 13; n++) {
+          const x = 66 + n * 32 + rnd(-4, 4), y = y0 + rnd(-4, 30);
+          g.beginPath(); g.ellipse(x, y, 5.4, 3.9, -0.35, 0, 7); g.fill();
+          g.fillRect(x + 4.6, y - 26, 1.7, 26);
+          if (n % 3 === 0) { g.beginPath(); g.moveTo(x + 4.6, y - 26); g.quadraticCurveTo(x + 15, y - 20, x + 6, y - 9); g.fill(); }
+        }
+        if (staff === 0) {
+          g.fillStyle = '#444'; g.font = 'italic 17px Georgia,serif'; g.textAlign = 'left';
+          g.fillText(['Am Brunnen vor dem Tore', 'da steht ein Lindenbaum', 'ich träumt in seinem', 'Schatten so manchen'][s], 58, y0 + 52);
+        }
+      }
+    }
+  });
+}
+
+const notebookTex = canvasTex(384, 512, (g, w, h) => {
+  g.fillStyle = '#fdf6e3'; g.fillRect(0, 0, w, h);
+  g.strokeStyle = 'rgba(120,150,190,.5)'; g.lineWidth = 1;
+  for (let y = 70; y < h - 30; y += 34) { g.beginPath(); g.moveTo(28, y); g.lineTo(w - 28, y); g.stroke(); }
+  g.strokeStyle = 'rgba(210,110,110,.6)';
+  g.beginPath(); g.moveTo(56, 20); g.lineTo(56, h - 20); g.stroke();
+  g.fillStyle = '#1e4a3c'; g.font = '700 30px "Noto Serif TC",serif'; g.textAlign = 'left';
+  g.fillText('抄譜流程', 72, 52);
+  g.font = '500 23px "Noto Sans TC",sans-serif'; g.fillStyle = '#33413a';
+  ['一、交譜估價', '二、報價信＋付款連結', '三、付款後開抄', '四、成品寄回信箱', '', '一小時內交件，', '收到就能唱。'].forEach((t, i) =>
+    g.fillText(t, 72, 104 + i * 34));
+  g.fillStyle = '#b08a3e'; g.font = '700 20px "Noto Serif TC",serif';
+  g.fillText('— 凱爺', w - 130, h - 44);
+});
+
+const corkTex = canvasTex(512, 384, (g, w, h) => {
+  g.fillStyle = '#a97c50'; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 2600; i++) {
+    g.fillStyle = `rgba(${120 + rnd(0, 90)},${80 + rnd(0, 55)},${40 + rnd(0, 30)},.5)`;
+    g.fillRect(rnd(0, w), rnd(0, h), rnd(2, 6), rnd(2, 5));
+  }
+});
+
+const nightTex = canvasTex(512, 640, (g, w, h) => {
+  const grad = g.createLinearGradient(0, 0, 0, h);
+  grad.addColorStop(0, '#0d2138'); grad.addColorStop(.6, '#16324f'); grad.addColorStop(1, '#1d4066');
+  g.fillStyle = grad; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 170; i++) {
+    g.fillStyle = `rgba(255,250,230,${rnd(.25, .95)})`;
+    const r = rnd(.7, 2.1); g.beginPath(); g.arc(rnd(0, w), rnd(0, h * .8), r, 0, 7); g.fill();
+  }
+  // 月亮
+  const mx = w * .72, my = h * .2;
+  const glow = g.createRadialGradient(mx, my, 8, mx, my, 110);
+  glow.addColorStop(0, 'rgba(250,240,200,.85)'); glow.addColorStop(1, 'rgba(250,240,200,0)');
+  g.fillStyle = glow; g.fillRect(0, 0, w, h);
+  g.fillStyle = '#f6ecc8'; g.beginPath(); g.arc(mx, my, 34, 0, 7); g.fill();
+  g.fillStyle = 'rgba(210,195,155,.7)';
+  [[-10, -6, 7], [12, 10, 5], [4, -16, 4]].forEach(([dx, dy, r]) => {
+    g.beginPath(); g.arc(mx + dx, my + dy, r, 0, 7); g.fill();
+  });
+  // 遠山與屋頂剪影
+  g.fillStyle = '#0a1a2c'; g.beginPath(); g.moveTo(0, h * .82);
+  for (let x = 0; x <= w; x += 42) g.lineTo(x, h * .82 - Math.abs(Math.sin(x / 70)) * 46 - rnd(0, 12));
+  g.lineTo(w, h); g.lineTo(0, h); g.fill();
+  g.fillStyle = '#071423';
+  [[30, .9, 90], [150, .93, 70], [330, .9, 110]].forEach(([x, yy, ww]) => {
+    g.fillRect(x, h * yy, ww, h);
+    g.beginPath(); g.moveTo(x - 8, h * yy); g.lineTo(x + ww / 2, h * yy - 34); g.lineTo(x + ww + 8, h * yy); g.fill();
+    g.fillStyle = 'rgba(255,196,110,.9)';
+    g.fillRect(x + ww * .3, h * yy + 18, 10, 13); g.fillRect(x + ww * .62, h * yy + 30, 10, 13);
+    g.fillStyle = '#071423';
+  });
+});
+
+function photoTex(kind) {
+  return canvasTex(192, 240, (g, w, h) => {
+    g.fillStyle = '#fbf6ea'; g.fillRect(0, 0, w, h);
+    const skies = [['#f2c879', '#c96f4a'], ['#9fc6e8', '#3f6d9e'], ['#b7d8b0', '#4a7a52'], ['#e8b7c8', '#8a4a6d']];
+    const [a, b] = skies[kind % skies.length];
+    const grad = g.createLinearGradient(0, 14, 0, h - 44);
+    grad.addColorStop(0, a); grad.addColorStop(1, b);
+    g.fillStyle = grad; g.fillRect(14, 14, w - 28, h - 58);
+    g.fillStyle = 'rgba(255,248,225,.9)';
+    g.beginPath(); g.arc(w * .72, 58, 17, 0, 7); g.fill();
+    g.fillStyle = 'rgba(20,40,34,.75)';
+    g.beginPath(); g.moveTo(14, h - 44);
+    for (let x = 14; x <= w - 14; x += 26) g.lineTo(x, h - 44 - Math.abs(Math.sin(x / 34 + kind)) * 42);
+    g.lineTo(w - 14, h - 44); g.fill();
+    // 音符剪影
+    g.fillStyle = '#14342b'; g.font = '44px Georgia,serif'; g.textAlign = 'center';
+    g.fillText(['♪', '♩', '♫', '♬'][kind % 4], w / 2, h - 86);
+  });
+}
+
+const wallTex = canvasTex(256, 256, (g, w, h) => {
+  g.fillStyle = '#22384a'; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 900; i++) {
+    g.fillStyle = `rgba(${20 + rnd(0, 40)},${44 + rnd(0, 40)},${62 + rnd(0, 44)},.35)`;
+    g.fillRect(rnd(0, w), rnd(0, h), 3, 3);
+  }
+});
+wallTex.wrapS = wallTex.wrapT = THREE.RepeatWrapping; wallTex.repeat.set(4, 2);
+
+/* ============================================================
+   材質與小工具
+   ============================================================ */
+const M = {
+  wood: new THREE.MeshStandardMaterial({ map: woodTex, roughness: .78 }),
+  woodDark: new THREE.MeshStandardMaterial({ color: 0x4a3220, roughness: .85 }),
+  brass: new THREE.MeshStandardMaterial({ color: 0xb08a3e, roughness: .35, metalness: .75 }),
+  green: new THREE.MeshStandardMaterial({ color: 0x1e4a3c, roughness: .55 }),
+  greenDark: new THREE.MeshStandardMaterial({ color: 0x14342b, roughness: .6 }),
+  paper: new THREE.MeshStandardMaterial({ color: 0xf7efdb, roughness: .92 }),
+  cream: new THREE.MeshStandardMaterial({ color: 0xf3e9d2, roughness: .8 }),
+  red: new THREE.MeshStandardMaterial({ color: 0x8a3b34, roughness: .65 }),
+  navy: new THREE.MeshStandardMaterial({ color: 0x2c4460, roughness: .65 }),
+};
+function box(w, h, d, mat, x = 0, y = 0, z = 0) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+  m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true;
+  return m;
+}
+function cyl(rt, rb, h, mat, x = 0, y = 0, z = 0, seg = 18) {
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg), mat);
+  m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true;
+  return m;
+}
+
+const world = new THREE.Group();
+scene.add(world);
+const clickables = [];   // {group, action}
+function markClickable(group, action) {
+  group.traverse(o => { o.userData.action = action; });
+  clickables.push(group);
+}
+
+/* ============================================================
+   房間：牆、地板、窗
+   ============================================================ */
+const wall = new THREE.Mesh(new THREE.PlaneGeometry(17, 8.5),
+  new THREE.MeshStandardMaterial({ map: wallTex, roughness: .95 }));
+wall.position.set(0, 2.4, -3.1); wall.receiveShadow = true;
+world.add(wall);
+
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(20, 14),
+  new THREE.MeshStandardMaterial({ color: 0x2e2118, roughness: .92 }));
+floor.rotation.x = -Math.PI / 2; floor.position.y = -2.35; floor.receiveShadow = true;
+world.add(floor);
+
+// 窗（左後）
+{
+  const win = new THREE.Group(); win.position.set(-3.55, 2.15, -3.02);
+  const night = new THREE.Mesh(new THREE.PlaneGeometry(2.5, 3.15),
+    new THREE.MeshBasicMaterial({ map: nightTex }));
+  win.add(night);
+  const frameM = M.woodDark;
+  win.add(box(2.72, .14, .1, frameM, 0, 1.64, .04), box(2.72, .14, .1, frameM, 0, -1.64, .04));
+  win.add(box(.14, 3.4, .1, frameM, -1.32, 0, .04), box(.14, 3.4, .1, frameM, 1.32, 0, .04));
+  win.add(box(.07, 3.15, .06, frameM, 0, 0, .05), box(2.5, .07, .06, frameM, 0, .1, .05));
+  win.add(box(2.95, .1, .34, frameM, 0, -1.76, .14)); // 窗台
+  // 窗台小盆栽
+  const pot = cyl(.14, .11, .24, M.red, .85, -1.58, .16, 12);
+  win.add(pot);
+  const leafM = new THREE.MeshStandardMaterial({ color: 0x3d7a4e, roughness: .8, flatShading: true });
+  for (let i = 0; i < 7; i++) {
+    const leaf = new THREE.Mesh(new THREE.ConeGeometry(.07, .42, 6), leafM);
+    const a = i / 7 * Math.PI * 2;
+    leaf.position.set(.85 + Math.cos(a) * .08, -1.28, .16 + Math.sin(a) * .08);
+    leaf.rotation.set(Math.sin(a) * .5, 0, Math.cos(a) * .5);
+    leaf.castShadow = true; win.add(leaf);
+  }
+  world.add(win);
+}
+
+/* ============================================================
+   書桌
+   ============================================================ */
+{
+  const desk = new THREE.Group();
+  const top = box(7.6, .22, 3.5, M.wood, 0, -.11, 0);
+  desk.add(top);
+  desk.add(box(7.1, .5, 3.05, M.woodDark, 0, -.47, 0)); // 桌身
+  // 抽屜面 + 把手
+  [-2.3, 0, 2.3].forEach(x => {
+    desk.add(box(1.95, .36, .05, M.wood, x, -.47, 1.55));
+    const knob = new THREE.Mesh(new THREE.SphereGeometry(.055, 12, 10), M.brass);
+    knob.position.set(x, -.47, 1.62); knob.castShadow = true; desk.add(knob);
+  });
+  [[-3.45, -1.45], [3.45, -1.45], [-3.45, 1.45], [3.45, 1.45]].forEach(([x, z]) =>
+    desk.add(box(.24, 1.65, .24, M.woodDark, x, -1.55, z)));
+  world.add(desk);
+}
+
+/* ============================================================
+   攤開的樂譜（主角，可點）
+   ============================================================ */
+const scoreGroup = new THREE.Group();
+scoreGroup.position.set(0.15, 0.02, 0.55);
+scoreGroup.rotation.y = -0.06;
+{
+  // 譜架斜面
+  const stand = new THREE.Group(); stand.rotation.x = -0.32; scoreGroup.add(stand);
+  const cover = box(3.35, 2.3, .07, M.greenDark, 0, 1.12, -.05);
+  stand.add(cover);
+  const pageGeo = new THREE.PlaneGeometry(1.58, 2.14, 8, 1);
+  const mkPage = (tex, side) => {
+    const geo = pageGeo.clone();
+    const pos = geo.attributes.position;
+    for (let i = 0; i < pos.count; i++) { // 書頁弧度
+      const x = pos.getX(i);
+      const t = side < 0 ? (0.79 - x) / 1.58 : (x + 0.79) / 1.58;
+      pos.setZ(i, Math.sin(t * Math.PI * .5) * .055);
+    }
+    geo.computeVertexNormals();
+    const p = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: tex, roughness: .9 }));
+    p.position.set(side * .8, 1.12, .015);
+    p.rotation.y = side * -0.045;
+    p.castShadow = true; p.receiveShadow = true;
+    return p;
+  };
+  stand.add(mkPage(scorePageTex(false), -1), mkPage(scorePageTex(true), 1));
+  stand.add(box(.05, 2.14, .03, M.cream, 0, 1.12, .01)); // 書脊摺線
+  // 譜架腳與擋條
+  scoreGroup.add(box(3.3, .09, .3, M.woodDark, 0, .05, .18));
+  const legL = box(.09, .95, .09, M.woodDark, -1.35, .42, -.42); legL.rotation.x = .5;
+  const legR = legL.clone(); legR.position.x = 1.35;
+  scoreGroup.add(legL, legR);
+  // 鉛筆擱在譜前
+  const pencil = new THREE.Group(); pencil.position.set(.9, .06, .62); pencil.rotation.y = .5;
+  const body = cyl(.035, .035, .95, new THREE.MeshStandardMaterial({ color: 0xd9a441, roughness: .6 }), 0, 0, 0, 8);
+  body.rotation.z = Math.PI / 2;
+  const tip = new THREE.Mesh(new THREE.ConeGeometry(.035, .14, 8), M.cream);
+  tip.rotation.z = -Math.PI / 2; tip.position.x = .55; tip.castShadow = true;
+  pencil.add(body, tip);
+  scoreGroup.add(pencil);
+}
+world.add(scoreGroup);
+markClickable(scoreGroup, 'score');
+
+/* ============================================================
+   筆記本（可點）＋ 墨水瓶
+   ============================================================ */
+const notebookGroup = new THREE.Group();
+notebookGroup.position.set(-2.35, 0.03, 0.95);
+notebookGroup.rotation.y = 0.38;
+{
+  notebookGroup.add(box(1.35, .07, 1.8, M.red, 0, .035, 0));
+  const page = new THREE.Mesh(new THREE.PlaneGeometry(1.26, 1.7),
+    new THREE.MeshStandardMaterial({ map: notebookTex, roughness: .9 }));
+  page.rotation.x = -Math.PI / 2; page.position.y = .075; page.receiveShadow = true;
+  notebookGroup.add(page);
+  for (let i = 0; i < 9; i++) { // 螺旋圈
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(.045, .012, 6, 14), M.brass);
+    ring.position.set(-.68, .07, -.72 + i * .18);
+    ring.rotation.y = Math.PI / 2; ring.castShadow = true;
+    notebookGroup.add(ring);
+  }
+  // 鋼筆
+  const pen = new THREE.Group(); pen.position.set(.25, .12, .2); pen.rotation.y = -.7;
+  const pb = cyl(.032, .038, .8, M.greenDark, 0, 0, 0, 10); pb.rotation.z = Math.PI / 2;
+  const nib = new THREE.Mesh(new THREE.ConeGeometry(.032, .16, 10), M.brass);
+  nib.rotation.z = -Math.PI / 2; nib.position.x = .47; nib.castShadow = true;
+  pen.add(pb, nib); notebookGroup.add(pen);
+}
+world.add(notebookGroup);
+markClickable(notebookGroup, 'notebook');
+
+{ // 墨水瓶
+  const ink = new THREE.Group(); ink.position.set(-1.35, 0, 1.35);
+  ink.add(cyl(.14, .16, .24, new THREE.MeshStandardMaterial({ color: 0x1a2436, roughness: .25 }), 0, .12, 0, 14));
+  ink.add(cyl(.09, .09, .07, M.brass, 0, .28, 0, 14));
+  world.add(ink);
+}
+
+/* ============================================================
+   軟木板（可點）
+   ============================================================ */
+const corkGroup = new THREE.Group();
+corkGroup.position.set(3.15, 2.35, -2.98);
+corkGroup.rotation.y = -0.05;
+{
+  corkGroup.add(box(2.75, 2.05, .09, M.woodDark, 0, 0, -.03));
+  const board = new THREE.Mesh(new THREE.PlaneGeometry(2.55, 1.85),
+    new THREE.MeshStandardMaterial({ map: corkTex, roughness: .95 }));
+  board.position.z = .03; board.receiveShadow = true;
+  corkGroup.add(board);
+  const spots = [[-.82, .48, .06], [-.1, .55, -.05], [.68, .42, .09],
+                 [-.68, -.42, -.08], [.08, -.38, .05], [.82, -.45, -.04]];
+  spots.forEach(([x, y, r], i) => {
+    const ph = new THREE.Mesh(new THREE.PlaneGeometry(.58, .72),
+      new THREE.MeshStandardMaterial({ map: photoTex(i), roughness: .85 }));
+    ph.position.set(x, y, .055); ph.rotation.z = r; ph.castShadow = true;
+    corkGroup.add(ph);
+    const pin = new THREE.Mesh(new THREE.SphereGeometry(.038, 10, 8),
+      new THREE.MeshStandardMaterial({ color: [0xc94f4f, 0xd9b877, 0x4a7ab5][i % 3], roughness: .4 }));
+    pin.position.set(x, y + .31, .085); pin.castShadow = true;
+    corkGroup.add(pin);
+  });
+  // 中央小紙條
+  const note = new THREE.Mesh(new THREE.PlaneGeometry(.62, .4),
+    new THREE.MeshStandardMaterial({
+      map: canvasTex(256, 168, (g, w, h) => {
+        g.fillStyle = '#fdf3cf'; g.fillRect(0, 0, w, h);
+        g.fillStyle = '#1e4a3c'; g.textAlign = 'center';
+        g.font = '700 44px "Noto Serif TC",serif'; g.fillText('收到就能唱', w / 2, 78);
+        g.font = '500 30px "Noto Sans TC",sans-serif'; g.fillStyle = '#7a6a45';
+        g.fillText('— 凱爺', w / 2, 128);
+      }), roughness: .9
+    }));
+  note.position.set(.02, .02, .06); note.rotation.z = -.04;
+  corkGroup.add(note);
+}
+world.add(corkGroup);
+markClickable(corkGroup, 'cork');
+
+/* ============================================================
+   檯燈（暖橙光源）
+   ============================================================ */
+let bulbMat;
+{
+  const lamp = new THREE.Group(); lamp.position.set(2.85, 0, 0.15);
+  lamp.add(cyl(.34, .42, .12, M.greenDark, 0, .06, 0, 20));
+  const arm1 = cyl(.045, .045, 1.5, M.brass, -.12, .8, 0, 10); arm1.rotation.z = .16;
+  const arm2 = cyl(.045, .045, 1.15, M.brass, -.42, 1.85, .18, 10);
+  arm2.rotation.z = .62; arm2.rotation.x = -.3;
+  lamp.add(arm1, arm2);
+  const joint = new THREE.Mesh(new THREE.SphereGeometry(.09, 12, 10), M.brass);
+  joint.position.set(-.24, 1.52, .02); joint.castShadow = true; lamp.add(joint);
+  const shade = new THREE.Mesh(
+    new THREE.CylinderGeometry(.3, .62, .72, 22, 1, true),
+    new THREE.MeshStandardMaterial({ color: 0x1e4a3c, roughness: .45, side: THREE.DoubleSide }));
+  shade.position.set(-.72, 2.32, .42); shade.rotation.z = .5; shade.rotation.x = -.35;
+  shade.castShadow = true; lamp.add(shade);
+  bulbMat = new THREE.MeshBasicMaterial({ color: 0xffd9a0 });
+  const bulb = new THREE.Mesh(new THREE.SphereGeometry(.13, 14, 12), bulbMat);
+  bulb.position.set(-.82, 2.22, .5); lamp.add(bulb);
+  // 燈罩內側輝光片
+  const glowDisc = new THREE.Mesh(new THREE.CircleGeometry(.5, 22),
+    new THREE.MeshBasicMaterial({ color: 0xffbe78, transparent: true, opacity: .35, side: THREE.DoubleSide }));
+  glowDisc.position.copy(bulb.position); glowDisc.rotation.x = Math.PI / 2.6; glowDisc.rotation.z = .5;
+  lamp.add(glowDisc);
+  world.add(lamp);
+}
+
+/* ============================================================
+   馬克杯（熱氣）＋ 書堆 ＋ 凱爺相框立牌
+   ============================================================ */
+const steamSprites = [];
+{
+  const mug = new THREE.Group(); mug.position.set(-1.85, 0, -0.55);
+  const cupM = new THREE.MeshStandardMaterial({ color: 0xf0e6cf, roughness: .35 });
+  mug.add(cyl(.24, .2, .46, cupM, 0, .23, 0, 20));
+  const coffee = new THREE.Mesh(new THREE.CircleGeometry(.21, 20),
+    new THREE.MeshStandardMaterial({ color: 0x3a2415, roughness: .25 }));
+  coffee.rotation.x = -Math.PI / 2; coffee.position.y = .43; mug.add(coffee);
+  const handle = new THREE.Mesh(new THREE.TorusGeometry(.15, .04, 10, 20, Math.PI), cupM);
+  handle.position.set(.26, .24, 0); handle.rotation.z = -Math.PI / 2; handle.castShadow = true;
+  mug.add(handle);
+  const band = cyl(.245, .245, .12, M.green, 0, .16, 0, 20); mug.add(band);
+  world.add(mug);
+
+  const steamTex = canvasTex(64, 64, (g) => {
+    const grad = g.createRadialGradient(32, 32, 2, 32, 32, 30);
+    grad.addColorStop(0, 'rgba(255,246,230,.75)'); grad.addColorStop(1, 'rgba(255,246,230,0)');
+    g.fillStyle = grad; g.fillRect(0, 0, 64, 64);
+  });
+  for (let i = 0; i < 5; i++) {
+    const s = new THREE.Sprite(new THREE.SpriteMaterial({
+      map: steamTex, transparent: true, opacity: 0, depthWrite: false }));
+    s.position.set(-1.85, .55, -.55); s.scale.setScalar(.3);
+    s.userData.phase = i / 5;
+    steamSprites.push(s); world.add(s);
+  }
+}
+
+{ // 書堆（右後）
+  const books = new THREE.Group(); books.position.set(2.5, 0, -1.25); books.rotation.y = -.18;
+  const cols = [0x8a3b34, 0x2c4460, 0x1e4a3c, 0x6d4a2f];
+  let y = 0;
+  cols.forEach((c, i) => {
+    const hgt = .17 + (i % 2) * .05, wid = 1.15 - i * .09;
+    const b = box(wid, hgt, .82, new THREE.MeshStandardMaterial({ color: c, roughness: .7 }),
+      rnd(-.04, .04), y + hgt / 2, rnd(-.03, .03));
+    b.rotation.y = rnd(-.09, .09); books.add(b);
+    books.add(box(wid * .96, hgt * .72, .84, M.paper, b.position.x + .03, y + hgt / 2, b.position.z));
+    y += hgt + .012;
+  });
+  world.add(books);
+}
+
+/* 凱爺形象相框（左後，貼圖載入後顯示） */
+setProgress(45, '擺樂譜…');
+const frameGroup = new THREE.Group();
+frameGroup.position.set(-2.75, 0, -0.95);
+frameGroup.rotation.y = 0.42;
+{
+  frameGroup.add(box(1.06, 1.3, .07, M.woodDark, 0, .72, 0));
+  frameGroup.add(box(.94, 1.18, .03, M.brass, 0, .72, .03));
+  const stand = box(.08, .8, .05, M.woodDark, 0, .4, -.24); stand.rotation.x = .45;
+  frameGroup.add(stand);
+  frameGroup.add(box(1.06, .07, .3, M.woodDark, 0, .035, .02));
+}
+world.add(frameGroup);
+new THREE.TextureLoader().load('../assets/img-4c460909.webp', tex => {
+  tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+  const img = new THREE.Mesh(new THREE.PlaneGeometry(.86, 1.1),
+    new THREE.MeshStandardMaterial({ map: tex, roughness: .6 }));
+  img.position.set(0, .72, .055);
+  frameGroup.add(img);
+  setProgress(80, '磨墨中…');
+}, undefined, () => setProgress(80, '磨墨中…'));
+
+/* 節拍器（右前小物） */
+let pendulum;
+{
+  const met = new THREE.Group(); met.position.set(2.15, 0, 1.15); met.rotation.y = -.3;
+  const bodyGeo = new THREE.CylinderGeometry(.16, .3, .78, 4);
+  const body = new THREE.Mesh(bodyGeo, M.wood);
+  body.rotation.y = Math.PI / 4; body.position.y = .39;
+  body.castShadow = true; body.receiveShadow = true; met.add(body);
+  met.add(box(.5, .07, .5, M.woodDark, 0, .035, 0));
+  pendulum = new THREE.Group(); pendulum.position.set(0, .16, .19);
+  const rod = cyl(.012, .012, .58, M.brass, 0, .29, 0, 8);
+  const weight = box(.09, .11, .04, M.brass, 0, .44, 0);
+  pendulum.add(rod, weight); met.add(pendulum);
+  world.add(met);
+}
+
+/* 燈光下浮塵 */
+let dust, dustBase;
+{
+  const N = 130, posArr = new Float32Array(N * 3); dustBase = [];
+  for (let i = 0; i < N; i++) {
+    const x = rnd(-3.4, 3.4), y = rnd(.1, 3.4), z = rnd(-2.2, 1.8);
+    posArr.set([x, y, z], i * 3); dustBase.push([x, y, z, rnd(0, 7)]);
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(posArr, 3));
+  dust = new THREE.Points(geo, new THREE.PointsMaterial({
+    color: 0xffd9a0, size: .035, transparent: true, opacity: .5,
+    depthWrite: false, blending: THREE.AdditiveBlending }));
+  world.add(dust);
+}
+
+/* ============================================================
+   鏡頭：全景 / 推近，呼吸微動 + 視差
+   ============================================================ */
+const isPortrait = () => innerWidth / innerHeight < 1;
+function homeView() {
+  return isPortrait()
+    ? { pos: new THREE.Vector3(0, 5.4, 12.4), tgt: new THREE.Vector3(0, .55, -.4), fov: 54 }
+    : { pos: new THREE.Vector3(0, 3.9, 9.2), tgt: new THREE.Vector3(0, .75, -.4), fov: 42 };
+}
+const focusViews = {
+  score: () => isPortrait()
+    ? { pos: new THREE.Vector3(.1, 3.1, 6.4), tgt: new THREE.Vector3(.15, .95, .35), fov: 50 }
+    : { pos: new THREE.Vector3(.1, 2.5, 5.4), tgt: new THREE.Vector3(.15, .95, .3), fov: 42 },
+  notebook: () => isPortrait()
+    ? { pos: new THREE.Vector3(-2.1, 3.4, 5.6), tgt: new THREE.Vector3(-2.3, .15, .9), fov: 50 }
+    : { pos: new THREE.Vector3(-2.2, 2.9, 4.9), tgt: new THREE.Vector3(-2.32, .1, .92), fov: 42 },
+  cork: () => isPortrait()
+    ? { pos: new THREE.Vector3(2.2, 2.9, 3.4), tgt: new THREE.Vector3(3.1, 2.3, -2.9), fov: 52 }
+    : { pos: new THREE.Vector3(1.9, 2.75, 2.6), tgt: new THREE.Vector3(3.12, 2.32, -2.95), fov: 42 },
+};
+
+let cur = homeView();
+let camPos = cur.pos.clone(), camTgt = cur.tgt.clone(), camFov = cur.fov;
+let tween = null;
+function flyTo(view, dur = 1500) {
+  tween = {
+    t0: performance.now(), dur,
+    fromPos: camPos.clone(), toPos: view.pos.clone(),
+    fromTgt: camTgt.clone(), toTgt: view.tgt.clone(),
+    fromFov: camFov, toFov: view.fov,
+  };
+}
+const easeInOut = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+/* 視差（滑鼠 / 觸控拖移） */
+let parX = 0, parY = 0, parTX = 0, parTY = 0;
+addEventListener('pointermove', e => {
+  parTX = (e.clientX / innerWidth - .5) * 2;
+  parTY = (e.clientY / innerHeight - .5) * 2;
+}, { passive: true });
+
+/* ============================================================
+   互動：點擊推鏡 + 面板
+   ============================================================ */
+const hints = document.getElementById('hints');
+let focused = null;
+function openPanel(action) {
+  focused = action;
+  document.querySelectorAll('.panel').forEach(p => {
+    const on = p.id === 'panel-' + action;
+    p.classList.toggle('open', on);
+    p.setAttribute('aria-hidden', String(!on));
+  });
+  hints.classList.add('hide');
+  flyTo(focusViews[action]());
+}
+function goHome() {
+  focused = null;
+  document.querySelectorAll('.panel').forEach(p => {
+    p.classList.remove('open'); p.setAttribute('aria-hidden', 'true');
+  });
+  hints.classList.remove('hide');
+  flyTo(homeView());
+}
+document.querySelectorAll('[data-go]').forEach(b =>
+  b.addEventListener('click', () => openPanel(b.dataset.go)));
+document.querySelectorAll('[data-close]').forEach(b =>
+  b.addEventListener('click', goHome));
+addEventListener('keydown', e => { if (e.key === 'Escape' && focused) goHome(); });
+
+const ray = new THREE.Raycaster();
+const ndc = new THREE.Vector2();
+let downAt = null;
+renderer.domElement.addEventListener('pointerdown', e => {
+  downAt = { x: e.clientX, y: e.clientY, t: performance.now() };
+});
+renderer.domElement.addEventListener('pointerup', e => {
+  if (!downAt) return;
+  const moved = Math.hypot(e.clientX - downAt.x, e.clientY - downAt.y);
+  const dt = performance.now() - downAt.t;
+  downAt = null;
+  if (moved > 9 || dt > 450) return;               // 拖移視差，不算點擊
+  ndc.set((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
+  ray.setFromCamera(ndc, camera);
+  const hits = ray.intersectObjects(clickables, true);
+  if (hits.length && hits[0].object.userData.action) {
+    openPanel(hits[0].object.userData.action);
+  } else if (focused) {
+    goHome();                                       // 點空白處回全景
+  }
+});
+/* 桌面 hover 游標提示 */
+let hoverCheck = 0;
+renderer.domElement.addEventListener('pointermove', e => {
+  if (e.pointerType !== 'mouse') return;
+  const now = performance.now();
+  if (now - hoverCheck < 90) return;
+  hoverCheck = now;
+  ndc.set((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
+  ray.setFromCamera(ndc, camera);
+  const hits = ray.intersectObjects(clickables, true);
+  renderer.domElement.style.cursor = hits.length ? 'pointer' : 'grab';
+}, { passive: true });
+
+/* ============================================================
+   Resize（直式構圖調整）
+   ============================================================ */
+function onResize() {
+  renderer.setSize(innerWidth, innerHeight);
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  if (!focused) { const v = homeView(); camPos.copy(v.pos); camTgt.copy(v.tgt); camFov = v.fov; }
+}
+addEventListener('resize', onResize);
+onResize();
+
+/* ============================================================
+   主迴圈
+   ============================================================ */
+const clock = new THREE.Clock();
+let firstFrame = true;
+function animate() {
+  requestAnimationFrame(animate);
+  const t = clock.getElapsedTime();
+  const now = performance.now();
+
+  if (tween) {
+    const k = Math.min(1, (now - tween.t0) / tween.dur);
+    const e = easeInOut(k);
+    camPos.lerpVectors(tween.fromPos, tween.toPos, e);
+    camTgt.lerpVectors(tween.fromTgt, tween.toTgt, e);
+    camFov = tween.fromFov + (tween.toFov - tween.fromFov) * e;
+    if (k >= 1) tween = null;
+  }
+  parX += (parTX - parX) * .045;
+  parY += (parTY - parY) * .045;
+
+  // 呼吸式微動 + 視差（聚焦時幅度減半）
+  const amp = focused ? .45 : 1;
+  camera.position.set(
+    camPos.x + Math.sin(t * .32) * .09 * amp + parX * .42 * amp,
+    camPos.y + Math.sin(t * .47) * .06 * amp - parY * .26 * amp,
+    camPos.z + Math.cos(t * .26) * .07 * amp
+  );
+  camera.fov = camFov;
+  camera.updateProjectionMatrix();
+  camera.lookAt(camTgt.x + parX * .14 * amp, camTgt.y - parY * .08 * amp, camTgt.z);
+
+  // 燈光微微呼吸（燭光感）
+  const flicker = 1 + Math.sin(t * 7.3) * .012 + Math.sin(t * 13.7) * .009;
+  lampLight.intensity = 26 * flicker;
+  lampSpot.intensity = 55 * flicker;
+
+  // 節拍器
+  pendulum.rotation.z = Math.sin(t * 2.4) * .42;
+
+  // 馬克杯熱氣
+  steamSprites.forEach(s => {
+    const p = (t * .16 + s.userData.phase) % 1;
+    s.position.y = .55 + p * .85;
+    s.position.x = -1.85 + Math.sin((p * 5 + s.userData.phase * 9)) * .07;
+    s.material.opacity = Math.sin(p * Math.PI) * .34;
+    s.scale.setScalar(.26 + p * .4);
+  });
+
+  // 浮塵緩漂
+  const arr = dust.geometry.attributes.position;
+  for (let i = 0; i < dustBase.length; i++) {
+    const [x, y, z, ph] = dustBase[i];
+    arr.setXYZ(i,
+      x + Math.sin(t * .18 + ph) * .16,
+      y + Math.sin(t * .13 + ph * 1.7) * .13,
+      z + Math.cos(t * .15 + ph) * .12);
+  }
+  arr.needsUpdate = true;
+
+  renderer.render(scene, camera);
+
+  if (firstFrame) {
+    firstFrame = false;
+    window.__deskBooted = true;
+    setProgress(100, '燈亮了，請進。');
+    setTimeout(() => document.getElementById('loading').classList.add('done'), 350);
+  }
+}
+animate();
+</script>
+</body>
+</html>
