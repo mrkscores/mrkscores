@@ -199,6 +199,18 @@ import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
    貼圖 ×2、幾何高段數、體積光束、MSAA 8。
    ============================================================ */
 
+/* WebKit 判定（放寬版）：iOS/iPadOS 上所有瀏覽器都是 WebKit
+   （Safari、CriOS、FxiOS、EdgiOS、in-app WKWebView 皆然，UA 未必有 Safari/ 字樣）；
+   iPadOS 桌面 UA 偽裝成 Mac，用 MacIntel + 觸控判定；桌面 Safari 亦納入。
+   桌面 Chrome/Edge（Blink，UA 雖含 AppleWebKit）不誤判。 */
+const UA = navigator.userAgent || '';
+const IS_IOS_WEBKIT = /AppleWebKit/i.test(UA) && !/Android/i.test(UA) && (
+  /iPhone|iPad|iPod|Mobile/i.test(UA)
+  || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));
+const IS_DESKTOP_SAFARI = /AppleWebKit/i.test(UA) && /Safari\//i.test(UA)
+  && !/Chrome|Chromium|CriOS|EdgiOS|FxiOS|OPiOS|Android/i.test(UA);
+const IS_WEBKIT = IS_IOS_WEBKIT || IS_DESKTOP_SAFARI;
+
 const loadbar = document.getElementById('loadbar');
 const loadtext = document.getElementById('loadtext');
 const setProgress = (p, t) => { loadbar.style.width = p + '%'; if (t) loadtext.textContent = t; };
@@ -253,7 +265,7 @@ const lampSpot = new THREE.SpotLight(0xffc27a, 55, 14, 0.95, 0.65, 1.6);
 lampSpot.position.copy(lampLight.position);
 lampSpot.target.position.set(0.2, 0, 0.4);
 lampSpot.castShadow = true;
-lampSpot.shadow.mapSize.set(4096, 4096);
+lampSpot.shadow.mapSize.set(IS_WEBKIT ? 2048 : 4096, IS_WEBKIT ? 2048 : 4096); // iOS 4096 陰影可能超限出黑塊
 lampSpot.shadow.bias = -0.00025;
 lampSpot.shadow.normalBias = .012;
 lampSpot.shadow.radius = 3;
@@ -814,8 +826,8 @@ let bulbMat;
   const dir = targetPos.clone().sub(bulbPos);
   const len = dir.length();
   const coneMat = new THREE.ShaderMaterial({
-    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-    side: THREE.DoubleSide,
+    transparent: true, depthWrite: false, depthTest: true, blending: THREE.AdditiveBlending,
+    side: THREE.DoubleSide, // additive 疊加只會增亮、不可能渲染成黑面；黑塊來自深度預渲染（見後處理處置）
     uniforms: { uColor: { value: new THREE.Color(0xffbe78) }, uStrength: { value: .34 } },
     vertexShader: `
       varying vec2 vUv; varying vec3 vNormal; varying vec3 vView;
@@ -1047,29 +1059,45 @@ world.traverse(o => {
    後處理拉滿：GTAO 環境遮蔽 + 全解析度 Bloom + Bokeh 景深
    + 暗角/底片顆粒，MSAA 8
    ============================================================ */
-/* Safari/iOS WebGL 深度紋理相容問題：GTAO/Bokeh 會出現黑色階梯遮擋，
-   Safari 停用這兩者（其餘拉滿保留），MSAA 降 4；非 Safari 全開 */
-const IS_SAFARI = /AppleWebKit/i.test(navigator.userAgent)
-  && !/Chrome|Chromium|CriOS|EdgiOS|FxiOS|OPiOS/i.test(navigator.userAgent);
+/* 黑色階梯塊根治（兩層防護）：
+   a) GTAO/Bokeh 的深度/法線預渲染以 override material 渲染全場景，
+      透明物件（體積光錐、輝光 sprite、浮塵、熱氣）會被當實體寫入深度，
+      AO/景深再把光錐輪廓塗成階梯狀黑塊——預渲染期間隱藏所有透明物件。
+   b) WebKit（含 iOS 全瀏覽器/in-app）深度紋理相容性差，直接走安全鏈
+      Render→Bloom→調色→Output，MSAA 4；其餘拉滿（DPR 3、貼圖、幾何）保留。 */
+const DEPTH_EXEMPT = [];
+scene.traverse(o => {
+  if ((o.isMesh || o.isSprite || o.isPoints) && o.material && o.material.transparent)
+    DEPTH_EXEMPT.push(o);
+});
+function depthSafe(pass) {
+  const origRender = pass.render.bind(pass);
+  pass.render = (...args) => {
+    DEPTH_EXEMPT.forEach(o => { o.visible = false; });
+    try { origRender(...args); }
+    finally { DEPTH_EXEMPT.forEach(o => { o.visible = true; }); }
+  };
+  return pass;
+}
 const composer = new EffectComposer(renderer,
   new THREE.WebGLRenderTarget(innerWidth, innerHeight,
-    { type: THREE.HalfFloatType, samples: IS_SAFARI ? 4 : 8 }));
+    { type: THREE.HalfFloatType, samples: IS_WEBKIT ? 4 : 8 }));
 composer.setPixelRatio(DPR);
 composer.setSize(innerWidth, innerHeight);
 composer.addPass(new RenderPass(scene, camera));
-if (!IS_SAFARI) {
+if (!IS_WEBKIT) {
   const gtao = new GTAOPass(scene, camera, innerWidth, innerHeight);
   gtao.blendIntensity = .9;
   gtao.updateGtaoMaterial({ radius: .35, distanceExponent: 1, thickness: 1, scale: 1, samples: 32 });
-  composer.addPass(gtao);
+  composer.addPass(depthSafe(gtao));
 }
 const bloom = new UnrealBloomPass(
   new THREE.Vector2(innerWidth, innerHeight), .55, .62, .82);
 composer.addPass(bloom);
 let bokeh = null;
-if (!IS_SAFARI) {
+if (!IS_WEBKIT) {
   bokeh = new BokehPass(scene, camera, { focus: 9.5, aperture: .0018, maxblur: .0085 });
-  composer.addPass(bokeh);
+  composer.addPass(depthSafe(bokeh));
 }
 const gradePass = new ShaderPass({
   uniforms: { tDiffuse: { value: null }, uTime: { value: 0 } },
