@@ -588,6 +588,28 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   footer img{width:12vw;height:12vw;margin:0 auto 2vw}
   footer .serif{font-size:3.7vw}
 }
+
+/* no ugly wraps: topbar one line + slogan no orphan + chips/buttons nowrap (all phones, vw proportion) */
+.topbar-in{flex-wrap:nowrap}
+.topbar-in>*{flex:none}
+.cta,.back-desk,.lang-switch button,.btn,.pill,.anno-chip,.demo-head .tag,.works span,.facts span,.pick .plan-tag,.copy-btn,.step,.legend span,.switch,.fileinfo .rm,.estimate .price{white-space:nowrap}
+h1,h2,h3,.lede,.audience-badge,.faq summary{text-wrap:balance}
+@media(max-width:640px){
+  .topbar-in{padding:2vw 2.8vw;gap:1.6vw}
+  .logo{font-size:3.7vw;gap:1.6vw}
+  .logo-badge{width:7.8vw;height:7.8vw;font-size:4vw}
+  .cta{padding:2.2vw 2.8vw!important;font-size:3.2vw}
+  .lang-switch{padding:.7vw}
+  .lang-switch button{font-size:3.2vw;padding:1.5vw 2vw;min-height:8.2vw}
+  .back-desk{padding:1.7vw 2.3vw;font-size:3vw}
+  html[lang="en"] .logo{font-size:2.7vw}
+  html[lang="en"] .cta{padding:2.2vw 2.4vw!important}
+  html[lang="en"] .back-desk{font-size:2.7vw;padding:1.7vw 2.1vw}
+  .audience-badge{font-size:3.05vw;letter-spacing:.01em;padding:1.9vw 3vw;gap:1.4vw;line-height:1.45}
+  .audience-badge .note-ic{font-size:3.4vw;flex:none}
+  html[lang="en"] .audience-badge{font-size:2.85vw}
+  #submitBtn,#mailBtn{font-size:3.55vw}
+}
 </style>
 <script>document.documentElement.classList.add('i18n-pending');setTimeout(function(){document.documentElement.classList.remove('i18n-pending')},1500);</script>
 <noscript><style>.i18n-pending body{visibility:visible}</style></noscript>
