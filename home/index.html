@@ -357,6 +357,11 @@ html[lang="zh-Hans"] .who-note{font-family:"Noto Serif SC","Songti SC",serif}
 .lang-switch button:hover{color:var(--green)}
 .lang-switch button.on{background:var(--green);color:#fff;box-shadow:0 2px 8px rgba(20,52,43,.25)}
 .lang-switch button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+.back-desk{flex:none;color:var(--green);text-decoration:none;font-size:13px;font-weight:700;
+  border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;background:rgba(255,255,255,.65);white-space:nowrap}
+.back-desk:hover{border-color:var(--brass2);color:var(--green2)}
+.back-desk:active{transform:translateY(1px)}
+.back-desk:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
 .cta-short{display:none}
 @media(max-width:760px){.lang-more{display:none}.lang-switch button{padding:7px 9px}}
 @media(max-width:640px){
@@ -366,6 +371,7 @@ html[lang="zh-Hans"] .who-note{font-family:"Noto Serif SC","Songti SC",serif}
   .cta-long{display:none}.cta-short{display:inline}
   .cta{padding:10px 13px!important;font-size:13.5px}
   .lang-switch{margin-left:0}
+  .back-desk{padding:7px 10px;font-size:12.5px}
 }
 /* simplified / english typography */
 html[lang="zh-Hans"] body{font-family:"Noto Sans SC",-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
@@ -423,6 +429,7 @@ html[lang="en"] .logo{font-size:17px;letter-spacing:.01em}
       <button type="button" data-lang="tc" aria-pressed="false" title="繁體中文" lang="zh-Hant">繁<span class="lang-more">體</span></button>
       <button type="button" data-lang="en" aria-pressed="false" title="English" lang="en">En<span class="lang-more">glish</span></button>
     </div>
+    <a class="back-desk" href="../">回凱爺書桌</a>
   </div>
 </header>
 
@@ -762,6 +769,8 @@ var I18N = {tc:{},sc:{},en:{}};
 fetch('../content.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).then(function(c){
   if(!c)return;
   I18N={tc:c.tc||{},sc:c.sc||{},en:c.en||{}};
+  if(I18N.sc['回凱爺書桌']===undefined)I18N.sc['回凱爺書桌']='回凯爷书桌';
+  if(I18N.en['回凱爺書桌']===undefined)I18N.en['回凱爺書桌']="Mr. K's Desk";
   if(window.__applyLangReady)applyLang(currentLang);
 }).catch(function(){});
 var TITLES = {
