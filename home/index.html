@@ -921,6 +921,7 @@ var DYN = {
   }
 };
 var currentLang='sc';
+try{var savedLang=localStorage.getItem('mrk-lang');if(savedLang==='sc'||savedLang==='tc'||savedLang==='en')currentLang=savedLang;}catch(e){}
 function dyn(){return DYN[currentLang];}
 
 // ---------- annotation language: the language Mr. K writes ON the score ----------
@@ -1081,7 +1082,9 @@ var i18nNodes=[], i18nAttrs=[];
 })();
 
 function applyLang(lang){
+  if(lang!=='sc'&&lang!=='tc'&&lang!=='en')lang='sc';
   currentLang=lang;
+  try{localStorage.setItem('mrk-lang',lang);}catch(e){}
   annoId=ANNO_DEFAULT[lang]; annoManual=false;
   document.documentElement.lang={tc:'zh-Hant',sc:'zh-Hans',en:'en'}[lang];
   var dict=I18N[lang]||null;
