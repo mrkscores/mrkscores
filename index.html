@@ -206,7 +206,8 @@
 
 <script>
 /* ---------- 三語切換：简体（預設）｜繁體｜English，與主頁同一邏輯 ----------
-   場景內 3D 貼圖文字（樂譜／筆記本／便條）是實物，不隨語言切換。 */
+   場景內 3D 貼圖文字（樂譜／筆記本／便條／書脊／馬克杯）由 module 註冊重繪，
+   切換語言時一併重繪（window.__deskOnLang）；德文歌詞與手稿照片不變。 */
 (function(){
   var T = {
     sc:{htmlLang:'zh-Hans',title:'凯爷的抄谱书桌 — Mr. K Scores',
@@ -226,7 +227,7 @@
       whoTitle:'凯爷是谁',whoTitleEn:'WHO IS MR. K',
       whoBody:'凯爷本名 Johann Peter Kellner，三百年前巴赫的抄谱员——巴赫的谱，多少是他一笔一笔抄下来的。三百年后他还在抄，只是换了客人：专为歌手把歌词翻译抄上乐谱，让你拿到谱就能唱，不用先花一晚上查字典。',
       sendBtn:'交谱给凯爷 →',whoBtn:'认识凯爷 →',backDesk:'返回书桌',
-      loadTitle:'凯爷的抄谱书桌',lighting:'点烛中…',grinding:'磨墨中…',
+      loadTitle:'凯爷的抄谱书桌',lighting:'点烛中…',grinding:'磨墨中…',placing:'摆乐谱…',
       fbTitle:'书桌今晚点不亮',
       fbBody:'你的浏览器不支持 WebGL，或网络载不到 3D 场景。没关系，凯爷照常抄谱——',
       fbLink:'前往凯爷抄谱主站 →'},
@@ -247,7 +248,7 @@
       whoTitle:'凱爺是誰',whoTitleEn:'WHO IS MR. K',
       whoBody:'凱爺本名 Johann Peter Kellner，三百年前巴赫的抄譜員——巴赫的譜，多少是他一筆一筆抄下來的。三百年後他還在抄，只是換了客人：專為歌手把歌詞翻譯抄上樂譜，讓你拿到譜就能唱，不用先花一晚上查字典。',
       sendBtn:'交譜給凱爺 →',whoBtn:'認識凱爺 →',backDesk:'返回書桌',
-      loadTitle:'凱爺的抄譜書桌',lighting:'點燭中…',grinding:'磨墨中…',
+      loadTitle:'凱爺的抄譜書桌',lighting:'點燭中…',grinding:'磨墨中…',placing:'擺樂譜…',
       fbTitle:'書桌今晚點不亮',
       fbBody:'你的瀏覽器不支援 WebGL，或網路載不到 3D 場景。沒關係，凱爺照常抄譜——',
       fbLink:'前往凱爺抄譜主站 →'},
@@ -268,7 +269,7 @@
       whoTitle:'Who is Mr. K?',whoTitleEn:'凱爺是誰',
       whoBody:'Mr. K is Johann Peter Kellner, who copied out Bach’s scores by hand three centuries ago — much of Bach survives in his handwriting. He is still copying, only the customers have changed: now he writes lyric translations onto singers’ scores, so you can open yours and sing, no evening with a dictionary required.',
       sendBtn:'Send your score →',whoBtn:'Meet Mr. K →',backDesk:'Back to the desk',
-      loadTitle:"Mr. K's Copying Desk",lighting:'Lighting the candles…',grinding:'Grinding the ink…',
+      loadTitle:"Mr. K's Copying Desk",lighting:'Lighting the candles…',grinding:'Grinding the ink…',placing:'Placing the score…',
       fbTitle:"The candles won't light tonight",
       fbBody:"Your browser doesn't support WebGL, or the 3D scene couldn't load. No matter — Mr. K is still copying.",
       fbLink:'Go to the Mr. K Scores main site →'}
@@ -298,6 +299,7 @@
       btn.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
     try { localStorage.setItem('mrk-lang', lang); } catch(e){}
+    if (window.__deskOnLang) window.__deskOnLang(lang); // 3D 貼圖文字同步重繪
   }
   document.querySelectorAll('.lang-switch button').forEach(function(btn){
     btn.addEventListener('click', function(){ apply(btn.getAttribute('data-lang')); });
@@ -439,16 +441,44 @@ scene.add(fill);
    Canvas 貼圖（全部程序化繪製）
    ============================================================ */
 const MAX_ANISO = renderer.capabilities.getMaxAnisotropy();
+const TEX_SS = 2; // 貼圖解析度翻倍（木桌 2048、樂譜 1536），繪圖座標不變
 function canvasTex(w, h, draw, linear = false) {
-  const SS = 2; // 貼圖解析度翻倍（木桌 2048、樂譜 1536），繪圖座標不變
-  const c = document.createElement('canvas'); c.width = w * SS; c.height = h * SS;
-  const g = c.getContext('2d'); g.scale(SS, SS);
+  const c = document.createElement('canvas'); c.width = w * TEX_SS; c.height = h * TEX_SS;
+  const g = c.getContext('2d'); g.scale(TEX_SS, TEX_SS);
   draw(g, w, h);
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = linear ? THREE.NoColorSpace : THREE.SRGBColorSpace;
   t.anisotropy = MAX_ANISO;
   return t;
 }
+/* 語言貼圖：draw(g,w,h,lang) 依語言繪製；切換語言時全部重繪 + needsUpdate。
+   初始語言讀切換器（預設簡體）；德文歌詞/手稿照片不經此路徑、不變。 */
+let curLang = (window.__deskLang && window.__deskLang()) || 'sc';
+const LANG_TEX = [];
+function langTex(w, h, draw) {
+  const c = document.createElement('canvas'); c.width = w * TEX_SS; c.height = h * TEX_SS;
+  const g = c.getContext('2d');
+  const render = lang => {
+    g.setTransform(TEX_SS, 0, 0, TEX_SS, 0, 0);
+    g.clearRect(0, 0, w, h);
+    draw(g, w, h, lang);
+  };
+  render(curLang);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = MAX_ANISO;
+  LANG_TEX.push({ render, tex: t });
+  return t;
+}
+window.__deskOnLang = lang => {
+  if (!['sc', 'tc', 'en'].includes(lang) || lang === curLang) { curLang = lang; return; }
+  curLang = lang;
+  for (const e of LANG_TEX) { e.render(lang); e.tex.needsUpdate = true; }
+};
+/* 依語言選字體：簡/繁用對應 Noto，英文用 Georgia */
+const LF = (lang, weight, size, serif = false) => lang === 'en'
+  ? `${weight} ${size}px Georgia,serif`
+  : `${weight} ${size}px "Noto ${serif ? 'Serif' : 'Sans'} ${lang === 'sc' ? 'SC' : 'TC'}",${serif ? 'serif' : 'sans-serif'}`;
 function grain(g, w, h, n, alpha, dark = true) {
   for (let i = 0; i < n; i++) {
     const v = dark ? 0 : 255;
@@ -508,8 +538,20 @@ const woodBump = bumpTex(512, 256, (g, w, h) => {
 });
 woodBump.wrapS = woodBump.wrapT = THREE.RepeatWrapping; woodBump.repeat.set(1.6, 1);
 
+const SCORE_TXT = {
+  sc: { title: '《菩提树》', sub: '舒伯特《冬之旅》',
+    blue: ['在井边的大门前', '立着一棵菩提树', '我在梦里', '常在它荫下安歇'],
+    green: ['(稍快地)', '(表情丰富地)', '(渐慢)', '(回到原速)'] },
+  tc: { title: '《菩提樹》', sub: '舒伯特《冬之旅》',
+    blue: ['在井邊的大門前', '立著一棵菩提樹', '我在夢裡', '常在它蔭下安歇'],
+    green: ['(稍快地)', '(表情豐富地)', '(漸慢)', '(回到原速)'] },
+  en: { title: 'The Linden Tree', sub: 'Schubert · Winter Journey',
+    blue: ['By the well, before the gate', 'stands a linden tree', 'in my dreams', 'I rested in its shade'],
+    green: ['(a little faster)', '(with feeling)', '(slowing down)', '(a tempo)'] },
+};
 function scorePageTex(mirror) {
-  return canvasTex(768, 1020, (g, w, h) => {
+  return langTex(768, 1020, (g, w, h, lang) => {
+    const T = SCORE_TXT[lang];
     const pg = g.createLinearGradient(0, 0, w, h);
     pg.addColorStop(0, '#f4e8c8'); pg.addColorStop(.55, '#eedfb8'); pg.addColorStop(1, '#e6d3a2');
     g.fillStyle = pg; g.fillRect(0, 0, w, h);
@@ -524,21 +566,21 @@ function scorePageTex(mirror) {
     g.fillStyle = grad; g.fillRect(0, 0, w, h);
     g.strokeStyle = 'rgba(120,90,45,.35)'; g.lineWidth = 2; g.strokeRect(26, 26, w - 52, h - 52);
     g.fillStyle = '#26221c'; g.textAlign = 'center';
-    g.font = '700 44px "Noto Serif TC",serif';
-    g.fillText(mirror ? '《菩提樹》' : 'Der Lindenbaum', w / 2, 82);
-    g.font = 'italic 24px Georgia,serif'; g.fillStyle = '#5a4c34';
-    g.fillText(mirror ? '舒伯特《冬之旅》' : 'F. Schubert · Winterreise', w / 2, 118);
-    const blue = ['在井邊的大門前', '立著一棵菩提樹', '我在夢裡', '常在它蔭下安歇'];
-    const green = ['(稍快地)', '(表情豐富地)', '(漸慢)', '(回到原速)'];
+    g.font = mirror ? LF(lang, 700, lang === 'en' ? 40 : 44, true) : '700 44px Georgia,serif';
+    g.fillText(mirror ? T.title : 'Der Lindenbaum', w / 2, 82);
+    g.font = mirror ? LF(lang, 'italic', 24, true) : 'italic 24px Georgia,serif';
+    g.fillStyle = '#5a4c34';
+    g.fillText(mirror ? T.sub : 'F. Schubert · Winterreise', w / 2, 118);
+    const blue = T.blue, green = T.green;
     const lyrics = ['Am Brun-nen vor dem To-re', 'da steht ein Lin-den-baum', 'ich träumt in sei-nem', 'Schat-ten so man-chen'];
     const dyn = ['mf', 'p', 'dim.', 'mf'];
     for (let s = 0; s < 4; s++) {
       const top = 178 + s * 212;
       g.save(); g.translate(74, top - 52); g.rotate(-.012);
-      g.fillStyle = '#00662a'; g.font = '700 29px "Noto Sans TC",sans-serif'; g.textAlign = 'left';
+      g.fillStyle = '#00662a'; g.font = LF(lang, 700, lang === 'en' ? 24 : 29); g.textAlign = 'left';
       g.fillText(green[s], 0, 0); g.restore();
       g.save(); g.translate(w / 2, top - 14); g.rotate(.008);
-      g.fillStyle = '#004fb8'; g.font = '700 37px "Noto Sans TC",sans-serif'; g.textAlign = 'center';
+      g.fillStyle = '#004fb8'; g.font = LF(lang, 700, lang === 'en' ? 31 : 37); g.textAlign = 'center';
       g.fillText(blue[s], 0, 0); g.restore();
       for (let staff = 0; staff < 2; staff++) {
         const y0 = top + staff * 86;
@@ -584,7 +626,22 @@ const paperBump = bumpTex(256, 256, (g, w, h) => {
 });
 paperBump.wrapS = paperBump.wrapT = THREE.RepeatWrapping;
 
-const notebookTex = canvasTex(512, 680, (g, w, h) => {
+const NOTEBOOK_TXT = {
+  sc: { title: '抄谱流程', aside: '(照这四步走)', nums: '一二三四', sep: '、',
+    steps: [['交谱估价', '先看页数报价', '#0057c8'], ['报价信＋付款链接', '没收到？翻垃圾邮箱', '#00702e'],
+            ['付款后开抄', '一小时内交件！', '#0057c8'], ['成品寄回邮箱', '收到就能唱', '#00702e']],
+    bottom: '蓝字歌词・绿字术语，都齐！', sign: '— 凯爷' },
+  tc: { title: '抄譜流程', aside: '(照這四步走)', nums: '一二三四', sep: '、',
+    steps: [['交譜估價', '先看頁數報價', '#0057c8'], ['報價信＋付款連結', '沒收到？翻垃圾信箱', '#00702e'],
+            ['付款後開抄', '一小時內交件！', '#0057c8'], ['成品寄回信箱', '收到就能唱', '#00702e']],
+    bottom: '藍字歌詞・綠字術語，都齊！', sign: '— 凱爺' },
+  en: { title: 'How copying works', aside: '(four easy steps)', nums: '1234', sep: '. ',
+    steps: [['Send your score', 'priced by the page', '#0057c8'], ['Quote + payment link', 'check your spam folder', '#00702e'],
+            ['Pay, copying starts', 'done within the hour!', '#0057c8'], ['Back in your inbox', 'open it and sing', '#00702e']],
+    bottom: 'Blue lyrics, green terms — all there!', sign: '— Mr. K' },
+};
+const notebookTex = langTex(512, 680, (g, w, h, lang) => {
+  const T = NOTEBOOK_TXT[lang];
   const pg = g.createLinearGradient(0, 0, w, h);
   pg.addColorStop(0, '#f8eed2'); pg.addColorStop(1, '#f1e2ba');
   g.fillStyle = pg; g.fillRect(0, 0, w, h);
@@ -599,21 +656,16 @@ const notebookTex = canvasTex(512, 680, (g, w, h) => {
   g.beginPath(); g.moveTo(58, 16); g.lineTo(58, h - 16); g.stroke();
   // 標題（深綠墨＋金色底線，手寫微傾）
   g.save(); g.translate(76, 58); g.rotate(-.014);
-  g.fillStyle = '#123a2b'; g.font = '700 42px "Noto Serif TC",serif'; g.textAlign = 'left';
-  g.fillText('抄譜流程', 0, 0);
+  g.fillStyle = '#123a2b'; g.font = LF(lang, 700, lang === 'en' ? 35 : 42, true); g.textAlign = 'left';
+  g.fillText(T.title, 0, 0);
   g.strokeStyle = '#b08a3e'; g.lineWidth = 3.4;
   g.beginPath(); g.moveTo(2, 14); g.quadraticCurveTo(96, 20, 196, 12); g.stroke();
   g.restore();
   g.save(); g.translate(300, 54); g.rotate(.02);
-  g.fillStyle = '#00702e'; g.font = '700 24px "Noto Sans TC",sans-serif';
-  g.fillText('(照這四步走)', 0, 0); g.restore();
+  g.fillStyle = '#00702e'; g.font = LF(lang, 700, lang === 'en' ? 21 : 24);
+  g.fillText(T.aside, 0, 0); g.restore();
   // 四步：勾選框＋深墨手寫字＋藍綠註記
-  const steps = [
-    ['交譜估價', '先看頁數報價', '#0057c8'],
-    ['報價信＋付款連結', '沒收到？翻垃圾信箱', '#00702e'],
-    ['付款後開抄', '一小時內交件！', '#0057c8'],
-    ['成品寄回信箱', '收到就能唱', '#00702e'],
-  ];
+  const steps = T.steps;
   steps.forEach(([t, note, ink], i) => {
     const y = 138 + i * 104;
     g.save(); g.translate(80, y); g.rotate(rnd(-.012, .012));
@@ -623,21 +675,22 @@ const notebookTex = canvasTex(512, 680, (g, w, h) => {
       g.strokeStyle = '#0057c8'; g.lineWidth = 5; g.lineCap = 'round';
       g.beginPath(); g.moveTo(4, -14); g.lineTo(14, -2); g.lineTo(32, -34); g.stroke();
     }
-    g.fillStyle = '#1c2620'; g.font = '700 37px "Noto Sans TC",sans-serif'; g.textAlign = 'left';
-    g.fillText(`${'一二三四'[i]}、${t}`, 52, 2);
-    g.fillStyle = ink; g.font = '700 26px "Noto Sans TC",sans-serif';
+    g.fillStyle = '#1c2620'; g.font = LF(lang, 700, lang === 'en' ? 29 : 37); g.textAlign = 'left';
+    g.fillText(`${T.nums[i]}${T.sep}${t}`, 52, 2);
+    g.fillStyle = ink; g.font = LF(lang, 700, lang === 'en' ? 22 : 26);
     g.fillText(note, 56, 42);
     g.restore();
   });
   // 底部藍筆圈記＋落款
   g.save(); g.translate(84, h - 96); g.rotate(-.01);
-  g.fillStyle = '#0057c8'; g.font = '700 30px "Noto Sans TC",sans-serif';
-  g.fillText('藍字歌詞・綠字術語，都齊！', 0, 0);
+  g.fillStyle = '#0057c8'; g.font = LF(lang, 700, lang === 'en' ? 24 : 30);
+  g.fillText(T.bottom, 0, 0);
+  const bw = g.measureText(T.bottom).width;
   g.strokeStyle = 'rgba(0,87,200,.8)'; g.lineWidth = 3;
-  g.beginPath(); g.ellipse(196, -10, 208, 34, -.01, 0, 7); g.stroke();
+  g.beginPath(); g.ellipse(bw / 2, -10, bw / 2 + 14, 34, -.01, 0, 7); g.stroke();
   g.restore();
-  g.fillStyle = '#8a6414'; g.font = '700 28px "Noto Serif TC",serif'; g.textAlign = 'right';
-  g.fillText('— 凱爺', w - 44, h - 36);
+  g.fillStyle = '#8a6414'; g.font = LF(lang, 700, 28, true); g.textAlign = 'right';
+  g.fillText(T.sign, w - 44, h - 36);
   grain(g, w, h, 700, .05);
 });
 
@@ -1098,13 +1151,16 @@ corkGroup.rotation.y = -0.05;
   // 中央小紙條
   const note = new THREE.Mesh(new THREE.PlaneGeometry(.62, .4),
     new THREE.MeshStandardMaterial({
-      map: canvasTex(256, 168, (g, w, h) => {
+      map: langTex(256, 168, (g, w, h, lang) => {
+        const NT = { sc: ['抄完这页就睡', '（骗你的，还有三页）'],
+                     tc: ['抄完這頁就睡', '（騙你的，還有三頁）'],
+                     en: ['Last page, then bed', '(lies — three to go)'] }[lang];
         g.fillStyle = '#fdf3cf'; g.fillRect(0, 0, w, h);
         g.fillStyle = '#1e4a3c'; g.textAlign = 'center';
         g.save(); g.translate(w / 2, 72); g.rotate(-.015);
-        g.font = '700 40px "Noto Serif TC",serif'; g.fillText('抄完這頁就睡', 0, 0); g.restore();
-        g.font = '500 25px "Noto Sans TC",sans-serif'; g.fillStyle = '#7a6a45';
-        g.fillText('（騙你的，還有三頁）', w / 2, 126);
+        g.font = LF(lang, 700, lang === 'en' ? 27 : 40, true); g.fillText(NT[0], 0, 0); g.restore();
+        g.font = LF(lang, 500, lang === 'en' ? 21 : 25); g.fillStyle = '#7a6a45';
+        g.fillText(NT[1], w / 2, 126);
       }), roughness: .9
     }));
   note.position.set(.02, .02, .06); note.rotation.z = -.04;
@@ -1283,13 +1339,14 @@ const flames = [];
 const steamSprites = [];
 {
   const mug = new THREE.Group(); mug.position.set(-1.85, 0, -0.55);
-  const mugTex = canvasTex(512, 256, (g, w, h) => {
+  const mugTex = langTex(512, 256, (g, w, h, lang) => {
     g.fillStyle = '#f2e8d2'; g.fillRect(0, 0, w, h);
     g.fillStyle = '#1e4a3c'; g.fillRect(0, h * .58, w, h * .3);
     g.fillStyle = '#d9b877'; g.fillRect(0, h * .55, w, 5); g.fillRect(0, h * .9, w, 5);
     g.fillStyle = '#f7ecd4'; g.textAlign = 'center';
-    g.font = '700 44px "Noto Serif TC",serif'; g.fillText('凱爺', w * .25, h * .79);
-    g.font = '600 30px Georgia,serif'; g.fillText('Mr. K', w * .75, h * .79);
+    const MT = { sc: ['凯爷', 'Mr. K'], tc: ['凱爺', 'Mr. K'], en: ['Mr. K', 'Scores'] }[lang];
+    g.font = LF(lang, 700, 44, true); g.fillText(MT[0], w * .25, h * .79);
+    g.font = '600 30px Georgia,serif'; g.fillText(MT[1], w * .75, h * .79);
     grain(g, w, h, 700, .05);
   });
   const cupM = new THREE.MeshPhysicalMaterial({ map: mugTex, roughness: .18,
@@ -1347,12 +1404,14 @@ const steamSprites = [];
       [pageEdge, pageEdge, M.cream, M.cream, M.cream, pageEdge]);
     pages.position.set(0, 0, -.015); pages.castShadow = pages.receiveShadow = true;
     book.add(pages);
-    const titles = ['冬之旅', '歌劇選粹', '巴赫手稿', '聲樂文獻'];
-    const spineTex = canvasTex(384, 64, (g, w, h) => {
+    const SPINE_TXT = { sc: ['冬之旅', '歌剧选粹', '巴赫手稿', '声乐文献'],
+                        tc: ['冬之旅', '歌劇選粹', '巴赫手稿', '聲樂文獻'],
+                        en: ['Winterreise', 'Opera Arias', 'Bach Manuscripts', 'Vocal Literature'] };
+    const spineTex = langTex(384, 64, (g, w, h, lang) => {
       g.fillStyle = '#' + c.toString(16).padStart(6, '0'); g.fillRect(0, 0, w, h);
       g.fillStyle = '#d9b877'; g.fillRect(14, 6, 3, h - 12); g.fillRect(w - 17, 6, 3, h - 12);
-      g.textAlign = 'center'; g.font = '700 34px "Noto Serif TC",serif';
-      g.fillText(titles[i], w / 2, h / 2 + 12);
+      g.textAlign = 'center'; g.font = LF(lang, 700, lang === 'en' ? 27 : 34, true);
+      g.fillText(SPINE_TXT[lang][i], w / 2, h / 2 + 12);
     });
     const spine = new THREE.Mesh(new THREE.PlaneGeometry(wid * .98, hgt * .96),
       new THREE.MeshStandardMaterial({ map: spineTex, roughness: .65 }));
@@ -1363,7 +1422,7 @@ const steamSprites = [];
 }
 
 /* 凱爺形象相框（左後，貼圖載入後顯示） */
-setProgress(45, '擺樂譜…');
+setProgress(45, window.__deskText ? window.__deskText('placing') : '摆乐谱…');
 const frameGroup = new THREE.Group();
 frameGroup.position.set(-2.75, 0, -0.95);
 frameGroup.rotation.y = 0.42;
