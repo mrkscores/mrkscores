@@ -1945,10 +1945,57 @@ let pendulum;
   const tailRing = new THREE.Mesh(new THREE.TorusGeometry(.07, .014, 14, 48), M.brass);
   tailRing.position.set(hDir.x * (MAG_R + .76), hDir.y * (MAG_R + .76), 0);
   tailRing.castShadow = true; magGroup.add(tailRing);
+  /* 彩蛋提示光暈：貼著放大鏡輪廓（鏡框圓＋把手膠囊＋尾環）細細一圈金色光，
+     不是大圓形光暈。canvas 沿輪廓描邊＋柔邊陰影，內側擦除只留外緣。 */
+  const hc = document.createElement('canvas'); hc.width = 1024; hc.height = 756;
+  const hg = hc.getContext('2d');
+  const HS = 625, HX = x => (x + .46) * HS, HY = y => (.46 - y) * HS;
+  const rimR = MAG_R + .038; // 鏡框外緣
+  const perp = new THREE.Vector2(-hDir.y, hDir.x), HW = .070; // 把手半寬（略大於木柄）
+  const hA = .28, hB = MAG_R + .76; // 把手輪廓起訖（沿 hDir 距離，訖於尾環心）
+  const pt = (d, o) => [HX(hDir.x * d + perp.x * o), HY(hDir.y * d + perp.y * o)];
+  function contourPath() {
+    hg.beginPath();
+    hg.arc(HX(0), HY(0), rimR * HS, 0, Math.PI * 2); // 鏡框圓
+    const [ax, ay] = pt(hA, HW), [bx, by] = pt(hB, HW), [cx2, cy2] = pt(hB, -HW), [dx, dy] = pt(hA, -HW);
+    hg.moveTo(ax, ay); hg.lineTo(bx, by);
+    hg.arc(HX(hDir.x * hB), HY(hDir.y * hB), HW * HS,
+      Math.atan2(by - HY(hDir.y * hB), bx - HX(hDir.x * hB)),
+      Math.atan2(cy2 - HY(hDir.y * hB), cx2 - HX(hDir.x * hB)), false);
+    hg.lineTo(dx, dy); // 把手膠囊（尾端圓角）
+    hg.moveTo(HX(hDir.x * hB) + .084 * HS, HY(hDir.y * hB));
+    hg.arc(HX(hDir.x * hB), HY(hDir.y * hB), .084 * HS, 0, Math.PI * 2); // 尾環
+  }
+  hg.lineJoin = hg.lineCap = 'round';
+  // 柔光層：同輪廓描邊＋shadowBlur，只往外暈
+  hg.strokeStyle = 'rgba(255,196,64,.85)'; hg.lineWidth = 7;
+  hg.shadowColor = 'rgba(255,190,60,.95)'; hg.shadowBlur = 16;
+  contourPath(); hg.stroke(); contourPath(); hg.stroke();
+  // 擦除輪廓內側（鏡面＋把手本體），光只留在邊緣外一圈
+  hg.globalCompositeOperation = 'destination-out'; hg.shadowBlur = 0;
+  hg.beginPath(); hg.arc(HX(0), HY(0), (rimR - .012) * HS, 0, Math.PI * 2); hg.fill();
+  const [e1x, e1y] = pt(hA, HW - .012), [e2x, e2y] = pt(hB, HW - .012),
+        [e3x, e3y] = pt(hB, -HW + .012), [e4x, e4y] = pt(hA, -HW + .012);
+  hg.beginPath(); hg.moveTo(e1x, e1y); hg.lineTo(e2x, e2y); hg.lineTo(e3x, e3y); hg.lineTo(e4x, e4y);
+  hg.closePath(); hg.fill();
+  hg.beginPath(); hg.arc(HX(hDir.x * hB), HY(hDir.y * hB), .072 * HS, 0, Math.PI * 2); hg.fill();
+  // 細亮芯：貼邊一線，精美不張揚
+  hg.globalCompositeOperation = 'source-over';
+  hg.strokeStyle = 'rgba(255,233,168,.95)'; hg.lineWidth = 2.6;
+  hg.shadowColor = 'rgba(255,205,90,.9)'; hg.shadowBlur = 6;
+  contourPath(); hg.stroke();
+  const haloMat = new THREE.MeshBasicMaterial({
+    map: new THREE.CanvasTexture(hc), transparent: true, opacity: 0,
+    blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false });
+  const halo = new THREE.Mesh(new THREE.PlaneGeometry(1.64, 1.21), haloMat);
+  halo.position.set(.36, -.145, -.02); // 貼合輪廓包圍盒中心
+  halo.renderOrder = 4; halo.visible = false;
+  halo.raycast = () => {}; // 光暈不參與點擊判定，隱形時也不得擋翻頁滑動
+  magGroup.add(halo);
   magGroup.position.set(-.05, .075, 1.22);
   magGroup.rotation.set(-Math.PI / 2 + .06, 0, .18); // 平放桌面、微微傾斜
   world.add(magGroup);
-  window.__mag = { group: magGroup, lensMat,
+  window.__mag = { group: magGroup, lensMat, halo, haloMat,
     restPos: magGroup.position.clone(), restQuat: magGroup.quaternion.clone() };
 }
 
@@ -2254,9 +2301,35 @@ function magHit(e) { // 是否點中放大鏡（3D 物件、把手區放大判�
   }
   return false;
 }
+const magReducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let magHintAmt = 0; // 彩蛋提示強度 0→1 平滑進出，不跳變
 function magStep(now) {
   const mag = window.__mag; if (!mag) return;
   if (magActive && window.__scoreFlipping && window.__scoreFlipping()) dropMagnifier(); // 翻頁先放下
+  /* 彩蛋提示：樂譜聚焦＋放大鏡靜置（未拿起、未飛行）時，
+     金黃光暈呼吸發光＋整支輕微可愛跳動，吸引點按；
+     拿起、離開聚焦、reduced-motion 時完全關閉並回到靜置姿態。 */
+  const hintOn = focused === 'score' && !magActive && !magAnim && !magReducedMotion.matches;
+  magHintAmt += ((hintOn ? 1 : 0) - magHintAmt) * .07;
+  if (magHintAmt < .002) magHintAmt = 0;
+  if (mag.halo) {
+    const t = now / 1000;
+    const breathe = .62 + .38 * Math.sin(t * 3.4); // 光暈呼吸
+    mag.halo.visible = magHintAmt > 0;
+    mag.haloMat.opacity = .72 * magHintAmt * breathe;
+    const hs = 1 + .012 * Math.sin(t * 3.4) * magHintAmt; // 貼邊光圈只微脈動，不膨脹
+    mag.halo.scale.set(hs, hs, 1);
+    if (!magAnim && !magActive) {
+      // 小幅彈跳：|sin| 拋物線感跳躍，落地瞬間壓扁一點點（可愛感）
+      const hop = Math.abs(Math.sin(t * 4.6));
+      mag.group.position.y = mag.restPos.y + .09 * hop * hop * magHintAmt;
+      const squash = 1 - .045 * (1 - hop) * magHintAmt;
+      mag.group.scale.set(1, squash, 1);
+      mag.group.rotation.z = .18 + .035 * Math.sin(t * 4.6) * magHintAmt;
+    } else { // 飛行／使用中：還原比例與角度，不帶著壓扁姿態拿起
+      mag.group.scale.set(1, 1, 1);
+    }
+  }
   if (magAnim) {
     const k = Math.min(1, (now - magAnim.t0) / magAnim.dur);
     const e = easeInOut(k);

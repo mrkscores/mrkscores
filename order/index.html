@@ -1,0 +1,174 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>凱爺抄譜｜站內交譜（內測原型）</title>
+<style>
+:root{--green:#123a2b;--brass:#c9a227;--cream:#f7efdb;--ink:#1d2b24;--blue:#0070f3}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang TC","Noto Sans TC",sans-serif;background:#f4efe3;color:var(--ink)}
+.wrap{max-width:640px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:26px;color:var(--green)}.card{background:#fffdf6;border:1px solid #e3d9bd;border-radius:20px;padding:20px;margin:16px 0;box-shadow:0 6px 24px rgba(18,58,43,.08)}
+.step{display:none}.step.on{display:block;animation:fade .45s cubic-bezier(.34,1.4,.64,1)}
+@keyframes fade{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.btn{display:block;width:100%;padding:16px;border:0;border-radius:16px;background:var(--green);color:var(--cream);font-size:17px;font-weight:700;cursor:pointer;margin-top:14px}
+.btn.blue{background:var(--blue)}.btn:disabled{opacity:.45}
+input,select{width:100%;padding:13px;border:1.5px solid #d8cda6;border-radius:12px;font-size:16px;margin:6px 0 12px;background:#fff}
+label{font-weight:700;font-size:14px}.price{font-size:34px;font-weight:900;color:var(--green)}
+.free{display:inline-block;background:#e7f4e9;color:#17663a;padding:4px 12px;border-radius:999px;font-weight:800}
+.mut{color:#6b766e;font-size:14px;line-height:1.6}.bar{height:10px;background:#eee3c2;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brass),#f0d48a);transition:width 1s}
+.status{font-size:19px;font-weight:800;color:var(--green);margin:12px 0}
+textarea{width:100%;height:90px;border-radius:12px;border:1.5px solid #d8cda6;padding:12px;font-size:15px}
+.proto{background:#fff3cd;border:1px dashed var(--brass);border-radius:12px;padding:10px 14px;font-size:13px}
+</style></head><body><div class="wrap">
+<h1>交譜給凱爺</h1><p class="mut">上傳樂譜，馬上知道工錢，站內完成，不用等 email。</p>
+<p class="proto">內測原型：報價為瀏覽器即時估算；付款、抄譜進度、成品下載為模擬。</p>
+
+<section class="card step on" id="s1">
+<label>你的 email</label><input id="email" type="email" placeholder="you@example.com">
+<label>樂譜 PDF（25MB 內）</label><input id="file" type="file" accept="application/pdf">
+<p class="mut" id="scanMsg">選好檔案，凱爺立刻幫你估工錢。</p>
+</section>
+
+<section class="card step" id="s2">
+<div id="freeTag"></div>
+<p class="mut" id="quoteInfo"></p>
+<div class="price" id="price">—</div>
+<label>標注語言</label>
+<select id="lang"><option>简体中文</option><option>繁體中文</option><option>English</option><option>日本語</option><option>한국어</option><option>Deutsch</option><option>Français</option><option>Español</option><option>Italiano</option><option>Português</option><option>Русский</option></select>
+<label>交付格式</label>
+<select id="plan"><option value="1">PDF 標注版</option><option value="1.25">PDF + forScore</option><option value="1.25">PDF + GoodNotes</option><option value="1.4">三版全要</option></select>
+<button class="btn blue" id="goBtn">開始抄</button>
+<p class="mut" id="gateMsg"></p>
+</section>
+
+<section class="card step" id="s3">
+<div class="status" id="statusTxt">凱爺收到了</div>
+<div class="bar"><i id="barFill"></i></div>
+<p class="mut" id="statusSub">不用離開這一頁，抄好直接在這裡下載。</p>
+</section>
+
+<section class="card step" id="s4">
+<div class="status">抄好了，快打開唱！</div>
+<button class="btn" id="dlBtn">下載成品 PDF（模擬）</button>
+<p class="mut" id="shareHint">首單免費的約定：分享成品到社群，截圖傳回來就結清。</p>
+<textarea id="shareTxt">我把樂譜交給凱爺抄譜，歌詞翻譯一句一句抄在樂句上方，唱之前先看懂自己在唱什麼。https://mrkscores.pages.dev</textarea>
+<button class="btn blue" id="copyBtn">複製分享文案</button>
+<label style="display:block;margin-top:16px">上傳分享截圖驗證</label>
+<input id="shot" type="file" accept="image/*">
+<p class="mut" id="verifyMsg"></p>
+</section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+let quote=null, isFree=false, pages=0;
+/* JS estimator: port of quote_estimator.py (staff rows -> staves/systems,
+   lyric-band components -> words; verse-row detection fixes strophic songs) */
+async function estimate(file){
+  pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+  const doc=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;
+  pages=doc.numPages; let staves=0,systems=0,words=0,verseRows=1;
+  for(let p=1;p<=Math.min(pages,12);p++){
+    const page=await doc.getPage(p), vp0=page.getViewport({scale:1});
+    const vp=page.getViewport({scale:1300/vp0.width});
+    const cv=document.createElement("canvas");cv.width=vp.width;cv.height=vp.height;
+    const ctx=cv.getContext("2d",{willReadFrequently:true});
+    await page.render({canvasContext:ctx,viewport:vp}).promise;
+    const d=ctx.getImageData(0,0,cv.width,cv.height).data,W=cv.width,H=cv.height;
+    const ink=new Uint8Array(W*H);
+    for(let i=0;i<W*H;i++) ink[i]=d[i*4]<170?1:0;
+    const rowSum=new Int32Array(H);
+    for(let y=0;y<H;y++){let s=0;for(let x=0;x<W;x++)s+=ink[y*W+x];rowSum[y]=s;}
+    const lineY=[];let run=[];
+    for(let y=0;y<H;y++){ if(rowSum[y]>0.32*W) run.push(y);
+      else if(run.length){ if(run[run.length-1]-run[0]<=6)lineY.push(run.reduce((a,b)=>a+b)/run.length); run=[]; } }
+    /* relative spacing: line spacing sp; staff = up to 5 lines within 2.2sp;
+       system break only when gap > 12sp (dense Lied gaps 48-93px stay in-system) */
+    const diffs=[];for(let i=1;i<lineY.length;i++){const d=lineY[i]-lineY[i-1];if(d>4&&d<25)diffs.push(d);}
+    diffs.sort((a,b)=>a-b);const sp=diffs.length?diffs[Math.floor(diffs.length/2)]:10;
+    const st=[];let cur=[];
+    for(const y of lineY){
+      if(cur.length&&(y-cur[cur.length-1]>2.2*sp||cur.length>=5)){
+        if(cur.length>=4)st.push(cur);cur=[];}
+      cur.push(y);}
+    if(cur.length>=4)st.push(cur);
+    staves+=st.length;
+    const sys=[];for(let i=0;i<st.length;i++){const s=st[i];
+      if(i>0&&s[0]-st[i-1][st[i-1].length-1]>12*sp)sys.push([s]);
+      else if(sys.length)sys[sys.length-1].push(s);else sys.push([s]);}
+    systems+=sys.length;
+    /* lyric band components via column projection rows between vocal & piano staff */
+    for(const s of sys){ if(s.length<2)continue;
+      const ylo=Math.floor(s[0][s[0].length-1])+1, yhi=Math.ceil(s[1][0])-1;
+      if(yhi-ylo<8)continue;
+      const bandRows=[];
+      for(let y=ylo;y<yhi;y++){let c=0;for(let x=0;x<W;x++)c+=ink[y*W+x];bandRows.push(c>2?1:0);}
+      let rows=0,inRow=false;
+      for(const v of bandRows){if(v&&!inRow){rows++;inRow=true;}else if(!v)inRow=false;}
+      verseRows=Math.max(verseRows,Math.min(rows,4));
+      /* word blocks: column gaps in band */
+      let inWord=false,gap=0;
+      for(let x=0;x<W;x++){let c=0;for(let y=ylo;y<yhi;y++)c+=ink[y*W+x];
+        if(c>0){if(!inWord){words++;inWord=true;}gap=0;}
+        else if(inWord&&++gap>14)inWord=false;}
+    }
+  }
+  const scale=pages>12?pages/12:1;
+  staves*=scale;systems*=scale;words*=scale;
+  let blue=Math.max(1,(1.300*staves-0.094*words+1.333*staves-0.123*words)/2);
+  /* strophic fix: multiple verse rows -> each verse annotated */
+  if(verseRows>1) blue*= (1+(verseRows-1)*0.85);
+  const green=0.50*systems;
+  return {blue,green,verseRows};
+}
+function priceOf(blue,green,mult){
+  let base=blue*0.12+green*0.08, items=blue+green;
+  if(items>=300)base*=0.68;else if(items>=100)base*=0.80;
+  return Math.max(3,base*1.15*mult);
+}
+function refreshPrice(){
+  if(!quote)return;
+  const mult=parseFloat($("plan").value);
+  const full=priceOf(quote.blue,quote.green,mult);
+  if(isFree&&pages<=3){$("price").textContent="US$0";$("goBtn").textContent="免費開始抄";}
+  else if(isFree){$("price").textContent="前 3 頁免費／全首 US$"+full.toFixed(1);
+    $("goBtn").textContent="免費抄前 3 頁";}
+  else{$("price").textContent="US$"+full.toFixed(1);$("goBtn").textContent="付款並開始抄";}
+  const big=full>15||pages>20;
+  $("gateMsg").textContent=big?"這份譜比較大，凱爺親自確認接件（30 分鐘內沒回應自動接件）。":"凱爺自動接件，不用等。";
+}
+$("file").addEventListener("change",async e=>{
+  const f=e.target.files[0];if(!f)return;
+  const email=$("email").value.trim().toLowerCase();
+  $("scanMsg").textContent="凱爺翻譜估價中…";
+  try{ quote=await estimate(f); }catch(err){ $("scanMsg").textContent="這份 PDF 讀不了，換一份試試。";return; }
+  const used=JSON.parse(localStorage.getItem("mrk-free-used")||"[]");
+  isFree=email&&!used.includes(email);
+  $("freeTag").innerHTML=isFree?'<span class="free">首單免費 · 3 頁內</span>':"";
+  $("quoteInfo").textContent=f.name+" · "+pages+" 頁"+(quote.verseRows>1?" · "+quote.verseRows+" 段歌詞全標":"")+" · 確定工錢，抄完不加價";
+  $("s2").classList.add("on");refreshPrice();
+  $("s2").scrollIntoView({behavior:"smooth"});
+});
+$("plan").addEventListener("change",refreshPrice);
+$("lang").addEventListener("change",refreshPrice);
+$("goBtn").addEventListener("click",()=>{
+  const email=$("email").value.trim().toLowerCase();
+  if(isFree&&email){const used=JSON.parse(localStorage.getItem("mrk-free-used")||"[]");
+    if(!used.includes(email)){used.push(email);localStorage.setItem("mrk-free-used",JSON.stringify(used));}}
+  /* paid path (prototype): Stripe link in new tab, status continues here */
+  if(!isFree) window.open("https://buy.stripe.com/7sYfZb8AeeDm0nk9ya3Nm00","_blank");
+  $("s3").classList.add("on");$("s3").scrollIntoView({behavior:"smooth"});
+  const stages=[["凱爺收到了，排隊中",18],["抄譜中，藍字歌詞一句一句來",55],["綠字術語＋像素自檢",82],["抄好了！",100]];
+  stages.forEach(([t,p],i)=>setTimeout(()=>{$("statusTxt").textContent=t;$("barFill").style.width=p+"%";
+    if(p===100){$("s4").classList.add("on");$("s4").scrollIntoView({behavior:"smooth"});}},900*(i+1)));
+});
+$("copyBtn").addEventListener("click",async()=>{
+  try{await navigator.clipboard.writeText($("shareTxt").value);$("copyBtn").textContent="複製好了，去分享吧";}
+  catch(e){$("shareTxt").select();}
+});
+$("shot").addEventListener("change",e=>{
+  if(e.target.files[0])$("verifyMsg").textContent="收到截圖，首單免費結清，謝謝你幫凱爺傳話。";
+});
+$("dlBtn").addEventListener("click",()=>{$("dlBtn").textContent="（原型模擬，正式版直接下載成品）";});
+</script></body></html>
