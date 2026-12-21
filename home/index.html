@@ -853,7 +853,7 @@ p,li,.lede,.faq .a,.quote p,.final p,.about p,.scene p,.who-card p,
   <section id="try">
     <div class="flow">
       <h2>交譜給凱爺</h2>
-      <p class="lede">試營運中。先選樂譜 PDF 估頁數與工錢，再填稱呼、email 與附註，按下「一鍵交給凱爺」——樂譜 PDF 會隨表單一起寄到凱爺信箱，他收到後親手抄寫，抄好寄回你的信箱。檔案超過 10MB 的話，下方也有用自己的信箱寄的預填 email。</p>
+      <p class="lede">試營運中。先選樂譜 PDF 估頁數與工錢，再填稱呼、email 與附註，按下「一鍵交給凱爺」——樂譜 PDF 會隨表單一起寄到凱爺信箱，他收到後親手抄寫，抄好寄回你的信箱。檔案超過 25MB 的話，下方也有用自己的信箱寄的預填 email。</p>
       <div class="steps" id="steps">
         <div class="step on" data-s="1"><span class="n">1</span>選譜估價</div><div class="step-line"></div>
         <div class="step" data-s="2"><span class="n">2</span>一鍵交出</div><div class="step-line"></div>
@@ -861,7 +861,7 @@ p,li,.lede,.faq .a,.quote p,.final p,.about p,.scene p,.who-card p,
       </div>
 
       <div class="panel">
-        <form id="submitForm" action="https://formsubmit.co/mrkscores@gmail.com" method="POST" enctype="multipart/form-data">
+        <form id="submitForm" action="/api/submit" method="POST" enctype="multipart/form-data">
         <div id="submitView">
           <div class="kaiye-say">
             <img src="../assets/img-4c460909.webp" alt="凱爺">
@@ -939,7 +939,7 @@ p,li,.lede,.faq .a,.quote p,.final p,.about p,.scene p,.who-card p,
 
           <input type="hidden" name="_subject" id="fsSubject" value="交譜給凱爺">
           <input type="hidden" name="_replyto" id="fsReplyto" value="">
-          <input type="hidden" name="_template" value="table">
+          <input type="text" name="_honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
           <input type="hidden" name="歌詞語言" id="fsLang" value="">
           <input type="hidden" name="標注語言" id="fsAnno" value="">
           <input type="hidden" name="交付方案" id="fsPlan" value="">
@@ -949,9 +949,9 @@ p,li,.lede,.faq .a,.quote p,.final p,.about p,.scene p,.who-card p,
           <div class="err" id="formErr" role="alert"></div>
           <div class="submit-row">
             <button type="submit" class="btn green" id="submitBtn">一鍵交給凱爺（PDF 隨表單寄出）→</button>
-            <a class="btn ghost" id="mailBtn" href="mailto:mrkscores@gmail.com?subject=%E4%BA%A4%E8%B0%B1%E7%BB%99%E5%87%AF%E7%88%B7%EF%BC%9A%EF%BC%BB%E6%9B%B2%E5%90%8D%EF%BC%BD&body=%E5%87%AF%E7%88%B7%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E6%8A%8A%E4%B9%90%E8%B0%B1%E4%BA%A4%E7%BB%99%E4%BD%A0%E6%8A%84%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87%E3%80%82%0A%0A%E6%A0%87%E6%B3%A8%E8%AF%AD%E8%A8%80%EF%BC%88%E6%8A%84%E4%B8%8A%E8%B0%B1%E7%9A%84%E5%AD%97%EF%BC%89%EF%BC%9A%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87%0A%E6%9B%B2%E5%90%8D%EF%BC%8F%E4%BD%9C%E6%9B%B2%E5%AE%B6%EF%BC%9A%0A%E6%83%B3%E8%A6%81%E7%9A%84%E6%A0%BC%E5%BC%8F%EF%BC%9APDF%20%E6%A0%87%E6%B3%A8%E7%89%88%EF%BC%88%E5%9F%BA%E7%A1%80%E7%89%88%EF%BC%89%EF%BC%8FPDF%EF%BC%8BforScore%EF%BC%8FPDF%EF%BC%8BGoodNotes%EF%BC%8F%E4%B8%89%E7%89%88%E5%85%A8%E8%A6%81%EF%BC%88%E8%AF%B7%E5%88%A0%E6%8E%89%E4%B8%8D%E8%A6%81%E7%9A%84%EF%BC%89%0A%E5%A4%87%E6%B3%A8%EF%BC%88%E8%AF%AD%E8%A8%80%E3%80%81%E6%80%A5%E4%BB%B6%E3%80%81%E8%AF%91%E6%B3%95%E5%81%8F%E5%A5%BD%E7%AD%89%EF%BC%89%EF%BC%9A%0A%0A%E2%80%BB%20%E8%AE%B0%E5%BE%97%E9%99%84%E4%B8%8A%E4%B9%90%E8%B0%B1%20PDF%20%E6%96%87%E4%BB%B6%E5%86%8D%E5%AF%84%E5%87%BA%E3%80%82%0A%E2%80%BB%20%E5%87%AF%E7%88%B7%E6%94%B6%E5%88%B0%E8%B0%B1%E5%90%8E%E4%BC%9A%E5%85%88%E5%9B%9E%E4%BF%A1%E7%A1%AE%E8%AE%A4%E5%B7%A5%E9%92%B1%E4%B8%8E%E4%BA%A4%E6%9C%9F%EF%BC%8C%E7%A1%AE%E8%AE%A4%E5%90%8E%E6%89%8D%E5%BC%80%E6%8A%84%EF%BC%9B%E6%8A%84%E5%A5%BD%E5%AF%84%E5%9B%9E%E8%BF%99%E4%B8%AA%E9%82%AE%E7%AE%B1%E3%80%82">檔案超過 10MB？用自己的信箱寄</a>
+            <a class="btn ghost" id="mailBtn" href="mailto:mrkscores@gmail.com?subject=%E4%BA%A4%E8%B0%B1%E7%BB%99%E5%87%AF%E7%88%B7%EF%BC%9A%EF%BC%BB%E6%9B%B2%E5%90%8D%EF%BC%BD&body=%E5%87%AF%E7%88%B7%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E6%8A%8A%E4%B9%90%E8%B0%B1%E4%BA%A4%E7%BB%99%E4%BD%A0%E6%8A%84%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87%E3%80%82%0A%0A%E6%A0%87%E6%B3%A8%E8%AF%AD%E8%A8%80%EF%BC%88%E6%8A%84%E4%B8%8A%E8%B0%B1%E7%9A%84%E5%AD%97%EF%BC%89%EF%BC%9A%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87%0A%E6%9B%B2%E5%90%8D%EF%BC%8F%E4%BD%9C%E6%9B%B2%E5%AE%B6%EF%BC%9A%0A%E6%83%B3%E8%A6%81%E7%9A%84%E6%A0%BC%E5%BC%8F%EF%BC%9APDF%20%E6%A0%87%E6%B3%A8%E7%89%88%EF%BC%88%E5%9F%BA%E7%A1%80%E7%89%88%EF%BC%89%EF%BC%8FPDF%EF%BC%8BforScore%EF%BC%8FPDF%EF%BC%8BGoodNotes%EF%BC%8F%E4%B8%89%E7%89%88%E5%85%A8%E8%A6%81%EF%BC%88%E8%AF%B7%E5%88%A0%E6%8E%89%E4%B8%8D%E8%A6%81%E7%9A%84%EF%BC%89%0A%E5%A4%87%E6%B3%A8%EF%BC%88%E8%AF%AD%E8%A8%80%E3%80%81%E6%80%A5%E4%BB%B6%E3%80%81%E8%AF%91%E6%B3%95%E5%81%8F%E5%A5%BD%E7%AD%89%EF%BC%89%EF%BC%9A%0A%0A%E2%80%BB%20%E8%AE%B0%E5%BE%97%E9%99%84%E4%B8%8A%E4%B9%90%E8%B0%B1%20PDF%20%E6%96%87%E4%BB%B6%E5%86%8D%E5%AF%84%E5%87%BA%E3%80%82%0A%E2%80%BB%20%E5%87%AF%E7%88%B7%E6%94%B6%E5%88%B0%E8%B0%B1%E5%90%8E%E4%BC%9A%E5%85%88%E5%9B%9E%E4%BF%A1%E7%A1%AE%E8%AE%A4%E5%B7%A5%E9%92%B1%E4%B8%8E%E4%BA%A4%E6%9C%9F%EF%BC%8C%E7%A1%AE%E8%AE%A4%E5%90%8E%E6%89%8D%E5%BC%80%E6%8A%84%EF%BC%9B%E6%8A%84%E5%A5%BD%E5%AF%84%E5%9B%9E%E8%BF%99%E4%B8%AA%E9%82%AE%E7%AE%B1%E3%80%82">檔案超過 25MB？用自己的信箱寄</a>
           </div>
-          <div class="mail-note"><b>一鍵交譜</b>：按下綠色按鈕，樂譜 PDF 會隨表單寄到凱爺信箱（附檔上限 10MB）；樂譜檔案超過 10MB，就用自己的信箱寄——主旨與內文都預填好了，記得手動附上同一份 PDF。<br>凱爺收到譜後會<b>先回信確認工錢與交期，確認後才開抄</b>；抄好後把成品寄回你的信箱。目前試營運，工錢不先斬後奏。</div>
+          <div class="mail-note"><b>一鍵交譜</b>：按下綠色按鈕，樂譜 PDF 會隨表單寄到凱爺信箱（附檔上限 25MB）；樂譜檔案超過 25MB，就用自己的信箱寄——主旨與內文都預填好了，記得手動附上同一份 PDF。<br>凱爺收到譜後會<b>先回信確認工錢與交期，確認後才開抄</b>；抄好後把成品寄回你的信箱。目前試營運，工錢不先斬後奏。</div>
           <div class="copy-row">樂譜檔案太大？直接寄到 <span class="mail-addr">mrkscores@gmail.com</span><button type="button" class="copy-btn" id="copyMail">複製信箱</button><span id="copyMsg" aria-live="polite"></span></div>
           <div class="pay-row">
             <p class="pay-note">先寄譜確認報價，再點此付款，金額填報價信中的金額</p>
@@ -1003,7 +1003,7 @@ p,li,.lede,.faq .a,.quote p,.final p,.about p,.scene p,.who-card p,
       <details><summary>工錢怎麼算？多要一個格式貴多少？</summary><div class="a">「基礎版就是 PDF，工錢按實際標注量算。」想多要 forScore 或 GoodNotes 可編輯版，工錢會多一點；三版全要一次拿齊，比分別加兩版划算。交譜時選好方案，預估價會即時算給你看；凱爺收到譜後先報確定價，你確認才開抄。</div></details>
       <details><summary>凱爺看得懂哪些語言？抄上譜的又能用什麼語言？</summary><div class="a">「德文、義大利文，我年輕時在萊比錫天天聽。」目前以<b>德文、義大利文</b>抄得最順手（藝術歌曲與歌劇），法文、英文也陸續在抄。抄上譜的語言由你選：這個頁面預設繁體中文，也能改成簡體、英文、日文、韓文等任何你的母語——交譜時註明就好，凱爺照抄。</div></details>
       <details><summary>我的樂譜交給凱爺，會被留下來嗎？</summary><div class="a">「抄完就還你，我留你的譜做什麼。」抄完就<b>把你的檔案刪掉</b>，不留底、不拿去做其他用途。你用 email 交自己的譜、拿回抄好的版本，自己練唱用，沒有版權疑慮。</div></details>
-      <details><summary>現在就能把譜交給凱爺了嗎？怎麼交？</summary><div class="a">「能，燭台我都擦好了。」目前<b>試營運</b>：在上面的交譜區選好樂譜 PDF 估工錢、填稱呼與 email、寫好附註，按「一鍵交給凱爺」，樂譜 PDF 就隨表單寄到凱爺信箱（附檔上限 10MB，超過就改用自己的信箱寄到 <b>mrkscores@gmail.com</b>）。凱爺收到後<b>先回信確認工錢與交期，確認後才開抄</b>，抄好把成品寄回你的信箱。交期依頁數在回信裡講清楚，凱爺不亂保證。</div></details>
+      <details><summary>現在就能把譜交給凱爺了嗎？怎麼交？</summary><div class="a">「能，燭台我都擦好了。」目前<b>試營運</b>：在上面的交譜區選好樂譜 PDF 估工錢、填稱呼與 email、寫好附註，按「一鍵交給凱爺」，樂譜 PDF 就隨表單寄到凱爺信箱（附檔上限 25MB，超過就改用自己的信箱寄到 <b>mrkscores@gmail.com</b>）。凱爺收到後<b>先回信確認工錢與交期，確認後才開抄</b>，抄好把成品寄回你的信箱。交期依頁數在回信裡講清楚，凱爺不亂保證。</div></details>
     </div>
   </section>
 
@@ -1679,18 +1679,18 @@ window.refreshFieldUI();
 // Self-hosted build only: the form posts the score PDF + fields to
 // mrkscores@gmail.com via FormSubmit. Picking a file still only estimates
 // locally; the file leaves the browser only when the form is submitted.
-// The pre-filled email button stays as a fallback (e.g. files over 10MB).
+// The pre-filled email button stays as a fallback (e.g. files over 25MB).
 var FORM_UI={
   tc:{noFile:'凱爺桌上還沒有譜——先選一份樂譜 PDF，再按一鍵交給他。',
-      tooBig:'這份 PDF 超過 10MB，表單附不上去。請用下方「檔案超過 10MB？用自己的信箱寄」，把 PDF 附在信裡寄到 mrkscores@gmail.com。',
+      tooBig:'這份 PDF 超過 25MB，表單附不上去。請用下方「檔案超過 25MB？用自己的信箱寄」，把 PDF 附在信裡寄到 mrkscores@gmail.com。',
       badEmail:'email 好像填錯了，凱爺回信會寄不到——檢查一下再送。',
       noName:'先告訴凱爺怎麼稱呼你，他回信才叫得出口。'},
   sc:{noFile:'凯爷桌上还没有谱——先选一份乐谱 PDF，再按一键交给他。',
-      tooBig:'这份 PDF 超过 10MB，表单附不上去。请用下方「文件超过 10MB？用自己的邮箱寄」，把 PDF 附在信里寄到 mrkscores@gmail.com。',
+      tooBig:'这份 PDF 超过 25MB，表单附不上去。请用下方「文件超过 25MB？用自己的邮箱寄」，把 PDF 附在信里寄到 mrkscores@gmail.com。',
       badEmail:'email 好像填错了，凯爷回信会寄不到——检查一下再送。',
       noName:'先告诉凯爷怎么称呼你，他回信才叫得出口。'},
   en:{noFile:'Nothing on Mr. K’s desk yet — pick a score PDF first, then send it.',
-      tooBig:'This PDF is over 10MB, too big for the form. Use “Over 10MB? Email it yourself” below and attach the PDF to an email to mrkscores@gmail.com.',
+      tooBig:'This PDF is over 25MB, too big for the form. Use “Over 25MB? Email it yourself” below and attach the PDF to an email to mrkscores@gmail.com.',
       badEmail:'That email doesn’t look right — Mr. K’s reply would never reach you. Check it and try again.',
       noName:'Tell Mr. K what to call you first, so he can greet you in his reply.'}
 };
@@ -1714,7 +1714,7 @@ submitForm.addEventListener('submit',function(e){
   if(!fieldVal('custName'))msg=ui.noName;
   else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fieldVal('custEmail')))msg=ui.badEmail;
   else if(!fileInput.files||!fileInput.files.length)msg=ui.noFile;
-  else if(fileInput.files[0].size>10*1024*1024)msg=ui.tooBig;
+  else if(fileInput.files[0].size>25*1024*1024)msg=ui.tooBig;
   if(msg){e.preventDefault();formErr.textContent=msg;formErr.classList.add('show');
     if(formErr.scrollIntoView)formErr.scrollIntoView({behavior:'smooth',block:'center'});}
   else{formErr.classList.remove('show');}

@@ -37,7 +37,7 @@
 
 ## 第四步：啟用 FormSubmit 一鍵交譜
 
-表單已設定好：客人按下「一鍵交給凱爺」，樂譜 PDF（上限 10MB）＋稱呼／email／歌詞語言／標注語言／交付方案／預估工錢／附註，經 FormSubmit 寄到 mrkscores@gmail.com，客人 email 設為回覆地址（你直接按回覆就寄給客人）。
+表單已設定好：客人按下「一鍵交給凱爺」，樂譜 PDF（上限 25MB）＋稱呼／email／歌詞語言／標注語言／交付方案／預估工錢／附註，經 FormSubmit 寄到 mrkscores@gmail.com，客人 email 設為回覆地址（你直接按回覆就寄給客人）。
 
 1. 網站上線後，**第一次**有人送出表單時，FormSubmit 會寄一封啟用信到 mrkscores@gmail.com，主旨類似「Activate Form」。
 2. 打開那封信，點「Activate Form」按鈕。啟用前送出的表單不會送達，所以上線後先自己送一張測試表單（附一份小 PDF），收到啟用信點啟用，再送一次確認真的收到測試信＋附檔。
@@ -66,5 +66,12 @@
 ## 備註
 
 - 現有 Muse 公開連結在自架站上線前照常運作，不受影響；上線後宣傳改用新網址即可。
-- 客人 PDF 超過 10MB 時，表單會擋下並引導改用預填 email 寄到 mrkscores@gmail.com，不會默默失敗。
+- 客人 PDF 超過 25MB 時，表單會擋下並引導改用預填 email 寄到 mrkscores@gmail.com，不會默默失敗。
 - 選檔估價只在客人瀏覽器本機數頁數，按下送出時 PDF 才隨表單寄出——網站文案已這樣寫明。
+
+## 自建表單後端（2026-12-20，取代 FormSubmit 限流）
+
+- `functions/api/submit.js`：Cloudflare Pages Function，表單 POST /api/submit，經 Resend API 寄到 mrkscores@gmail.com（PDF 附件 ≤25MB、reply-to 客人信箱、honeypot 防濫用）。
+- 部署前必做：Cloudflare Dashboard → Workers & Pages → mrkscores → Settings → Variables and secrets → 新增 Production 變數 `RESEND_API_KEY`（Resend 後台 API Keys 建立，Sending access 即可），存檔後重新部署才生效。
+- 未驗證自有網域前寄件人用 onboarding@resend.dev，只能寄到 Resend 帳號本人信箱（mrkscores@gmail.com 正好符合）；之後驗證網域可設 `RESEND_FROM` 換自有寄件人。
+- Resend 免費額度：每月 3,000 封、每天 100 封。
