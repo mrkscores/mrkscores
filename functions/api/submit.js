@@ -3,6 +3,8 @@
 // 環境變數：RESEND_API_KEY（必填，CF Pages Settings > Variables and secrets）
 //           RESEND_FROM（選填，預設 onboarding@resend.dev；驗證自有網域後可換）
 
+// TO 暫留 mrkscores@gmail.com：Resend 網域未驗證前只能寄給帳號本人信箱，
+// 改寄 hello@/個人信箱會被 Resend 擋。網域驗證完成後改 'hello@mrkscores.com'。
 const TO = 'mrkscores@gmail.com';
 const MAX_BYTES = 25 * 1024 * 1024;
 
@@ -38,14 +40,14 @@ function toBase64(buf) {
 
 export async function onRequestPost({ request, env }) {
   if (!env.RESEND_API_KEY) {
-    return page('交譜暫時無法送出', '凱爺的收譜信箱正在整理，請稍後再試，或直接寄到 mrkscores@gmail.com。', 503);
+    return page('交譜暫時無法送出', '凱爺的收譜信箱正在整理，請稍後再試，或直接寄到 hello@mrkscores.com。', 503);
   }
 
   let form;
   try {
     form = await request.formData();
   } catch {
-    return page('表單讀取失敗', '請回到上一頁重新送出，或直接寄到 mrkscores@gmail.com。', 400);
+    return page('表單讀取失敗', '請回到上一頁重新送出，或直接寄到 hello@mrkscores.com。', 400);
   }
 
   // Honeypot：真人看不到的欄位，有值就是機器人，假裝成功不寄信
@@ -70,20 +72,20 @@ export async function onRequestPost({ request, env }) {
     return page('還差一點資料', '請填好稱呼與正確的 email，凱爺才回得了信。', 400);
   }
   if (name.length > 100 || email.length > 200 || note.length > 5000) {
-    return page('內容太長了', '附註請縮短一點，或直接寄到 mrkscores@gmail.com。', 400);
+    return page('內容太長了', '附註請縮短一點，或直接寄到 hello@mrkscores.com。', 400);
   }
 
   const file = form.get('attachment');
   const attachments = [];
   if (file && typeof file === 'object' && file.size > 0) {
     if (file.size > MAX_BYTES) {
-      return page('樂譜檔案太大', '附檔上限 25MB。檔案超過的話，請用自己的信箱寄到 mrkscores@gmail.com。', 413);
+      return page('樂譜檔案太大', '附檔上限 25MB。檔案超過的話，請用自己的信箱寄到 hello@mrkscores.com。', 413);
     }
     const buf = await file.arrayBuffer();
     const head = new Uint8Array(buf.slice(0, 5));
     const isPdf = head[0] === 0x25 && head[1] === 0x50 && head[2] === 0x44 && head[3] === 0x46; // %PDF
     if (!isPdf) {
-      return page('檔案格式不對', '請附上樂譜 PDF，或直接寄到 mrkscores@gmail.com。', 400);
+      return page('檔案格式不對', '請附上樂譜 PDF，或直接寄到 hello@mrkscores.com。', 400);
     }
     attachments.push({
       filename: (file.name || 'score.pdf').replace(/[^\w.\-()\u4e00-\u9fff ]/g, '_'),
@@ -121,7 +123,7 @@ export async function onRequestPost({ request, env }) {
   });
 
   if (!res.ok) {
-    return page('交譜暫時無法送出', '請稍後再試一次，或直接寄到 mrkscores@gmail.com，凱爺一樣收得到。', 502);
+    return page('交譜暫時無法送出', '請稍後再試一次，或直接寄到 hello@mrkscores.com，凱爺一樣收得到。', 502);
   }
 
   return page('譜收到了，凱爺親自收', '他會先回信確認工錢與交期，確認後才開抄；抄好寄回你的信箱。記得留意垃圾郵件匣，凱爺的信有時會躲在那裡。');

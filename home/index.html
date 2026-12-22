@@ -361,6 +361,7 @@ html[lang="zh-Hans"] .who-note{font-family:"Noto Serif SC","Songti SC",serif}
 .lang-switch button:hover{color:var(--green)}
 .lang-switch button.on{background:var(--green);color:#fff;box-shadow:0 2px 8px rgba(20,52,43,.25)}
 .lang-switch button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+footer .lang-switch{width:fit-content;margin:24px auto 0}
 .back-desk{flex:none;color:var(--green);text-decoration:none;font-size:13px;font-weight:700;
   border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;background:rgba(255,255,255,.65);white-space:nowrap}
 .back-desk:hover{border-color:var(--brass2);color:var(--green2)}
@@ -691,11 +692,6 @@ p,li,.lede,.faq .a,.quote p,.final p,.about p,.scene p,.who-card p,
       <a href="#about">凱爺是誰</a><a href="#formats">格式</a><a href="#pricing">流程</a><a href="#faq">問凱爺</a>
       <a class="cta" href="#try"><span class="cta-long">交譜給凱爺 →</span><span class="cta-short">交譜 →</span></a>
     </nav>
-    <div class="lang-switch" role="group" aria-label="語言 / 语言 / Language">
-      <button type="button" data-lang="sc" class="on" aria-pressed="true" title="简体中文" lang="zh-Hans">简<span class="lang-more">体</span></button>
-      <button type="button" data-lang="tc" aria-pressed="false" title="繁體中文" lang="zh-Hant">繁<span class="lang-more">體</span></button>
-      <button type="button" data-lang="en" aria-pressed="false" title="English" lang="en">En<span class="lang-more">glish</span></button>
-    </div>
     <a class="back-desk" href="../">回凱爺書桌</a>
   </div>
 </header>
@@ -715,7 +711,7 @@ p,li,.lede,.faq .a,.quote p,.final p,.about p,.scene p,.who-card p,
         <h1>把樂譜交給凱爺，<br>他幫你把<em id="annoHeroWord">中文</em>翻譯抄上去。</h1>
         <p>這是專為歌手做的服務——凱爺是巴哈的抄譜員，三百年後還在抄，抄的是你唱的歌詞翻譯，抄上譜的語言由你選。他把歌詞一句一句譯好，亮藍色翻譯就寫在每一句樂句上方，速度與表情術語用綠字。你手工查詞標注一首要一小時起，這段時間，留給唱歌。</p>
         <a class="btn" href="#try">交譜給凱爺 →</a>
-        <div class="hero-note"><b>試營運・正在收譜</b>：附上樂譜 PDF 寄到 <span class="mail-addr">mrkscores@gmail.com</span>，凱爺先回信確認工錢與交期，確認後開抄，抄好寄回你的信箱。想先估工錢？<a href="#try">往下選檔試算 ↓</a></div>
+        <div class="hero-note"><b>試營運・正在收譜</b>：附上樂譜 PDF 寄到 <span class="mail-addr">hello@mrkscores.com</span>，凱爺先回信確認工錢與交期，確認後開抄，抄好寄回你的信箱。想先估工錢？<a href="#try">往下選檔試算 ↓</a></div>
       </div>
       <figure class="kaiye-fig">
         <img src="../assets/img-2bef93f9.webp" alt="凱爺：圓眼鏡、假髮綁綠緞帶、手指沾墨，燭光下伏案抄譜的老抄譜員" width="1200" height="1200">
@@ -949,10 +945,10 @@ p,li,.lede,.faq .a,.quote p,.final p,.about p,.scene p,.who-card p,
           <div class="err" id="formErr" role="alert"></div>
           <div class="submit-row">
             <button type="submit" class="btn green" id="submitBtn">一鍵交給凱爺（PDF 隨表單寄出）→</button>
-            <a class="btn ghost" id="mailBtn" href="mailto:mrkscores@gmail.com?subject=%E4%BA%A4%E8%B0%B1%E7%BB%99%E5%87%AF%E7%88%B7%EF%BC%9A%EF%BC%BB%E6%9B%B2%E5%90%8D%EF%BC%BD&body=%E5%87%AF%E7%88%B7%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E6%8A%8A%E4%B9%90%E8%B0%B1%E4%BA%A4%E7%BB%99%E4%BD%A0%E6%8A%84%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87%E3%80%82%0A%0A%E6%A0%87%E6%B3%A8%E8%AF%AD%E8%A8%80%EF%BC%88%E6%8A%84%E4%B8%8A%E8%B0%B1%E7%9A%84%E5%AD%97%EF%BC%89%EF%BC%9A%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87%0A%E6%9B%B2%E5%90%8D%EF%BC%8F%E4%BD%9C%E6%9B%B2%E5%AE%B6%EF%BC%9A%0A%E6%83%B3%E8%A6%81%E7%9A%84%E6%A0%BC%E5%BC%8F%EF%BC%9APDF%20%E6%A0%87%E6%B3%A8%E7%89%88%EF%BC%88%E5%9F%BA%E7%A1%80%E7%89%88%EF%BC%89%EF%BC%8FPDF%EF%BC%8BforScore%EF%BC%8FPDF%EF%BC%8BGoodNotes%EF%BC%8F%E4%B8%89%E7%89%88%E5%85%A8%E8%A6%81%EF%BC%88%E8%AF%B7%E5%88%A0%E6%8E%89%E4%B8%8D%E8%A6%81%E7%9A%84%EF%BC%89%0A%E5%A4%87%E6%B3%A8%EF%BC%88%E8%AF%AD%E8%A8%80%E3%80%81%E6%80%A5%E4%BB%B6%E3%80%81%E8%AF%91%E6%B3%95%E5%81%8F%E5%A5%BD%E7%AD%89%EF%BC%89%EF%BC%9A%0A%0A%E2%80%BB%20%E8%AE%B0%E5%BE%97%E9%99%84%E4%B8%8A%E4%B9%90%E8%B0%B1%20PDF%20%E6%96%87%E4%BB%B6%E5%86%8D%E5%AF%84%E5%87%BA%E3%80%82%0A%E2%80%BB%20%E5%87%AF%E7%88%B7%E6%94%B6%E5%88%B0%E8%B0%B1%E5%90%8E%E4%BC%9A%E5%85%88%E5%9B%9E%E4%BF%A1%E7%A1%AE%E8%AE%A4%E5%B7%A5%E9%92%B1%E4%B8%8E%E4%BA%A4%E6%9C%9F%EF%BC%8C%E7%A1%AE%E8%AE%A4%E5%90%8E%E6%89%8D%E5%BC%80%E6%8A%84%EF%BC%9B%E6%8A%84%E5%A5%BD%E5%AF%84%E5%9B%9E%E8%BF%99%E4%B8%AA%E9%82%AE%E7%AE%B1%E3%80%82">檔案超過 25MB？用自己的信箱寄</a>
+            <a class="btn ghost" id="mailBtn" href="mailto:hello@mrkscores.com?subject=%E4%BA%A4%E8%B0%B1%E7%BB%99%E5%87%AF%E7%88%B7%EF%BC%9A%EF%BC%BB%E6%9B%B2%E5%90%8D%EF%BC%BD&body=%E5%87%AF%E7%88%B7%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E6%8A%8A%E4%B9%90%E8%B0%B1%E4%BA%A4%E7%BB%99%E4%BD%A0%E6%8A%84%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87%E3%80%82%0A%0A%E6%A0%87%E6%B3%A8%E8%AF%AD%E8%A8%80%EF%BC%88%E6%8A%84%E4%B8%8A%E8%B0%B1%E7%9A%84%E5%AD%97%EF%BC%89%EF%BC%9A%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87%0A%E6%9B%B2%E5%90%8D%EF%BC%8F%E4%BD%9C%E6%9B%B2%E5%AE%B6%EF%BC%9A%0A%E6%83%B3%E8%A6%81%E7%9A%84%E6%A0%BC%E5%BC%8F%EF%BC%9APDF%20%E6%A0%87%E6%B3%A8%E7%89%88%EF%BC%88%E5%9F%BA%E7%A1%80%E7%89%88%EF%BC%89%EF%BC%8FPDF%EF%BC%8BforScore%EF%BC%8FPDF%EF%BC%8BGoodNotes%EF%BC%8F%E4%B8%89%E7%89%88%E5%85%A8%E8%A6%81%EF%BC%88%E8%AF%B7%E5%88%A0%E6%8E%89%E4%B8%8D%E8%A6%81%E7%9A%84%EF%BC%89%0A%E5%A4%87%E6%B3%A8%EF%BC%88%E8%AF%AD%E8%A8%80%E3%80%81%E6%80%A5%E4%BB%B6%E3%80%81%E8%AF%91%E6%B3%95%E5%81%8F%E5%A5%BD%E7%AD%89%EF%BC%89%EF%BC%9A%0A%0A%E2%80%BB%20%E8%AE%B0%E5%BE%97%E9%99%84%E4%B8%8A%E4%B9%90%E8%B0%B1%20PDF%20%E6%96%87%E4%BB%B6%E5%86%8D%E5%AF%84%E5%87%BA%E3%80%82%0A%E2%80%BB%20%E5%87%AF%E7%88%B7%E6%94%B6%E5%88%B0%E8%B0%B1%E5%90%8E%E4%BC%9A%E5%85%88%E5%9B%9E%E4%BF%A1%E7%A1%AE%E8%AE%A4%E5%B7%A5%E9%92%B1%E4%B8%8E%E4%BA%A4%E6%9C%9F%EF%BC%8C%E7%A1%AE%E8%AE%A4%E5%90%8E%E6%89%8D%E5%BC%80%E6%8A%84%EF%BC%9B%E6%8A%84%E5%A5%BD%E5%AF%84%E5%9B%9E%E8%BF%99%E4%B8%AA%E9%82%AE%E7%AE%B1%E3%80%82">檔案超過 25MB？用自己的信箱寄</a>
           </div>
           <div class="mail-note"><b>一鍵交譜</b>：按下綠色按鈕，樂譜 PDF 會隨表單寄到凱爺信箱（附檔上限 25MB）；樂譜檔案超過 25MB，就用自己的信箱寄——主旨與內文都預填好了，記得手動附上同一份 PDF。<br>凱爺收到譜後會<b>先回信確認工錢與交期，確認後才開抄</b>；抄好後把成品寄回你的信箱。目前試營運，工錢不先斬後奏。</div>
-          <div class="copy-row">樂譜檔案太大？直接寄到 <span class="mail-addr">mrkscores@gmail.com</span><button type="button" class="copy-btn" id="copyMail">複製信箱</button><span id="copyMsg" aria-live="polite"></span></div>
+          <div class="copy-row">樂譜檔案太大？直接寄到 <span class="mail-addr">hello@mrkscores.com</span><button type="button" class="copy-btn" id="copyMail">複製信箱</button><span id="copyMsg" aria-live="polite"></span></div>
           <div class="pay-row">
             <p class="pay-note">先寄譜確認報價，再點此付款，金額填報價信中的金額</p>
             <a class="btn paypal" href="https://www.paypal.com/ncp/payment/F3WKV6XYMD9BA" target="_blank" rel="noopener noreferrer">PayPal 付款</a>
@@ -1003,7 +999,7 @@ p,li,.lede,.faq .a,.quote p,.final p,.about p,.scene p,.who-card p,
       <details><summary>工錢怎麼算？多要一個格式貴多少？</summary><div class="a">「基礎版就是 PDF，工錢按實際標注量算。」想多要 forScore 或 GoodNotes 可編輯版，工錢會多一點；三版全要一次拿齊，比分別加兩版划算。交譜時選好方案，預估價會即時算給你看；凱爺收到譜後先報確定價，你確認才開抄。</div></details>
       <details><summary>凱爺看得懂哪些語言？抄上譜的又能用什麼語言？</summary><div class="a">「德文、義大利文，我年輕時在萊比錫天天聽。」目前以<b>德文、義大利文</b>抄得最順手（藝術歌曲與歌劇），法文、英文也陸續在抄。抄上譜的語言由你選：這個頁面預設繁體中文，也能改成簡體、英文、日文、韓文等任何你的母語——交譜時註明就好，凱爺照抄。</div></details>
       <details><summary>我的樂譜交給凱爺，會被留下來嗎？</summary><div class="a">「抄完就還你，我留你的譜做什麼。」抄完就<b>把你的檔案刪掉</b>，不留底、不拿去做其他用途。你用 email 交自己的譜、拿回抄好的版本，自己練唱用，沒有版權疑慮。</div></details>
-      <details><summary>現在就能把譜交給凱爺了嗎？怎麼交？</summary><div class="a">「能，燭台我都擦好了。」目前<b>試營運</b>：在上面的交譜區選好樂譜 PDF 估工錢、填稱呼與 email、寫好附註，按「一鍵交給凱爺」，樂譜 PDF 就隨表單寄到凱爺信箱（附檔上限 25MB，超過就改用自己的信箱寄到 <b>mrkscores@gmail.com</b>）。凱爺收到後<b>先回信確認工錢與交期，確認後才開抄</b>，抄好把成品寄回你的信箱。交期依頁數在回信裡講清楚，凱爺不亂保證。</div></details>
+      <details><summary>現在就能把譜交給凱爺了嗎？怎麼交？</summary><div class="a">「能，燭台我都擦好了。」目前<b>試營運</b>：在上面的交譜區選好樂譜 PDF 估工錢、填稱呼與 email、寫好附註，按「一鍵交給凱爺」，樂譜 PDF 就隨表單寄到凱爺信箱（附檔上限 25MB，超過就改用自己的信箱寄到 <b>hello@mrkscores.com</b>）。凱爺收到後<b>先回信確認工錢與交期，確認後才開抄</b>，抄好把成品寄回你的信箱。交期依頁數在回信裡講清楚，凱爺不亂保證。</div></details>
     </div>
   </section>
 
@@ -1011,7 +1007,7 @@ p,li,.lede,.faq .a,.quote p,.final p,.about p,.scene p,.who-card p,
   <div class="final">
     <img class="final-ava" src="../assets/img-4c460909.webp" alt="凱爺">
     <h2>下一首新曲目，<br>交給凱爺就好。</h2>
-    <p>「譜放這兒吧，抄好了叫你。」附上 PDF 寄到 mrkscores@gmail.com，把查字典的一小時，還給音樂本身。</p>
+    <p>「譜放這兒吧，抄好了叫你。」附上 PDF 寄到 hello@mrkscores.com，把查字典的一小時，還給音樂本身。</p>
     <a class="btn" href="#try">交譜給凱爺 →</a>
   </div>
 
@@ -1021,7 +1017,12 @@ p,li,.lede,.faq .a,.quote p,.final p,.about p,.scene p,.who-card p,
     <div class="foot-rule" aria-hidden="true"><span>♪</span></div>
     <p class="foot-intro">凱爺（Johann Peter Kellner，1705–1772）・巴哈的抄譜員，三百年後還在抄</p>
     <p class="foot-service">聲樂樂譜歌詞翻譯，逐句寫在樂句上方・PDF 基礎版，可加 forScore／GoodNotes</p>
-    <div class="foot-contact">試營運・一鍵交譜，或寄到 <a href="mailto:mrkscores@gmail.com">mrkscores@gmail.com</a>（記得附上 PDF）・工錢先確認再開抄</div>
+    <div class="foot-contact">試營運・一鍵交譜，或寄到 <a href="mailto:hello@mrkscores.com">hello@mrkscores.com</a>（記得附上 PDF）・工錢先確認再開抄</div>
+    <div class="lang-switch foot-lang" role="group" aria-label="語言 / 语言 / Language">
+      <button type="button" data-lang="sc" class="on" aria-pressed="true" title="简体中文" lang="zh-Hans">简体</button>
+      <button type="button" data-lang="tc" aria-pressed="false" title="繁體中文" lang="zh-Hant">繁體</button>
+      <button type="button" data-lang="en" aria-pressed="false" title="English" lang="en">English</button>
+    </div>
   </footer>
 </div>
 </main>
@@ -1190,6 +1191,18 @@ var DYN = {
   }
 };
 var currentLang='sc';
+// 首次造訪自動偵測手機/瀏覽器語言：簡體→sc、繁體→tc、其他→en（與書桌頁同邏輯）。
+// 手動切換存 localStorage 優先；自動偵測不寫入，換手機語言下次跟著變。
+function detectLang(){
+  var list=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||''];
+  var tag=String(list[0]||'').toLowerCase();
+  if(tag.indexOf('zh')===0){
+    if(tag.indexOf('hant')>-1||/-(tw|hk|mo)(-|$)/.test(tag))return 'tc';
+    return 'sc';
+  }
+  return 'en';
+}
+currentLang=detectLang();
 try{var savedLang=localStorage.getItem('mrk-lang');if(savedLang==='sc'||savedLang==='tc'||savedLang==='en')currentLang=savedLang;}catch(e){}
 function dyn(){return DYN[currentLang];}
 
@@ -1302,10 +1315,10 @@ var i18nNodes=[], i18nAttrs=[];
   });
 })();
 
-function applyLang(lang){
+function applyLang(lang,persist){
   if(lang!=='sc'&&lang!=='tc'&&lang!=='en')lang='sc';
   currentLang=lang;
-  try{localStorage.setItem('mrk-lang',lang);}catch(e){}
+  if(persist){try{localStorage.setItem('mrk-lang',lang);}catch(e){}}
   annoId=ANNO_DEFAULT[lang]; annoManual=false;
   document.documentElement.lang={tc:'zh-Hant',sc:'zh-Hans',en:'en'}[lang];
   var dict=I18N[lang]||null;
@@ -1328,7 +1341,7 @@ function applyLang(lang){
   document.documentElement.classList.remove('i18n-pending');
 }
 document.querySelectorAll('.lang-switch button').forEach(function(btn){
-  btn.addEventListener('click',function(){applyLang(btn.getAttribute('data-lang'));});
+  btn.addEventListener('click',function(){applyLang(btn.getAttribute('data-lang'),true);});
 });
 </script>
 
@@ -1603,7 +1616,7 @@ function updateMailto(){
   var mail=d.mail({title:title,hasFile:!!chosen,fmt:d.fmtLabel[fmt],lang:d.langLabel[langSel.value],annoWord:annoWord(),annoLabel:annoLabel(),
     name:fieldVal('custName'),email:fieldVal('custEmail'),note:fieldVal('custNote'),replyLang:replyLangLabel(),
     fileName:chosen?chosen.name:'',pages:chosen?chosen.pages:null,estTxt:est?est.txt:d.estUnknownPrice});
-  mailBtn.href='mailto:mrkscores@gmail.com?subject='+
+  mailBtn.href='mailto:hello@mrkscores.com?subject='+
     encodeURIComponent(mail.subject)+'&body='+encodeURIComponent(mail.body);
 }
 ['custName','custEmail','custNote'].forEach(function(id){
@@ -1612,7 +1625,7 @@ function updateMailto(){
 updateMailto();
 
 document.getElementById('copyMail').addEventListener('click',function(){
-  var msg=document.getElementById('copyMsg'),addr='mrkscores@gmail.com';
+  var msg=document.getElementById('copyMsg'),addr='hello@mrkscores.com';
   function done(){msg.textContent=dyn().copyDone;}
   if(navigator.clipboard&&navigator.clipboard.writeText){
     navigator.clipboard.writeText(addr).then(done,function(){msg.textContent=dyn().copyFail;});
@@ -1669,20 +1682,20 @@ window.refreshFieldUI();
 
 // ---------- one-click submission form (FormSubmit) ----------
 // Self-hosted build only: the form posts the score PDF + fields to
-// mrkscores@gmail.com via FormSubmit. Picking a file still only estimates
+// hello@mrkscores.com via FormSubmit. Picking a file still only estimates
 // locally; the file leaves the browser only when the form is submitted.
 // The pre-filled email button stays as a fallback (e.g. files over 25MB).
 var FORM_UI={
   tc:{noFile:'凱爺桌上還沒有譜——先選一份樂譜 PDF，再按一鍵交給他。',
-      tooBig:'這份 PDF 超過 25MB，表單附不上去。請用下方「檔案超過 25MB？用自己的信箱寄」，把 PDF 附在信裡寄到 mrkscores@gmail.com。',
+      tooBig:'這份 PDF 超過 25MB，表單附不上去。請用下方「檔案超過 25MB？用自己的信箱寄」，把 PDF 附在信裡寄到 hello@mrkscores.com。',
       badEmail:'email 好像填錯了，凱爺回信會寄不到——檢查一下再送。',
       noName:'先告訴凱爺怎麼稱呼你，他回信才叫得出口。'},
   sc:{noFile:'凯爷桌上还没有谱——先选一份乐谱 PDF，再按一键交给他。',
-      tooBig:'这份 PDF 超过 25MB，表单附不上去。请用下方「文件超过 25MB？用自己的邮箱寄」，把 PDF 附在信里寄到 mrkscores@gmail.com。',
+      tooBig:'这份 PDF 超过 25MB，表单附不上去。请用下方「文件超过 25MB？用自己的邮箱寄」，把 PDF 附在信里寄到 hello@mrkscores.com。',
       badEmail:'email 好像填错了，凯爷回信会寄不到——检查一下再送。',
       noName:'先告诉凯爷怎么称呼你，他回信才叫得出口。'},
   en:{noFile:'Nothing on Mr. K’s desk yet — pick a score PDF first, then send it.',
-      tooBig:'This PDF is over 25MB, too big for the form. Use “Over 25MB? Email it yourself” below and attach the PDF to an email to mrkscores@gmail.com.',
+      tooBig:'This PDF is over 25MB, too big for the form. Use “Over 25MB? Email it yourself” below and attach the PDF to an email to hello@mrkscores.com.',
       badEmail:'That email doesn’t look right — Mr. K’s reply would never reach you. Check it and try again.',
       noName:'Tell Mr. K what to call you first, so he can greet you in his reply.'}
 };
