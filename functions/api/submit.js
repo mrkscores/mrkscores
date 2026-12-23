@@ -23,7 +23,7 @@ function page(title, body, status = 200) {
     `p{line-height:1.8;margin:0 0 22px;color:#43564d}a{display:inline-block;background:#14342b;color:#f0d48a;` +
     `text-decoration:none;padding:12px 26px;border-radius:999px;font-weight:700}</style></head>` +
     `<body><div class="card"><h1>${esc(title)}</h1><p>${body}</p>` +
-    `<a href="/home/">回凱爺抄譜</a></div></body></html>`,
+    `<a href="/">回凱爺抄譜</a></div></body></html>`,
     { status, headers: { 'content-type': 'text/html; charset=utf-8' } }
   );
 }
@@ -112,7 +112,7 @@ export async function onRequestPost({ request, env }) {
       'Content-Type': 'application/json',
     },
     body: JSON.stringify({
-      from: env.RESEND_FROM || 'Mr. K Scores <onboarding@resend.dev>',
+      from: env.RESEND_FROM || '凱爺抄譜 Mr. K Scores <onboarding@resend.dev>',
       to: [TO],
       reply_to: email,
       subject,

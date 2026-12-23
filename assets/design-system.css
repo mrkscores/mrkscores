@@ -1,0 +1,173 @@
+/* ============================================================
+   Mr. K Scores — Global Design System (Apple HIG-inspired)
+   Single source of truth for: desk UI layer / home / order / admin.
+   Brand identity preserved: deep green + gold accents, warm artwork.
+   Neutral foundation, 8-point spacing, one type scale everywhere.
+   Preview packaging: inline this file once; rewrite
+   [data-page="desk"]->[data-view="desk"] etc. Generic rules are
+   intentionally global so every view shares the same system.
+   ============================================================ */
+:root{
+  /* Typography */
+  --ds-font:-apple-system,BlinkMacSystemFont,"Inter","Helvetica Neue","PingFang TC","PingFang SC","Microsoft JhengHei","Microsoft YaHei","Noto Sans TC","Noto Sans SC",sans-serif;
+  --ds-font-display:"Noto Serif TC","Noto Serif SC","Songti TC","Songti SC",Georgia,serif; /* logo / Mr. K quote only */
+  --ds-display:clamp(40px,6vw,64px);
+  --ds-h1:clamp(32px,4.4vw,40px);
+  --ds-h2:clamp(26px,3.4vw,32px);
+  --ds-h3:clamp(21px,2.6vw,24px);
+  --ds-h4:clamp(18px,2.2vw,20px);
+  --ds-body-lg:18px; --ds-body:16px; --ds-small:14px; --ds-caption:12px;
+  /* Color — neutral foundation, brand accents */
+  --ds-text:#171717; --ds-text-2:#666666; --ds-text-3:#929292;
+  --ds-bg:#ffffff; --ds-bg-2:#f5f5f7; --ds-line:#e5e5e5;
+  --ds-green:#14342b; --ds-green-2:#1e4a3c; --ds-gold:#b08a3e; --ds-gold-2:#d9b877;
+  --ds-cream:#f7ecd4;
+  /* Spacing — 8-point */
+  --ds-s1:4px; --ds-s2:8px; --ds-s3:12px; --ds-s4:16px; --ds-s5:24px;
+  --ds-s6:32px; --ds-s7:48px; --ds-s8:64px; --ds-s9:96px;
+  /* Shape / elevation / motion */
+  --ds-r-sm:12px; --ds-r-md:16px; --ds-r-lg:20px; --ds-r-xl:24px; --ds-r-pill:999px;
+  --ds-shadow:0 4px 24px rgba(23,23,23,.06);
+  --ds-shadow-lg:0 12px 40px rgba(20,52,43,.12);
+  --ds-dur:60ms; --ds-ease:cubic-bezier(.32,.72,.24,1);
+  /* Legacy variable mapping: existing components inherit the system */
+  --paper:#fbfaf8; --paper2:var(--ds-bg-2); --ink:var(--ds-text); --muted:var(--ds-text-2);
+  --green:var(--ds-green); --green2:var(--ds-green-2); --brass:var(--ds-gold); --brass2:var(--ds-gold-2);
+  --card:#ffffff; --line:var(--ds-line);
+  --radius:var(--ds-r-lg); --shadow:var(--ds-shadow-lg);
+}
+
+/* ---------- 1. Typography ---------- */
+body{font-family:var(--ds-font);font-size:var(--ds-body);line-height:1.6;color:var(--ds-text);
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3,h4{font-family:var(--ds-font);font-weight:600;color:var(--ds-text);text-wrap:balance}
+h1{font-size:var(--ds-h1);line-height:1.15;letter-spacing:-.01em}
+h2{font-size:var(--ds-h2);line-height:1.25;letter-spacing:-.005em}
+h3{font-size:var(--ds-h3);line-height:1.3}
+h4{font-size:var(--ds-h4);line-height:1.35;font-weight:500}
+p{line-height:1.65}
+small,.cap,.caption{font-size:var(--ds-caption);line-height:1.45;color:var(--ds-text-2)}
+/* Brand display serif: logo wordmark + Mr. K's own voice only */
+.logo,.serif,.quote,.kaiye-say{font-family:var(--ds-font-display)}
+
+/* ---------- 2. Layout & spacing ---------- */
+.wrap{padding-left:var(--ds-s5);padding-right:var(--ds-s5)}
+section:not(.mki-sheet):not(.panel){padding-top:var(--ds-s9);padding-bottom:var(--ds-s2)}
+.lede{font-size:var(--ds-body-lg);line-height:1.6;color:var(--ds-text-2);margin-bottom:var(--ds-s7)}
+
+/* ---------- 3. Visual components ---------- */
+/* Buttons: one height, one radius, one weight everywhere */
+.btn,button{font-family:var(--ds-font)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--ds-s2);
+  min-height:52px;padding:0 var(--ds-s6);border-radius:var(--ds-r-pill);
+  font-size:17px;font-weight:600;line-height:1.2;text-decoration:none;cursor:pointer;
+  box-shadow:var(--ds-shadow);transition:transform var(--ds-dur) var(--ds-ease),
+  background-color var(--ds-dur) var(--ds-ease),box-shadow var(--ds-dur) var(--ds-ease),
+  opacity var(--ds-dur) var(--ds-ease)}
+.btn:hover{transform:translateY(-1px);box-shadow:var(--ds-shadow-lg)}
+.btn:active{transform:scale(.98);box-shadow:var(--ds-shadow)}
+.btn:disabled{opacity:.45;cursor:default;transform:none}
+a.cta,.cta{box-shadow:none;font-weight:600}
+/* Cards: quiet border, soft shadow, consistent padding/radius */
+.card,.tile,.num-card,.live-card,.lang-demo,.step-card,.fx-card,.who-card{
+  border-radius:var(--ds-r-xl);border:1px solid var(--ds-line);box-shadow:var(--ds-shadow)}
+.card{padding:var(--ds-s6)}
+/* Forms */
+input,textarea,select{font-family:var(--ds-font);font-size:var(--ds-body);color:var(--ds-text);
+  border:1px solid var(--ds-line);border-radius:var(--ds-r-sm);background:#fff;
+  transition:border-color var(--ds-dur) var(--ds-ease),box-shadow var(--ds-dur) var(--ds-ease)}
+input{min-height:52px;padding:0 var(--ds-s4)}
+textarea{padding:var(--ds-s3) var(--ds-s4);line-height:1.6}
+::placeholder{color:var(--ds-text-3)}
+label{font-size:var(--ds-small);font-weight:500;color:var(--ds-text-2)}
+/* Navigation bars: frosted, hairline divider */
+.topbar{backdrop-filter:saturate(180%) blur(16px);-webkit-backdrop-filter:saturate(180%) blur(16px)}
+
+/* ---------- 4. Interaction ---------- */
+:focus-visible{outline:3px solid rgba(138,106,52,.55);outline-offset:2px;border-radius:var(--ds-r-sm)}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--ds-gold);
+  box-shadow:0 0 0 4px rgba(176,138,62,.18)}
+a{color:inherit;text-decoration:none;transition:color var(--ds-dur) var(--ds-ease),opacity var(--ds-dur) var(--ds-ease)}
+.chip,.anno-chip,.lang-switch button,.pack,.fmt{
+  transition:transform var(--ds-dur) var(--ds-ease),background-color var(--ds-dur) var(--ds-ease),
+  border-color var(--ds-dur) var(--ds-ease),color var(--ds-dur) var(--ds-ease)}
+.chip:active,.anno-chip:active,.pack:active,.fmt:active{transform:scale(.98)}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;
+    transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+
+/* ---------- Page: home (marketing) ---------- */
+[data-page="home"]{background:#fbfaf8}
+[data-page="home"] .hero h1,[data-page="home"] .big-sec h2{
+  font-size:var(--ds-display);line-height:1.12;font-weight:600;letter-spacing:-.015em}
+[data-page="home"] .topbar{background:rgba(251,250,248,.82);border-bottom:1px solid var(--ds-line)}
+[data-page="home"] .live-card,[data-page="home"] .num-card{border:0}
+[data-page="home"] footer{color:var(--ds-text-2);font-size:var(--ds-small);line-height:1.6}
+
+/* ---------- Page: order (wizard) ---------- */
+[data-page="order"]{background:var(--ds-bg-2)}
+[data-page="order"] .wrap{max-width:640px;padding:var(--ds-s5) var(--ds-s4) var(--ds-s8)}
+[data-page="order"] h1{font-size:var(--ds-h1);color:var(--ds-text);margin-bottom:var(--ds-s2)}
+[data-page="order"] .sub{font-size:var(--ds-body-lg);color:var(--ds-text-2);line-height:1.6}
+[data-page="order"] .card{background:#fff;border-color:var(--ds-line);margin:var(--ds-s4) 0}
+[data-page="order"] .btn{width:100%;background:var(--ds-green);color:#fff}
+[data-page="order"] .btn.blue,[data-page="points"] .btn.blue{background:var(--ds-green);color:var(--ds-cream)}
+[data-page="order"] .btn.gold{background:#8a6a34;color:#fff}
+[data-page="order"] .btn.ghost{background:transparent;color:var(--ds-text-2);
+  border:1px solid var(--ds-line);box-shadow:none}
+[data-page="order"] .chip{border:1px solid var(--ds-line);border-radius:var(--ds-r-md);
+  font-weight:500;min-height:52px}
+[data-page="order"] .pack,[data-page="order"] .fmt{border-radius:var(--ds-r-lg)}
+[data-page="order"] .topbar{background:rgba(20,52,43,.92)}
+
+/* ---------- Page: desk (UI layer only — 3D scene untouched) ---------- */
+[data-page="desk"]{--ink:var(--ds-cream);--muted:#cbbd9d;--line:rgba(217,184,119,.38);
+  font-family:var(--ds-font);color:var(--ds-cream)}
+[data-page="desk"] h1,[data-page="desk"] h2{color:var(--ds-cream);font-weight:600}
+/* desk info panels: compact screenshot scale (~lower quarter), overrides DS type scale */
+[data-page="desk"] .panel{width:min(560px,calc(100vw - 20px));
+  bottom:calc(12px + env(safe-area-inset-bottom,0px));
+  max-height:30dvh;overflow-y:auto;overscroll-behavior:contain;
+  border-radius:18px;padding:15px 18px 13px;box-shadow:var(--ds-shadow-lg);
+  backdrop-filter:saturate(160%) blur(16px);-webkit-backdrop-filter:saturate(160%) blur(16px)}
+[data-page="desk"] .panel h2{font-size:19px;line-height:1.25;margin:0 0 6px;padding-right:44px}
+[data-page="desk"] .panel h2 .en{font-size:11px;letter-spacing:.18em}
+[data-page="desk"] .panel p{font-size:13.5px;line-height:1.55;margin:0 0 6px}
+[data-page="desk"] .panel ol{font-size:13.5px;line-height:1.6;margin:0 0 6px;padding-left:20px}
+[data-page="desk"] .panel ol li{margin:2px 0}
+[data-page="desk"] .panel .note{font-size:12.5px;line-height:1.5}
+[data-page="desk"] .panel .row{gap:8px;margin-top:2px}
+[data-page="desk"] .panel .close{width:34px;height:34px;top:11px;right:11px;font-size:14px}
+[data-page="desk"] #panel-score.mag-on{padding-top:10px;padding-bottom:10px}
+[data-page="desk"] #panel-score.mag-on h2{font-size:16px}
+[data-page="desk"] .chip{min-height:40px;padding:0 var(--ds-s4);font-size:var(--ds-small);font-weight:500}
+[data-page="desk"] .btn{min-height:44px;padding:0 17px;font-size:15px;border-radius:14px;box-shadow:none}
+[data-page="desk"] .btn-mag{padding:0 17px;font-size:15px}
+@media (max-width:420px){[data-page="desk"] .panel{padding:14px 17px 12px}}
+
+/* ---------- Page: admin ---------- */
+[data-page="admin"]{background:var(--ds-bg-2)}
+[data-page="admin"] h1{font-size:var(--ds-h3)}
+[data-page="admin"] .card{padding:var(--ds-s5);margin-bottom:var(--ds-s4)}
+[data-page="admin"] button{min-height:44px;padding:0 var(--ds-s5);border-radius:var(--ds-r-pill);
+  font-size:15px;font-weight:600;background:var(--ds-green);color:#fff;border:0;cursor:pointer;
+  transition:transform var(--ds-dur) var(--ds-ease),opacity var(--ds-dur) var(--ds-ease)}
+[data-page="admin"] button:active{transform:scale(.98)}
+[data-page="admin"] button.ghost{background:transparent;color:var(--ds-text-2);
+  border:1px solid var(--ds-line)}
+
+/* ---------- 5. Responsive audit: desktop / iPad / phone ---------- */
+@media (max-width:1024px){ /* iPad */
+  section:not(.mki-sheet):not(.panel){padding-top:var(--ds-s8)}
+  .wrap{padding-left:var(--ds-s5);padding-right:var(--ds-s5)}
+}
+@media (max-width:640px){ /* phone: Display 40 / H1 32 / H2 26 via clamp floors */
+  section:not(.mki-sheet):not(.panel){padding-top:var(--ds-s8)}
+  .wrap{padding-left:var(--ds-s4);padding-right:var(--ds-s4)}
+  .lede{font-size:17px;margin-bottom:var(--ds-s6)}
+  .card{padding:var(--ds-s5)}
+  .btn{min-height:52px;font-size:17px}
+}
+[data-page="home"] .btn{min-height:56px;padding:0 40px;font-size:18px}
+[data-page="home"] .cta{min-height:40px}

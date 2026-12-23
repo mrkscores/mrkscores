@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.2" baseProfile="tiny-ps" viewBox="0 0 512 512" width="512" height="512">
+<title>Mr. K Scores</title>
+<desc>Mr. K Scores logo: Mr. K with round gold glasses on deep green</desc>
+<rect x="0" y="0" width="512" height="512" fill="#123A2B"/>
+<circle cx="256" cy="256" r="218" fill="none" stroke="#C9A227" stroke-width="10"/>
+<circle cx="256" cy="278" r="148" fill="#F3E5C8"/>
+<path d="M118 262 C104 150 176 96 256 96 C336 96 408 150 394 262 C372 196 330 164 256 164 C182 164 140 196 118 262 Z" fill="#F7F3EA"/>
+<circle cx="128" cy="292" r="34" fill="#F7F3EA"/>
+<circle cx="384" cy="292" r="34" fill="#F7F3EA"/>
+<circle cx="202" cy="282" r="52" fill="none" stroke="#C9A227" stroke-width="11"/>
+<circle cx="310" cy="282" r="52" fill="none" stroke="#C9A227" stroke-width="11"/>
+<path d="M254 282 L258 282" stroke="#C9A227" stroke-width="11" fill="none"/>
+<circle cx="202" cy="286" r="11" fill="#2B2118"/>
+<circle cx="310" cy="286" r="11" fill="#2B2118"/>
+<path d="M206 356 C232 384 280 384 306 356" fill="none" stroke="#8A5A3B" stroke-width="11"/>
+<path d="M392 118 L392 196" stroke="#C9A227" stroke-width="13" fill="none"/>
+<path d="M392 118 C424 128 436 150 428 178 C420 152 406 142 392 140 Z" fill="#C9A227"/>
+<ellipse cx="368" cy="202" rx="27" ry="20" fill="#C9A227"/>
+</svg>

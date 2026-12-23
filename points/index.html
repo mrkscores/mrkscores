@@ -1,0 +1,192 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>凱爺抄譜｜買 K點</title>
+<style>
+:root{--green:#123a2b;--green2:#0b2a1f;--brass:#c9a227;--gold:#f0d48a;--cream:#f7efdb;--ink:#1d2b24}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang TC","Noto Sans TC","Noto Sans SC",sans-serif;background:#f4efe3;color:var(--ink)}
+h1,p,label{text-wrap:balance}a{color:inherit;text-decoration:none}
+.topbar{position:sticky;top:0;z-index:60;background:rgba(18,58,43,.96);color:var(--cream);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.topin{max-width:680px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap}
+.brand{font-weight:900;font-size:17px;letter-spacing:.04em;margin-right:auto}.brand span{color:var(--gold)}
+.backnav{flex:1 1 100%;display:flex;gap:8px}.backpill{display:inline-flex;align-items:center;gap:6px;color:var(--cream);font-size:13px;font-weight:700;line-height:1;padding:7px 13px;border-radius:999px;white-space:nowrap;border:1px solid rgba(240,212,138,.45);background:rgba(247,239,219,.07);transition:background 60ms,border-color 60ms,transform 60ms}.backpill .arr{color:var(--gold);font-weight:900}.backpill:hover{background:rgba(240,212,138,.16);border-color:rgba(240,212,138,.8)}.backpill:active{transform:translateY(1px)}.backpill:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.acctBtn{position:relative;width:38px;height:38px;color:var(--cream);padding:6px;border-radius:50%;display:inline-block}
+.acctBtn svg{width:24px;height:24px;display:block}
+.acctBtn .dot{position:absolute;right:2px;top:2px;min-width:18px;height:18px;padding:0 4px;border-radius:999px;background:var(--brass);color:var(--green2);font-size:11px;font-weight:900;display:none;align-items:center;justify-content:center}
+.wrap{max-width:640px;margin:0 auto;padding:18px 16px 56px}
+.card{background:#fffdf6;border:1px solid #e3d9bd;border-radius:24px;padding:26px 22px;margin:16px 0;box-shadow:0 6px 24px rgba(18,58,43,.08)}
+h1{font-size:32px;color:var(--green);margin:0 0 8px;line-height:1.25}
+.sub{color:#5c6a60;font-size:17px;line-height:1.65;margin:0 0 18px}
+.balCap{font-size:14px;font-weight:800;color:#6b766e;text-align:center}
+.big{font-size:64px;font-weight:900;color:var(--green);line-height:1.1;text-align:center}
+.big small{font-size:20px;color:#8a6d1f}
+.balWho{text-align:center;color:#6b766e;font-size:14px;word-break:break-all;margin-top:4px}
+.btn{display:block;width:100%;padding:17px;border:0;border-radius:16px;background:var(--green);color:var(--cream);font-size:18px;font-weight:800;cursor:pointer;margin-top:14px;text-align:center;transition:filter 60ms,transform 60ms}
+.btn:hover{filter:brightness(1.08)}.btn:active{transform:translateY(1px)}
+.btn.gold{background:var(--brass);color:var(--green2)}
+.btn.ghost{background:transparent;color:var(--green);border:2px solid #d8cda6}
+.packs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pack{border:2px solid #e3d9bd;background:#fff;border-radius:18px;padding:18px;text-align:left;cursor:pointer;color:var(--ink);font:inherit;transition:border-color 60ms,box-shadow 60ms,transform 60ms}
+.pack:active{transform:translateY(1px)}
+.pack b{font-size:30px;color:var(--green);display:block}.pack .amt{font-size:20px;font-weight:900}
+.pack .off{background:#e7f4e9;color:#17663a;border-radius:999px;padding:2px 10px;font-weight:800;font-size:13px}
+.pack.rec{border-color:var(--brass);box-shadow:0 0 0 3px var(--gold)}
+.pack.sel{border-color:var(--green);box-shadow:0 0 0 3px var(--brass)}
+.mut{color:#6b766e;font-size:14px;line-height:1.65}
+.okbox{background:#e7f4e9;color:#17663a;border-radius:14px;padding:14px;font-weight:800;text-align:center;font-size:17px;margin-top:14px;display:none}
+.proto{color:#8a927f;font-size:12.5px;line-height:1.6;text-align:center;margin-top:22px}
+.nav{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}.nav .btn{margin-top:0}
+.payPack{text-align:center;background:#fdf6dd;border:2px solid var(--brass);border-radius:18px;padding:22px}
+.payPack .off{background:#e7f4e9;color:#17663a;border-radius:999px;padding:2px 10px;font-weight:800;font-size:13px}
+.payBig{font-size:52px;font-weight:900;color:var(--green);line-height:1.15;margin-top:8px}
+.payAmt{font-size:26px;font-weight:900}
+.balFlow{text-align:center;font-size:19px;font-weight:800;color:var(--green);margin:16px 0 4px}
+@media(max-width:420px){.big{font-size:50px}h1{font-size:27px}.payBig{font-size:44px}}
+</style><link rel="stylesheet" href="../assets/design-system.css">
+</head><body data-page="points">
+
+<header class="topbar"><div class="topin">
+<nav class="backnav" aria-label="Back"><a class="backpill" href="../"><span class="arr">←</span><span data-i18n="backHome">回主頁</span></a></nav>
+<div class="brand">凱爺<span>抄譜</span></div>
+<a class="acctBtn" href="../order/" data-invite-acct aria-label="Account">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4"/></svg>
+<span class="dot" id="acctDot"></span></a>
+</div></header>
+
+<div class="wrap">
+<section class="card">
+<h1 data-i18n="title">買 K點</h1>
+<p class="sub" data-i18n="sub">1 點 = US$1 = 抄 1 頁 PDF。買越多，每點越便宜。</p>
+<div class="balCap" data-i18n="balCap">目前餘額</div>
+<div class="big"><span id="balNum">—</span><small> K點</small></div>
+<div class="balWho" id="balWho"></div>
+<a class="btn gold" id="loginGuide" href="../order/" style="display:none" data-i18n="loginGuide">先登入凱爺帳號（新帳號送 10 點）</a>
+</section>
+
+<section class="card" id="packsCard">
+<div class="packs" id="packs"></div>
+<div class="nav">
+<a class="btn" href="../order/" data-i18n="backOrder">返回交譜</a>
+<a class="btn ghost" href="../" data-i18n="backHome2">回主頁</a>
+</div>
+</section>
+
+<section class="card" id="payCard" style="display:none">
+<h1 data-i18n="payTitle">付款</h1>
+<p class="sub" id="paySub"></p>
+<div class="payPack"><span class="off" id="payOff"></span>
+<div class="payBig" id="payBig"></div>
+<div class="payAmt" id="payAmt"></div></div>
+<div class="balFlow" id="payBal"></div>
+<a class="btn gold" id="payStripe" href="https://buy.stripe.com/7sYfZb8AeeDm0nk9ya3Nm00" target="_blank" rel="noopener"></a>
+<a class="btn" id="payPaypal" href="https://www.paypal.com/ncp/payment/F3WKV6XYMD9BA" target="_blank" rel="noopener"></a>
+<p class="proto" data-i18n="note">付款在 Stripe／PayPal 安全頁完成，金額請填所選檔位。自動入帳後端尚未上線（原型階段）：付款後點數不會立刻自動到帳，正式版將於付款完成後自動入帳。</p>
+<button class="btn ghost" id="payBack" data-i18n="payBack">返回改選檔位</button>
+<a class="btn ghost" id="payReturnOrder" href="../order/" style="display:none;text-align:center" data-i18n="backOrder">返回交譜</a>
+</section>
+</div>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+function detectLang(){const list=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||""];
+  const tag=String(list[0]||"").toLowerCase();
+  if(tag.indexOf("zh")===0)return (tag.indexOf("hant")>-1||/-(tw|hk|mo)(-|$)/.test(tag))?"tc":"sc";
+  return "en";}
+let L=detectLang();
+try{const s=localStorage.getItem("mrk-lang");if(s==="sc"||s==="tc"||s==="en")L=s;}catch(e){}
+const T={
+tc:{backHome:"回主頁",backHome2:"回主頁",backOrder:"返回交譜",
+title:"買 K點",sub:"1 點 = US$1 = 抄 1 頁 PDF。買越多，每點越便宜。",balCap:"目前餘額",
+loginGuide:"先登入凱爺帳號（新帳號送 10 點）",greet:n=>"你好，"+n,rec:"推薦",off:d=>d+" 折",perPt:a=>"每點 US$"+a,
+payTitle:"付款",paySub:amt=>"選一種付款方式，付款頁金額請填 US$"+amt+"。",
+payBal:(bal,after)=>"目前餘額 "+bal+" 點 → 付完 "+after+" 點",
+payStripe:amt=>"用 Stripe 付 US$"+amt,payPaypal:amt=>"用 PayPal 付 US$"+amt,
+payBack:"返回改選檔位",
+note:"付款在 Stripe／PayPal 安全頁完成，金額請填所選檔位。自動入帳後端尚未上線（原型階段）：付款後點數不會立刻自動到帳，正式版將於付款完成後自動入帳。"},
+sc:{backHome:"回主页",backHome2:"回主页",backOrder:"返回交谱",
+title:"买 K点",sub:"1 点 = US$1 = 抄 1 页 PDF。买越多，每点越便宜。",balCap:"目前余额",
+loginGuide:"先登录凯爷账号（新账号送 10 点）",greet:n=>"你好，"+n,rec:"推荐",off:d=>d+" 折",perPt:a=>"每点 US$"+a,
+payTitle:"付款",paySub:amt=>"选一种付款方式，付款页金额请填 US$"+amt+"。",
+payBal:(bal,after)=>"目前余额 "+bal+" 点 → 付完 "+after+" 点",
+payStripe:amt=>"用 Stripe 付 US$"+amt,payPaypal:amt=>"用 PayPal 付 US$"+amt,
+payBack:"返回改选档位",
+note:"付款在 Stripe／PayPal 安全页完成，金额请填所选档位。自动入账后端尚未上线（原型阶段）：付款后点数不会立刻自动到账，正式版将于付款完成后自动入账。"},
+en:{backHome:"Home",backHome2:"Home",backOrder:"Back to your score",
+title:"Buy K points",sub:"1 point = US$1 = 1 PDF page copied. Bigger packs, cheaper per point.",balCap:"Your balance",
+loginGuide:"Log in to Mr. K first (new accounts get 10 free points)",greet:n=>"Hello, "+n,rec:"Recommended",off:d=>d+"% off",perPt:a=>"US$"+a+" / point",
+payTitle:"Payment",paySub:amt=>"Pick a payment method and enter US$"+amt+" on the payment page.",
+payBal:(bal,after)=>"Balance now "+bal+" points → after paying "+after+" points",
+payStripe:amt=>"Pay US$"+amt+" with Stripe",payPaypal:amt=>"Pay US$"+amt+" with PayPal",
+payBack:"Back — choose another pack",
+note:"Payment happens on Stripe's or PayPal's secure page — enter the amount for the pack you picked. Automatic crediting is not live yet (prototype stage): points will not appear instantly after payment; the full version credits them automatically."}
+};
+const t=()=>T[L];
+const PACKS=[{pts:10,amt:"9.5",off:{tc:"9.5",sc:"9.5",en:"5"},per:"0.95"},
+{pts:30,amt:"25.5",off:{tc:"8.5",sc:"8.5",en:"15"},per:"0.85"},
+{pts:50,amt:"37.5",off:{tc:"7.5",sc:"7.5",en:"25"},per:"0.75",rec:true},
+{pts:100,amt:"70",off:{tc:"7",sc:"7",en:"30"},per:"0.70"}];
+let acct=null,sel=null,payOpen=false;
+const _q=new URLSearchParams(location.search);
+let qPack=PACKS.find(p=>p.pts===+_q.get("pack"))||null;
+const fromOrder=_q.get("from")==="order";
+if(qPack)sel=qPack;
+const simDB=()=>JSON.parse(localStorage.getItem("mrk-sim-db")||'{"users":{},"phones":{},"usage":{}}');
+function loadAcct(){
+  let tok=null;try{tok=localStorage.getItem("mrk-token");}catch(e){}
+  acct=null;
+  if(tok&&tok.startsWith("sim:")){const u=simDB().users[tok.slice(4)];if(u)acct=u;}
+  return tok;
+}
+async function loadRemote(tok){
+  if(!tok||tok.startsWith("sim:"))return;
+  try{const r=await fetch("/api/auth",{method:"POST",headers:{"content-type":"application/json",authorization:"Bearer "+tok},body:JSON.stringify({action:"me"})});
+    if(r.ok){const j=await r.json();if(j&&j.ok){acct=j.user;render();}}}catch(e){}
+}
+function render(){
+  document.documentElement.lang={tc:"zh-Hant",sc:"zh-Hans",en:"en"}[L];
+  document.querySelectorAll("[data-i18n]").forEach(el=>{const v=t()[el.dataset.i18n];if(typeof v==="string")el.textContent=v;});
+  $("balNum").textContent=acct?acct.points:"—";
+  $("balWho").textContent=acct?(acct.name?t().greet(acct.name)+" · "+acct.email:acct.email):"";
+  $("loginGuide").style.display=acct?"none":"block";
+  const dot=$("acctDot");
+  if(acct){dot.style.display="flex";dot.textContent=acct.points>99?"99+":acct.points;}
+  else dot.style.display="none";
+  $("packs").innerHTML=PACKS.map(p=>'<button class="pack'+(p.rec?" rec":"")+(sel&&sel.pts===p.pts?" sel":"")+'" data-pts="'+p.pts+'" data-amt="'+p.amt+'">'+
+    '<span class="off">'+t().off(p.off[L])+(p.rec?" · "+t().rec:"")+"</span><b>"+p.pts+" K點</b>"+
+    '<span class="amt">US$'+p.amt+'</span><div class="mut">'+t().perPt(p.per)+"</div></button>").join("");
+  $("packs").querySelectorAll(".pack").forEach(pk=>pk.addEventListener("click",()=>{
+    if(!acct){const g=$("loginGuide");g.scrollIntoView({behavior:"smooth",block:"center"});g.style.outline="3px solid var(--brass)";g.style.outlineOffset="3px";setTimeout(()=>{g.style.outline="";g.style.outlineOffset="";},1600);return;}
+    sel=PACKS.find(p=>p.pts===+pk.dataset.pts);showPay();
+  }));
+  if(sel&&acct&&(payOpen||qPack))showPay();
+}
+function showPay(){
+  if(!sel||!acct)return;
+  payOpen=true;
+  $("packsCard").style.display="none";$("payCard").style.display="block";
+  $("paySub").textContent=t().paySub(sel.amt);
+  $("payOff").textContent=t().off(sel.off[L])+(sel.rec?" · "+t().rec:"");
+  $("payBig").textContent=sel.pts+" K點";
+  $("payAmt").textContent="US$"+sel.amt;
+  $("payBal").textContent=t().payBal(acct.points,acct.points+sel.pts);
+  $("payStripe").textContent=t().payStripe(sel.amt);
+  $("payPaypal").textContent=t().payPaypal(sel.amt);
+  $("payReturnOrder").style.display=fromOrder?"block":"none";
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+$("payBack").addEventListener("click",()=>{
+  payOpen=false;sel=null;qPack=null;
+  $("payCard").style.display="none";$("packsCard").style.display="block";
+  render();window.scrollTo({top:0,behavior:"smooth"});
+});
+const tok=loadAcct();render();loadRemote(tok);
+window.__mrkPointsRefresh=function(){loadAcct();render();};
+</script>
+<script>
+window.MrkInviteConfig={heroImg:"../assets/kaiye-singers-full.webp",deskHref:"../desk/",deskImg:"../assets/kaiye-desk-full.webp",
+getUser:function(){return acct;},setUser:function(u){acct=u;render();},
+onChange:function(){window.__mrkPointsRefresh();},
+onLogin:function(){location.href="../order/";}};
+</script>
+<script src="../assets/invite.js"></script>
+</body></html>

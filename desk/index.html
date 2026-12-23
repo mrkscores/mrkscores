@@ -1,7 +1,2568 @@
 <!doctype html>
-<html lang="zh-Hans"><head><meta charset="utf-8">
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
 <title>凯爷的抄谱书桌 — Mr. K Scores</title>
-<meta http-equiv="refresh" content="0; url=../">
-<link rel="canonical" href="../">
-<script>location.replace('../'+location.search+location.hash);</script>
-</head><body><p><a href="../">进入凯爷抄谱 →</a></p></body></html>
+<meta name="description" content="夜里走进凯爷的抄谱书桌：点乐谱交谱、点笔记本看流程、点软木板认识凯爷。">
+<style>
+  :root{
+    --ink:#f7ecd4; --muted:#cbbd9d; --gold:#d9b877; --brass:#b08a3e;
+    --green:#14342b; --green2:#1e4a3c; --panel:rgba(16,34,28,.88);
+    --line:rgba(217,184,119,.38);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  html,body{margin:0;height:100%;overflow:hidden;background:#0a1420;color:var(--ink);
+    font-family:"Noto Sans TC",-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif}
+  #scene{position:fixed;inset:0;touch-action:none;cursor:grab}
+  #scene:active{cursor:grabbing}
+  canvas{display:block}
+
+  /* ---------- top bar ---------- */
+  .topbar{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;align-items:center;
+    justify-content:space-between;gap:12px;padding:calc(12px + env(safe-area-inset-top,0px)) 16px 12px;
+    pointer-events:none;background:linear-gradient(180deg,rgba(6,12,20,.55),transparent)}
+  .brand{pointer-events:auto;display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+  .brand img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);
+    box-shadow:0 4px 14px rgba(0,0,0,.5)}
+  .brand b{font-family:"Noto Serif TC","Songti TC",serif;font-size:19px;letter-spacing:.04em;display:block;line-height:1.15}
+  .brand small{color:var(--muted);font-size:11px;letter-spacing:.14em}
+  .back-home{pointer-events:auto;color:var(--ink);text-decoration:none;font-size:13px;
+    border:1px solid var(--line);border-radius:999px;padding:8px 14px;background:rgba(10,20,32,.55);
+    backdrop-filter:blur(6px)}
+  .back-home:active{transform:translateY(1px)}
+
+  /* ---------- hint chips ---------- */
+  .hints{position:fixed;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:10;
+    display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:0 12px;pointer-events:none;
+    transition:opacity .4s,transform .4s}
+  .hints.hide{opacity:0;transform:translateY(10px);pointer-events:none}
+  .chip{pointer-events:auto;border:1px solid var(--line);background:rgba(10,20,32,.62);color:var(--ink);
+    border-radius:999px;padding:9px 16px;font-size:14px;cursor:pointer;backdrop-filter:blur(6px);
+    box-shadow:0 6px 18px rgba(0,0,0,.4);transition:transform .15s,background .15s}
+  .chip:hover{background:rgba(30,74,60,.75)}
+  .chip:active{transform:translateY(2px)}
+  .chip .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--gold);
+    margin-right:7px;vertical-align:2px;box-shadow:0 0 8px var(--gold)}
+  .hint-text{width:100%;text-align:center;color:rgba(247,236,212,.75);font-size:12.5px;
+    text-shadow:0 1px 6px rgba(0,0,0,.8);margin-bottom:2px}
+
+  /* ---------- info panel ---------- */
+  /* panel sized in vw (390px phone = reference) so proportion is identical on every phone */
+  .panel{position:fixed;z-index:20;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));
+    transform:translate(-50%,140%);width:min(560px,calc(100vw - 20px));max-height:30dvh;overflow-y:auto;
+    background:var(--panel);border:0.85px solid var(--line);border-radius:18px;
+    padding:15px 18px 13px;
+    box-shadow:0 20.4px 51px rgba(0,0,0,.6);backdrop-filter:blur(8.5px);
+    transition:transform .55s cubic-bezier(.22,1,.36,1)}
+  .panel.open{transform:translate(-50%,0)}
+  /* 放大鏡湊近時面板縮小：藏說明文、半透明，不蓋譜面主區 */
+  #panel-score{transition:transform .55s cubic-bezier(.22,1,.36,1),opacity .45s,padding .45s}
+  #panel-score.mag-on{opacity:.94;padding-top:clamp(7px,2vw,10px);padding-bottom:clamp(7px,2vw,10px)}
+  #panel-score.mag-on p{display:none}
+  #panel-score.mag-on h2{font-size:clamp(12px,3.4vw,16px)}
+  .panel h2{margin:0 0 clamp(4.25px,1.53vw,6.8px);font-family:"Noto Serif TC","Songti TC",serif;font-size:clamp(13.6px,3.91vw,19.55px);letter-spacing:.03em;padding-right:clamp(25.5px,7.65vw,34px)}
+  .panel h2 .en{color:var(--gold);font-size:clamp(8.5px,2.46vw,11.05px);letter-spacing:.18em;margin-left:6.8px;font-family:inherit}
+  .panel p{margin:0 0 clamp(6.8px,2.21vw,10.2px);color:#e9dcbd;line-height:1.55;font-size:clamp(10.62px,3.06vw,12.75px);white-space:pre-line}
+  .panel ol{margin:0 0 clamp(6.8px,2.21vw,10.2px);padding-left:clamp(15.3px,4.76vw,18.7px);color:#e9dcbd;line-height:1.64;font-size:clamp(10.62px,3.06vw,12.75px)}
+  .panel ol b{color:var(--ink)}
+  .panel .note{font-size:clamp(9.35px,2.63vw,11.05px);color:var(--muted)}
+  .panel .row{display:flex;gap:clamp(5.95px,1.95vw,8.5px);flex-wrap:wrap;margin-top:3.4px}
+  .btn{display:inline-block;text-decoration:none;border-radius:clamp(9.35px,3.06vw,11.9px);padding:clamp(7.65px,2.38vw,10.2px) clamp(11.9px,3.91vw,17px);font-size:clamp(11.05px,3.15vw,12.75px);
+    font-weight:700;cursor:pointer;border:0.85px solid transparent;transition:transform .12s,box-shadow .12s}
+  .btn:active{transform:translateY(1.7px)}
+  .btn-primary{color:#fff8e7;background:linear-gradient(180deg,#2a5c4a,#1e4a3c 55%,#14342b);
+    border-color:rgba(217,184,119,.65);
+    box-shadow:inset 0 0.85px 0 rgba(255,255,255,.25),0 4.25px 0 #0c241d,0 10.2px 20.4px rgba(0,0,0,.45)}
+  .btn-primary:active{box-shadow:inset 0 0.85px 0 rgba(255,255,255,.2),0 1.7px 0 #0c241d,0 5.1px 11.9px rgba(0,0,0,.45)}
+  .btn-ghost{color:var(--ink);background:rgba(247,236,212,.08);border-color:var(--line)}
+  /* 拿放大鏡：金色醒目主按鈕＋呼吸光暈，告訴客人放大鏡可以拿起來用；拿起後光暈停 */
+  .btn-mag{display:inline-flex;align-items:center;gap:clamp(5px,1.6vw,7px);
+    color:#14342b;background:linear-gradient(180deg,#f0d48a,#d9b877 55%,#c39a4e);
+    border-color:rgba(240,212,138,.9);
+    padding:clamp(9px,2.8vw,12px) clamp(15px,4.6vw,20px);
+    font-size:clamp(12.5px,3.6vw,14.5px);letter-spacing:.02em;
+    box-shadow:inset 0 1px 0 rgba(255,250,230,.75),0 4.25px 0 #7a5c26,0 10px 22px rgba(0,0,0,.45),0 0 0 0 rgba(217,184,119,.55);
+    animation:magGlow 2.2s ease-in-out infinite}
+  .btn-mag svg{width:1.25em;height:1.25em;flex:none}
+  .btn-mag:active{box-shadow:inset 0 1px 0 rgba(255,250,230,.6),0 1.7px 0 #7a5c26,0 5px 12px rgba(0,0,0,.45)}
+  @keyframes magGlow{0%,100%{box-shadow:inset 0 1px 0 rgba(255,250,230,.75),0 4.25px 0 #7a5c26,0 10px 22px rgba(0,0,0,.45),0 0 0 0 rgba(217,184,119,.5)}
+    50%{box-shadow:inset 0 1px 0 rgba(255,250,230,.75),0 4.25px 0 #7a5c26,0 10px 22px rgba(0,0,0,.45),0 0 18px 4px rgba(217,184,119,.55)}}
+  #panel-score.mag-on .btn-mag{animation:none;
+    box-shadow:inset 0 1px 0 rgba(255,250,230,.6),0 4.25px 0 #7a5c26,0 10px 22px rgba(0,0,0,.45)}
+  @media (prefers-reduced-motion:reduce){.btn-mag{animation:none}}
+  .panel .close{position:absolute;top:clamp(6.8px,2.21vw,8.5px);right:clamp(7.65px,2.55vw,10.2px);
+    width:clamp(24.65px,6.97vw,30.6px);height:clamp(24.65px,6.97vw,30.6px);border-radius:50%;
+    border:0.85px solid var(--line);background:rgba(247,236,212,.08);color:var(--ink);
+    font-size:clamp(11.9px,3.4vw,14.45px);cursor:pointer;line-height:1}
+
+  /* ---------- loading / fallback ---------- */
+  .overlay{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;
+    justify-content:center;gap:16px;background:radial-gradient(120% 100% at 50% 30%,#16283c,#0a1420 70%);
+    text-align:center;padding:24px;transition:opacity .7s}
+  .overlay.done{opacity:0;pointer-events:none}
+  .overlay img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid var(--gold);
+    box-shadow:0 0 44px rgba(217,184,119,.35);animation:pulse 1.8s ease-in-out infinite}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+  .overlay h1{margin:0;font-family:"Noto Serif TC","Songti TC",serif;font-size:24px;letter-spacing:.06em}
+  .overlay p{margin:0;color:var(--muted);font-size:14px;line-height:1.8;max-width:420px}
+  .bar{width:min(280px,70vw);height:6px;border-radius:99px;background:rgba(247,236,212,.15);overflow:hidden}
+  .bar i{display:block;height:100%;width:0%;border-radius:99px;
+    background:linear-gradient(90deg,var(--brass),var(--gold));transition:width .3s}
+  .overlay a{color:var(--gold);text-decoration:none;display:inline-block;margin-top:6px;padding:10px 20px;border:1px solid var(--line);border-radius:999px;background:rgba(217,184,119,.1);font-weight:700}
+  #fallback{display:none}
+  /* ---------- language switch + funnel CTA ---------- */
+  .top-right{pointer-events:auto;display:flex;align-items:center;gap:8px}
+  .cta-enter{pointer-events:auto;display:inline-block;text-decoration:none;font-size:16px;font-weight:800;
+    color:#241a05;background:linear-gradient(180deg,#f0d79a,#d9b877 55%,#b08a3e);
+    border:1px solid rgba(255,240,200,.8);border-radius:999px;padding:13px 28px;letter-spacing:.03em;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 5px 0 #6d5216,0 16px 34px rgba(0,0,0,.55),0 0 26px rgba(217,184,119,.35);
+    transition:transform .12s,box-shadow .12s,filter .15s;animation:ctaGlow 2.6s ease-in-out infinite}
+  .cta-enter:hover{filter:brightness(1.07)}
+  .cta-enter:active{transform:translateY(3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 2px 0 #6d5216,0 8px 18px rgba(0,0,0,.5)}
+  @keyframes ctaGlow{0%,100%{box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 5px 0 #6d5216,0 16px 34px rgba(0,0,0,.55),0 0 14px rgba(217,184,119,.22)}
+    50%{box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 5px 0 #6d5216,0 16px 34px rgba(0,0,0,.55),0 0 34px rgba(217,184,119,.5)}}
+  @media (prefers-reduced-motion:reduce){.cta-enter{animation:none}}
+  @media (max-width:560px){
+    .topbar{gap:8px;padding-left:12px;padding-right:12px}
+    .top-right{gap:6px}
+    .back-home{display:inline-block;padding:7px 10px;font-size:12.5px;white-space:nowrap}
+    .cta-enter{font-size:15px;padding:12px 24px}
+  }
+  @media (max-width:430px){
+    .brand{gap:7px}.brand img{width:34px;height:34px}
+    .top-right{flex-direction:column;align-items:flex-end;gap:6px}
+  }
+  @media (max-width:560px){
+    .brand b{font-size:16px}.brand small{display:none}
+    .chip{padding:8px 13px;font-size:13px}
+  }
+
+  /* ---------- orphan-wrap sweep (same rule as home, 2026-12-20) ----------
+     Short labels never wrap; headings balance; body copy pretty
+     (browser pulls words down, no <=4-char orphan tail). */
+  .brand b,.brand small,.back-home,.chip,.cta-enter,.btn,.panel h2 .en{white-space:nowrap}
+  .panel h2,.overlay h1,.hint-text{text-wrap:balance}
+  .panel p,.panel ol li,.panel .note,.overlay p{text-wrap:pretty}
+  html[lang="en"] .hint-text{font-size:11.5px}
+</style>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+<link rel="stylesheet" href="../assets/design-system.css">
+</head>
+<body data-page="desk">
+
+<div id="scene" aria-label="凯爷的抄谱书桌 3D 场景" data-i18n-aria="sceneLabel"></div>
+
+<header class="topbar">
+  <a class="brand" href="../">
+    <img src="../assets/img-4c460909.webp" alt="凯爷">
+    <span><b data-i18n="brand">凯爷抄谱</b><small>MR. K SCORES</small></span>
+  </a>
+  <div class="top-right">
+    <a class="back-home" href="../" data-i18n="backHome">去主页</a>
+  </div>
+</header>
+
+<nav class="hints" id="hints">
+  <div class="hint-text" data-i18n="hint">夜深了，凯爷还在抄。点桌上的东西看看——</div>
+  <button class="chip" data-go="notebook"><span class="dot"></span><span data-i18n="chipNotebook">桌上的笔记本</span></button>
+  <button class="chip" data-go="score"><span class="dot"></span><span data-i18n="chipScore">摊开的乐谱</span></button>
+  <button class="chip" data-go="cork"><span class="dot"></span><span data-i18n="chipCork">墙上的软木板</span></button>
+  <div style="width:100%;text-align:center;margin-top:6px">
+    <a class="cta-enter" href="../" data-i18n="ctaEnter">进入凯爷抄谱 →</a>
+  </div>
+</nav>
+
+<section class="panel" id="panel-score" aria-hidden="true">
+  <button class="close" data-close aria-label="返回书桌" data-i18n-aria="backDesk">✕</button>
+  <h2><span data-i18n="scoreTitle">交谱给凯爷</span><span class="en" data-i18n="scoreTitleEn">SEND YOUR SCORE</span></h2>
+  <p data-i18n="scoreBody"></p>
+  <div class="row" style="align-items:center">
+    <button class="btn btn-mag" id="magBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span id="magBtnLabel">拿放大镜</span></button>
+    <a class="btn btn-primary" href="../order/" data-i18n="sendBtn">交谱给凯爷 →</a>
+    <button class="btn btn-ghost" data-close data-i18n="backDesk">返回书桌</button>
+  </div>
+</section>
+
+<section class="panel" id="panel-notebook" aria-hidden="true">
+  <button class="close" data-close aria-label="返回书桌" data-i18n-aria="backDesk">✕</button>
+  <h2><span data-i18n="flowTitle">抄谱流程</span><span class="en" data-i18n="flowTitleEn">HOW IT WORKS</span></h2>
+  <ol>
+    <li data-i18n-html="flow1"></li>
+    <li data-i18n-html="flow2"></li>
+    <li data-i18n-html="flow3"></li>
+    <li data-i18n-html="flow4"></li>
+  </ol>
+  <p class="note" data-i18n="flowNote"></p>
+  <div class="row">
+    <a class="btn btn-primary" href="../order/" data-i18n="sendBtn">交谱给凯爷 →</a>
+    <button class="btn btn-ghost" data-close data-i18n="backDesk">返回书桌</button>
+  </div>
+</section>
+
+<section class="panel" id="panel-cork" aria-hidden="true">
+  <button class="close" data-close aria-label="返回书桌" data-i18n-aria="backDesk">✕</button>
+  <h2><span data-i18n="whoTitle">凯爷是谁</span><span class="en" data-i18n="whoTitleEn">WHO IS MR. K</span></h2>
+  <p data-i18n="whoBody"></p>
+  <div class="row">
+    <a class="btn btn-primary" href="../#who" data-i18n="whoBtn">认识凯爷 →</a>
+    <button class="btn btn-ghost" data-close data-i18n="backDesk">返回书桌</button>
+  </div>
+</section>
+
+<div class="overlay" id="loading">
+  <img src="../assets/img-4c460909.webp" alt="凯爷">
+  <h1 data-i18n="loadTitle">凯爷的抄谱书桌</h1>
+  <div class="bar"><i id="loadbar"></i></div>
+  <p id="loadtext">点烛中…</p>
+</div>
+
+<div class="overlay" id="fallback">
+  <img src="../assets/img-4c460909.webp" alt="凯爷">
+  <h1 data-i18n="fbTitle">书桌今晚点不亮</h1>
+  <p data-i18n="fbBody"></p>
+  <p><a href="../" data-i18n="fbLink">前往凯爷抄谱主站 →</a></p>
+</div>
+
+
+<script>
+/* ---------- 三語切換：简体（預設）｜繁體｜English，與主頁同一邏輯 ----------
+   場景內 3D 貼圖文字（樂譜／筆記本／便條／書脊／馬克杯）由 module 註冊重繪，
+   切換語言時一併重繪（window.__deskOnLang）；德文歌詞與手稿照片不變。 */
+(function(){
+  var T = {
+    sc:{htmlLang:'zh-Hans',title:'凯爷的抄谱书桌 — Mr. K Scores',
+      desc:'夜里走进凯爷的抄谱书桌：点乐谱交谱、点笔记本看流程、点软木板认识凯爷。',
+      brand:'凯爷抄谱',backHome:'去主页',sceneLabel:'凯爷的抄谱书桌 3D 场景',
+      hint:'夜深了，凯爷还在抄。点桌上的东西看看——',
+      chipNotebook:'桌上的笔记本',chipScore:'摊开的乐谱',chipCork:'墙上的软木板',
+      ctaEnter:'进入凯爷抄谱 →',
+      scoreTitle:'交谱给凯爷',scoreTitleEn:'SEND YOUR SCORE',
+      scoreBody:'', // 依隨機抽中的曲目動態組裝（見下方 SCORES）
+      flowTitle:'抄谱流程',flowTitleEn:'HOW IT WORKS',
+      flow1:'<b>交谱估价</b>——选好乐谱 PDF，立刻估给你看',
+      flow2:'<b>收到报价信与付款链接</b>——确定价与交期写清楚',
+      flow3:'<b>付款后开抄</b>——付款后一小时内交件',
+      flow4:'<b>成品寄回邮箱</b>——收到就能唱',
+      flowNote:'没收到凯爷的回信？先去垃圾邮箱翻一翻，别让报价信躺在那儿。',
+      whoTitle:'凯爷是谁',whoTitleEn:'WHO IS MR. K',
+      whoBody:'凯爷本名 Johann Peter Kellner，三百年前巴赫的抄谱员——巴赫的谱，多少是他一笔一笔抄下来的。三百年后他还在抄，只是换了客人：专为歌手把歌词翻译抄上乐谱，让你拿到谱就能唱，不用先花一晚上查字典。',
+      sendBtn:'交谱给凯爷 →',whoBtn:'认识凯爷 →',backDesk:'返回书桌',magPick:'拿放大镜',magDrop:'放下放大镜',
+      loadTitle:'凯爷的抄谱书桌',lighting:'点烛中…',grinding:'磨墨中…',placing:'摆乐谱…',
+      fbTitle:'书桌今晚点不亮',
+      fbBody:'你的浏览器不支持 WebGL，或网络载不到 3D 场景。没关系，凯爷照常抄谱——',
+      fbLink:'前往凯爷抄谱主站 →'},
+    tc:{htmlLang:'zh-Hant',title:'凱爺的抄譜書桌 — Mr. K Scores',
+      desc:'夜裡走進凱爺的抄譜書桌：點樂譜交譜、點筆記本看流程、點軟木板認識凱爺。',
+      brand:'凱爺抄譜',backHome:'去主頁',sceneLabel:'凱爺的抄譜書桌 3D 場景',
+      hint:'夜深了，凱爺還在抄。點桌上的東西看看——',
+      chipNotebook:'桌上的筆記本',chipScore:'攤開的樂譜',chipCork:'牆上的軟木板',
+      ctaEnter:'進入凱爺抄譜 →',
+      scoreTitle:'交譜給凱爺',scoreTitleEn:'SEND YOUR SCORE',
+      scoreBody:'', // 依隨機抽中的曲目動態組裝（見下方 SCORES）
+      flowTitle:'抄譜流程',flowTitleEn:'HOW IT WORKS',
+      flow1:'<b>交譜估價</b>——選好樂譜 PDF，立刻估給你看',
+      flow2:'<b>收到報價信與付款連結</b>——確定價與交期寫清楚',
+      flow3:'<b>付款後開抄</b>——付款後一小時內交件',
+      flow4:'<b>成品寄回信箱</b>——收到就能唱',
+      flowNote:'沒收到凱爺的回信？先去垃圾信箱翻一翻，別讓報價信躺在那兒。',
+      whoTitle:'凱爺是誰',whoTitleEn:'WHO IS MR. K',
+      whoBody:'凱爺本名 Johann Peter Kellner，三百年前巴赫的抄譜員——巴赫的譜，多少是他一筆一筆抄下來的。三百年後他還在抄，只是換了客人：專為歌手把歌詞翻譯抄上樂譜，讓你拿到譜就能唱，不用先花一晚上查字典。',
+      sendBtn:'交譜給凱爺 →',whoBtn:'認識凱爺 →',backDesk:'返回書桌',magPick:'拿放大鏡',magDrop:'放下放大鏡',
+      loadTitle:'凱爺的抄譜書桌',lighting:'點燭中…',grinding:'磨墨中…',placing:'擺樂譜…',
+      fbTitle:'書桌今晚點不亮',
+      fbBody:'你的瀏覽器不支援 WebGL，或網路載不到 3D 場景。沒關係，凱爺照常抄譜——',
+      fbLink:'前往凱爺抄譜主站 →'},
+    en:{htmlLang:'en',title:"Mr. K's Copying Desk — Mr. K Scores",
+      desc:"Step up to Mr. K's desk after dark: tap the score to send yours in, the notebook for how it works, the corkboard to meet the copyist.",
+      brand:'Mr. K Scores',backHome:'Main site',sceneLabel:"Mr. K's copying desk, a 3D scene",
+      hint:"It's late, and Mr. K is still copying. Tap something on the desk —",
+      chipNotebook:'Notebook on the desk',chipScore:'Open score',chipCork:'Corkboard on the wall',
+      ctaEnter:'Enter Mr. K Scores →',
+      scoreTitle:'Send your score',scoreTitleEn:'交譜給凱爺',
+      scoreBody:'', // 依隨機抽中的曲目動態組裝（見下方 SCORES）
+      flowTitle:'How it works',flowTitleEn:'抄譜流程',
+      flow1:'<b>Send your score</b> — pick the PDF and get an instant estimate',
+      flow2:'<b>Quote and payment link, one email</b> — firm price and delivery time, in writing',
+      flow3:'<b>Pay, and the copying starts</b> — finished within the hour',
+      flow4:'<b>Back in your inbox</b> — open it and sing',
+      flowNote:"No reply in your inbox? Check your spam folder — quote emails love hiding there.",
+      whoTitle:'Who is Mr. K?',whoTitleEn:'凱爺是誰',
+      whoBody:'Mr. K is Johann Peter Kellner, who copied out Bach’s scores by hand three centuries ago — much of Bach survives in his handwriting. He is still copying, only the customers have changed: now he writes lyric translations onto singers’ scores, so you can open yours and sing, no evening with a dictionary required.',
+      sendBtn:'Send your score →',whoBtn:'Meet Mr. K →',backDesk:'Back to the desk',magPick:'Pick up the magnifier',magDrop:'Put it down',
+      loadTitle:"Mr. K's Copying Desk",lighting:'Lighting the candles…',grinding:'Grinding the ink…',placing:'Placing the score…',
+      fbTitle:"The candles won't light tonight",
+      fbBody:"Your browser doesn't support WebGL, or the 3D scene couldn't load. No matter — Mr. K is still copying.",
+      fbLink:'Go to the Mr. K Scores main site →'}
+  };
+  /* 翻頁書曲目池：四首等機率隨機抽一首，書桌與主頁共用同一抽選（sessionStorage 'mrk-score-pick'）：
+     重整任一頁重新隨機；頁面間跳轉保持同一首。面板文案與 3D 譜面共用同一抽選結果。
+     prefix 對應 assets/{prefix}-{lang}-{頁}.webp；只預載抽中曲目的三語圖，省流量。 */
+  var SCORES = [
+    { prefix:'score',  pages:6, name:{ sc:'舒曼《诗人之恋》前四首', tc:'舒曼《詩人之戀》前四首',
+        en:'the first four songs of Schumann’s Dichterliebe' } },
+    { prefix:'score2', pages:5, name:{ sc:'莫扎特《费加罗的婚礼》「Voi che sapete」', tc:'莫札特《費加羅的婚禮》「Voi che sapete」',
+        en:'“Voi che sapete” from Mozart’s Le nozze di Figaro' } },
+    { prefix:'score3', pages:5, highlight:true,
+      name:{ sc:'比才《采珠人》二重唱「Au fond du temple saint」', tc:'比才《採珠人》二重唱「Au fond du temple saint」',
+        en:'the “Au fond du temple saint” duet from Bizet’s Les pêcheurs de perles' } },
+    { prefix:'score4', pages:4, name:{ sc:'舒伯特《冬之旅》「菩提树」', tc:'舒伯特《冬之旅》「菩提樹」',
+        en:'“Der Lindenbaum” from Schubert’s Winterreise' } }
+  ];
+  /* 抽選規則（2026-12-20 修）：navigation type 在 iOS/內嵌瀏覽器不可靠，改用站內跳轉旗標。
+     站內跨頁連結點擊時設 'mrk-keep-score'=1；載入時有旗標才沿用既有索引（並清旗標），
+     否則一律重新隨機（重整、直接開啟、返回都重抽）。 */
+  var pickIdx = (function(){
+    var keep = false, stored = null;
+    try {
+      keep = sessionStorage.getItem('mrk-keep-score') === '1';
+      if (keep) sessionStorage.removeItem('mrk-keep-score');
+      stored = sessionStorage.getItem('mrk-score-pick');
+    } catch(e){}
+    var idx = stored === null ? NaN : parseInt(stored, 10);
+    if (!keep || !(idx >= 0 && idx < SCORES.length)) {
+      idx = Math.floor(Math.random() * SCORES.length);
+      try { sessionStorage.setItem('mrk-score-pick', String(idx)); } catch(e){}
+    }
+    return idx;
+  })();
+  document.addEventListener('click', function(e){
+    var a = e.target && e.target.closest ? e.target.closest('a[href^="../"]') : null;
+    if (a) { try { sessionStorage.setItem('mrk-keep-score', '1'); } catch(err){} }
+  }, true);
+  var pick = SCORES[pickIdx];
+  window.__deskScorePick = pick;
+  function scoreBodyText(lang){
+    var name = pick.name[lang];
+    if (lang === 'sc') return '桌上这份是真的乐谱成品——' + name +
+      '。蓝字歌词翻译、绿字速度与表情术语，一句一句抄在乐句上方。' +
+      (pick.highlight ? '黄色高光标的是纳迪尔（Nadir）的声部。' : '') +
+      '\n\n欢迎左右滑翻页看看凯爷的心血。💦\n桌上有放大镜，拿起来拖到谱面上，看蓝绿字抄得有多细。';
+    if (lang === 'tc') return '桌上這份是真的樂譜成品——' + name +
+      '。藍字歌詞翻譯、綠字速度與表情術語，一句一句抄在樂句上方。' +
+      (pick.highlight ? '黃色高光標的是納迪爾（Nadir）的聲部。' : '') +
+      '\n\n歡迎左右滑翻頁看看凱爺的心血。💦\n桌上有放大鏡，拿起來拖到譜面上，看藍綠字抄得有多細。';
+    return 'This is a real finished score on the desk — ' + name +
+      '. Lyric translations in blue, tempo and expression markings in green, copied phrase by phrase above the vocal line.' +
+      (pick.highlight ? ' The yellow highlight marks Nadir’s part.' : '') +
+      '\n\nSwipe to turn the pages and take a look at Mr. K’s handiwork.💦\nThere is a magnifier on the desk — pick it up and drag it over the score to see how fine the blue and green writing is.';
+  }
+  var cur = 'sc';
+  // 首次造訪自動偵測手機/瀏覽器語言：簡體→sc、繁體→tc、其他→en。
+  // 手動切換存 localStorage，之後永遠以手動選擇優先；自動偵測不寫入，
+  // 這樣用戶換手機語言時下次造訪會跟著變。
+  function detectLang(){
+    var list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
+    var tag = String(list[0] || '').toLowerCase();
+    if (tag.indexOf('zh') === 0) {
+      if (tag.indexOf('hant') > -1 || /-(tw|hk|mo)(-|$)/.test(tag)) return 'tc';
+      return 'sc'; // zh / zh-cn / zh-sg / zh-hans
+    }
+    return 'en';
+  }
+  cur = detectLang();
+  try { var saved = localStorage.getItem('mrk-lang'); if (saved && T[saved]) cur = saved; } catch(e){}
+  function apply(lang, persist){
+    if (!T[lang]) lang = 'sc';
+    cur = lang;
+    var d = T[lang];
+    document.documentElement.lang = d.htmlLang;
+    document.title = d.title;
+    var meta = document.querySelector('meta[name="description"]');
+    if (meta) meta.setAttribute('content', d.desc);
+    document.querySelectorAll('[data-i18n]').forEach(function(el){
+      var key = el.getAttribute('data-i18n');
+      var v = key === 'scoreBody' ? scoreBodyText(lang) : d[key];
+      if (v != null) el.textContent = v;
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach(function(el){
+      var v = d[el.getAttribute('data-i18n-html')]; if (v != null) el.innerHTML = v;
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function(el){
+      var v = d[el.getAttribute('data-i18n-aria')]; if (v != null) el.setAttribute('aria-label', v);
+    });
+    document.querySelectorAll('.lang-switch button').forEach(function(btn){
+      var on = btn.getAttribute('data-lang') === lang;
+      btn.classList.toggle('on', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    if (persist) { try { localStorage.setItem('mrk-lang', lang); } catch(e){} }
+    if (window.__deskOnLang) window.__deskOnLang(lang); // 3D 貼圖文字同步重繪
+  }
+  document.querySelectorAll('.lang-switch button').forEach(function(btn){
+    btn.addEventListener('click', function(){ apply(btn.getAttribute('data-lang'), true); });
+  });
+  window.__deskLang = function(){ return cur; };
+  window.__deskText = function(key){ return T[cur][key]; };
+  apply(cur);
+})();
+</script>
+
+<script>
+  // 若 module / CDN 載入失敗，12 秒後顯示 fallback，不讓客人卡在載入畫面
+  window.__deskBooted = false;
+  setTimeout(function () {
+    if (!window.__deskBooted) {
+      document.getElementById('loading').style.display = 'none';
+      document.getElementById('fallback').style.display = 'flex';
+    }
+  }, 12000);
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
+import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
+
+/* ============================================================
+   凱爺抄譜 3D 書桌原型
+   程序化建模，零外部模型檔；畫質拉滿版（Ting-Yi 明令不顧流暢度）：
+   pixelRatio 上限 3、4096 陰影、GTAO + 全解析度 Bloom + Bokeh 景深、
+   貼圖 ×2、幾何高段數、體積光束、MSAA 8。
+   ============================================================ */
+
+/* WebKit 判定（放寬版）：iOS/iPadOS 上所有瀏覽器都是 WebKit
+   （Safari、CriOS、FxiOS、EdgiOS、in-app WKWebView 皆然，UA 未必有 Safari/ 字樣）；
+   iPadOS 桌面 UA 偽裝成 Mac，用 MacIntel + 觸控判定；桌面 Safari 亦納入。
+   桌面 Chrome/Edge（Blink，UA 雖含 AppleWebKit）不誤判。 */
+const UA = navigator.userAgent || '';
+const IS_IOS_WEBKIT = /AppleWebKit/i.test(UA) && !/Android/i.test(UA) && (
+  /iPhone|iPad|iPod|Mobile/i.test(UA)
+  || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));
+const IS_DESKTOP_SAFARI = /AppleWebKit/i.test(UA) && /Safari\//i.test(UA)
+  && !/Chrome|Chromium|CriOS|EdgiOS|FxiOS|OPiOS|Android/i.test(UA);
+const IS_WEBKIT = IS_IOS_WEBKIT || IS_DESKTOP_SAFARI;
+/* Android（三星等）GPU 上非 WebKit 全開路徑（GTAO/Bokeh/HalfFloat/MSAA8/
+   體積光錐+輝光）同樣出現階梯大黑塊（2026-12-20 Ting-Yi 媽媽三星手機實測，
+   iPhone 安全路徑正常）：Android 比照 WebKit 安全路徑，桌面 Chrome 維持全開。 */
+const IS_ANDROID = /Android/i.test(UA);
+const IS_SAFE_RENDER = IS_WEBKIT || IS_ANDROID;
+
+/* 黑塊第三輪二分排查（WebKit 安全鏈部署後 iPad 仍有階梯黑塊，形狀同光錐輪廓）：
+   改判元兇為體積光錐 shader / 輝光 sprite 在 WebKit 與 HalfFloat+MSAA
+   framebuffer 組合下混合異常、直接渲染成黑面。安全路徑一次全關：
+   光錐+輝光 sprite 停用、composer 改 UnsignedByteType、MSAA 0，Bloom 保留；
+   桌面 Chrome 全開不變。黑塊消失後再逐項加回定位。
+   ?debug=1 顯示開關面板；亦可直接帶參數 ?bloom=0/1&cone=0/1&msaa=0/4/8&half=0/1 */
+const Q = new URLSearchParams(location.search);
+const DEBUG = Q.get('debug') === '1';
+const qflag = (k, d) => Q.has(k) ? Q.get(k) !== '0' : d;
+const CONE_ON = qflag('cone', !IS_SAFE_RENDER);
+const BLOOM_ON = qflag('bloom', true);
+const HALF_ON = qflag('half', !IS_SAFE_RENDER);
+const MSAA = Q.has('msaa') ? (parseInt(Q.get('msaa'), 10) || 0) : (IS_SAFE_RENDER ? 0 : 8);
+const GLOW_OBJECTS = []; // 體積光錐 + 輝光 sprite，debug 面板即時開關用
+
+const loadbar = document.getElementById('loadbar');
+const loadtext = document.getElementById('loadtext');
+const setProgress = (p, t) => { loadbar.style.width = p + '%'; if (t) loadtext.textContent = t; };
+setProgress(15, window.__deskText ? window.__deskText('lighting') : '点烛中…');
+
+/* ---------- WebGL 檢查 ---------- */
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+} catch (e) {
+  document.getElementById('loading').style.display = 'none';
+  document.getElementById('fallback').style.display = 'flex';
+  throw e;
+}
+const DPR = Math.min(window.devicePixelRatio || 1, 3);
+renderer.setPixelRatio(DPR);
+renderer.setSize(innerWidth, innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = IS_SAFE_RENDER ? 0.9 : 1.22; // 安全路徑 Byte framebuffer 無 HDR 餘裕，降曝光防樂譜死白
+document.getElementById('scene').appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0a1420);
+scene.fog = new THREE.Fog(0x0a1420, 15, 30);
+{ // 環境反射只給金屬/釉面一點質感，強度在建模後逐材質壓低
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), .04).texture;
+}
+
+const camera = new THREE.PerspectiveCamera(42, innerWidth / innerHeight, 0.1, 60);
+
+/* ---------- 燈光：深藍夜色 + 琥珀燭光 ---------- */
+scene.add(new THREE.HemisphereLight(0x49688c, 0x2a1c12, 0.72));
+const moon = new THREE.DirectionalLight(0x86b4e6, 1.05);
+moon.position.set(-7, 6, -1);
+moon.castShadow = true;
+moon.shadow.mapSize.set(2048, 2048);
+moon.shadow.camera.left = -8; moon.shadow.camera.right = 8;
+moon.shadow.camera.top = 8; moon.shadow.camera.bottom = -8;
+moon.shadow.camera.near = 1; moon.shadow.camera.far = 25;
+moon.shadow.bias = -0.0004; moon.shadow.normalBias = .03; moon.shadow.radius = 4;
+scene.add(moon);
+
+/* 三臂燭台主火焰位置（燭台建模在下方，火焰中心與此對齊）；
+   燭光比檯燈遠離樂譜，強度上調補距離衰減，曝光維持樂譜可讀 */
+const FLAME_POS = new THREE.Vector3(2.75, 2.34, -0.05);
+const CANDLE_POINT = IS_SAFE_RENDER ? 24 : 38;
+const CANDLE_SPOT = IS_SAFE_RENDER ? 46 : 80;
+const candleLight = new THREE.PointLight(0xffa64d, CANDLE_POINT, 13, 1.9);
+candleLight.position.copy(FLAME_POS);
+scene.add(candleLight);
+
+const candleSpot = new THREE.SpotLight(0xffb45e, CANDLE_SPOT, 14, 1.0, 0.85, 1.55);
+candleSpot.position.copy(FLAME_POS);
+candleSpot.target.position.set(0.1, 0, 0.45);
+candleSpot.castShadow = true;
+candleSpot.shadow.mapSize.set(IS_SAFE_RENDER ? 2048 : 4096, IS_SAFE_RENDER ? 2048 : 4096); // 行動裝置 4096 陰影可能超限出黑塊
+candleSpot.shadow.bias = -0.00025;
+candleSpot.shadow.normalBias = .012;
+candleSpot.shadow.radius = 3;
+candleSpot.shadow.camera.near = .4; candleSpot.shadow.camera.far = 16;
+scene.add(candleSpot, candleSpot.target);
+
+const fill = new THREE.PointLight(0x5d84b5, 7, 18, 1.8); // 窗外藍色 rim / 補光
+fill.position.set(-3.5, 3.2, 5);
+scene.add(fill);
+
+/* ============================================================
+   Canvas 貼圖（全部程序化繪製）
+   ============================================================ */
+const MAX_ANISO = renderer.capabilities.getMaxAnisotropy();
+const TEX_SS = 2; // 貼圖解析度翻倍（木桌 2048、樂譜 1536），繪圖座標不變
+function canvasTex(w, h, draw, linear = false) {
+  const c = document.createElement('canvas'); c.width = w * TEX_SS; c.height = h * TEX_SS;
+  const g = c.getContext('2d'); g.scale(TEX_SS, TEX_SS);
+  draw(g, w, h);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = linear ? THREE.NoColorSpace : THREE.SRGBColorSpace;
+  t.anisotropy = MAX_ANISO;
+  return t;
+}
+/* 語言貼圖：draw(g,w,h,lang) 依語言繪製；切換語言時全部重繪 + needsUpdate。
+   初始語言讀切換器（預設簡體）；德文歌詞/手稿照片不經此路徑、不變。 */
+let curLang = (window.__deskLang && window.__deskLang()) || 'sc';
+const LANG_TEX = [];
+function langTex(w, h, draw) {
+  const c = document.createElement('canvas'); c.width = w * TEX_SS; c.height = h * TEX_SS;
+  const g = c.getContext('2d');
+  const render = lang => {
+    g.setTransform(TEX_SS, 0, 0, TEX_SS, 0, 0);
+    g.clearRect(0, 0, w, h);
+    draw(g, w, h, lang);
+  };
+  render(curLang);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = MAX_ANISO;
+  LANG_TEX.push({ render, tex: t });
+  return t;
+}
+window.__deskOnLang = lang => {
+  if (!['sc', 'tc', 'en'].includes(lang) || lang === curLang) { curLang = lang; return; }
+  curLang = lang;
+  for (const e of LANG_TEX) { e.render(lang); e.tex.needsUpdate = true; }
+};
+/* 依語言選字體：簡/繁用對應 Noto，英文用 Georgia */
+const LF = (lang, weight, size, serif = false) => lang === 'en'
+  ? `${weight} ${size}px Georgia,serif`
+  : `${weight} ${size}px "Noto ${serif ? 'Serif' : 'Sans'} ${lang === 'sc' ? 'SC' : 'TC'}",${serif ? 'serif' : 'sans-serif'}`;
+function grain(g, w, h, n, alpha, dark = true) {
+  for (let i = 0; i < n; i++) {
+    const v = dark ? 0 : 255;
+    g.fillStyle = `rgba(${v},${v},${v},${rnd(.02, alpha)})`;
+    g.fillRect(rnd(0, w), rnd(0, h), rnd(.6, 2.2), rnd(.6, 2.2));
+  }
+}
+function bumpTex(w, h, draw) { return canvasTex(w, h, draw, true); }
+const rnd = (a, b) => a + Math.random() * (b - a);
+
+const woodTex = canvasTex(1024, 512, (g, w, h) => {
+  const base = g.createLinearGradient(0, 0, 0, h);
+  base.addColorStop(0, '#7a5433'); base.addColorStop(.5, '#6b4629'); base.addColorStop(1, '#5d3b22');
+  g.fillStyle = base; g.fillRect(0, 0, w, h);
+  for (let plank = 0; plank < 4; plank++) {
+    const y = plank * h / 4;
+    g.fillStyle = 'rgba(30,17,8,.55)'; g.fillRect(0, y, w, 3);
+    g.fillStyle = 'rgba(255,220,170,.10)'; g.fillRect(0, y + 3, w, 2);
+  }
+  for (let i = 0; i < 340; i++) {
+    const dark = Math.random() < .72;
+    g.strokeStyle = dark ? `rgba(${34+rnd(0,46)},${20+rnd(0,28)},${10+rnd(0,16)},${rnd(.10,.42)})`
+                         : `rgba(232,190,130,${rnd(.05,.16)})`;
+    g.lineWidth = rnd(.6, 3.2); g.beginPath();
+    const y = rnd(0, h), amp = rnd(1, 5), ph = rnd(0, 7);
+    g.moveTo(-10, y);
+    for (let x = 0; x <= w + 10; x += 24) g.lineTo(x, y + Math.sin(x / rnd(70,150) + ph) * amp + rnd(-1, 1));
+    g.stroke();
+  }
+  for (let i = 0; i < 11; i++) {
+    const x = rnd(40, w - 40), y = rnd(26, h - 26);
+    for (let r = 2; r < rnd(14, 26); r += rnd(2.4, 4)) {
+      g.strokeStyle = `rgba(42,24,11,${rnd(.25,.55)})`; g.lineWidth = rnd(.8, 1.8);
+      g.beginPath(); g.ellipse(x, y, r * 1.8, r, rnd(-.15,.15), 0, 7); g.stroke();
+    }
+    g.fillStyle = 'rgba(36,20,9,.8)'; g.beginPath(); g.ellipse(x, y, 4.5, 2.8, 0, 0, 7); g.fill();
+  }
+  for (let i = 0; i < 46; i++) {
+    g.strokeStyle = `rgba(240,214,170,${rnd(.05,.2)})`; g.lineWidth = rnd(.5, 1.2);
+    const x = rnd(0, w), y = rnd(0, h), a = rnd(-.4, .4), l = rnd(14, 90);
+    g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke();
+  }
+  grain(g, w, h, 2600, .09);
+});
+woodTex.wrapS = woodTex.wrapT = THREE.RepeatWrapping; woodTex.repeat.set(1.6, 1);
+const woodBump = bumpTex(512, 256, (g, w, h) => {
+  g.fillStyle = '#808080'; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 220; i++) {
+    const v = Math.random() < .5 ? 40 : 210;
+    g.strokeStyle = `rgba(${v},${v},${v},${rnd(.12,.4)})`;
+    g.lineWidth = rnd(.6, 2.4); g.beginPath();
+    const y = rnd(0, h); g.moveTo(0, y);
+    for (let x = 0; x <= w; x += 28) g.lineTo(x, y + Math.sin(x / 80 + i) * 3);
+    g.stroke();
+  }
+  grain(g, w, h, 1800, .16);
+});
+woodBump.wrapS = woodBump.wrapT = THREE.RepeatWrapping; woodBump.repeat.set(1.6, 1);
+
+const SCORE_TXT = {
+  sc: { title: '《菩提树》', sub: '舒伯特《冬之旅》',
+    blue: ['在井边的大门前', '立着一棵菩提树', '我在梦里', '常在它荫下安歇'],
+    green: ['(稍快地)', '(表情丰富地)', '(渐慢)', '(回到原速)'] },
+  tc: { title: '《菩提樹》', sub: '舒伯特《冬之旅》',
+    blue: ['在井邊的大門前', '立著一棵菩提樹', '我在夢裡', '常在它蔭下安歇'],
+    green: ['(稍快地)', '(表情豐富地)', '(漸慢)', '(回到原速)'] },
+  en: { title: 'The Linden Tree', sub: 'Schubert · Winter Journey',
+    blue: ['By the well, before the gate', 'stands a linden tree', 'in my dreams', 'I rested in its shade'],
+    green: ['(a little faster)', '(with feeling)', '(slowing down)', '(a tempo)'] },
+};
+function scorePageTex(mirror) {
+  return langTex(768, 1020, (g, w, h, lang) => {
+    const T = SCORE_TXT[lang];
+    const pg = g.createLinearGradient(0, 0, w, h);
+    pg.addColorStop(0, '#f4e8c8'); pg.addColorStop(.55, '#eedfb8'); pg.addColorStop(1, '#e6d3a2');
+    g.fillStyle = pg; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 1500; i++) {
+      g.strokeStyle = `rgba(160,130,80,${rnd(.03,.12)})`; g.lineWidth = .7;
+      const x = rnd(0, w), y = rnd(0, h), a = rnd(0, 7);
+      g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * rnd(3, 9), y + Math.sin(a) * rnd(3, 9)); g.stroke();
+    }
+    const grad = g.createLinearGradient(mirror ? w : 0, 0, mirror ? 0 : w, 0);
+    grad.addColorStop(0, 'rgba(110,80,35,.34)'); grad.addColorStop(.22, 'rgba(110,80,35,0)');
+    grad.addColorStop(.92, 'rgba(110,80,35,0)'); grad.addColorStop(1, 'rgba(110,80,35,.16)');
+    g.fillStyle = grad; g.fillRect(0, 0, w, h);
+    g.strokeStyle = 'rgba(120,90,45,.35)'; g.lineWidth = 2; g.strokeRect(26, 26, w - 52, h - 52);
+    g.fillStyle = '#26221c'; g.textAlign = 'center';
+    g.font = mirror ? LF(lang, 700, lang === 'en' ? 40 : 44, true) : '700 44px Georgia,serif';
+    g.fillText(mirror ? T.title : 'Der Lindenbaum', w / 2, 82);
+    g.font = mirror ? LF(lang, 'italic', 24, true) : 'italic 24px Georgia,serif';
+    g.fillStyle = '#5a4c34';
+    g.fillText(mirror ? T.sub : 'F. Schubert · Winterreise', w / 2, 118);
+    const blue = T.blue, green = T.green;
+    const lyrics = ['Am Brun-nen vor dem To-re', 'da steht ein Lin-den-baum', 'ich träumt in sei-nem', 'Schat-ten so man-chen'];
+    const dyn = ['mf', 'p', 'dim.', 'mf'];
+    for (let s = 0; s < 4; s++) {
+      const top = 178 + s * 212;
+      g.save(); g.translate(74, top - 52); g.rotate(-.012);
+      g.fillStyle = '#00662a'; g.font = LF(lang, 700, lang === 'en' ? 24 : 29); g.textAlign = 'left';
+      g.fillText(green[s], 0, 0); g.restore();
+      g.save(); g.translate(w / 2, top - 14); g.rotate(.008);
+      g.fillStyle = '#004fb8'; g.font = LF(lang, 700, lang === 'en' ? 31 : 37); g.textAlign = 'center';
+      g.fillText(blue[s], 0, 0); g.restore();
+      for (let staff = 0; staff < 2; staff++) {
+        const y0 = top + staff * 86;
+        g.strokeStyle = 'rgba(16,14,12,.96)'; g.lineWidth = 2.5;
+        for (let l = 0; l < 5; l++) {
+          g.beginPath(); g.moveTo(64, y0 + l * 10); g.lineTo(w - 64, y0 + l * 10); g.stroke();
+        }
+        [64, w/2, w - 64].forEach(x => { g.beginPath(); g.moveTo(x, y0); g.lineTo(x, y0 + 40); g.stroke(); });
+        g.fillStyle = '#12100e'; g.font = staff ? '52px Georgia,serif' : '58px Georgia,serif'; g.textAlign = 'left';
+        g.fillText(staff ? '𝄢' : '𝄞', 68, y0 + 42);
+        g.font = '700 26px Georgia,serif'; g.fillText('3', 112, y0 + 18); g.fillText('4', 112, y0 + 42);
+        const notes = [];
+        for (let n = 0; n < 14; n++) {
+          const x = 150 + n * 39 + rnd(-5, 5), y = y0 + rnd(-6, 44);
+          notes.push([x, y]);
+          g.save(); g.translate(x, y); g.rotate(-.32);
+          g.beginPath(); g.ellipse(0, 0, 8, 5.6, 0, 0, 7); g.fill(); g.restore();
+          g.fillRect(x + 6.8, y - 38, 2.2, 38);
+          if (n % 4 === 3) { g.beginPath(); g.moveTo(x + 6.8, y - 38);
+            g.quadraticCurveTo(x + 22, y - 30, x + 9, y - 13); g.fill(); }
+          if (Math.random() < .3) { g.beginPath(); g.arc(x + 15, y - 2, 2.4, 0, 7); g.fill(); }
+        }
+        g.strokeStyle = 'rgba(18,16,14,.9)'; g.lineWidth = 2.6;
+        g.beginPath(); g.moveTo(notes[1][0], notes[1][1] - 18);
+        g.quadraticCurveTo(w / 2, y0 - 34, notes[11][0], notes[11][1] - 18); g.stroke();
+        if (staff === 0) {
+          g.fillStyle = '#241f18'; g.font = 'italic 700 26px Georgia,serif'; g.textAlign = 'left';
+          g.fillText(lyrics[s], 84, y0 + 76);
+          g.font = 'italic 700 28px Georgia,serif'; g.fillStyle = '#26221c';
+          g.fillText(dyn[s], w - 150, y0 + 76);
+          g.strokeStyle = 'rgba(0,79,184,.85)'; g.lineWidth = 3.2;
+          g.beginPath(); g.ellipse(w * .62, y0 + 16, 58, 30, -.06, 0, 7); g.stroke();
+        }
+      }
+    }
+    g.fillStyle = 'rgba(90,76,52,.75)'; g.font = '22px Georgia,serif'; g.textAlign = 'center';
+    g.fillText(mirror ? '2' : '1', w / 2, h - 40);
+    grain(g, w, h, 900, .05);
+  });
+}
+const paperBump = bumpTex(256, 256, (g, w, h) => {
+  g.fillStyle = '#808080'; g.fillRect(0, 0, w, h); grain(g, w, h, 5200, .2);
+});
+paperBump.wrapS = paperBump.wrapT = THREE.RepeatWrapping;
+
+const NOTEBOOK_TXT = {
+  sc: { title: '抄谱流程', aside: '(照这四步走)', nums: '一二三四', sep: '、',
+    steps: [['交谱估价', '先看页数报价', '#0057c8'], ['报价信＋付款链接', '没收到？翻垃圾邮箱', '#00702e'],
+            ['付款后开抄', '一小时内交件！', '#0057c8'], ['成品寄回邮箱', '收到就能唱', '#00702e']],
+    bottom: '蓝字歌词・绿字术语，都齐！', sign: '— 凯爷' },
+  tc: { title: '抄譜流程', aside: '(照這四步走)', nums: '一二三四', sep: '、',
+    steps: [['交譜估價', '先看頁數報價', '#0057c8'], ['報價信＋付款連結', '沒收到？翻垃圾信箱', '#00702e'],
+            ['付款後開抄', '一小時內交件！', '#0057c8'], ['成品寄回信箱', '收到就能唱', '#00702e']],
+    bottom: '藍字歌詞・綠字術語，都齊！', sign: '— 凱爺' },
+  en: { title: 'How copying works', aside: '(four easy steps)', nums: '1234', sep: '. ',
+    steps: [['Send your score', 'priced by the page', '#0057c8'], ['Quote + payment link', 'check your spam folder', '#00702e'],
+            ['Pay, copying starts', 'done within the hour!', '#0057c8'], ['Back in your inbox', 'open it and sing', '#00702e']],
+    bottom: 'Blue lyrics, green terms — all there!', sign: '— Mr. K' },
+};
+const notebookTex = langTex(512, 680, (g, w, h, lang) => {
+  const T = NOTEBOOK_TXT[lang];
+  const pg = g.createLinearGradient(0, 0, w, h);
+  pg.addColorStop(0, '#f8eed2'); pg.addColorStop(1, '#f1e2ba');
+  g.fillStyle = pg; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 900; i++) { // 紙纖維
+    g.strokeStyle = `rgba(160,130,80,${rnd(.04,.13)})`; g.lineWidth = .7;
+    const x = rnd(0, w), y = rnd(0, h), a = rnd(0, 7);
+    g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * rnd(3, 8), y + Math.sin(a) * rnd(3, 8)); g.stroke();
+  }
+  g.strokeStyle = 'rgba(84,118,168,.65)'; g.lineWidth = 1.6;
+  for (let y = 86; y < h - 26; y += 52) { g.beginPath(); g.moveTo(24, y); g.lineTo(w - 24, y); g.stroke(); }
+  g.strokeStyle = 'rgba(196,84,84,.75)'; g.lineWidth = 2;
+  g.beginPath(); g.moveTo(58, 16); g.lineTo(58, h - 16); g.stroke();
+  // 標題（深綠墨＋金色底線，手寫微傾）
+  g.save(); g.translate(76, 58); g.rotate(-.014);
+  g.fillStyle = '#123a2b'; g.font = LF(lang, 700, lang === 'en' ? 35 : 42, true); g.textAlign = 'left';
+  g.fillText(T.title, 0, 0);
+  g.strokeStyle = '#b08a3e'; g.lineWidth = 3.4;
+  g.beginPath(); g.moveTo(2, 14); g.quadraticCurveTo(96, 20, 196, 12); g.stroke();
+  g.restore();
+  g.save(); g.translate(300, 54); g.rotate(.02);
+  g.fillStyle = '#00702e'; g.font = LF(lang, 700, lang === 'en' ? 21 : 24);
+  g.fillText(T.aside, 0, 0); g.restore();
+  // 四步：勾選框＋深墨手寫字＋藍綠註記
+  const steps = T.steps;
+  steps.forEach(([t, note, ink], i) => {
+    const y = 138 + i * 104;
+    g.save(); g.translate(80, y); g.rotate(rnd(-.012, .012));
+    g.strokeStyle = '#26332c'; g.lineWidth = 3;
+    g.strokeRect(0, -30, 34, 34); // 勾選框
+    if (i < 3) { // 已勾（藍筆）
+      g.strokeStyle = '#0057c8'; g.lineWidth = 5; g.lineCap = 'round';
+      g.beginPath(); g.moveTo(4, -14); g.lineTo(14, -2); g.lineTo(32, -34); g.stroke();
+    }
+    g.fillStyle = '#1c2620'; g.font = LF(lang, 700, lang === 'en' ? 29 : 37); g.textAlign = 'left';
+    g.fillText(`${T.nums[i]}${T.sep}${t}`, 52, 2);
+    g.fillStyle = ink; g.font = LF(lang, 700, lang === 'en' ? 22 : 26);
+    g.fillText(note, 56, 42);
+    g.restore();
+  });
+  // 底部藍筆圈記＋落款
+  g.save(); g.translate(84, h - 96); g.rotate(-.01);
+  g.fillStyle = '#0057c8'; g.font = LF(lang, 700, lang === 'en' ? 24 : 30);
+  g.fillText(T.bottom, 0, 0);
+  const bw = g.measureText(T.bottom).width;
+  g.strokeStyle = 'rgba(0,87,200,.8)'; g.lineWidth = 3;
+  g.beginPath(); g.ellipse(bw / 2, -10, bw / 2 + 14, 34, -.01, 0, 7); g.stroke();
+  g.restore();
+  g.fillStyle = '#8a6414'; g.font = LF(lang, 700, 28, true); g.textAlign = 'right';
+  g.fillText(T.sign, w - 44, h - 36);
+  grain(g, w, h, 700, .05);
+});
+
+const corkTex = canvasTex(768, 576, (g, w, h) => {
+  g.fillStyle = '#a97c50'; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 9000; i++) {
+    g.fillStyle = `rgba(${120 + rnd(0, 90)},${80 + rnd(0, 55)},${40 + rnd(0, 30)},.5)`;
+    g.fillRect(rnd(0, w), rnd(0, h), rnd(2, 6), rnd(2, 5));
+  }
+});
+
+const nightTex = canvasTex(512, 640, (g, w, h) => {
+  const grad = g.createLinearGradient(0, 0, 0, h);
+  grad.addColorStop(0, '#0d2138'); grad.addColorStop(.6, '#16324f'); grad.addColorStop(1, '#1d4066');
+  g.fillStyle = grad; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 170; i++) {
+    g.fillStyle = `rgba(255,250,230,${rnd(.25, .95)})`;
+    const r = rnd(.7, 2.1); g.beginPath(); g.arc(rnd(0, w), rnd(0, h * .8), r, 0, 7); g.fill();
+  }
+  // 月亮
+  const mx = w * .72, my = h * .2;
+  const glow = g.createRadialGradient(mx, my, 8, mx, my, 110);
+  glow.addColorStop(0, 'rgba(250,240,200,.85)'); glow.addColorStop(1, 'rgba(250,240,200,0)');
+  g.fillStyle = glow; g.fillRect(0, 0, w, h);
+  g.fillStyle = '#f6ecc8'; g.beginPath(); g.arc(mx, my, 34, 0, 7); g.fill();
+  g.fillStyle = 'rgba(210,195,155,.7)';
+  [[-10, -6, 7], [12, 10, 5], [4, -16, 4]].forEach(([dx, dy, r]) => {
+    g.beginPath(); g.arc(mx + dx, my + dy, r, 0, 7); g.fill();
+  });
+  // 遠山與屋頂剪影
+  g.fillStyle = '#0a1a2c'; g.beginPath(); g.moveTo(0, h * .82);
+  for (let x = 0; x <= w; x += 42) g.lineTo(x, h * .82 - Math.abs(Math.sin(x / 70)) * 46 - rnd(0, 12));
+  g.lineTo(w, h); g.lineTo(0, h); g.fill();
+  g.fillStyle = '#071423';
+  [[30, .9, 90], [150, .93, 70], [330, .9, 110]].forEach(([x, yy, ww]) => {
+    g.fillRect(x, h * yy, ww, h);
+    g.beginPath(); g.moveTo(x - 8, h * yy); g.lineTo(x + ww / 2, h * yy - 34); g.lineTo(x + ww + 8, h * yy); g.fill();
+    g.fillStyle = 'rgba(255,196,110,.9)';
+    g.fillRect(x + ww * .3, h * yy + 18, 10, 13); g.fillRect(x + ww * .62, h * yy + 30, 10, 13);
+    g.fillStyle = '#071423';
+  });
+});
+
+function photoTex(kind) {
+  return canvasTex(192, 240, (g, w, h) => {
+    g.fillStyle = '#fbf6ea'; g.fillRect(0, 0, w, h);
+    const skies = [['#f2c879', '#c96f4a'], ['#9fc6e8', '#3f6d9e'], ['#b7d8b0', '#4a7a52'], ['#e8b7c8', '#8a4a6d']];
+    const [a, b] = skies[kind % skies.length];
+    const grad = g.createLinearGradient(0, 14, 0, h - 44);
+    grad.addColorStop(0, a); grad.addColorStop(1, b);
+    g.fillStyle = grad; g.fillRect(14, 14, w - 28, h - 58);
+    g.fillStyle = 'rgba(255,248,225,.9)';
+    g.beginPath(); g.arc(w * .72, 58, 17, 0, 7); g.fill();
+    g.fillStyle = 'rgba(20,40,34,.75)';
+    g.beginPath(); g.moveTo(14, h - 44);
+    for (let x = 14; x <= w - 14; x += 26) g.lineTo(x, h - 44 - Math.abs(Math.sin(x / 34 + kind)) * 42);
+    g.lineTo(w - 14, h - 44); g.fill();
+    // 音符剪影
+    g.fillStyle = '#14342b'; g.font = '44px Georgia,serif'; g.textAlign = 'center';
+    g.fillText(['♪', '♩', '♫', '♬'][kind % 4], w / 2, h - 86);
+  });
+}
+
+const wallTex = canvasTex(512, 512, (g, w, h) => {
+  const wg = g.createLinearGradient(0, 0, 0, h);
+  wg.addColorStop(0, '#263e52'); wg.addColorStop(1, '#1b2f42');
+  g.fillStyle = wg; g.fillRect(0, 0, w, h);
+  for (let x = 0; x < w; x += 64) {
+    g.fillStyle = 'rgba(255,240,200,.045)'; g.fillRect(x, 0, 22, h);
+    g.fillStyle = 'rgba(0,0,0,.14)'; g.fillRect(x + 60, 0, 3, h);
+  }
+  for (let i = 0; i < 5200; i++) {
+    g.fillStyle = `rgba(${18 + rnd(0, 44)},${42 + rnd(0, 44)},${60 + rnd(0, 48)},.4)`;
+    g.fillRect(rnd(0, w), rnd(0, h), rnd(1, 4), rnd(1, 4));
+  }
+  grain(g, w, h, 1600, .08);
+});
+const wallBump = bumpTex(256, 256, (g, w, h) => {
+  g.fillStyle = '#808080'; g.fillRect(0, 0, w, h);
+  for (let x = 0; x < w; x += 32) { g.fillStyle = 'rgba(210,210,210,.5)'; g.fillRect(x, 0, 10, h); }
+  grain(g, w, h, 4200, .22);
+});
+wallBump.wrapS = wallBump.wrapT = THREE.RepeatWrapping; wallBump.repeat.set(4, 2);
+const corkBump = bumpTex(384, 288, (g, w, h) => {
+  g.fillStyle = '#7a7a7a'; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 7000; i++) {
+    const v = Math.floor(rnd(40, 220));
+    g.fillStyle = `rgb(${v},${v},${v})`; g.fillRect(rnd(0, w), rnd(0, h), rnd(2, 7), rnd(2, 6));
+  }
+});
+wallTex.wrapS = wallTex.wrapT = THREE.RepeatWrapping; wallTex.repeat.set(4, 2);
+
+/* ============================================================
+   材質與小工具
+   ============================================================ */
+const M = {
+  wood: new THREE.MeshStandardMaterial({ map: woodTex, bumpMap: woodBump, bumpScale: .28, roughness: .55 }),
+  woodDark: new THREE.MeshStandardMaterial({ color: 0x4a3220, roughness: .85 }),
+  brass: new THREE.MeshStandardMaterial({ color: 0xc49a4a, roughness: .14, metalness: 1 }),
+  green: new THREE.MeshPhysicalMaterial({ color: 0x1e4a3c, roughness: .42, clearcoat: 1, clearcoatRoughness: .18 }),
+  greenDark: new THREE.MeshStandardMaterial({ color: 0x14342b, roughness: .6 }),
+  paper: new THREE.MeshStandardMaterial({ color: 0xf7efdb, bumpMap: paperBump, bumpScale: .12, roughness: .92 }),
+  cream: new THREE.MeshStandardMaterial({ color: 0xf3e9d2, roughness: .8 }),
+  red: new THREE.MeshStandardMaterial({ color: 0x8a3b34, roughness: .65 }),
+  navy: new THREE.MeshStandardMaterial({ color: 0x2c4460, roughness: .65 }),
+};
+function box(w, h, d, mat, x = 0, y = 0, z = 0) {
+  const r = Math.min(.035, Math.min(w, h, d) * .22);
+  const m = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 6, r), mat);
+  m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true;
+  return m;
+}
+function cyl(rt, rb, h, mat, x = 0, y = 0, z = 0, seg = 64) {
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, Math.max(48, seg * 3)), mat);
+  m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true;
+  return m;
+}
+
+const world = new THREE.Group();
+scene.add(world);
+const clickables = [];   // {group, action}
+function markClickable(group, action) {
+  group.traverse(o => { o.userData.action = action; });
+  clickables.push(group);
+}
+
+/* ============================================================
+   房間：牆、地板、窗
+   ============================================================ */
+const wall = new THREE.Mesh(new THREE.PlaneGeometry(17, 8.5),
+  new THREE.MeshStandardMaterial({ map: wallTex, bumpMap: wallBump, bumpScale: .25, roughness: .95 }));
+wall.position.set(0, 2.4, -3.1); wall.receiveShadow = true;
+world.add(wall);
+
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(20, 14),
+  new THREE.MeshStandardMaterial({ color: 0x2e2118, roughness: .92 }));
+floor.rotation.x = -Math.PI / 2; floor.position.y = -2.35; floor.receiveShadow = true;
+world.add(floor);
+
+// 窗（左後）
+{
+  const win = new THREE.Group(); win.position.set(-3.55, 2.15, -3.02);
+  const night = new THREE.Mesh(new THREE.PlaneGeometry(2.5, 3.15),
+    new THREE.MeshBasicMaterial({ map: nightTex }));
+  win.add(night);
+  const frameM = M.woodDark;
+  win.add(box(2.72, .14, .1, frameM, 0, 1.64, .04), box(2.72, .14, .1, frameM, 0, -1.64, .04));
+  win.add(box(.14, 3.4, .1, frameM, -1.32, 0, .04), box(.14, 3.4, .1, frameM, 1.32, 0, .04));
+  win.add(box(.07, 3.15, .06, frameM, 0, 0, .05), box(2.5, .07, .06, frameM, 0, .1, .05));
+  win.add(box(2.95, .1, .34, frameM, 0, -1.76, .14)); // 窗台
+  // 窗台小盆栽
+  const pot = cyl(.14, .11, .24, M.red, .85, -1.58, .16, 12);
+  win.add(pot);
+  const leafM = new THREE.MeshStandardMaterial({ color: 0x3d7a4e, roughness: .8, flatShading: true });
+  for (let i = 0; i < 7; i++) {
+    const leaf = new THREE.Mesh(new THREE.ConeGeometry(.07, .42, 36), leafM);
+    const a = i / 7 * Math.PI * 2;
+    leaf.position.set(.85 + Math.cos(a) * .08, -1.28, .16 + Math.sin(a) * .08);
+    leaf.rotation.set(Math.sin(a) * .5, 0, Math.cos(a) * .5);
+    leaf.castShadow = true; win.add(leaf);
+  }
+  for (let i = 0; i < 9; i++) {
+    const slat = box(2.46, .055, .02, new THREE.MeshStandardMaterial({ color: 0xd8cdb2, roughness: .8 }),
+      0, 1.5 - i * .17, .1);
+    slat.rotation.x = .62; win.add(slat);
+  }
+  [-1.05, 1.05].forEach(x => {
+    const cord = cyl(.008, .008, 1.62, M.cream, x, .72, .12, 6); win.add(cord);
+  });
+  const sillBook = box(.62, .09, .44, M.navy, -.78, -1.66, .16); sillBook.rotation.y = .24; win.add(sillBook);
+  world.add(win);
+}
+
+/* ============================================================
+   書桌
+   ============================================================ */
+{
+  const desk = new THREE.Group();
+  const top = box(7.6, .22, 3.5, M.wood, 0, -.11, 0);
+  desk.add(top);
+  desk.add(box(7.1, .5, 3.05, M.woodDark, 0, -.47, 0)); // 桌身
+  // 抽屜面 + 把手
+  [-2.3, 0, 2.3].forEach(x => {
+    desk.add(box(1.95, .36, .05, M.wood, x, -.47, 1.55));
+    const knob = new THREE.Mesh(new THREE.SphereGeometry(.055, 48, 40), M.brass);
+    knob.position.set(x, -.47, 1.62); knob.castShadow = true; desk.add(knob);
+  });
+  [[-3.45, -1.45], [3.45, -1.45], [-3.45, 1.45], [3.45, 1.45]].forEach(([x, z]) =>
+    desk.add(box(.24, 1.65, .24, M.woodDark, x, -1.55, z)));
+  const mat = box(4.5, .035, 2.35, new THREE.MeshPhysicalMaterial({
+    color: 0x173d31, roughness: .58, clearcoat: .85, clearcoatRoughness: .3 }), -.15, .018, .42);
+  desk.add(mat);
+  world.add(desk);
+}
+
+/* ============================================================
+   攤開的樂譜（主角，可點）
+   ============================================================ */
+const scoreGroup = new THREE.Group();
+scoreGroup.position.set(0.15, 0.02, 0.55);
+scoreGroup.rotation.y = -0.06;
+{
+  // 譜架斜面
+  const stand = new THREE.Group(); stand.rotation.x = -0.32; scoreGroup.add(stand);
+  const cover = box(3.35, 2.3, .07, M.greenDark, 0, 1.12, -.095); // 前表面 -.06，永遠在頁內緣(-.021)與谷底條(-.042)之後，不穿頁不跳動
+  stand.add(cover);
+  const pageGeo = new THREE.PlaneGeometry(1.58, 2.14, 64, 8);
+  const mkPage = (tex, side) => {
+    const geo = pageGeo.clone();
+    const pos = geo.attributes.position;
+    const cols = new Float32Array(pos.count * 3);
+    for (let i = 0; i < pos.count; i++) { // 書頁弧度＋書脊溝柔影（內緣漸暗融入谷底）
+      const x = pos.getX(i);
+      const t = side < 0 ? (0.79 - x) / 1.58 : (x + 0.79) / 1.58;
+      pos.setZ(i, Math.sin(t * Math.PI * .5) * .055);
+      const sh = .78 + .22 * Math.min(1, t / .14); // 內緣 78% 亮度 → 14% 寬處全亮
+      cols[i * 3] = sh; cols[i * 3 + 1] = sh * .985; cols[i * 3 + 2] = sh * .95;
+    }
+    geo.setAttribute('color', new THREE.BufferAttribute(cols, 3));
+    geo.computeVertexNormals();
+    const p = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: tex, color: 0xd9cdb4, toneMapped: false })); // 不受光：成品圖自帶明暗，燭光 flicker/陰影不再讓譜面閃爍
+    p.position.set(side * .795, 1.12, .015); // 內緣貼近書脊（縫 .02→.01），與下方不透光封條共同杜絕透光
+    p.rotation.y = side * -0.045;
+    p.castShadow = false; p.receiveShadow = false;
+    return p;
+  };
+  /* 真譜翻頁書：曲目池四首（Dichterliebe 6 頁／Voi che sapete 5 頁／採珠人二重唱 5 頁／
+     Der Lindenbaum 4 頁），每次載入等機率隨機抽一首（抽選在三語 script，面板文案共用）。
+     只預載抽中曲目的三語圖；奇數頁最後跨頁右邊補奶油空白紙頁。 */
+  const pick = window.__deskScorePick || { prefix: 'score', pages: 6 };
+  const PAGES = pick.pages, SPREADS = Math.ceil(PAGES / 2);
+  const scoreTex = {};
+  const texLoader = new THREE.TextureLoader();
+  for (const lg of ['sc', 'tc', 'en']) { scoreTex[lg] = [];
+    for (let i = 1; i <= PAGES; i++) {
+      const t = texLoader.load(`../assets/${pick.prefix}-${lg}-${i}.webp`, loaded => {
+        loaded.colorSpace = THREE.SRGBColorSpace; loaded.anisotropy = MAX_ANISO;
+        // 載入完成即上傳 GPU，避免第一次翻到該頁時在動畫中途上傳大圖造成卡頓抖動
+        if (renderer.initTexture) renderer.initTexture(loaded);
+      });
+      t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = MAX_ANISO; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; scoreTex[lg].push(t); } }
+  // 奇數頁補的空白紙頁：奶油紙紋理（漸層＋紙紋噪點＋書脊側柔和陰影）
+  const blankTex = canvasTex(768, 1040, (g, w, h) => {
+    const base = g.createLinearGradient(0, 0, w, 0);
+    base.addColorStop(0, '#e9dfc6'); base.addColorStop(.12, '#f4ecd7');
+    base.addColorStop(.55, '#f7f0dd'); base.addColorStop(1, '#efe4cb');
+    g.fillStyle = base; g.fillRect(0, 0, w, h);
+    grain(g, w, h, 2600, .05); grain(g, w, h, 1400, .05, false);
+    const vig = g.createRadialGradient(w / 2, h / 2, h * .32, w / 2, h / 2, h * .78);
+    vig.addColorStop(0, 'rgba(120,96,58,0)'); vig.addColorStop(1, 'rgba(120,96,58,.13)');
+    g.fillStyle = vig; g.fillRect(0, 0, w, h);
+  });
+  if (renderer.initTexture) renderer.initTexture(blankTex);
+  const pageAt = idx => idx < PAGES ? scoreTex[curLang][idx] : blankTex;
+  const pageMat = () => new THREE.MeshBasicMaterial({ color: 0xd9cdb4, toneMapped: false }); // 暖灰壓暗融入夜色，不受光零閃爍
+  const leftPage = mkPage(null, -1), rightPage = mkPage(null, 1);
+  leftPage.material = pageMat(); rightPage.material = pageMat();
+  leftPage.material.vertexColors = rightPage.material.vertexColors = true; // 只靜態頁吃溝影頂點色，翻頁葉無 color 屬性不可開
+  stand.add(leftPage, rightPage);
+  /* 翻頁葉：繞書脊旋轉，雙面（正面=右頁、背面=左頁）。
+     抖動根因（實機影片）：舊版葉面是平面、樞軸 z=.03，靜態頁卻有弧度
+     （z=.015 底＋外緣隆起 .055），葉面與靜態頁實際相交穿插，交線隨旋轉
+     移動、頁面被切碎閃爍；落下時外緣又沉到靜態頁之下、結尾換圖跳變。
+     修法：葉面剖面隨翻頁進度由「右頁弧度」平滑變形為「左頁弧度」（真紙
+     曲率翻面），起訖都懸在靜態頁上方 .012，永不相交；再加 polygonOffset
+     與 shadowSide 雙面陰影，杜絕 z-fighting 與陰影痤瘡閃爍。 */
+  const LEAF_PIVOT_Z = .075, LEAF_LIFT = .03, LEAF_GAP = .01; // 懸空加大，杜絕 z-fighting
+  const leafPivot = new THREE.Group(); leafPivot.position.set(0, 1.12, LEAF_PIVOT_Z); stand.add(leafPivot);
+  const leafGeo = new THREE.PlaneGeometry(1.58, 2.14, 48, 1); leafGeo.translate(.79, 0, 0);
+  const leafBackGeo = leafGeo.clone(); leafBackGeo.scale(-1, 1, 1); leafBackGeo.translate(1.58, 0, 0);
+  const leafMat = () => { const m = pageMat();
+    m.polygonOffset = true; m.polygonOffsetFactor = -4; m.polygonOffsetUnits = -4;
+    m.shadowSide = THREE.DoubleSide; return m; };
+  const leafFront = new THREE.Mesh(leafGeo, leafMat());
+  const leafBack = new THREE.Mesh(leafBackGeo, leafMat());
+  leafFront.castShadow = leafBack.castShadow = false; // 葉影掃過靜態頁是抖動來源之一
+  leafFront.renderOrder = leafBack.renderOrder = 2;
+  leafPivot.add(leafFront, leafBack); leafPivot.visible = false;
+  const leafBaseX = [leafGeo, leafBackGeo].map(geo =>
+    Float32Array.from(geo.attributes.position.array.filter((_, i) => i % 3 === 0)));
+  // 葉面加與靜態頁相同的書脊溝頂點色：翻頁起訖葉面↔靜態頁切換時明暗完全一致，不跳變
+  [leafGeo, leafBackGeo].forEach((geo, gi) => {
+    const pos = geo.attributes.position, cols = new Float32Array(pos.count * 3);
+    for (let i = 0; i < pos.count; i++) {
+      const t = Math.abs(pos.getX(i)) / 1.58; // 0=書脊端 1=外緣（正背面皆然）
+      const sh = .78 + .22 * Math.min(1, t / .14);
+      cols[i * 3] = sh; cols[i * 3 + 1] = sh * .985; cols[i * 3 + 2] = sh * .95;
+    }
+    geo.setAttribute('color', new THREE.BufferAttribute(cols, 3));
+  });
+  leafFront.material.vertexColors = leafBack.material.vertexColors = true;
+  // 靜態頁弧度（與 mkPage 同式）：書脊 0 → 外緣 .055
+  const pageCurve = x => Math.sin((x / 1.58) * Math.PI * .5) * .055;
+  /* 葉面剖面：s=0 貼合右頁上方、s=1 貼合左頁上方（旋轉 π 後 z 取負，故剖面變號）；
+     bulge 為翻頁中段的紙張弓起，形狀與幅度皆為進度的平滑函數、無隨機成分。 */
+  function leafProfile(x, s, e, dir, isBack) {
+    // 正面在右側朝上、背面在左側朝上：朝上的那面懸空 LEAF_LIFT，另一面低 LEAF_GAP
+    const ramp = Math.min(1, Math.min(e, 1 - e) / .16); // 起訖 16% 懸空漸入漸出
+    const lift = LEAF_LIFT * (ramp * ramp * (3 - 2 * ramp));
+    const liftStart = isBack ? lift - LEAF_GAP : lift;
+    const liftEnd = isBack ? lift : lift - LEAF_GAP;
+    const right = .015 + pageCurve(x) + liftStart - LEAF_PIVOT_Z;  // 右頁側局部 z
+    const left = LEAF_PIVOT_Z - (.015 + pageCurve(x) + liftEnd);   // 左頁側（旋轉 π 後 z 取負）
+    const bulge = Math.sin((x / 1.58) * Math.PI) * .14 * Math.sin(e * Math.PI) * dir;
+    return right + (left - right) * s + bulge;
+  }
+  function applyLeafPose(e, dir) {
+    const s = dir > 0 ? e : 1 - e; // s：0=在右、1=在左（與翻頁方向無關的紙面位置）
+    leafPivot.rotation.y = -Math.PI * s - .045 * Math.cos(Math.PI * s); // 同步靜態頁傾角(±.045)：起訖與靜頁完全貼合，舊版無傾角致葉面與靜頁中途相交、交線閃爍
+    [leafGeo, leafBackGeo].forEach((geo, gi) => {
+      const pos = geo.attributes.position, baseX = leafBaseX[gi];
+      for (let i = 0; i < pos.count; i++)
+        pos.setZ(i, leafProfile(baseX[i], s, e, dir, gi === 1));
+      pos.needsUpdate = true; // Basic 材質不用法線，省每幀重算防卡頓
+    });
+  }
+  let spread = 0, flipping = null;
+  const setMap = (mat, tex) => { if (mat.map !== tex) { const first = !mat.map; mat.map = tex; if (first) mat.needsUpdate = true; } };
+  function showSpread() {
+    setMap(leftPage.material, pageAt(spread * 2));
+    setMap(rightPage.material, pageAt(spread * 2 + 1));
+  }
+  window.__scoreFlipping = () => !!flipping; // 主迴圈據此凍結相機呼吸／視差
+  window.__scoreFlip = dir => {
+    if (flipping) return;
+    const target = spread + dir;
+    if (target < 0 || target > SPREADS - 1) return;
+    // 當前語言貼圖未載完不翻：避免葉面先空白、圖在動畫中途跳出來
+    if (!scoreTex[curLang].every(t => t.image)) return;
+    /* 貼圖只在翻頁開始前一次換好（葉面＋被揭開的底頁），動畫中途絕不換圖；
+       底頁被葉面完整遮住（懸空 .012＋polygonOffset），換圖不可見。 */
+    if (dir > 0) { setMap(leafFront.material, pageAt(spread * 2 + 1)); setMap(leafBack.material, pageAt(target * 2));
+      setMap(rightPage.material, pageAt(target * 2 + 1)); }
+    else { setMap(leafFront.material, pageAt(target * 2 + 1)); setMap(leafBack.material, pageAt(spread * 2));
+      setMap(leftPage.material, pageAt(target * 2)); }
+    applyLeafPose(0, dir); // 先擺好起始姿勢才顯示，不閃上一翻的殘姿
+    leafPivot.visible = true;
+    flipping = { dir, target, t0: performance.now(), dur: 950 };
+  };
+  window.__scoreFlipStep = now => {
+    if (!flipping) return;
+    const k = Math.min(1, Math.max(0, (now - flipping.t0) / flipping.dur));
+    const e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; // easeInOutCubic，起訖速度皆為零
+    applyLeafPose(e, flipping.dir); // 角度與弓起共用同一緩動進度，同步平滑
+    if (k >= 1) { spread = flipping.target; flipping = null; leafPivot.visible = false; showSpread(); }
+  };
+  showSpread();
+  window.__scoreLensData = () => ({ stand, left: leftPage.material.map, right: rightPage.material.map });
+  const prevDeskOnLang = window.__deskOnLang;
+  // 切語言若正翻頁：不中途換圖，翻完 showSpread 自然以新語言呈現
+  window.__deskOnLang = lang => { prevDeskOnLang(lang); if (!flipping) showSpread(); };
+  /* 書脊谷底（自然裝訂溝）：左右頁內緣縫僅 .01、內緣因旋轉沉到 z≈-.021。
+     前版封條 .14 寬、前端 z=-.018 反而凸到頁面之前，成了會 z-fighting
+     亂跳的大灰帶。改法：窄條 .06 寬退到 z=-.042（頁面之後 .021，永不共面
+     閃爍），只在縫後露出一線；貼圖做谷漸層——中心深暖褐、兩側融入頁面
+     奶油色，像真書攤開時書脊溝的自然陰影。斜角 50° 內視線穿縫仍落在
+     谷底條上，不透光、不見燭影。 */
+  const valleyTex = canvasTex(128, 512, (g, w, h) => {
+    const gr = g.createLinearGradient(0, 0, w, 0);
+    gr.addColorStop(0, '#d8cbb0'); gr.addColorStop(.28, '#b3a17e');
+    gr.addColorStop(.5, '#7d6c4e'); gr.addColorStop(.72, '#b3a17e');
+    gr.addColorStop(1, '#d8cbb0');
+    g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  });
+  const spineSeal = new THREE.Mesh(new THREE.PlaneGeometry(.06, 2.16),
+    new THREE.MeshBasicMaterial({ map: valleyTex, toneMapped: false }));
+  spineSeal.position.set(0, 1.12, -.042);
+  spineSeal.castShadow = spineSeal.receiveShadow = false;
+  stand.add(spineSeal);
+  for (let i = 0; i < 5; i++) {
+    stand.add(box(3.24 - i * .012, 2.2 - i * .012, .012, M.paper, 0, 1.12, -.058 - i * .013)); // 紙堆前表面 -.052，退到谷底條之後
+  }
+  const spine = cyl(.055, .055, 2.26, M.greenDark, 0, 1.12, -.075, 14); stand.add(spine);
+  [-1.58, 1.58].forEach(x => {
+    const corner = box(.16, .16, .1, M.brass, x, .08, -.02); corner.rotation.z = Math.PI / 4; stand.add(corner);
+  });
+  // 譜架腳與擋條
+  scoreGroup.add(box(3.3, .09, .3, M.woodDark, 0, .05, .18));
+  const legL = box(.09, .8, .09, M.woodDark, -1.35, .34, -.72); legL.rotation.x = .5; // 腿頂退到譜面之後：舊 z=-.42 腿頂穿出左右頁成深色黑點
+  const legR = legL.clone(); legR.position.x = 1.35;
+  scoreGroup.add(legL, legR);
+}
+world.add(scoreGroup);
+markClickable(scoreGroup, 'score');
+
+/* ============================================================
+   筆記本（可點）＋ 墨水瓶
+   ============================================================ */
+const notebookGroup = new THREE.Group();
+notebookGroup.position.set(-2.58, 0.03, 0.66); // 左移避開墨水瓶底座（原與瓶底重疊），最近角距瓶心 .27>托盤半徑 .22，前角不懸出桌緣
+notebookGroup.rotation.y = 0.38;
+{
+  notebookGroup.add(box(1.35, .07, 1.8, M.red, 0, .035, 0));
+  // 內容貼圖直接做紙張盒體頂面材質（material array 第 3 面 = +y），
+  // 不用獨立平面：平面與盒頂間隙僅 .0025，深度精度下整頁被白紙吞掉（iPad 實測全白）
+  const pageTop = new THREE.MeshBasicMaterial({ map: notebookTex, color: 0xd9cdb4 });
+  const paperBlock = new THREE.Mesh(new THREE.BoxGeometry(1.28, .045, 1.72),
+    [M.paper, M.paper, pageTop, M.paper, M.paper, M.paper]);
+  paperBlock.position.set(.015, .062, 0);
+  paperBlock.castShadow = true; paperBlock.receiveShadow = true;
+  notebookGroup.add(paperBlock);
+  for (let i = 0; i < 9; i++) { // 螺旋圈
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(.045, .012, 24, 56), M.brass);
+    ring.position.set(-.68, .07, -.72 + i * .18);
+    ring.rotation.y = Math.PI / 2; ring.castShadow = true;
+    notebookGroup.add(ring);
+  }
+}
+world.add(notebookGroup);
+markClickable(notebookGroup, 'notebook');
+
+{ // 古式墨水瓶＋羽毛筆斜插（古歐洲抄譜配置，精修版）
+  const ink = new THREE.Group(); ink.position.set(-1.35, 0, 1.3);
+  const lathe = (pts, mat, seg = 72) => {
+    const m = new THREE.Mesh(
+      new THREE.LatheGeometry(pts.map(q => new THREE.Vector2(q[0], q[1])), seg), mat);
+    m.castShadow = true; m.receiveShadow = true; return m;
+  };
+  // 黃銅托盤：車床弧線（盤緣上卷、盤心微凹）
+  ink.add(lathe([[0, .012], [.13, .012], [.185, .02], [.215, .045], [.22, .07],
+                 [.205, .078], [.16, .062], [.1, .05], [0, .048]], M.brass));
+  // 玻璃瓶身：lathe 剖面（厚底、圓肩、收頸、唇口），玻璃厚度感
+  const glassM = new THREE.MeshPhysicalMaterial({ color: 0x2c4634, roughness: .07,
+    transparent: true, opacity: .86, clearcoat: 1, clearcoatRoughness: .06, ior: 1.5 });
+  const bottle = lathe([[0, .05], [.11, .05], [.155, .065], [.175, .11], [.178, .2],
+                        [.165, .27], [.13, .325], [.095, .355], [.088, .39],
+                        [.098, .405], [.1, .425], [.088, .435], [.078, .42]], glassM);
+  bottle.userData.envKeep = .95; // 玻璃專屬高反射，瓶身高光
+  ink.add(bottle);
+  // 瓶內墨水體（透玻璃可見深色墨面以下）
+  const inkBody = lathe([[0, .06], [.13, .06], [.152, .1], [.154, .24], [.14, .3], [0, .3]],
+    new THREE.MeshStandardMaterial({ color: 0x0b0e1a, roughness: .18 }));
+  ink.add(inkBody);
+  // 瓶身豎向高光條（極淡 additive，模擬燭光反射；透明物件自動 depth 豁免）
+  const sheen = new THREE.Mesh(
+    new THREE.CylinderGeometry(.176, .18, .17, 32, 1, true, 2.25, .38),
+    new THREE.MeshBasicMaterial({ color: 0xffe6bb, transparent: true, opacity: .07,
+      depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide }));
+  sheen.position.y = .17; ink.add(sheen);
+  // 銅口：雕紋領圈（canvas 菱格 bump）＋三道螺紋環
+  const collarBump = bumpTex(256, 64, (g, w, h) => {
+    g.fillStyle = '#808080'; g.fillRect(0, 0, w, h);
+    g.strokeStyle = '#d8d8d8'; g.lineWidth = 3;
+    for (let x = -h; x < w + h; x += 18) {
+      g.beginPath(); g.moveTo(x, h); g.lineTo(x + h, 0); g.stroke();
+      g.beginPath(); g.moveTo(x, 0); g.lineTo(x + h, h); g.stroke();
+    }
+  });
+  collarBump.wrapS = THREE.RepeatWrapping; collarBump.repeat.set(3, 1);
+  const collar = cyl(.102, .108, .07,
+    new THREE.MeshStandardMaterial({ color: 0xc49a4a, roughness: .24, metalness: 1,
+      bumpMap: collarBump, bumpScale: .6 }), 0, .405, 0, 32);
+  ink.add(collar);
+  [.378, .405, .432].forEach(y => {
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(.104, .008, 16, 72), M.brass);
+    ring.rotation.x = Math.PI / 2; ring.position.y = y; ring.castShadow = true; ink.add(ring);
+  });
+  // 墨面：近鏡面反光
+  const inkSurf = new THREE.Mesh(new THREE.CircleGeometry(.072, 64),
+    new THREE.MeshStandardMaterial({ color: 0x05070f, roughness: .03, metalness: .35 }));
+  inkSurf.rotation.x = -Math.PI / 2; inkSurf.position.y = .415;
+  inkSurf.userData.envKeep = 1.2; ink.add(inkSurf);
+  // 銅蓋擱在一旁（移至瓶後，不壓筆記本/眼鏡）
+  const cap = lathe([[0, 0], [.085, 0], [.105, .02], [.108, .05], [.09, .075], [.04, .085], [0, .085]], M.brass);
+  cap.position.set(.27, 0, -.2); cap.rotation.z = .1; ink.add(cap);
+  const capKnob = new THREE.Mesh(new THREE.SphereGeometry(.038, 36, 28), M.brass);
+  capKnob.position.set(.27, .1, -.2); capKnob.castShadow = true; ink.add(capKnob);
+
+  /* 羽毛筆精修：白色米白羽片（高解析羽紋貼圖＋邊緣缺口＋弧面分層）、
+     筆桿漸細彎曲、筆尖墨漬。舊版羽片在藍色夜光下發藍像葉子，
+     加暖色 emissiveMap 把羽片拉回米白。 */
+  const quill = new THREE.Group(); quill.position.set(0, .38, 0);
+  quill.rotation.z = .38; quill.rotation.y = -.3;
+  const shaftCurve = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(0, -.2, 0), new THREE.Vector3(.005, .2, 0),
+    new THREE.Vector3(.04, .62, 0), new THREE.Vector3(.1, 1.1, 0)]);
+  const shaftGeo = new THREE.TubeGeometry(shaftCurve, 72, .017, 14);
+  { // 筆桿漸細：逐環縮放截面（底 .021 → 頂 .007）
+    const pos = shaftGeo.attributes.position, ring = 15;
+    const c = new THREE.Vector3(), v = new THREE.Vector3();
+    for (let i = 0; i < pos.count; i++) {
+      const t = Math.floor(i / ring) / 72;
+      shaftCurve.getPointAt(Math.min(1, t), c);
+      v.fromBufferAttribute(pos, i).sub(c).multiplyScalar(1.24 - .82 * t).add(c);
+      pos.setXYZ(i, v.x, v.y, v.z);
+    }
+    shaftGeo.computeVertexNormals();
+  }
+  const shaft = new THREE.Mesh(shaftGeo, new THREE.MeshPhysicalMaterial({
+    color: 0xf3e8ce, roughness: .42, clearcoat: .5, clearcoatRoughness: .4 }));
+  shaft.castShadow = true; quill.add(shaft);
+  // 筆尖：角質段＋墨漬段＋墨滴
+  const nibHorn = new THREE.Mesh(new THREE.ConeGeometry(.019, .1, 36),
+    new THREE.MeshStandardMaterial({ color: 0xd9c49c, roughness: .45 }));
+  nibHorn.position.set(0, -.2, 0); nibHorn.rotation.x = Math.PI; quill.add(nibHorn);
+  const nibInk = new THREE.Mesh(new THREE.ConeGeometry(.013, .07, 36),
+    new THREE.MeshStandardMaterial({ color: 0x14121e, roughness: .12 }));
+  nibInk.position.set(0, -.255, 0); nibInk.rotation.x = Math.PI; quill.add(nibInk);
+  const drop = new THREE.Mesh(new THREE.SphereGeometry(.011, 20, 16),
+    new THREE.MeshStandardMaterial({ color: 0x0a0c16, roughness: .05 }));
+  drop.position.set(0, -.29, 0); quill.add(drop);
+  // 羽片貼圖：透明底、羽形剪影、150 道細羽枝、邊緣缺口
+  const vaneTex = canvasTex(384, 768, (g, w, h) => {
+    const cx = w / 2;
+    const grad = g.createLinearGradient(0, 0, 0, h);
+    grad.addColorStop(0, '#fffaf0'); grad.addColorStop(.55, '#f7edd4'); grad.addColorStop(1, '#ead9b4');
+    g.fillStyle = grad; g.beginPath();
+    g.moveTo(cx, 14);
+    g.bezierCurveTo(cx + 118, 90, cx + 152, 300, cx + 96, 560);
+    g.bezierCurveTo(cx + 62, 680, cx + 26, 736, cx, 752);
+    g.bezierCurveTo(cx - 34, 700, cx - 88, 560, cx - 104, 380);
+    g.bezierCurveTo(cx - 114, 240, cx - 72, 80, cx, 14);
+    g.fill();
+    g.save(); g.clip();
+    for (let i = 0; i < 150; i++) { // 細羽枝：自主軸斜向外下
+      const y = 30 + i * 4.9, t = i / 150;
+      const lenR = 150 * Math.sin(Math.min(1, t * 1.25) * Math.PI * .62) + 12;
+      const lenL = lenR * .74;
+      g.strokeStyle = `rgba(178,152,108,${.16 + (i % 5) * .055})`;
+      g.lineWidth = 1.25;
+      g.beginPath(); g.moveTo(cx, y);
+      g.quadraticCurveTo(cx + lenR * .55, y + 26, cx + lenR, y + 62); g.stroke();
+      g.beginPath(); g.moveTo(cx, y);
+      g.quadraticCurveTo(cx - lenL * .55, y + 24, cx - lenL, y + 56); g.stroke();
+    }
+    g.strokeStyle = 'rgba(150,126,84,.85)'; g.lineWidth = 6; // 羽軸
+    g.beginPath(); g.moveTo(cx, 8); g.lineTo(cx, h); g.stroke();
+    g.strokeStyle = 'rgba(255,252,240,.7)'; g.lineWidth = 2;
+    g.beginPath(); g.moveTo(cx - 3, 8); g.lineTo(cx - 3, h); g.stroke();
+    g.restore();
+    g.globalCompositeOperation = 'destination-out'; // 邊緣缺口（羽枝分叉感）
+    [[1, 190], [1, 330], [1, 470], [1, 590], [-1, 260], [-1, 420], [-1, 545]].forEach(([sd, y]) => {
+      g.beginPath();
+      g.moveTo(cx + sd * 170, y); g.lineTo(cx + sd * 58, y + 34); g.lineTo(cx + sd * 170, y + 52);
+      g.closePath(); g.fill();
+    });
+    g.globalCompositeOperation = 'source-over';
+  });
+  const vaneMat = new THREE.MeshStandardMaterial({ map: vaneTex, transparent: true,
+    alphaTest: .32, side: THREE.DoubleSide, roughness: .82,
+    emissive: 0x77664a, emissiveMap: vaneTex, emissiveIntensity: .34 });
+  const mkVane = (wdt, hgt) => {
+    const geo = new THREE.PlaneGeometry(wdt, hgt, 28, 56);
+    const pos = geo.attributes.position;
+    for (let i = 0; i < pos.count; i++) { // 羽片弧度：橫向杯形＋縱向後彎
+      const x = pos.getX(i), y = pos.getY(i);
+      const u = x / wdt, v = y / hgt + .5;
+      pos.setZ(i, -u * u * .3 - v * v * .09);
+    }
+    geo.computeVertexNormals();
+    const m = new THREE.Mesh(geo, vaneMat);
+    m.customDepthMaterial = new THREE.MeshDepthMaterial({
+      depthPacking: THREE.RGBADepthPacking, map: vaneTex, alphaTest: .32 });
+    m.castShadow = true; return m;
+  };
+  const vane = mkVane(.66, 1.18);
+  vane.position.set(.045, .66, 0); vane.rotation.y = .22; quill.add(vane);
+  const vane2 = mkVane(.52, 1.02); // 第二層羽片，錯開角度與深度
+  vane2.position.set(-.005, .58, -.02); vane2.rotation.y = -.48; quill.add(vane2);
+  ink.add(quill);
+  world.add(ink);
+}
+
+/* ============================================================
+   軟木板（可點）
+   ============================================================ */
+const corkGroup = new THREE.Group();
+corkGroup.position.set(3.15, 2.35, -2.98);
+corkGroup.rotation.y = -0.05;
+{
+  corkGroup.add(box(2.75, 2.05, .09, M.woodDark, 0, 0, -.03));
+  const board = new THREE.Mesh(new THREE.PlaneGeometry(2.55, 1.85),
+    new THREE.MeshStandardMaterial({ map: corkTex, bumpMap: corkBump, bumpScale: .45, roughness: .97 }));
+  board.position.z = .03; board.receiveShadow = true;
+  corkGroup.add(board);
+  const spots = [[-.82, .48, .06], [-.1, .55, -.05], [.68, .42, .09],
+                 [-.68, -.42, -.08], [.08, -.38, .05], [.82, -.45, -.04]];
+  const corkLoader = new THREE.TextureLoader();
+  spots.forEach(([x, y, r], i) => {
+    const phMat = new THREE.MeshBasicMaterial({ map: photoTex(i), color: 0xd9cdb4 });
+    corkLoader.load(`../assets/cork-${i + 1}.jpg`, tex => {
+      tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = MAX_ANISO;
+      phMat.map = tex; phMat.needsUpdate = true;
+    });
+    const ph = new THREE.Mesh(new THREE.PlaneGeometry(.58, .72), phMat);
+    ph.position.set(x, y, .055); ph.rotation.z = r; ph.castShadow = true;
+    const border = new THREE.Mesh(new THREE.PlaneGeometry(.63, .77), M.paper);
+    border.position.set(x, y, .048); border.rotation.z = r; corkGroup.add(border);
+    const tape = new THREE.Mesh(new THREE.PlaneGeometry(.2, .07),
+      new THREE.MeshStandardMaterial({ color: 0xe8dcc0, transparent: true, opacity: .72, roughness: .5 }));
+    tape.position.set(x - .18, y + .35, .07); tape.rotation.z = r + .7; corkGroup.add(tape);
+    corkGroup.add(ph);
+    // 圖釘維持原本頂部中央；只有第 5 張的圖釘會壓到中央紙條文字，改釘右下角
+    const pinOff = i === 4 ? [.27, -.365] : [0, .365];
+    const pin = new THREE.Mesh(new THREE.SphereGeometry(.038, 40, 32),
+      new THREE.MeshStandardMaterial({ color: [0xc94f4f, 0xd9b877, 0x4a7ab5][i % 3], roughness: .4 }));
+    pin.position.set(
+      x + pinOff[0] * Math.cos(r) - pinOff[1] * Math.sin(r),
+      y + pinOff[0] * Math.sin(r) + pinOff[1] * Math.cos(r), .085);
+    pin.castShadow = true;
+    corkGroup.add(pin);
+  });
+  // 中央小紙條
+  const note = new THREE.Mesh(new THREE.PlaneGeometry(.62, .4),
+    new THREE.MeshStandardMaterial({
+      map: langTex(256, 168, (g, w, h, lang) => {
+        const NT = { sc: ['抄完这页就睡', '（骗你的，还有三页）'],
+                     tc: ['抄完這頁就睡', '（騙你的，還有三頁）'],
+                     en: ['Last page, then bed', '(lies — three to go)'] }[lang];
+        g.fillStyle = '#fdf3cf'; g.fillRect(0, 0, w, h);
+        g.fillStyle = '#1e4a3c'; g.textAlign = 'center';
+        g.save(); g.translate(w / 2, 72); g.rotate(-.015);
+        g.font = LF(lang, 700, lang === 'en' ? 27 : 40, true); g.fillText(NT[0], 0, 0); g.restore();
+        g.font = LF(lang, 500, lang === 'en' ? 21 : 25); g.fillStyle = '#7a6a45';
+        g.fillText(NT[1], w / 2, 126);
+      }), roughness: .9
+    }));
+  note.position.set(.02, .02, .06); note.rotation.z = -.04;
+  corkGroup.add(note);
+  // 紙條圖釘釘左上角空白處，不壓任何文字
+  const notePin = new THREE.Mesh(new THREE.SphereGeometry(.038, 40, 32),
+    new THREE.MeshStandardMaterial({ color: 0xd9b877, roughness: .4 }));
+  notePin.position.set(
+    .02 + (-.26) * Math.cos(-.04) - .16 * Math.sin(-.04),
+    .02 + (-.26) * Math.sin(-.04) + .16 * Math.cos(-.04), .085);
+  notePin.castShadow = true;
+  corkGroup.add(notePin);
+}
+world.add(corkGroup);
+markClickable(corkGroup, 'cork');
+
+/* ============================================================
+   三臂黃銅燭台（古歐式桌面照明，取代現代檯燈）
+   火焰 shader 平面（billboard Y 軸）＋噪聲擺動，光源 flicker 同步；
+   火焰/輝光皆透明物件，自動進 DEPTH_EXEMPT，WebKit 不重現黑塊。
+   燭台在 (2.75,0,-.05)、主火焰 (2.75,2.34,-.05)：軟木板視線
+   在 z=-.05 處通過點約 (2.03,2.82)（橫式）/(2.2,2.9)（直式），
+   燭台 x 2.27–3.23、頂 2.5，不擋板心。
+   ============================================================ */
+const flames = [];
+{
+  const candelabra = new THREE.Group(); candelabra.position.set(2.75, 0, -0.05);
+  const agedBrass = new THREE.MeshStandardMaterial({ color: 0xb08a3e, roughness: .3, metalness: 1 });
+  const lathe = (pts, mat, seg = 72) => {
+    const m = new THREE.Mesh(
+      new THREE.LatheGeometry(pts.map(q => new THREE.Vector2(q[0], q[1])), seg), mat);
+    m.castShadow = true; m.receiveShadow = true; return m;
+  };
+  // 車床底座＋巴洛克節莖
+  candelabra.add(lathe([[0, 0], [.3, 0], [.34, .03], [.32, .09], [.2, .14], [.11, .18],
+                        [.075, .3], [.1, .44], [.06, .58], [.095, .74], [.055, .92],
+                        [.085, 1.08], [.05, 1.24], [.075, 1.36], [.05, 1.46], [0, 1.46]], agedBrass));
+  const waxM = new THREE.MeshStandardMaterial({ color: 0xf1e3c2, roughness: .52,
+    emissive: 0x3a2a16, emissiveIntensity: .18 });
+  const flameVert = `varying vec2 vUv;
+    void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
+  const flameFrag = `
+    uniform float uTime; uniform float uPhase; uniform float uFlicker;
+    varying vec2 vUv;
+    void main(){
+      vec2 p = vUv * 2.0 - 1.0;
+      float sway = sin(uTime * 7.0 + uPhase + p.y * 2.4) * .07 * (p.y + .65)
+                 + sin(uTime * 13.7 + uPhase * 2.1 + p.y * 4.0) * .035 * (p.y + .65);
+      float x = p.x - sway;
+      float width = .46 * (1.0 - smoothstep(-.35, 1.0, p.y)) + .07;
+      float d = length(vec2(x / width, (p.y + .12) / 1.08));
+      float alpha = smoothstep(1.0, .12, d);
+      float core = smoothstep(.58, 0.0, d);
+      vec3 col = mix(vec3(1.0, .42, .08), vec3(1.0, .72, .22), core);
+      col = mix(col, vec3(1.0, .96, .82), smoothstep(.34, 0.0, d));
+      col = mix(col, vec3(.35, .5, 1.0), smoothstep(-.55, -1.0, p.y) * .45); // 燭芯根部藍焰
+      gl_FragColor = vec4(col * (1.55 + uFlicker), alpha * .92);
+    }`;
+  const mkCandle = (x, cupY, z, hgt, phase) => {
+    const g = new THREE.Group(); g.position.set(x, cupY, z);
+    g.add(lathe([[0, 0], [.13, 0], [.15, .025], [.12, .05], [.07, .06], [.062, .1], [0, .1]], agedBrass)); // 燭杯＋滴盤
+    const candle = cyl(.072, .078, hgt, waxM, 0, .08 + hgt / 2, 0, 36);
+    g.add(candle);
+    const melt = new THREE.Mesh(new THREE.TorusGeometry(.058, .02, 20, 56),
+      new THREE.MeshStandardMaterial({ color: 0xf7ecd2, roughness: .35,
+        emissive: 0xff9c3f, emissiveIntensity: .22 }));
+    melt.rotation.x = Math.PI / 2; melt.position.y = .08 + hgt; melt.castShadow = true; g.add(melt);
+    const pool = new THREE.Mesh(new THREE.CircleGeometry(.06, 48),
+      new THREE.MeshStandardMaterial({ color: 0xffe9c4, roughness: .15,
+        emissive: 0xffa64d, emissiveIntensity: .5 }));
+    pool.rotation.x = -Math.PI / 2; pool.position.y = .085 + hgt; g.add(pool);
+    for (let i = 0; i < 6; i++) { // 蠟淚垂流
+      const a = rnd(0, Math.PI * 2), len = rnd(.06, .3);
+      const drip = new THREE.Mesh(new THREE.SphereGeometry(rnd(.016, .026), 20, 16), waxM);
+      drip.scale.y = len / .04;
+      drip.position.set(Math.cos(a) * .072, .08 + hgt - len / 2, Math.sin(a) * .072);
+      drip.castShadow = true; g.add(drip);
+    }
+    const wick = cyl(.006, .007, .055,
+      new THREE.MeshStandardMaterial({ color: 0x1a1410, roughness: .9 }), .004, .1 + hgt, 0, 8);
+    wick.rotation.z = .16; g.add(wick);
+    const fmat = new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false, depthTest: true,
+      blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
+      uniforms: { uTime: { value: 0 }, uPhase: { value: phase }, uFlicker: { value: 0 } },
+      vertexShader: flameVert, fragmentShader: flameFrag });
+    const flame = new THREE.Mesh(new THREE.PlaneGeometry(.19, .38), fmat);
+    flame.position.set(.008, .1 + hgt + .17, 0);
+    flame.renderOrder = 7;
+    g.add(flame);
+    flames.push({ mesh: flame, mat: fmat, phase,
+      world: new THREE.Vector3(2.75 + x, cupY + .1 + hgt + .17, -0.05 + z) });
+    candelabra.add(g);
+    return g;
+  };
+  // 左右彎臂（S 形管＋捲渦）
+  [-1, 1].forEach(sd => {
+    const armCurve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(0, 1.3, 0), new THREE.Vector3(sd * .2, 1.26, 0),
+      new THREE.Vector3(sd * .4, 1.38, 0), new THREE.Vector3(sd * .48, 1.56, 0),
+      new THREE.Vector3(sd * .48, 1.68, 0)]);
+    const arm = new THREE.Mesh(new THREE.TubeGeometry(armCurve, 64, .034, 16), agedBrass);
+    arm.castShadow = true; candelabra.add(arm);
+    const scroll = new THREE.Mesh(new THREE.TorusGeometry(.075, .02, 16, 56, Math.PI * 1.5), agedBrass);
+    scroll.position.set(sd * .3, 1.24, 0); scroll.rotation.z = sd > 0 ? 2.4 : .7;
+    scroll.castShadow = true; candelabra.add(scroll);
+    const knob = new THREE.Mesh(new THREE.SphereGeometry(.05, 32, 24), agedBrass);
+    knob.position.set(sd * .48, 1.62, 0); knob.castShadow = true; candelabra.add(knob);
+  });
+  mkCandle(-.48, 1.68, 0, .34, 2.1);   // 左燭，火焰約 y 2.29
+  mkCandle(.48, 1.68, 0, .27, 4.4);    // 右燭（略短，燃燒不齊）
+  mkCandle(0, 1.46, 0, .6, 0);         // 中央主燭，火焰中心 = FLAME_POS (2.75,2.34,-.05)
+  world.add(candelabra);
+}
+
+/* ============================================================
+   體積光：燭火到桌面的光束錐體 + 輝光 sprite 疊加
+   ============================================================ */
+{
+  const bulbPos = FLAME_POS.clone(); // 燭光光束自主火焰出發
+  const targetPos = new THREE.Vector3(0.1, 0.1, 0.45);
+  const dir = targetPos.clone().sub(bulbPos);
+  const len = dir.length();
+  const coneMat = new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, depthTest: true, blending: THREE.AdditiveBlending,
+    side: THREE.DoubleSide, // additive 疊加只會增亮、不可能渲染成黑面；黑塊來自深度預渲染（見後處理處置）
+    uniforms: { uColor: { value: new THREE.Color(0xffbe78) }, uStrength: { value: .16 } },
+    vertexShader: `
+      varying vec2 vUv; varying vec3 vNormal; varying vec3 vView;
+      void main(){
+        vUv = uv;
+        vec4 mv = modelViewMatrix * vec4(position, 1.0);
+        vNormal = normalMatrix * normal;
+        vView = -mv.xyz;
+        gl_Position = projectionMatrix * mv;
+      }`,
+    fragmentShader: `
+      uniform vec3 uColor; uniform float uStrength;
+      varying vec2 vUv; varying vec3 vNormal; varying vec3 vView;
+      void main(){
+        float axial = smoothstep(0.0, 0.25, vUv.y) * pow(vUv.y, 1.6);
+        float rim = abs(dot(normalize(vNormal), normalize(vView)));
+        float soft = pow(rim, 1.5);
+        gl_FragColor = vec4(uColor, axial * soft * uStrength);
+      }`
+  });
+  const cone = new THREE.Mesh(new THREE.CylinderGeometry(.12, 1.7, len, 64, 1, true), coneMat);
+  cone.position.copy(bulbPos).add(targetPos).multiplyScalar(.5);
+  cone.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0),
+    bulbPos.clone().sub(targetPos).normalize());
+  cone.renderOrder = 5;
+  cone.visible = CONE_ON;
+  GLOW_OBJECTS.push(cone);
+  world.add(cone);
+  const glowTex = canvasTex(256, 256, (g, w, h) => {
+    const grad = g.createRadialGradient(w/2, h/2, 2, w/2, h/2, w/2);
+    grad.addColorStop(0, 'rgba(255,226,170,.9)');
+    grad.addColorStop(.35, 'rgba(255,190,110,.38)');
+    grad.addColorStop(1, 'rgba(255,170,80,0)');
+    g.fillStyle = grad; g.fillRect(0, 0, w, h);
+  });
+  [[1.1, .45], [2.2, .18], [4.0, .07]].forEach(([scale, opacity]) => {
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({
+      map: glowTex, transparent: true, opacity, depthWrite: false,
+      blending: THREE.AdditiveBlending }));
+    sp.position.copy(bulbPos); sp.scale.setScalar(scale); sp.renderOrder = 6;
+    sp.visible = CONE_ON;
+    GLOW_OBJECTS.push(sp);
+    world.add(sp);
+  });
+}
+
+/* ============================================================
+   馬克杯（熱氣）＋ 書堆 ＋ 凱爺相框立牌
+   ============================================================ */
+const steamSprites = [];
+{
+  const mug = new THREE.Group(); mug.position.set(-1.85, 0, -0.55);
+  const mugTex = langTex(512, 256, (g, w, h, lang) => {
+    g.fillStyle = '#f2e8d2'; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#1e4a3c'; g.fillRect(0, h * .58, w, h * .3);
+    g.fillStyle = '#d9b877'; g.fillRect(0, h * .55, w, 5); g.fillRect(0, h * .9, w, 5);
+    g.fillStyle = '#f7ecd4'; g.textAlign = 'center';
+    const MT = { sc: ['凯爷', 'Mr. K'], tc: ['凱爺', 'Mr. K'], en: ['Mr. K', 'Scores'] }[lang];
+    g.font = LF(lang, 700, 44, true); g.fillText(MT[0], w * .25, h * .79);
+    g.font = '600 30px Georgia,serif'; g.fillText(MT[1], w * .75, h * .79);
+    grain(g, w, h, 700, .05);
+  });
+  const cupM = new THREE.MeshPhysicalMaterial({ map: mugTex, roughness: .18,
+    clearcoat: 1, clearcoatRoughness: .06 });
+  const porcelainM = new THREE.MeshPhysicalMaterial({ color: 0xf5ecd8, roughness: .16,
+    clearcoat: 1, clearcoatRoughness: .05, side: THREE.DoubleSide });
+  const lathe = (pts, mat, seg = 96) => {
+    const m = new THREE.Mesh(new THREE.LatheGeometry(
+      pts.map(([r, y]) => new THREE.Vector2(r, y)), seg), mat);
+    m.castShadow = true; m.receiveShadow = true;
+    return m;
+  };
+
+  // 碟子保留原尺寸，改淺盤剖面＋深綠/金線，不再套杯身貼圖造成怪條紋
+  const saucer = lathe([
+    [0, .012], [.17, .012], [.215, .018], [.29, .04], [.355, .07], [.375, .09],
+    [.36, .092], [.315, .078], [.24, .058], [.17, .046], [0, .045],
+  ], porcelainM);
+  mug.add(saucer);
+  const saucerRing = (radius, y, tube, color) => {
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(radius, tube, 16, 128),
+      new THREE.MeshPhysicalMaterial({ color, roughness: .22, clearcoat: .8 }));
+    ring.rotation.x = Math.PI / 2; ring.position.y = y; ring.receiveShadow = true;
+    mug.add(ring);
+  };
+  saucerRing(.345, .084, .005, 0x1e4a3c);
+  saucerRing(.315, .078, .003, 0xc9a227);
+
+  // 杯身 lathe 剖面：圈足、微收腰、腹身、杯口微外翻；開口而非封口圓柱
+  const cupBaseY = .045, cupTopY = .49;
+  const cupOuter = lathe([
+    [0, .062], [.105, .062], [.14, .05], [.15, .045], [.152, .075],
+    [.132, .096], [.17, .116], [.215, .17], [.245, .25], [.258, .34],
+    [.262, .42], [.27, .468], [.275, cupTopY],
+  ], cupM);
+  // LatheGeometry 的 v 依剖面點序而非高度；依實際 y 重映射，綠帶與印字才不被拉歪。
+  // u=.25 為杯身正面中心（貼圖主字在此），轉 -π/2-0.3 讓主字正對鏡頭略偏左，右前留給把手。
+  {
+    const pos = cupOuter.geometry.attributes.position;
+    const uv = cupOuter.geometry.attributes.uv;
+    for (let i = 0; i < pos.count; i++)
+      uv.setY(i, THREE.MathUtils.clamp((pos.getY(i) - cupBaseY) / (cupTopY - cupBaseY), 0, 1));
+    uv.needsUpdate = true;
+  }
+  cupOuter.rotation.y = -Math.PI / 2 - .3;
+  mug.add(cupOuter);
+
+  // 杯內壁與杯口厚度：內壁下收至杯底，圓唇銜接內外壁
+  const cupInner = lathe([
+    [.252, cupTopY], [.245, .455], [.238, .39], [.228, .31],
+    [.205, .22], [.165, .155], [.11, .125], [0, .118],
+  ], porcelainM);
+  mug.add(cupInner);
+  const lip = new THREE.Mesh(new THREE.TorusGeometry(.2635, .0115, 24, 128), porcelainM);
+  lip.rotation.x = Math.PI / 2; lip.position.y = cupTopY;
+  lip.castShadow = true; lip.receiveShadow = true; mug.add(lip);
+
+  // 咖啡液面近滿：深棕液面、微反光、邊緣 crema 淺圈與細泡
+  const coffeeTex = canvasTex(256, 256, (g, w, h) => {
+    const grad = g.createRadialGradient(w * .42, h * .4, 8, w / 2, h / 2, w / 2);
+    grad.addColorStop(0, '#5a3420'); grad.addColorStop(.55, '#38200f');
+    grad.addColorStop(.88, '#241207'); grad.addColorStop(1, '#170b04');
+    g.fillStyle = grad; g.beginPath(); g.arc(w / 2, h / 2, w / 2, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = 'rgba(205,158,96,.9)'; g.lineWidth = 11;
+    g.beginPath(); g.arc(w / 2, h / 2, w * .455, 0, Math.PI * 2); g.stroke();
+    g.strokeStyle = 'rgba(238,205,150,.55)'; g.lineWidth = 4;
+    g.beginPath(); g.arc(w / 2, h / 2, w * .425, .25, Math.PI * 1.55); g.stroke();
+    for (let i = 0; i < 46; i++) {
+      const a = rnd(0, Math.PI * 2), r = rnd(w * .39, w * .465);
+      g.fillStyle = `rgba(245,220,175,${rnd(.25, .75)})`;
+      g.beginPath(); g.arc(w / 2 + Math.cos(a) * r, h / 2 + Math.sin(a) * r, rnd(1, 3.2), 0, Math.PI * 2); g.fill();
+    }
+    g.strokeStyle = 'rgba(255,226,180,.16)'; g.lineWidth = 13; g.lineCap = 'round';
+    g.beginPath(); g.arc(w * .43, h * .42, w * .24, Math.PI * 1.05, Math.PI * 1.48); g.stroke();
+  });
+  const coffee = new THREE.Mesh(new THREE.CircleGeometry(.242, 96),
+    new THREE.MeshPhysicalMaterial({ map: coffeeTex, roughness: .12,
+      clearcoat: .75, clearcoatRoughness: .12 }));
+  coffee.rotation.x = -Math.PI / 2; coffee.position.y = .455;
+  coffee.receiveShadow = true; coffee.userData.envKeep = .85; mug.add(coffee);
+
+  // 把手改 Tube 曲線，轉到右前可見側；兩端埋入杯壁並加接點
+  const handleGroup = new THREE.Group(); handleGroup.rotation.y = -.62;
+  const handleCurve = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(.24, .395, 0), new THREE.Vector3(.335, .4, 0),
+    new THREE.Vector3(.405, .335, 0), new THREE.Vector3(.405, .245, 0),
+    new THREE.Vector3(.345, .175, 0), new THREE.Vector3(.222, .165, 0),
+  ]);
+  const handle = new THREE.Mesh(new THREE.TubeGeometry(handleCurve, 72, .03, 24), porcelainM);
+  handle.castShadow = true; handle.receiveShadow = true; handleGroup.add(handle);
+  [[.252, .395], [.22, .165]].forEach(([x, y]) => {
+    const joint = new THREE.Mesh(new THREE.SphereGeometry(.043, 32, 24), porcelainM);
+    joint.position.set(x, y, 0); joint.scale.set(.72, 1.15, .9);
+    joint.castShadow = true; handleGroup.add(joint);
+  });
+  mug.add(handleGroup);
+  const spoon = cyl(.018, .018, .55, M.brass, .42, .05, .3, 8);
+  spoon.rotation.z = Math.PI / 2.25; spoon.rotation.y = .5; mug.add(spoon);
+  world.add(mug);
+
+  // 蒸氣改細柔上升絲縷：窄幅波浪筆觸逐段變細變淡，不再是放射狀白團
+  const steamTex = canvasTex(128, 256, (g, w, h) => {
+    g.clearRect(0, 0, w, h);
+    g.lineCap = 'round'; g.shadowColor = 'rgba(255,246,230,.55)'; g.shadowBlur = 7;
+    [-13, 0, 13].forEach((offset, strand) => {
+      const steps = 42;
+      for (let i = 0; i < steps; i++) {
+        const p0 = i / steps, p1 = (i + 1) / steps;
+        const x0 = w / 2 + offset + Math.sin(p0 * 7.2 + strand * 1.7) * (5 + p0 * 13);
+        const x1 = w / 2 + offset + Math.sin(p1 * 7.2 + strand * 1.7) * (5 + p1 * 13);
+        const fade = Math.sin(Math.min(1, p0 * 1.12) * Math.PI);
+        g.strokeStyle = `rgba(255,246,230,${.34 * fade})`;
+        g.lineWidth = 5.5 * (1 - p0 * .72);
+        g.beginPath(); g.moveTo(x0, h - p0 * h); g.lineTo(x1, h - p1 * h); g.stroke();
+      }
+    });
+  });
+  for (let i = 0; i < 3; i++) {
+    const s = new THREE.Sprite(new THREE.SpriteMaterial({
+      map: steamTex, transparent: true, opacity: 0, depthWrite: false }));
+    s.position.set(-1.85, .72, -.55); s.scale.set(.2, .52, 1); s.renderOrder = 5;
+    s.userData.phase = i / 3;
+    s.userData.offset = (i - 1) * .045;
+    steamSprites.push(s); world.add(s);
+  }
+}
+
+{ // 書堆（右後）
+  const books = new THREE.Group(); books.position.set(2.5, 0, -1.25); books.rotation.y = -.18;
+  const cols = [0x8a3b34, 0x2c4460, 0x1e4a3c, 0x6d4a2f];
+  let y = 0;
+  const pageEdgeTex = canvasTex(256, 64, (g, w, h) => { // 書口頁紋：米黃底＋細頁線
+    g.fillStyle = '#eadfc2'; g.fillRect(0, 0, w, h);
+    for (let ly = 2; ly < h; ly += 3) {
+      g.fillStyle = `rgba(150,128,88,${.25 + Math.random() * .3})`;
+      g.fillRect(0, ly, w, 1);
+    }
+  });
+  const pageEdge = new THREE.MeshStandardMaterial({ map: pageEdgeTex, roughness: .95 });
+  cols.forEach((c, i) => {
+    const hgt = .17 + (i % 2) * .05, wid = 1.15 - i * .09;
+    const book = new THREE.Group(); // 整本書同組旋轉，封面/頁塊/書脊不錯位
+    book.position.set(rnd(-.04, .04), y + hgt / 2, rnd(-.03, .03));
+    book.rotation.y = rnd(-.09, .09); books.add(book);
+    const coverMat = new THREE.MeshStandardMaterial({ color: c, roughness: .7 });
+    // 封面＝上下板＋書脊板（非實心盒），頁塊夾在中間
+    book.add(box(wid, .028, .82, coverMat, 0, hgt / 2 - .014, 0));
+    book.add(box(wid, .028, .82, coverMat, 0, -hgt / 2 + .014, 0));
+    book.add(box(wid, hgt, .032, coverMat, 0, 0, .394));
+    // 頁塊縮進封面內：往書口（-z）偏移，書脊面（+z）絕不穿出，書口三面微內縮可見頁紋
+    const pages = new THREE.Mesh(new THREE.BoxGeometry(wid - .06, hgt - .056, .77),
+      [pageEdge, pageEdge, M.cream, M.cream, M.cream, pageEdge]);
+    pages.position.set(0, 0, -.015); pages.castShadow = pages.receiveShadow = true;
+    book.add(pages);
+    const SPINE_TXT = { sc: ['冬之旅', '歌剧选粹', '巴赫手稿', '声乐文献'],
+                        tc: ['冬之旅', '歌劇選粹', '巴赫手稿', '聲樂文獻'],
+                        en: ['Winterreise', 'Opera Arias', 'Bach Manuscripts', 'Vocal Literature'] };
+    const spineTex = langTex(384, 64, (g, w, h, lang) => {
+      g.fillStyle = '#' + c.toString(16).padStart(6, '0'); g.fillRect(0, 0, w, h);
+      g.fillStyle = '#d9b877'; g.fillRect(14, 6, 3, h - 12); g.fillRect(w - 17, 6, 3, h - 12);
+      g.textAlign = 'center'; g.font = LF(lang, 700, lang === 'en' ? 27 : 34, true);
+      g.fillText(SPINE_TXT[lang][i], w / 2, h / 2 + 12);
+    });
+    const spine = new THREE.Mesh(new THREE.PlaneGeometry(wid * .98, hgt * .96),
+      new THREE.MeshStandardMaterial({ map: spineTex, roughness: .65 }));
+    spine.position.set(0, 0, .412); book.add(spine);
+    y += hgt + .012;
+  });
+  world.add(books);
+}
+
+/* 凱爺形象相框（左後，貼圖載入後顯示） */
+setProgress(45, window.__deskText ? window.__deskText('placing') : '摆乐谱…');
+const frameGroup = new THREE.Group();
+frameGroup.position.set(-2.75, 0, -0.95);
+frameGroup.rotation.y = 0.42;
+{
+  frameGroup.add(box(1.06, 1.3, .07, M.woodDark, 0, .72, 0));
+  frameGroup.add(box(.94, 1.18, .03, M.brass, 0, .72, .03));
+  const stand = box(.08, .8, .05, M.woodDark, 0, .4, -.24); stand.rotation.x = .45;
+  frameGroup.add(stand);
+  frameGroup.add(box(1.06, .07, .3, M.woodDark, 0, .035, .02));
+}
+world.add(frameGroup);
+new THREE.TextureLoader().load('../assets/img-4c460909.webp', tex => {
+  tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = MAX_ANISO;
+  const img = new THREE.Mesh(new THREE.PlaneGeometry(.86, 1.1),
+    new THREE.MeshStandardMaterial({ map: tex, roughness: .6 }));
+  img.position.set(0, .72, .055);
+  frameGroup.add(img);
+  setProgress(80, window.__deskText ? window.__deskText('grinding') : '磨墨中…');
+}, undefined, () => setProgress(80, window.__deskText ? window.__deskText('grinding') : '磨墨中…'));
+
+/* 節拍器（右前小物） */
+let pendulum;
+{
+  const met = new THREE.Group(); met.position.set(2.15, 0, 1.15); met.rotation.y = -.3;
+  const bodyGeo = new THREE.CylinderGeometry(.16, .3, .78, 4);
+  const body = new THREE.Mesh(bodyGeo, M.wood);
+  body.rotation.y = Math.PI / 4; body.position.y = .39;
+  body.castShadow = true; body.receiveShadow = true; met.add(body);
+  met.add(box(.5, .07, .5, M.woodDark, 0, .035, 0));
+  // 擺桿在刻度盤前方（scale z=.205），樞軸置底、置中，配重完整可見
+  pendulum = new THREE.Group(); pendulum.position.set(0, .16, .245);
+  const rod = cyl(.012, .012, .58, M.brass, 0, .29, 0, 8);
+  const weight = box(.09, .11, .04, M.brass, 0, .44, 0);
+  pendulum.add(rod, weight); met.add(pendulum);
+  const scaleTex = canvasTex(160, 512, (g, w, h) => {
+    g.fillStyle = '#e9dcbd'; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#3a2c1c'; g.textAlign = 'center'; g.font = '700 30px Georgia,serif';
+    [208, 176, 144, 120, 96, 72, 52].forEach((n, i) => {
+      const y = 52 + i * 66;
+      g.fillText(String(n), w / 2, y);
+      g.fillRect(18, y - 10, 26, 3); g.fillRect(w - 44, y - 10, 26, 3);
+    });
+  });
+  const scale = new THREE.Mesh(new THREE.PlaneGeometry(.2, .62),
+    new THREE.MeshStandardMaterial({ map: scaleTex, roughness: .55 }));
+  scale.position.set(0, .42, .205); scale.rotation.x = -.1; met.add(scale);
+  const windKey = cyl(.02, .02, .16, M.brass, .3, .3, 0, 8);
+  windKey.rotation.z = Math.PI / 2; met.add(windKey);
+  const keyWing = box(.03, .16, .09, M.brass, .4, .3, 0); met.add(keyWing);
+  world.add(met);
+}
+
+/* 眼鏡（筆記本旁） */
+{
+  const glasses = new THREE.Group();
+  glasses.position.set(-1.15, .045, 1.62); glasses.rotation.y = .55;
+  const rimM = new THREE.MeshStandardMaterial({ color: 0x8a6a34, roughness: .3, metalness: .85 });
+  const lensM = new THREE.MeshPhysicalMaterial({ color: 0xbcd4e8, transparent: true, opacity: .18,
+    roughness: .05, metalness: 0 });
+  [-.21, .21].forEach((x, i) => {
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(.17, .016, 32, 112), rimM);
+    rim.rotation.x = Math.PI / 2; rim.position.x = x; rim.castShadow = true; glasses.add(rim);
+    const lens = new THREE.Mesh(new THREE.CircleGeometry(.16, 112), lensM);
+    lens.rotation.x = -Math.PI / 2; lens.position.x = x; glasses.add(lens);
+    // 鏡腿摺疊平放：鉸鏈在鏡框外緣，鏡腿向內摺、與桌面平行疊在鏡片上方，不懸空斜插
+    const side = Math.sign(x), hingeX = x + side * .17;
+    const hinge = cyl(.02, .02, .05, rimM, hingeX, .01, 0, 12);
+    glasses.add(hinge);
+    const templeY = i === 0 ? .032 : .058, templeZ = i === 0 ? -.055 : .055;
+    const temple = cyl(.013, .011, .56, rimM, hingeX - side * .28, templeY, templeZ, 12);
+    temple.rotation.z = Math.PI / 2; temple.castShadow = true; glasses.add(temple);
+    const tip = new THREE.Mesh(new THREE.SphereGeometry(.017, 24, 16), rimM);
+    tip.position.set(hingeX - side * .56, templeY, templeZ); glasses.add(tip);
+  });
+  const bridge = cyl(.012, .012, .12, rimM, 0, .015, .02, 6);
+  bridge.rotation.z = Math.PI / 2; glasses.add(bridge);
+  world.add(glasses);
+}
+
+/* 古歐洲桌面小物：懷錶、黃銅放大鏡（可拿起拖到譜面上看細節） */
+{
+
+  // 懷錶（黃銅殼、羅馬數字面、錶鏈蜿蜒桌面）
+  const watch = new THREE.Group(); watch.position.set(3.05, .045, 1.05); watch.rotation.y = -.35;
+  watch.add(cyl(.24, .24, .07, M.brass, 0, .035, 0, 48));
+  const faceTex = canvasTex(256, 256, (g, w, h) => {
+    g.fillStyle = '#f4ead2'; g.beginPath(); g.arc(128, 128, 126, 0, 7); g.fill();
+    g.strokeStyle = '#8a6a34'; g.lineWidth = 4;
+    g.beginPath(); g.arc(128, 128, 112, 0, 7); g.stroke();
+    g.fillStyle = '#3a2c18'; g.font = '700 30px Georgia,serif';
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    const rn = ['XII','I','II','III','IIII','V','VI','VII','VIII','IX','X','XI'];
+    rn.forEach((t, i) => { const a = i / 12 * Math.PI * 2 - Math.PI / 2;
+      g.fillText(t, 128 + Math.cos(a) * 88, 128 + Math.sin(a) * 88); });
+    g.strokeStyle = '#2c2114'; g.lineCap = 'round';
+    g.lineWidth = 9; g.beginPath(); g.moveTo(128, 128); g.lineTo(128 + 52, 128 - 30); g.stroke(); // 時針近十點
+    g.lineWidth = 6; g.beginPath(); g.moveTo(128, 128); g.lineTo(128 + 18, 128 - 82); g.stroke(); // 分針
+    g.fillStyle = '#8a6a34'; g.beginPath(); g.arc(128, 128, 9, 0, 7); g.fill();
+  });
+  const face = new THREE.Mesh(new THREE.CircleGeometry(.205, 72),
+    new THREE.MeshStandardMaterial({ map: faceTex, roughness: .4 }));
+  face.rotation.x = -Math.PI / 2; face.position.y = .072; watch.add(face);
+  const glass = new THREE.Mesh(new THREE.CircleGeometry(.205, 72),
+    new THREE.MeshPhysicalMaterial({ color: 0xdceaf2, transparent: true, opacity: .16, roughness: .05 }));
+  glass.rotation.x = -Math.PI / 2; glass.position.y = .082; watch.add(glass);
+  const crown = cyl(.045, .045, .07, M.brass, 0, .04, -.27, 20); crown.rotation.x = Math.PI / 2; watch.add(crown);
+  const bow = new THREE.Mesh(new THREE.TorusGeometry(.075, .016, 20, 64), M.brass);
+  bow.position.set(0, .04, -.37); bow.castShadow = true; watch.add(bow);
+  const chainCurve = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(0, .03, -.44), new THREE.Vector3(-.34, .02, -.52),
+    new THREE.Vector3(-.58, .02, -.3), new THREE.Vector3(-.52, .02, -.02),
+    new THREE.Vector3(-.3, .02, .1)]);
+  const chain = new THREE.Mesh(new THREE.TubeGeometry(chainCurve, 72, .013, 10), M.brass);
+  chain.castShadow = true; watch.add(chain);
+  world.add(watch);
+
+  /* 黃銅手持放大鏡：靜置桌面（原羊皮紙捲位置），樂譜聚焦時可拿起拖動。
+     鏡片 shader 直接採樣當前跨頁左右頁貼圖：2.3 倍放大＋凸透鏡桶形變形
+     （中心放大、邊緣壓縮）＋輕微色散＋鏡面高光，模擬 iOS loupe 光學感；
+     不用 transmission，WebKit/Android 安全路徑相容。 */
+  const magGroup = new THREE.Group();
+  const MAG_R = .36;
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(MAG_R, .038, 24, 96), M.brass);
+  rim.castShadow = true; magGroup.add(rim);
+  const innerRim = new THREE.Mesh(new THREE.TorusGeometry(MAG_R - .035, .013, 16, 96),
+    new THREE.MeshStandardMaterial({ color: 0x8a6a34, roughness: .35, metalness: .9 }));
+  innerRim.position.z = .012; magGroup.add(innerRim);
+  const lensMat = new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, toneMapped: false,
+    uniforms: {
+      texL: { value: null }, texR: { value: null },
+      uCenter: { value: new THREE.Vector2(0, 1.12) }, uActive: { value: 0 },
+    },
+    vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+    fragmentShader: [
+      'varying vec2 vUv;',
+      'uniform sampler2D texL; uniform sampler2D texR;',
+      'uniform vec2 uCenter; uniform float uActive;',
+      'vec3 paperCol(vec2 sp){ return vec3(.93, .88, .76) * (.92 + .08 * smoothstep(0.0, .25, abs(sp.x))); }',
+      'vec3 sampleSpread(vec2 sp){',
+      '  if (sp.y < .05 || sp.y > 2.19 || sp.x < -1.59 || sp.x > 1.59) return paperCol(sp);',
+      '  if (sp.x < 0.0) return texture2D(texL, vec2((sp.x + 1.59) / 1.58, (sp.y - .05) / 2.14)).rgb;',
+      '  return texture2D(texR, vec2((sp.x - .01) / 1.58, (sp.y - .05) / 2.14)).rgb;',
+      '}',
+      'void main(){',
+      '  vec2 p = vUv * 2.0 - 1.0;',
+      '  float r = length(p);',
+      '  if (r > 1.0) discard;',
+      '  vec2 dir = r > .001 ? p / r : vec2(0.0);',
+      '  float f = r / 2.3 * (1.0 + .38 * r * r);',           // 凸透鏡：中心 2.3 倍、邊緣壓縮彎曲
+      '  vec2 off = dir * f * .36;',
+      '  vec3 col;',
+      '  col.r = sampleSpread(uCenter + off * (1.0 + .014 * r)).r;', // 輕微色散
+      '  col.g = sampleSpread(uCenter + off).g;',
+      '  col.b = sampleSpread(uCenter + off * (1.0 - .014 * r)).b;',
+      '  col *= vec3(.851, .804, .706);',                      // 與譜頁同暖灰壓暗
+      '  col *= 1.0 - .16 * r * r;',                            // 鏡片邊緣漸暗
+      '  float hl = exp(-pow(distance(p, vec2(-.38, .48)), 2.0) * 5.0) * .20;', // 燭光高光
+      '  float rimHl = smoothstep(.80, 1.0, r) * .10;',
+      '  col += hl + rimHl * vec3(.95, .85, .62);',
+      '  vec3 glass = vec3(.72, .83, .86) + hl * 1.6;',
+      '  vec3 outCol = mix(glass, col, uActive);',
+      '  gl_FragColor = vec4(outCol, mix(.18, 1.0, uActive));',
+      '  #include <colorspace_fragment>',
+      '}',
+    ].join('\n'),
+  });
+  const lens = new THREE.Mesh(new THREE.CircleGeometry(MAG_R - .01, 72), lensMat);
+  lens.position.z = .005; lens.renderOrder = 5; magGroup.add(lens);
+  // 木柄：沿 -30° 方向（右下），黃銅頸＋車旋木柄＋尾環
+  const hDir = new THREE.Vector2(Math.cos(-.52), Math.sin(-.52));
+  const neck = cyl(.045, .055, .14, M.brass, hDir.x * (MAG_R + .05), hDir.y * (MAG_R + .05), 0, 24);
+  neck.rotation.z = -.52 - Math.PI / 2; magGroup.add(neck);
+  const grip = cyl(.052, .062, .58, M.woodDark, hDir.x * (MAG_R + .4), hDir.y * (MAG_R + .4), 0, 28);
+  grip.rotation.z = -.52 - Math.PI / 2; magGroup.add(grip);
+  [.18, .34, .5].forEach(d => { // 木柄車旋溝槽
+    const groove = new THREE.Mesh(new THREE.TorusGeometry(.06, .008, 10, 40), M.brass);
+    groove.position.set(hDir.x * (MAG_R + d), hDir.y * (MAG_R + d), 0);
+    groove.rotation.y = Math.PI / 2; groove.rotation.x = .52; magGroup.add(groove);
+  });
+  const tailRing = new THREE.Mesh(new THREE.TorusGeometry(.07, .014, 14, 48), M.brass);
+  tailRing.position.set(hDir.x * (MAG_R + .76), hDir.y * (MAG_R + .76), 0);
+  tailRing.castShadow = true; magGroup.add(tailRing);
+  /* 彩蛋提示光暈：貼著放大鏡輪廓（鏡框圓＋把手膠囊＋尾環）細細一圈金色光，
+     不是大圓形光暈。canvas 沿輪廓描邊＋柔邊陰影，內側擦除只留外緣。 */
+  const hc = document.createElement('canvas'); hc.width = 1024; hc.height = 756;
+  const hg = hc.getContext('2d');
+  const HS = 625, HX = x => (x + .46) * HS, HY = y => (.46 - y) * HS;
+  const rimR = MAG_R + .038; // 鏡框外緣
+  const perp = new THREE.Vector2(-hDir.y, hDir.x), HW = .070; // 把手半寬（略大於木柄）
+  const hA = .28, hB = MAG_R + .76; // 把手輪廓起訖（沿 hDir 距離，訖於尾環心）
+  const pt = (d, o) => [HX(hDir.x * d + perp.x * o), HY(hDir.y * d + perp.y * o)];
+  function contourPath() {
+    hg.beginPath();
+    hg.arc(HX(0), HY(0), rimR * HS, 0, Math.PI * 2); // 鏡框圓
+    const [ax, ay] = pt(hA, HW), [bx, by] = pt(hB, HW), [cx2, cy2] = pt(hB, -HW), [dx, dy] = pt(hA, -HW);
+    hg.moveTo(ax, ay); hg.lineTo(bx, by);
+    hg.arc(HX(hDir.x * hB), HY(hDir.y * hB), HW * HS,
+      Math.atan2(by - HY(hDir.y * hB), bx - HX(hDir.x * hB)),
+      Math.atan2(cy2 - HY(hDir.y * hB), cx2 - HX(hDir.x * hB)), false);
+    hg.lineTo(dx, dy); // 把手膠囊（尾端圓角）
+    hg.moveTo(HX(hDir.x * hB) + .084 * HS, HY(hDir.y * hB));
+    hg.arc(HX(hDir.x * hB), HY(hDir.y * hB), .084 * HS, 0, Math.PI * 2); // 尾環
+  }
+  hg.lineJoin = hg.lineCap = 'round';
+  // 柔光層：同輪廓描邊＋shadowBlur，只往外暈
+  hg.strokeStyle = 'rgba(255,196,64,.85)'; hg.lineWidth = 7;
+  hg.shadowColor = 'rgba(255,190,60,.95)'; hg.shadowBlur = 16;
+  contourPath(); hg.stroke(); contourPath(); hg.stroke();
+  // 擦除輪廓內側（鏡面＋把手本體），光只留在邊緣外一圈
+  hg.globalCompositeOperation = 'destination-out'; hg.shadowBlur = 0;
+  hg.beginPath(); hg.arc(HX(0), HY(0), (rimR - .012) * HS, 0, Math.PI * 2); hg.fill();
+  const [e1x, e1y] = pt(hA, HW - .012), [e2x, e2y] = pt(hB, HW - .012),
+        [e3x, e3y] = pt(hB, -HW + .012), [e4x, e4y] = pt(hA, -HW + .012);
+  hg.beginPath(); hg.moveTo(e1x, e1y); hg.lineTo(e2x, e2y); hg.lineTo(e3x, e3y); hg.lineTo(e4x, e4y);
+  hg.closePath(); hg.fill();
+  hg.beginPath(); hg.arc(HX(hDir.x * hB), HY(hDir.y * hB), .072 * HS, 0, Math.PI * 2); hg.fill();
+  // 細亮芯：貼邊一線，精美不張揚
+  hg.globalCompositeOperation = 'source-over';
+  hg.strokeStyle = 'rgba(255,233,168,.95)'; hg.lineWidth = 2.6;
+  hg.shadowColor = 'rgba(255,205,90,.9)'; hg.shadowBlur = 6;
+  contourPath(); hg.stroke();
+  const haloMat = new THREE.MeshBasicMaterial({
+    map: new THREE.CanvasTexture(hc), transparent: true, opacity: 0,
+    blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false });
+  const halo = new THREE.Mesh(new THREE.PlaneGeometry(1.64, 1.21), haloMat);
+  halo.position.set(.36, -.145, -.02); // 貼合輪廓包圍盒中心
+  halo.renderOrder = 4; halo.visible = false;
+  halo.raycast = () => {}; // 光暈不參與點擊判定，隱形時也不得擋翻頁滑動
+  magGroup.add(halo);
+  magGroup.position.set(-.05, .075, 1.22);
+  magGroup.rotation.set(-Math.PI / 2 + .06, 0, .18); // 平放桌面、微微傾斜
+  world.add(magGroup);
+  window.__mag = { group: magGroup, lensMat, halo, haloMat,
+    restPos: magGroup.position.clone(), restQuat: magGroup.quaternion.clone() };
+}
+
+/* 燈光下浮塵：少量、細小、圓形柔邊，只在光束附近淡淡可見 */
+let dust, dustBase;
+{
+  const N = 220, posArr = new Float32Array(N * 3); dustBase = [];
+  for (let i = 0; i < N; i++) {
+    const bt = Math.random();
+    const spread = 0.18 + bt * 0.45; // 收窄分布，貼近燈泡→桌面光束軸線
+    const x = 2.7 + (.1 - 2.7) * bt + rnd(-.32, .32) * spread;
+    const y = 2.3 + (.8 - 2.3) * bt + rnd(-.24, .24) * spread;
+    const z = 0 + (.45 - 0) * bt + rnd(-.3, .3) * spread;
+    posArr.set([x, y, z], i * 3); dustBase.push([x, y, z, rnd(0, 7)]);
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(posArr, 3));
+  // 圓形柔邊貼圖（徑向漸層），避免方形光點
+  const dc = document.createElement('canvas'); dc.width = dc.height = 64;
+  const dg = dc.getContext('2d');
+  const grad = dg.createRadialGradient(32, 32, 0, 32, 32, 32);
+  grad.addColorStop(0, 'rgba(255,255,255,1)');
+  grad.addColorStop(.4, 'rgba(255,255,255,.45)');
+  grad.addColorStop(1, 'rgba(255,255,255,0)');
+  dg.fillStyle = grad; dg.fillRect(0, 0, 64, 64);
+  const dustTex = new THREE.CanvasTexture(dc);
+  dust = new THREE.Points(geo, new THREE.PointsMaterial({
+    color: 0xffe2b0, size: .012, map: dustTex, transparent: true, opacity: .18,
+    depthWrite: false, blending: THREE.AdditiveBlending }));
+  world.add(dust);
+}
+
+/* 環境反射強度壓低，保住夜色 */
+world.traverse(o => {
+  if (o.isMesh && o.material && 'envMapIntensity' in o.material)
+    o.material.envMapIntensity = o.userData.envKeep ?? (IS_SAFE_RENDER ? .32 : .65);
+});
+
+/* ============================================================
+   後處理拉滿：GTAO 環境遮蔽 + 全解析度 Bloom + Bokeh 景深
+   + 暗角/底片顆粒，MSAA 8
+   ============================================================ */
+/* 黑色階梯塊根治（兩層防護）：
+   a) GTAO/Bokeh 的深度/法線預渲染以 override material 渲染全場景，
+      透明物件（體積光錐、輝光 sprite、浮塵、熱氣）會被當實體寫入深度，
+      AO/景深再把光錐輪廓塗成階梯狀黑塊——預渲染期間隱藏所有透明物件。
+   b) WebKit（含 iOS 全瀏覽器/in-app）深度紋理相容性差，直接走安全鏈
+      Render→Bloom→調色→Output，MSAA 4；其餘拉滿（DPR 3、貼圖、幾何）保留。 */
+const DEPTH_EXEMPT = [];
+scene.traverse(o => {
+  if ((o.isMesh || o.isSprite || o.isPoints) && o.material && o.material.transparent)
+    DEPTH_EXEMPT.push(o);
+});
+function depthSafe(pass) {
+  const origRender = pass.render.bind(pass);
+  pass.render = (...args) => {
+    const prev = DEPTH_EXEMPT.map(o => o.visible);
+    DEPTH_EXEMPT.forEach(o => { o.visible = false; });
+    try { origRender(...args); }
+    finally { DEPTH_EXEMPT.forEach((o, i) => { o.visible = prev[i]; }); }
+  };
+  return pass;
+}
+const composer = new EffectComposer(renderer,
+  new THREE.WebGLRenderTarget(innerWidth, innerHeight,
+    { type: HALF_ON ? THREE.HalfFloatType : THREE.UnsignedByteType, samples: MSAA }));
+composer.setPixelRatio(DPR);
+composer.setSize(innerWidth, innerHeight);
+composer.addPass(new RenderPass(scene, camera));
+if (!IS_SAFE_RENDER) {
+  const gtao = new GTAOPass(scene, camera, innerWidth, innerHeight);
+  gtao.blendIntensity = .9;
+  gtao.updateGtaoMaterial({ radius: .35, distanceExponent: 1, thickness: 1, scale: 1, samples: 32 });
+  composer.addPass(depthSafe(gtao));
+}
+const bloom = new UnrealBloomPass(
+  new THREE.Vector2(innerWidth, innerHeight), IS_SAFE_RENDER ? .26 : .55, IS_SAFE_RENDER ? .45 : .62, IS_SAFE_RENDER ? .95 : .9); // 門檻 .9：奶油譜面不入 Bloom，輝光不呼吸
+bloom.enabled = BLOOM_ON;
+composer.addPass(bloom);
+let bokeh = null;
+if (!IS_SAFE_RENDER) {
+  bokeh = new BokehPass(scene, camera, { focus: 9.5, aperture: .0018, maxblur: .0085 });
+  composer.addPass(depthSafe(bokeh));
+}
+const gradePass = new ShaderPass({
+  uniforms: { tDiffuse: { value: null }, uTime: { value: 0 } },
+  vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+  fragmentShader: `
+    uniform sampler2D tDiffuse; uniform float uTime; varying vec2 vUv;
+    float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7))) * 43758.5453); }
+    void main(){
+      vec2 d = vUv - .5;
+      float ca = dot(d, d) * .0035; // 色差減弱：細譜線邊緣彩邊爬動
+      vec3 col;
+      col.r = texture2D(tDiffuse, vUv + d * ca).r;
+      col.g = texture2D(tDiffuse, vUv).g;
+      col.b = texture2D(tDiffuse, vUv - d * ca).b;
+      col = mix(col, col * vec3(1.04, 1.0, .94), .55);
+      float vig = smoothstep(.92, .38, length(d) * 1.35);
+      col *= mix(.62, 1.0, vig);
+      col += (hash(vUv * vec2(1920.,1080.)) - .5) * .008; // 靜態顆粒：每幀換噪聲會讓細譜線表面爬動
+      gl_FragColor = vec4(col, 1.0);
+    }`
+});
+composer.addPass(gradePass);
+composer.addPass(new OutputPass());
+
+/* ?debug=1 後處理開關面板（實機二分定位用）：bloom/cone 即時切換，
+   msaa/half 需重載（framebuffer 建立時決定） */
+if (DEBUG) {
+  const panel = document.createElement('div');
+  panel.style.cssText = 'position:fixed;left:10px;bottom:10px;z-index:99;background:rgba(10,20,16,.88);' +
+    'color:#f2e8d2;font:13px/1.9 system-ui;padding:10px 14px;border-radius:12px;border:1px solid #d9b87766';
+  const reloadWith = (k, v) => { const q = new URLSearchParams(location.search);
+    q.set('debug', '1'); q.set(k, v); location.search = q.toString(); };
+  panel.innerHTML = '<b>debug</b> ' + (IS_ANDROID ? 'Android-safe' : IS_WEBKIT ? 'WebKit-safe' : 'desktop-full') + '<br>' +
+    '<label><input type="checkbox" id="dbg-bloom"> bloom</label> ' +
+    '<label><input type="checkbox" id="dbg-cone"> cone+glow</label><br>' +
+    'msaa: ' + [0, 4, 8].map(n => '<a href="#" data-msaa="' + n + '" style="color:' +
+      (MSAA === n ? '#ffd98a' : '#9fc') + '">' + n + '</a>').join(' ') +
+    '　half: <a href="#" id="dbg-half" style="color:#9fc">' + (HALF_ON ? 'on' : 'off') + '</a>';
+  document.body.appendChild(panel);
+  const cbBloom = panel.querySelector('#dbg-bloom'), cbCone = panel.querySelector('#dbg-cone');
+  cbBloom.checked = BLOOM_ON; cbCone.checked = CONE_ON;
+  cbBloom.onchange = () => { bloom.enabled = cbBloom.checked; };
+  cbCone.onchange = () => GLOW_OBJECTS.forEach(o => { o.visible = cbCone.checked; });
+  panel.querySelectorAll('[data-msaa]').forEach(a =>
+    a.onclick = e => { e.preventDefault(); reloadWith('msaa', a.dataset.msaa); });
+  panel.querySelector('#dbg-half').onclick = e => { e.preventDefault(); reloadWith('half', HALF_ON ? '0' : '1'); };
+}
+
+/* ============================================================
+   鏡頭：全景 / 推近，呼吸微動 + 視差
+   ============================================================ */
+const isPortrait = () => innerWidth / innerHeight < 1;
+function homeView() {
+  return isPortrait()
+    ? { pos: new THREE.Vector3(0, 5.4, 12.4), tgt: new THREE.Vector3(0, .55, -.4), fov: 54 }
+    : { pos: new THREE.Vector3(0, 3.9, 9.2), tgt: new THREE.Vector3(0, .75, -.4), fov: 42 };
+}
+/* 軟木板在 (3.15, 2.35, -2.98)。舊檯燈燈罩曾擋視線，cork 鏡頭抬高
+   越過上方；換三臂燭台後（x 2.27–3.23、頂約 2.5）視線在 z=-.05 處
+   通過點約 (2.03,2.82)/(2.2,2.9)，在燭台左上方，板心不被遮擋。 */
+const focusViews = {
+  score: () => isPortrait()
+    ? { pos: new THREE.Vector3(.17, 4.0, 8.7), tgt: new THREE.Vector3(.17, -.72, .35), fov: 50 } // 再上移：全跨頁完整入框，底緣約螢幕43%、頂緣約16%，左右各留約7%邊
+    : { pos: new THREE.Vector3(.17, 3.4, 7.9), tgt: new THREE.Vector3(.17, -.45, .3), fov: 42 }, // 橫式同步：底緣約45%、頂緣約8%
+  notebook: () => isPortrait()
+    ? { pos: new THREE.Vector3(-2.05, 3.9, 6.7), tgt: new THREE.Vector3(-2.55, -.3, .66), fov: 50 }
+    : { pos: new THREE.Vector3(-2.15, 3.4, 5.9), tgt: new THREE.Vector3(-2.55, -.2, .66), fov: 42 },
+  cork: () => isPortrait()
+    ? { pos: new THREE.Vector3(1.3, 4.1, 3.6), tgt: new THREE.Vector3(3.05, 1.7, -2.95), fov: 52 }
+    : { pos: new THREE.Vector3(1.0, 3.9, 3.3), tgt: new THREE.Vector3(3.05, 1.7, -2.95), fov: 42 },
+};
+
+let cur = homeView();
+let camPos = cur.pos.clone(), camTgt = cur.tgt.clone(), camFov = cur.fov;
+let tween = null;
+function flyTo(view, dur = 1500) {
+  tween = {
+    t0: performance.now(), dur,
+    fromPos: camPos.clone(), toPos: view.pos.clone(),
+    fromTgt: camTgt.clone(), toTgt: view.tgt.clone(),
+    fromFov: camFov, toFov: view.fov,
+  };
+}
+const easeInOut = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+/* 視差（滑鼠 / 觸控拖移） */
+let parX = 0, parY = 0, parTX = 0, parTY = 0;
+addEventListener('pointermove', e => {
+  parTX = (e.clientX / innerWidth - .5) * 2;
+  parTY = (e.clientY / innerHeight - .5) * 2;
+}, { passive: true });
+
+/* ============================================================
+   互動：點擊推鏡 + 面板
+   ============================================================ */
+const hints = document.getElementById('hints');
+let focused = null;
+function openPanel(action) {
+  if (action !== 'score') dropMagnifier();
+  focused = action;
+  document.querySelectorAll('.panel').forEach(p => {
+    const on = p.id === 'panel-' + action;
+    p.classList.toggle('open', on);
+    p.setAttribute('aria-hidden', String(!on));
+  });
+  hints.classList.add('hide');
+  flyTo(focusViews[action]());
+}
+function goHome() {
+  dropMagnifier();
+  focused = null;
+  document.querySelectorAll('.panel').forEach(p => {
+    p.classList.remove('open'); p.setAttribute('aria-hidden', 'true');
+  });
+  hints.classList.remove('hide');
+  flyTo(homeView());
+}
+document.querySelectorAll('[data-go]').forEach(b =>
+  b.addEventListener('click', () => openPanel(b.dataset.go)));
+document.querySelectorAll('[data-close]').forEach(b =>
+  b.addEventListener('click', goHome));
+addEventListener('keydown', e => { if (e.key === 'Escape' && focused) goHome();
+  if (focused === 'score' && e.key === 'ArrowRight') window.__scoreFlip(1);
+  if (focused === 'score' && e.key === 'ArrowLeft') window.__scoreFlip(-1); });
+
+const ray = new THREE.Raycaster();
+
+/* ============================================================
+   放大鏡互動：樂譜聚焦時拿起，拖動鏡片在譜面上看細節。
+   手勢分流：拖鏡片優先，拖動期間不觸發翻頁滑動／點擊。
+   ============================================================ */
+let magActive = false, magDragging = false, magAnim = null;
+const magCenter = new THREE.Vector2(.55, 1.35); // 譜面跨頁座標（stand 局部 x/y）
+/* 手指錨點＝把手握柄中心：柄沿 -30°（右下），握柄中心距鏡心 .76
+   （MAG_R .36 + .40），偏移 (.66, -.38)。拖動時手指落在把手上，
+   鏡片中心在手指左上方，拇指不蓋鏡片畫面。 */
+const MAG_HANDLE = new THREE.Vector2(.66, -.38);
+let magDragFrom = null; // 抓取瞬間的相對偏移，200ms 內平滑收斂到把手錨點、不跳變
+let magPanX = 0, magPanY = 0; // 湊近後相機隨鏡片巡覽的平滑偏移（橫式譜頂超出畫面靠 Y 補）
+/* 第一視角湊近：相機朝譜心 dolly-in，畫面約放大 1.7 倍（直式）/1.65 倍（橫式）。
+   直式譜面寬超出畫面約 14%/側，靠 magPanX 隨鏡片巡覽補回，整跨頁都拖得到。 */
+function magCloseView() {
+  const base = focusViews.score();
+  const c = new THREE.Vector3(.15, 1.08, .2); // 譜心世界座標
+  const k = isPortrait() ? 1.7 : 1.65;
+  return { pos: c.clone().add(base.pos.clone().sub(c).divideScalar(k)),
+           tgt: new THREE.Vector3(.17, isPortrait() ? -.05 : -.1, .3), fov: base.fov };
+}
+const magBtn = document.getElementById('magBtn');
+function magTargetPose() {
+  const d = window.__scoreLensData(); if (!d) return null;
+  d.stand.updateWorldMatrix(true, false);
+  const pos = d.stand.localToWorld(new THREE.Vector3(magCenter.x, magCenter.y, .34));
+  const quat = new THREE.Quaternion();
+  d.stand.getWorldQuaternion(quat);
+  return { pos, quat };
+}
+function magFlyTo(pose, dur = 650) {
+  if (!pose) return;
+  magAnim = { t0: performance.now(), dur,
+    fromPos: window.__mag.group.position.clone(), toPos: pose.pos,
+    fromQuat: window.__mag.group.quaternion.clone(), toQuat: pose.quat };
+}
+function pickMagnifier() {
+  if (magActive || (window.__scoreFlipping && window.__scoreFlipping())) return;
+  magActive = true;
+  magClampCenter(); // 拿起落點先夾物理下限，把手不穿桌面
+  document.getElementById('panel-score').classList.add('mag-on');
+  flyTo(magCloseView(), 1150); // 第一視角湊近樂譜，譜面與放大鏡隨之變大
+  magFlyTo(magTargetPose(), 900);
+}
+function dropMagnifier() {
+  if (!magActive) return;
+  magActive = false; magDragging = false; magDragFrom = null;
+  document.getElementById('panel-score').classList.remove('mag-on');
+  if (focused === 'score') flyTo(focusViews.score(), 1150); // 相機退回原聚焦取景
+  magFlyTo({ pos: window.__mag.restPos.clone(), quat: window.__mag.restQuat.clone() });
+}
+function magPlanePoint(e) { // 螢幕點 → 譜面跨頁座標
+  const d = window.__scoreLensData(); if (!d) return null;
+  ndc.set((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
+  ray.setFromCamera(ndc, camera);
+  d.stand.updateWorldMatrix(true, false);
+  const normal = new THREE.Vector3(0, 0, 1).transformDirection(d.stand.matrixWorld);
+  const origin = d.stand.localToWorld(new THREE.Vector3(0, 1.12, .1));
+  const plane = new THREE.Plane().setFromNormalAndCoplanarPoint(normal, origin);
+  const hit = new THREE.Vector3();
+  if (!ray.ray.intersectPlane(plane, hit)) return null;
+  const local = d.stand.worldToLocal(hit.clone());
+  return new THREE.Vector2(local.x, local.y); // 不夾：手指（把手）可超出跨頁邊緣
+}
+/* 物理下限：鏡片拖到譜面底部時，把手尾端不得穿進桌面。
+   幾何：stand 傾斜 -0.32 rad（局部 y 軸世界 y 分量 cos.32≈.949）、
+   scoreGroup y=.02、鏡面局部 z=.34（世界 y 貢獻 sin.32×.34≈.107）；
+   尾環中心距鏡心 1.12（MAG_R .36+.76）、柄向 -30°，局部 y=-.557，
+   環半徑 .07＋管徑 .014。尾環最低點世界 y
+   = .02 + .949×鏡心y + .107 - .949×.557 - .080。
+   桌面 y=0、桌墊面 y≈.036；取鏡心 y 下限 .58 → 尾環最低點 y≈.069，
+   高於桌墊面約 .033、桌面 .069，把手永遠懸在桌面之上。
+   （舊下限 .22 時尾環最低點 y≈-.27，整段把手穿進桌面。） */
+const MAG_MIN_Y = .58;
+function magClampCenter() { // 鏡片中心夾在跨頁內，且把手不穿桌面
+  magCenter.x = Math.max(-1.45, Math.min(1.45, magCenter.x));
+  magCenter.y = Math.max(MAG_MIN_Y, Math.min(2.02, magCenter.y));
+}
+function magHit(e) { // 是否點中放大鏡（3D 物件、把手區放大判定，或鏡心附近，手指好抓）
+  ndc.set((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
+  ray.setFromCamera(ndc, camera);
+  if (ray.intersectObject(window.__mag.group, true).length) return true;
+  if (magActive) {
+    const d = window.__scoreLensData(); if (!d) return false;
+    // 把手握柄中心螢幕座標：判定半徑 120px（主要抓取區）
+    const hp = d.stand.localToWorld(new THREE.Vector3(
+      magCenter.x + MAG_HANDLE.x, magCenter.y + MAG_HANDLE.y, .34)).project(camera);
+    if (Math.hypot(e.clientX - (hp.x * .5 + .5) * innerWidth,
+                   e.clientY - (-hp.y * .5 + .5) * innerHeight) < 120) return true;
+    const c = window.__mag.group.position.clone().project(camera);
+    const px = (c.x * .5 + .5) * innerWidth, py = (-c.y * .5 + .5) * innerHeight;
+    return Math.hypot(e.clientX - px, e.clientY - py) < 110;
+  }
+  return false;
+}
+const magReducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let magHintAmt = 0; // 彩蛋提示強度 0→1 平滑進出，不跳變
+function magStep(now) {
+  const mag = window.__mag; if (!mag) return;
+  if (magActive && window.__scoreFlipping && window.__scoreFlipping()) dropMagnifier(); // 翻頁先放下
+  /* 彩蛋提示：樂譜聚焦＋放大鏡靜置（未拿起、未飛行）時，
+     金黃光暈呼吸發光＋整支輕微可愛跳動，吸引點按；
+     拿起、離開聚焦、reduced-motion 時完全關閉並回到靜置姿態。 */
+  const hintOn = focused === 'score' && !magActive && !magAnim && !magReducedMotion.matches;
+  magHintAmt += ((hintOn ? 1 : 0) - magHintAmt) * .07;
+  if (magHintAmt < .002) magHintAmt = 0;
+  if (mag.halo) {
+    const t = now / 1000;
+    const breathe = .62 + .38 * Math.sin(t * 3.4); // 光暈呼吸
+    mag.halo.visible = magHintAmt > 0;
+    mag.haloMat.opacity = .72 * magHintAmt * breathe;
+    const hs = 1 + .012 * Math.sin(t * 3.4) * magHintAmt; // 貼邊光圈只微脈動，不膨脹
+    mag.halo.scale.set(hs, hs, 1);
+    if (!magAnim && !magActive) {
+      // 小幅彈跳：|sin| 拋物線感跳躍，落地瞬間壓扁一點點（可愛感）
+      const hop = Math.abs(Math.sin(t * 4.6));
+      mag.group.position.y = mag.restPos.y + .09 * hop * hop * magHintAmt;
+      const squash = 1 - .045 * (1 - hop) * magHintAmt;
+      mag.group.scale.set(1, squash, 1);
+      mag.group.rotation.z = .18 + .035 * Math.sin(t * 4.6) * magHintAmt;
+    } else { // 飛行／使用中：還原比例與角度，不帶著壓扁姿態拿起
+      mag.group.scale.set(1, 1, 1);
+    }
+  }
+  if (magAnim) {
+    const k = Math.min(1, (now - magAnim.t0) / magAnim.dur);
+    const e = easeInOut(k);
+    mag.group.position.lerpVectors(magAnim.fromPos, magAnim.toPos, e);
+    mag.group.quaternion.slerpQuaternions(magAnim.fromQuat, magAnim.toQuat, e);
+    if (k >= 1) magAnim = null;
+  } else if (magActive && !magDragging) {
+    magClampCenter(); // 巡覽跟隨前再夾一次，物理下限不失效
+    const pose = magTargetPose(); // 跟隨譜面（語言/跨頁不影響位置）
+    if (pose) { mag.group.position.copy(pose.pos); mag.group.quaternion.copy(pose.quat); }
+  }
+  const u = mag.lensMat.uniforms;
+  u.uActive.value += ((magActive ? 1 : 0) - u.uActive.value) * .12;
+  const d = window.__scoreLensData && window.__scoreLensData();
+  if (d) { u.texL.value = d.left; u.texR.value = d.right; }
+  u.uCenter.value.copy(magCenter);
+  const magLabel = document.getElementById('magBtnLabel');
+  if (magLabel && window.__deskText) {
+    const label = window.__deskText(magActive ? 'magDrop' : 'magPick');
+    if (label && magLabel.textContent !== label) magLabel.textContent = label;
+  }
+}
+if (magBtn) magBtn.addEventListener('click', () => magActive ? dropMagnifier() : pickMagnifier());
+renderer.domElement.style.touchAction = 'none';
+renderer.domElement.addEventListener('pointermove', e => {
+  if (!magDragging) return;
+  const pt = magPlanePoint(e); // 手指觸摸點＝把手位置
+  if (pt) {
+    // 目標偏移：鏡心 = 手指 - 把手偏移（鏡片在手指左上方）；抓取後 200ms 平滑收斂
+    let offX = -MAG_HANDLE.x, offY = -MAG_HANDLE.y;
+    if (magDragFrom) {
+      const k = Math.min(1, (performance.now() - magDragFrom.t0) / 200);
+      const e2 = easeInOut(k);
+      offX = magDragFrom.x + (offX - magDragFrom.x) * e2;
+      offY = magDragFrom.y + (offY - magDragFrom.y) * e2;
+      if (k >= 1) magDragFrom = null;
+    }
+    magCenter.set(pt.x + offX, pt.y + offY);
+    magClampCenter();
+    const pose = magTargetPose();
+    if (pose) { window.__mag.group.position.copy(pose.pos); window.__mag.group.quaternion.copy(pose.quat); }
+  }
+  e.preventDefault();
+}, { passive: false });
+
+
+const ndc = new THREE.Vector2();
+let downAt = null;
+renderer.domElement.addEventListener('pointerdown', e => {
+  if (focused === 'score' && magHit(e)) {           // 拖放大鏡優先，不觸發翻頁
+    const wasActive = magActive;
+    if (!magActive) pickMagnifier();
+    magDragging = true; magAnim = null; downAt = null;
+    const pt = magPlanePoint(e);
+    // 已拿起時記錄抓取相對偏移，拖動中收斂到把手錨點；剛拿起則直接以把手為錨
+    magDragFrom = (pt && wasActive)
+      ? { x: magCenter.x - pt.x, y: magCenter.y - pt.y, t0: performance.now() } : null;
+    if (pt && !wasActive) { magCenter.set(pt.x - MAG_HANDLE.x, pt.y - MAG_HANDLE.y); magClampCenter(); }
+    return;
+  }
+  downAt = { x: e.clientX, y: e.clientY, t: performance.now() };
+});
+renderer.domElement.addEventListener('pointercancel', () => { magDragging = false; magDragFrom = null; downAt = null; });
+renderer.domElement.addEventListener('pointerup', e => {
+  if (magDragging) { magDragging = false; magDragFrom = null; downAt = null; return; }
+  if (!downAt) return;
+  const dx = e.clientX - downAt.x;
+  const moved = Math.hypot(dx, e.clientY - downAt.y);
+  const dt = performance.now() - downAt.t;
+  downAt = null;
+  if (focused === 'score' && Math.abs(dx) > 48 && dt < 700) {  // 左右滑翻譜
+    window.__scoreFlip(dx < 0 ? 1 : -1); return;
+  }
+  if (moved > 9 || dt > 450) return;               // 拖移視差，不算點擊
+  ndc.set((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
+  ray.setFromCamera(ndc, camera);
+  const hits = ray.intersectObjects(clickables, true);
+  if (hits.length && hits[0].object.userData.action) {
+    if (focused === 'score' && hits[0].object.userData.action === 'score') {
+      const r = e.clientX / innerWidth;               // 點頁邊翻頁
+      if (r > .62) { window.__scoreFlip(1); return; }
+      if (r < .38) { window.__scoreFlip(-1); return; }
+    }
+    openPanel(hits[0].object.userData.action);
+  } else if (focused) {
+    goHome();                                       // 點空白處回全景
+  }
+});
+/* 桌面 hover 游標提示 */
+let hoverCheck = 0;
+renderer.domElement.addEventListener('pointermove', e => {
+  if (e.pointerType !== 'mouse') return;
+  const now = performance.now();
+  if (now - hoverCheck < 90) return;
+  hoverCheck = now;
+  ndc.set((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
+  ray.setFromCamera(ndc, camera);
+  const hits = ray.intersectObjects(clickables, true);
+  renderer.domElement.style.cursor = hits.length ? 'pointer' : 'grab';
+}, { passive: true });
+
+/* ============================================================
+   Resize（直式構圖調整）
+   ============================================================ */
+let wasPortrait = isPortrait();
+function onResize() {
+  renderer.setSize(innerWidth, innerHeight);
+  composer.setSize(innerWidth, innerHeight);
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  if (!focused) { const v = homeView(); camPos.copy(v.pos); camTgt.copy(v.tgt); camFov = v.fov; }
+  else if (isPortrait() !== wasPortrait)
+    flyTo(magActive && focused === 'score' ? magCloseView() : focusViews[focused](), 600); // 旋轉裝置時換橫/直式參數（放大鏡中維持湊近）
+  wasPortrait = isPortrait();
+}
+addEventListener('resize', onResize);
+onResize();
+
+/* ============================================================
+   主迴圈
+   ============================================================ */
+const clock = new THREE.Clock();
+let firstFrame = true;
+let breathT = 0, lastNow = performance.now(), ampCur = 1, flickCur = 1;
+function animate(ts) {
+  requestAnimationFrame(animate);
+  const t = clock.getElapsedTime();
+  const now = typeof ts === 'number' ? ts : performance.now(); // rAF 時間戳，與翻頁 t0 同一時鐘
+  const dt = Math.min(.05, Math.max(0, (now - lastNow) / 1000));
+  lastNow = now;
+  /* 翻頁期間凍結相機：呼吸相位不推進、視差不追趕（滑動手勢本身會把視差
+     目標甩到螢幕另一側，舊版翻頁中相機還在追，畫面相對抖動）、推鏡暫停。
+     凍結採「暫停推進」而非「定格後跳回」，翻完無縫續走、不跳變。 */
+  const flippingNow = !!(window.__scoreFlipping && window.__scoreFlipping());
+  if (!flippingNow) breathT += dt;
+  else { parTX = parX; parTY = parY; if (tween) tween.t0 += dt * 1000; }
+
+  if (tween) {
+    const k = Math.min(1, (now - tween.t0) / tween.dur);
+    const e = easeInOut(k);
+    camPos.lerpVectors(tween.fromPos, tween.toPos, e);
+    camTgt.lerpVectors(tween.fromTgt, tween.toTgt, e);
+    camFov = tween.fromFov + (tween.toFov - tween.fromFov) * e;
+    if (k >= 1) tween = null;
+  }
+  if (!flippingNow) { // dt 阻尼：120Hz 與 60Hz 螢幕追趕速度一致（舊版逐幀 .045 幀率相依）
+    const damp = 1 - Math.exp(-dt * 2.8);
+    parX += (parTX - parX) * damp;
+    parY += (parTY - parY) * damp;
+  }
+
+  // 呼吸式微動 + 視差（聚焦時幅度減半；呼吸用 breathT，翻頁期間凍結）
+  const ampTgt = focused === 'score' ? 0 : focused ? .22 : 1; // 樂譜聚焦呼吸+視差完全歸零，靜止譜面像素級穩定
+  ampCur += (ampTgt - ampCur) * (1 - Math.exp(-dt * 3)); if (Math.abs(ampCur - ampTgt) < .0008) ampCur = ampTgt; // 到位吸附歸零，杜絕漸近微爬
+  const amp = ampCur;
+  // 放大鏡湊近時相機隨鏡片左右巡覽（平滑阻尼）：直式譜面超出畫面兩側也看得到
+  const panOn = magActive && focused === 'score';
+  const panTX = panOn ? magCenter.x * .42 : 0, panTY = panOn ? (magCenter.y - 1.12) * .38 : 0;
+  magPanX += (panTX - magPanX) * (1 - Math.exp(-dt * 4.5)); if (Math.abs(magPanX - panTX) < .0004) magPanX = panTX;
+  magPanY += (panTY - magPanY) * (1 - Math.exp(-dt * 4.5)); if (Math.abs(magPanY - panTY) < .0004) magPanY = panTY;
+  camera.position.set(
+    camPos.x + magPanX + Math.sin(breathT * .32) * .09 * amp + parX * .42 * amp,
+    camPos.y + magPanY + Math.sin(breathT * .47) * .06 * amp - parY * .26 * amp,
+    camPos.z + Math.cos(breathT * .26) * .07 * amp
+  );
+  camera.fov = camFov;
+  camera.updateProjectionMatrix();
+  camera.lookAt(camTgt.x + magPanX + parX * .14 * amp, camTgt.y + magPanY - parY * .08 * amp, camTgt.z);
+
+  // 燭光 flicker：多頻噪聲疊加，光源強度/位置與火焰 shader 同步
+  const flickTgt = focused === 'score' ? .25 : 1; flickCur += (flickTgt - flickCur) * (1 - Math.exp(-dt * 3)); if (Math.abs(flickCur - flickTgt) < .001) flickCur = flickTgt; // 聚焦樂譜時燭光抖動壓到 1/4
+  const fl = (Math.sin(t * 7.3) * .5 + Math.sin(t * 13.7 + 1.7) * .3 + Math.sin(t * 23.1) * .2) * flickCur;
+  candleLight.intensity = CANDLE_POINT * (1 + fl * .07);
+  candleSpot.intensity = CANDLE_SPOT * (1 + fl * .045);
+  candleLight.position.set(
+    FLAME_POS.x + Math.sin(t * 9.1) * .025 * flickCur,
+    FLAME_POS.y + Math.sin(t * 11.3) * .02 * flickCur,
+    FLAME_POS.z + Math.cos(t * 8.2) * .025 * flickCur);
+  candleSpot.position.copy(candleLight.position);
+  flames.forEach(f => {
+    f.mat.uniforms.uTime.value = t;
+    f.mat.uniforms.uFlicker.value = fl * .16 + Math.sin(t * 9.7 + f.phase) * .06;
+    f.mesh.scale.y = 1 + fl * .045 + Math.sin(t * 8.3 + f.phase) * .03;
+    f.mesh.scale.x = 1 - fl * .02;
+    // billboard（只繞 Y 軸面向鏡頭）
+    f.mesh.rotation.y = Math.atan2(camera.position.x - f.world.x,
+                                   camera.position.z - f.world.z);
+  });
+
+  // 節拍器
+  pendulum.rotation.z = Math.sin(t * 2.4) * .16; // 擺幅不超出刻度盤面
+
+  // 馬克杯熱氣：三條窄絲縷緩升、輕擺、淡入淡出
+  steamSprites.forEach(s => {
+    const p = (t * .13 + s.userData.phase) % 1;
+    s.position.y = .68 + p * .48;
+    s.position.x = -1.85 + s.userData.offset +
+      Math.sin(p * 6.4 + s.userData.phase * 9) * (.018 + p * .035);
+    s.material.opacity = Math.sin(p * Math.PI) * .2;
+    s.material.rotation = Math.sin(p * 5.2 + s.userData.phase * 7) * .07;
+    s.scale.set(.17 + p * .07, .46 + p * .24, 1);
+  });
+
+  // 浮塵緩漂
+  const arr = dust.geometry.attributes.position;
+  for (let i = 0; i < dustBase.length; i++) {
+    const [x, y, z, ph] = dustBase[i];
+    arr.setXYZ(i,
+      x + Math.sin(t * .18 + ph) * .07,
+      y + Math.sin(t * .13 + ph * 1.7) * .06,
+      z + Math.cos(t * .15 + ph) * .05);
+  }
+  arr.needsUpdate = true;
+
+  const bloomTgt = (IS_SAFE_RENDER ? .26 : .55) * (focused === 'score' ? .35 : 1);
+  bloom.strength += (bloomTgt - bloom.strength) * (1 - Math.exp(-dt * 3));
+  if (Math.abs(bloom.strength - bloomTgt) < .001) bloom.strength = bloomTgt;
+  dust.material.opacity += ((focused === 'score' ? .05 : .18) - dust.material.opacity) * (1 - Math.exp(-dt * 3)); // 聚焦時浮塵淡出，不在譜面爬
+  if (window.__scoreFlipStep) window.__scoreFlipStep(now);
+  magStep(now);
+  gradePass.uniforms.uTime.value = t;
+  if (bokeh) bokeh.uniforms['focus'].value = camera.position.distanceTo(camTgt);
+  composer.render();
+
+  if (firstFrame) {
+    firstFrame = false;
+    window.__deskBooted = true;
+    setProgress(100, '燭光亮了，請進。');
+    setTimeout(() => document.getElementById('loading').classList.add('done'), 350);
+  }
+}
+animate();
+</script>
+</body>
+</html>

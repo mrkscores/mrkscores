@@ -1,75 +1,509 @@
 <!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>凱爺抄譜｜站內交譜（內測原型）</title>
+<title>凱爺抄譜｜交譜給凱爺</title>
 <style>
-:root{--green:#123a2b;--brass:#c9a227;--cream:#f7efdb;--ink:#1d2b24;--blue:#0070f3}
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang TC","Noto Sans TC",sans-serif;background:#f4efe3;color:var(--ink)}
-.wrap{max-width:640px;margin:0 auto;padding:20px 16px 60px}
-h1{font-size:26px;color:var(--green)}.card{background:#fffdf6;border:1px solid #e3d9bd;border-radius:20px;padding:20px;margin:16px 0;box-shadow:0 6px 24px rgba(18,58,43,.08)}
-.step{display:none}.step.on{display:block;animation:fade .45s cubic-bezier(.34,1.4,.64,1)}
+:root{--green:#123a2b;--green2:#0b2a1f;--brass:#c9a227;--gold:#f0d48a;--cream:#f7efdb;--ink:#1d2b24}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang TC","Noto Sans TC","Noto Sans SC",sans-serif;background:#f4efe3;color:var(--ink)}
+h1,h2,p,label{text-wrap:balance}
+.topbar{position:sticky;top:0;z-index:60;background:rgba(18,58,43,.96);color:var(--cream);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.topin{max-width:680px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap}
+.brand{font-weight:900;font-size:17px;letter-spacing:.04em;margin-right:auto}.brand span{color:var(--gold)}
+.backnav{flex:1 1 100%;display:flex;gap:8px}.backpill{display:inline-flex;align-items:center;gap:6px;color:var(--cream);text-decoration:none;font-size:13px;font-weight:700;line-height:1;padding:7px 13px;border-radius:999px;white-space:nowrap;border:1px solid rgba(240,212,138,.45);background:rgba(247,239,219,.07);transition:background 60ms,border-color 60ms,transform 60ms}.backpill .arr{color:var(--gold);font-weight:900}.backpill:hover{background:rgba(240,212,138,.16);border-color:rgba(240,212,138,.8)}.backpill:active{transform:translateY(1px)}.backpill:focus-visible{outline:2px solid var(--gold);outline-offset:2px}a{color:inherit;text-decoration:none}
+
+.ptsPill{display:inline-flex;align-items:center;gap:4px;color:var(--green2);background:linear-gradient(180deg,var(--gold),var(--brass));text-decoration:none;font-size:13px;font-weight:900;line-height:1;padding:8px 13px;border-radius:999px;white-space:nowrap;transition:filter 60ms,transform 60ms}.ptsPill:hover{filter:brightness(1.06)}.ptsPill:active{transform:translateY(1px)}.ptsPill:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.acctBtn{position:relative;width:38px;height:38px;border:0;background:transparent;color:var(--cream);cursor:pointer;padding:6px;border-radius:50%}
+.acctBtn svg{width:24px;height:24px;display:block}
+.acctBtn .dot{position:absolute;right:2px;top:2px;min-width:18px;height:18px;padding:0 4px;border-radius:999px;background:var(--brass);color:var(--green2);font-size:11px;font-weight:900;display:none;align-items:center;justify-content:center}
+/* account panel: slide-down dark sheet + blurred backdrop */
+.scrim{position:fixed;inset:0;z-index:70;background:rgba(8,24,17,.42);backdrop-filter:blur(14px) saturate(1.1);-webkit-backdrop-filter:blur(14px) saturate(1.1);opacity:0;pointer-events:none;transition:opacity .38s ease}
+.scrim.on{opacity:1;pointer-events:auto}
+.panel{padding:0;margin:0;position:fixed;left:0;right:0;top:0;z-index:71;background:linear-gradient(180deg,var(--green2),var(--green));color:var(--cream);border-bottom:2px solid var(--brass);border-radius:0 0 26px 26px;box-shadow:0 24px 60px rgba(0,0,0,.4);transform:translateY(-105%);transition:transform .48s cubic-bezier(.32,.72,.24,1);max-height:92dvh;overflow:auto}
+.panel.on{transform:translateY(0)}
+.panelIn{max-width:560px;margin:0 auto;padding:14px 20px 10px}
+.panel h1{margin:0 0 6px;font-size:28px;line-height:1.3}
+.panelDrag{position:sticky;bottom:0;margin:14px -20px -10px;padding:15px 0 calc(13px + env(safe-area-inset-bottom,0px));touch-action:none;cursor:grab;background:linear-gradient(180deg,rgba(18,58,43,0),var(--green) 55%)}
+.panelDrag:active{cursor:grabbing}.panelDrag i{display:block;width:44px;height:5px;border-radius:99px;background:rgba(247,239,219,.4);margin:0 auto}
+.panel .phi{font-size:30px;font-weight:900;color:var(--cream);line-height:1.25;word-break:break-word}.panel .pemail{font-size:13.5px;color:#cfe0d4;word-break:break-all;margin-top:2px}.panel .pnameEdit{background:none;border:0;color:var(--gold);font:inherit;font-size:13.5px;font-weight:800;cursor:pointer;padding:6px 0;transition:opacity 60ms}.panel .pnameRow{display:flex;gap:8px;margin-top:8px}.panel .pnameRow input{flex:1;min-width:0;margin:0}.panel .pnameRow .btn{width:auto;margin:0;padding:12px 18px;flex:none}
+.panel .pbal{font-size:52px;font-weight:900;line-height:1.1;margin:6px 0}.panel .pbal small{font-size:18px;color:var(--gold)}
+.panel .prow{display:flex;gap:10px;margin-top:14px}.panel .prow .btn{margin-top:0}
+.panel input{background:rgba(255,255,255,.1);color:var(--cream);border-color:rgba(240,212,138,.5)}
+.panel .mut{color:#cfe0d4}
+.wrap{max-width:640px;margin:0 auto;padding:18px 16px 56px}
+.prog{margin:6px 0 4px}.progTop{display:flex;justify-content:space-between;font-size:14px;font-weight:800;color:var(--green)}
+.bar{height:10px;background:#eee3c2;border-radius:99px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brass),var(--gold));transition:width .55s cubic-bezier(.32,.72,.24,1)}
+.card{background:#fffdf6;border:1px solid #e3d9bd;border-radius:24px;padding:26px 22px;margin:16px 0;box-shadow:0 6px 24px rgba(18,58,43,.08)}
+.wstep{display:none}.wstep.on{display:block;animation:fade .45s cubic-bezier(.34,1.3,.64,1)}
 @keyframes fade{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-.btn{display:block;width:100%;padding:16px;border:0;border-radius:16px;background:var(--green);color:var(--cream);font-size:17px;font-weight:700;cursor:pointer;margin-top:14px}
-.btn.blue{background:var(--blue)}.btn:disabled{opacity:.45}
-input,select{width:100%;padding:13px;border:1.5px solid #d8cda6;border-radius:12px;font-size:16px;margin:6px 0 12px;background:#fff}
-label{font-weight:700;font-size:14px}.price{font-size:34px;font-weight:900;color:var(--green)}
-.free{display:inline-block;background:#e7f4e9;color:#17663a;padding:4px 12px;border-radius:999px;font-weight:800}
-.mut{color:#6b766e;font-size:14px;line-height:1.6}.bar{height:10px;background:#eee3c2;border-radius:99px;overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brass),#f0d48a);transition:width 1s}
-.status{font-size:19px;font-weight:800;color:var(--green);margin:12px 0}
-textarea{width:100%;height:90px;border-radius:12px;border:1.5px solid #d8cda6;padding:12px;font-size:15px}
-.proto{background:#fff3cd;border:1px dashed var(--brass);border-radius:12px;padding:10px 14px;font-size:13px}
-</style></head><body><div class="wrap">
-<h1>交譜給凱爺</h1><p class="mut">上傳樂譜，馬上知道工錢，站內完成，不用等 email。</p>
-<p class="proto">內測原型：報價為瀏覽器即時估算；付款、抄譜進度、成品下載為模擬。</p>
+h1{font-size:32px;color:var(--green);margin:0 0 8px;line-height:1.25}
+.sub{color:#5c6a60;font-size:17px;line-height:1.65;margin:0 0 18px}
+.btn{display:block;width:100%;padding:17px;border:0;border-radius:16px;background:var(--green);color:var(--cream);font-size:18px;font-weight:800;cursor:pointer;margin-top:14px}
+.btn.blue{background:var(--green);color:var(--cream)}.btn.gold{background:var(--brass);color:var(--green2)}
+.btn.ghost{background:transparent;color:var(--green);border:2px solid #d8cda6}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.nav{display:grid;grid-template-columns:1fr 2fr;gap:10px;margin-top:18px}.nav .btn{margin-top:0}
+.nav.single{grid-template-columns:1fr}
+input,select,textarea{width:100%;padding:14px;border:1.5px solid #d8cda6;border-radius:12px;font-size:16px;margin:6px 0 12px;background:#fff;color:var(--ink)}
+label{font-weight:700;font-size:15px}
+.mut{color:#6b766e;font-size:14px;line-height:1.65}
+.big{font-size:56px;font-weight:900;color:var(--green);line-height:1.1;text-align:center}
+.big small{font-size:20px;color:#8a6d1f}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;text-align:center;margin:14px 0}
+.vs .cap{font-size:14px;font-weight:800;color:#6b766e}
+.okbox{background:#e7f4e9;color:#17663a;border-radius:14px;padding:14px;font-weight:800;text-align:center;font-size:17px}
+.warnbox{background:#fff3cd;border:1px dashed var(--brass);border-radius:14px;padding:14px;font-weight:800;text-align:center;font-size:17px}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin:8px 0 20px}
+.chip{border:2px solid #e3d9bd;background:#fff;border-radius:14px;padding:14px 8px;font-size:16px;font-weight:700;cursor:pointer;color:var(--ink)}
+.chip.on{border-color:var(--brass);background:#fdf6dd;box-shadow:0 0 0 3px var(--gold)}
+.fmts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fmt{border:2px solid #e3d9bd;background:#fff;border-radius:16px;padding:16px;text-align:left;cursor:pointer;color:var(--ink)}
+.fmt b{font-size:17px;display:block;color:var(--green)}.fmt.on{border-color:var(--brass);background:#fdf6dd;box-shadow:0 0 0 3px var(--gold)}
+.packs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pack{border:2px solid #e3d9bd;background:#fff;border-radius:18px;padding:18px;text-align:left;cursor:pointer;color:var(--ink)}
+.pack b{font-size:30px;color:var(--green);display:block}.pack .amt{font-size:20px;font-weight:900}
+.pack .off{background:#e7f4e9;color:#17663a;border-radius:999px;padding:2px 10px;font-weight:800;font-size:13px}
+.pack.rec{border-color:var(--brass);box-shadow:0 0 0 3px var(--gold)}
+.drop{border:2.5px dashed var(--brass);border-radius:20px;padding:34px 18px;text-align:center;background:#fdf6dd;cursor:pointer}
+.drop .ic{font-size:44px}.drop b{font-size:19px;color:var(--green);display:block;margin-top:8px}
+.fileinfo{background:#e7f4e9;border-radius:14px;padding:14px;font-weight:700;word-break:break-all;display:none;margin-top:12px}
+.sum{font-size:17px;line-height:2;background:#fdf6dd;border-radius:16px;padding:16px 18px}
+.sum b{color:var(--green)}
+.status{font-size:22px;font-weight:900;color:var(--green);text-align:center;margin:14px 0}
+textarea{height:96px}
+.free{display:inline-block;background:#e7f4e9;color:#17663a;padding:5px 14px;border-radius:999px;font-weight:800}
+.proto{color:#8a927f;font-size:12.5px;line-height:1.6;text-align:center;margin-top:22px}
+@media(max-width:420px){.big{font-size:44px}h1{font-size:27px}.packs,.fmts{grid-template-columns:1fr 1fr}}
+</style><link rel="stylesheet" href="../assets/design-system.css">
+</head><body data-page="order">
 
-<section class="card step on" id="s1">
-<label>你的 email</label><input id="email" type="email" placeholder="you@example.com">
-<label>樂譜 PDF（25MB 內）</label><input id="file" type="file" accept="application/pdf">
-<p class="mut" id="scanMsg">選好檔案，凱爺立刻幫你估工錢。</p>
+<header class="topbar"><div class="topin">
+<nav class="backnav" aria-label="Back"><a class="backpill" href="../"><span class="arr">←</span><span data-i18n="backHome">回主頁</span></a></nav>
+<div class="brand">凱爺<span>抄譜</span></div>
+<a class="ptsPill" id="ptsPill" href="../points/" style="display:none"><span aria-hidden="true">＋</span><span data-i18n="buyK">買 K點</span></a>
+<button class="acctBtn" id="acctBtn" aria-label="Account" aria-expanded="false">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4"/></svg>
+<span class="dot" id="acctDot"></span></button>
+</div></header>
+
+<div class="scrim" id="scrim"></div>
+<section class="panel" id="panel" aria-hidden="true"><div class="panelIn">
+<div id="panelOut">
+<h1 style="color:var(--cream)" data-i18n="pHello">你好，音樂家</h1>
+<p class="sub" style="color:#cfe0d4" data-i18n="pLoginSub">登入凱爺帳號，新帳號送 10 K點，馬上抄 10 頁。</p>
+<button class="btn gold" id="panelLogin" data-i18n="pLogin">登入 / 註冊</button>
+</div>
+<div id="panelIn" style="display:none">
+<div class="phi" id="pHi"></div>
+<div class="pemail" id="pEmail"></div>
+<button type="button" class="pnameEdit" id="pNameEdit"></button>
+<div class="pnameRow" id="pNameRow" style="display:none"><input id="pNameInput" maxlength="30" autocomplete="name" data-i18n-ph="namePh" placeholder="凱爺該怎麼稱呼你？"><button type="button" class="btn gold" id="pNameSave" data-i18n="nameSave">儲存名稱</button></div>
+<p class="mut" id="pNameMsg"></p>
+<div class="pbal"><span id="pPoints">0</span> <small>K點</small></div>
+<p class="mut" id="pMeta"></p>
+<div class="prow">
+<button class="btn gold" id="panelBuy" data-i18n="buyK">買 K點</button>
+<button class="btn ghost" id="panelLogout" style="color:var(--cream);border-color:rgba(240,212,138,.6)" data-i18n="logout">登出</button>
+</div>
+<div data-invite-panel></div>
+</div>
+<div class="panelDrag" id="panelDrag" aria-hidden="true"><i></i></div>
+</div></section>
+
+<div class="wrap">
+<div class="prog"><div class="progTop"><span id="progLabel"></span><span id="progPts"></span></div>
+<div class="bar"><i id="progFill"></i></div></div>
+
+<!-- 1 登入 -->
+<section class="card wstep" data-step="1">
+<h1 data-i18n="s1t">先登入凱爺帳號</h1>
+<p class="sub" data-i18n="s1s">email 驗證碼登入，免密碼。新帳號送 10 K點，1 點抄 1 頁 PDF。</p>
+<div id="acctOut">
+<label data-i18n="yourEmail">你的 email</label>
+<input id="email" type="email" placeholder="you@example.com" autocomplete="email">
+<label data-i18n="acctName">帳戶名稱</label>
+<input id="name" maxlength="30" autocomplete="name" data-i18n-ph="namePh" placeholder="凱爺該怎麼稱呼你？">
+<p class="mut" data-i18n="nameHint">必填（1–30 字），凱爺才知道怎麼稱呼你。</p>
+<button class="btn" id="codeBtn" data-i18n="sendCode">寄驗證碼</button>
+<div id="codeRow" style="display:none;margin-top:14px">
+<label data-i18n="code">驗證碼</label>
+<input id="code" inputmode="numeric" placeholder="6 位數字">
+<button class="btn blue" id="loginBtn" data-i18n="login">登入</button>
+</div>
+<p class="mut" id="acctMsg"></p>
+</div>
+<div id="acctIn" style="display:none">
+<p><span class="free" id="acctInfo"></span></p>
+<div id="phoneRow">
+<label data-i18n="bindPhone">綁手機號（防刷號，一支手機只能綁一個帳號；綁好才能用點數）</label>
+<input id="phone" type="tel" placeholder="+1 929 000 0000" autocomplete="tel">
+<button class="btn" id="phoneBtn" data-i18n="bind">綁定手機</button>
+</div>
+<p class="mut" id="phoneMsg"></p>
+</div>
+<div class="nav single"><button class="btn gold" data-next disabled id="next1" data-i18n="next">下一步</button></div>
 </section>
 
-<section class="card step" id="s2">
-<div id="freeTag"></div>
-<p class="mut" id="quoteInfo"></p>
-<div class="price" id="price">—</div>
-<label>標注語言</label>
-<select id="lang"><option>简体中文</option><option>繁體中文</option><option>English</option><option>日本語</option><option>한국어</option><option>Deutsch</option><option>Français</option><option>Español</option><option>Italiano</option><option>Português</option><option>Русский</option></select>
-<label>交付格式</label>
-<select id="plan"><option value="1">PDF 標注版</option><option value="1.25">PDF + forScore</option><option value="1.25">PDF + GoodNotes</option><option value="1.4">三版全要</option></select>
-<button class="btn blue" id="goBtn">開始抄</button>
+<!-- 2 上傳 -->
+<section class="card wstep" data-step="2">
+<h1 data-i18n="s2t">上傳你的樂譜</h1>
+<p class="sub" data-i18n="s2s">選一份 PDF（25MB 內），凱爺立刻數好頁數。</p>
+<div class="drop" id="drop"><div class="ic">🎼</div><b data-i18n="pickPdf">點這裡選樂譜 PDF</b>
+<span class="mut" data-i18n="pickHint">也可以把檔案拖進來</span></div>
+<input id="file" type="file" accept="application/pdf" style="display:none">
+<div class="fileinfo" id="fileInfo"></div>
+<p class="mut" id="scanMsg"></p>
+<div class="nav"><button class="btn ghost" data-back data-i18n="back">上一步</button>
+<button class="btn gold" data-next disabled id="next2" data-i18n="next">下一步</button></div>
+</section>
+
+<!-- 3 語言格式 -->
+<section class="card wstep" data-step="3">
+<h1 data-i18n="s3t">抄什麼語言？要什麼格式？</h1>
+<p class="sub" data-i18n="s3s">歌詞翻譯抄在樂句上方，語言你選；格式決定要幾點。</p>
+<label data-i18n="annoLang">標注語言</label>
+<div class="chips" id="langChips"></div>
+<label data-i18n="fmt">交付格式</label>
+<div class="fmts" id="fmtCards"></div>
+<div class="nav"><button class="btn ghost" data-back data-i18n="back">上一步</button>
+<button class="btn gold" data-next data-i18n="next">下一步</button></div>
+</section>
+
+<!-- 4 點數夠不夠 -->
+<section class="card wstep" data-step="4">
+<h1 data-i18n="s4t">需要幾 K點？</h1>
+<p class="sub" id="s4sub"></p>
+<div class="vs">
+<div><div class="cap" data-i18n="needCap">這份譜需要</div><div class="big"><span id="needNum">—</span><small> K點</small></div></div>
+<div class="big" style="font-size:30px;color:#b7a86a">／</div>
+<div><div class="cap" data-i18n="haveCap">你現在有</div><div class="big"><span id="haveNum">—</span><small> K點</small></div></div>
+</div>
+<div id="enoughBox"></div>
+<div class="nav"><button class="btn ghost" data-back data-i18n="back">上一步</button>
+<button class="btn gold" data-next id="next4" data-i18n="next">下一步</button></div>
+</section>
+
+<!-- 5 買點（只在不足時） -->
+<section class="card wstep" data-step="5">
+<h1 data-i18n="s5t">補一點 K點</h1>
+<p class="sub" id="s5sub"></p>
+<div class="packs" id="packs"></div>
+<div class="nav single"><button class="btn ghost" data-back data-i18n="back">上一步</button></div>
+</section>
+
+<!-- 6 確認開抄 -->
+<section class="card wstep" data-step="6">
+<h1 data-i18n="s6t">確認，凱爺開抄</h1>
+<p class="sub" data-i18n="s6s">看一眼，沒問題就扣點開抄。</p>
+<div class="sum" id="summary"></div>
 <p class="mut" id="gateMsg"></p>
+<div class="nav"><button class="btn ghost" data-back data-i18n="back">上一步</button>
+<button class="btn gold" id="goBtn"></button></div>
 </section>
 
-<section class="card step" id="s3">
-<div class="status" id="statusTxt">凱爺收到了</div>
-<div class="bar"><i id="barFill"></i></div>
-<p class="mut" id="statusSub">不用離開這一頁，抄好直接在這裡下載。</p>
+<!-- 7 抄譜中 -->
+<section class="card wstep" data-step="7">
+<h1 data-i18n="s7t">凱爺抄譜中</h1>
+<p class="sub" data-i18n="s7s">不用離開這一頁，抄好直接在這裡下載。</p>
+<div class="status" id="statusTxt"></div>
+<div class="bar" style="height:14px"><i id="barFill"></i></div>
 </section>
 
-<section class="card step" id="s4">
-<div class="status">抄好了，快打開唱！</div>
-<button class="btn" id="dlBtn">下載成品 PDF（模擬）</button>
-<p class="mut" id="shareHint">首單免費的約定：分享成品到社群，截圖傳回來就結清。</p>
-<textarea id="shareTxt">我把樂譜交給凱爺抄譜，歌詞翻譯一句一句抄在樂句上方，唱之前先看懂自己在唱什麼。https://mrkscores.pages.dev</textarea>
-<button class="btn blue" id="copyBtn">複製分享文案</button>
-<label style="display:block;margin-top:16px">上傳分享截圖驗證</label>
-<input id="shot" type="file" accept="image/*">
-<p class="mut" id="verifyMsg"></p>
+<!-- 8 下載＋分享 -->
+<section class="card wstep" data-step="8">
+<h1 data-i18n="s8t">抄好了，快打開唱！</h1>
+<p class="sub" data-i18n="s8s">成品在這裡下載。</p>
+<button class="btn" id="dlBtn" data-i18n="download">下載成品 PDF</button>
+<a class="btn gold" id="buyMore" href="../points/" style="text-align:center;text-decoration:none" data-i18n="buyMore">買更多 K點</a>
+<div data-invite-card></div>
+<button class="btn ghost" id="againBtn" data-i18n="again">再抄一份</button>
 </section>
+
+<p class="proto" data-i18n="proto">內測原型：報價為瀏覽器即時估算；帳號驗證碼在原型直接顯示（正式版寄到信箱）；付款、抄譜進度、成品下載為模擬。</p>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
-let quote=null, isFree=false, pages=0;
-/* JS estimator: port of quote_estimator.py (staff rows -> staves/systems,
-   lyric-band components -> words; verse-row detection fixes strophic songs) */
+/* ---------- i18n：跟隨站內 mrk-lang / 自動偵測（與主頁同邏輯） ---------- */
+function detectLang(){const list=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||""];
+  const tag=String(list[0]||"").toLowerCase();
+  if(tag.indexOf("zh")===0)return (tag.indexOf("hant")>-1||/-(tw|hk|mo)(-|$)/.test(tag))?"tc":"sc";
+  return "en";}
+let L=detectLang();
+try{const s=localStorage.getItem("mrk-lang");if(s==="sc"||s==="tc"||s==="en")L=s;}catch(e){}
+const T={
+tc:{backHome:"回主頁",step:(a,b)=>"第 "+a+" 步／共 "+b+" 步",next:"下一步",back:"上一步",
+s1t:"先登入凱爺帳號",s1s:"email 驗證碼登入，免密碼。新帳號送 10 K點，1 點抄 1 頁 PDF。",
+yourEmail:"你的 email",acctName:"帳戶名稱",namePh:"凱爺該怎麼稱呼你？",nameHint:"必填（1–30 字），凱爺才知道怎麼稱呼你。",nameNeed:"先填帳戶名稱，凱爺才知道怎麼稱呼你。",nameLong:"名稱太長了，30 字以內就好。",nameSave:"儲存名稱",nameEdit:"✎ 編輯帳戶名稱",nameSaved:"好，就這樣稱呼你。",sendCode:"寄驗證碼",code:"驗證碼",login:"登入",
+bindPhone:"綁手機號（防刷號，一支手機只能綁一個帳號；綁好才能用點數）",bind:"綁定手機",
+s2t:"上傳你的樂譜",s2s:"選一份 PDF（25MB 內），凱爺立刻數好頁數。",pickPdf:"點這裡選樂譜 PDF",pickHint:"也可以把檔案拖進來",
+scanning:"凱爺翻譜估價中…",badPdf:"這份 PDF 讀不了，換一份試試。",tooBig:"檔案超過 25MB，換一份小一點的。",
+pages:n=>n+" 頁",verses:n=>" · "+n+" 段歌詞全標",
+s3t:"抄什麼語言？要什麼格式？",s3s:"歌詞翻譯抄在樂句上方，語言你選；格式決定要幾點。",annoLang:"標注語言",fmt:"交付格式",
+s4t:"需要幾 K點？",needCap:"這份譜需要",haveCap:"你現在有",
+s4sub:(f,p)=>f+" · "+p+" 頁 · 1 點抄 1 頁 PDF，格式加版按比例算。",
+enough:"點數夠了，可以開抄！",short:n=>"還差 "+n+" K點，下一步補上就好。",toBuy:"去補 K點",
+s5t:"補一點 K點",s5sub:n=>"還差 "+n+" 點。點一包去付款，補上馬上開抄；點數不過期。",rec:"推薦",off:d=>d+" 折",perPt:a=>"每點 US$"+a,
+bought:(amt,pts,bal)=>"付款 US$"+amt+" 成功（原型模擬），+"+pts+" K點到帳！現在有 "+bal+" 點。",
+s6t:"確認，凱爺開抄",s6s:"看一眼，沒問題就扣點開抄。",
+sumScore:"樂譜",sumLang:"標注語言",sumFmt:"交付格式",sumCost:"扣點",sumAfter:"扣完剩",
+go:n=>"扣 "+n+" 點，開始抄",
+s7t:"凱爺抄譜中",s7s:"不用離開這一頁，抄好直接在這裡下載。",
+stages:["凱爺收到了，排隊中","抄譜中，藍字歌詞一句一句來","綠字術語＋像素自檢","抄好了！"],
+s8t:"抄好了，快打開唱！",s8s:"成品在這裡下載。",
+download:"下載成品 PDF",again:"再抄一份",dlSim:"（原型模擬，正式版直接下載成品）",
+proto:"內測原型：報價為瀏覽器即時估算；帳號驗證碼在原型直接顯示（正式版寄到信箱）；付款、抄譜進度、成品下載為模擬。",
+pHello:"你好，音樂家",greet:n=>"你好，"+n,pLoginSub:"登入凱爺帳號，新帳號送 10 K點，馬上抄 10 頁。",pLogin:"登入 / 註冊",
+buyK:"買 K點",buyMore:"買更多 K點",toPointsPage:"去買 K點頁儲值",logout:"登出",pts:n=>n+" K點",
+acctInfo:(e,p,ph)=>e+" · "+p+" K點"+(ph?" · 手機已綁 "+ph:" · 還沒綁手機"),
+pMeta:(ph)=>(ph?"手機已綁 "+ph:"還沒綁手機")+" · 1 點抄 1 頁 PDF",
+badEmail:"email 格式不對",codeSim:c=>"原型模擬：驗證碼是 "+c+"（正式版寄到你的信箱）",
+codeSent:"驗證碼寄到信箱了，10 分鐘內有效。",badCode:"驗證碼不對",welcome:"新帳號，送你 10 點！",
+badPhone:"手機號格式不對",phoneUsed:"這支手機已經綁過帳號了",phoneOk:"綁好了，點數可以用了。",
+needPhone:"先綁手機號才能用點數",capOut:"本月免費額度用完了，下個月再來",noPts:"點數不足",
+fmts:{pdf:["PDF 標注版","1 點／頁"],fs:["PDF + forScore","1.25 點／頁"],gn:["PDF + GoodNotes","1.25 點／頁"],all:["三版全要","1.4 點／頁"]}},
+sc:{backHome:"回主页",step:(a,b)=>"第 "+a+" 步／共 "+b+" 步",next:"下一步",back:"上一步",
+s1t:"先登录凯爷账号",s1s:"email 验证码登录，免密码。新账号送 10 K点，1 点抄 1 页 PDF。",
+yourEmail:"你的 email",acctName:"账户名称",namePh:"凯爷该怎么称呼你？",nameHint:"必填（1–30 字），凯爷才知道怎么称呼你。",nameNeed:"先填账户名称，凯爷才知道怎么称呼你。",nameLong:"名称太长了，30 字以内就好。",nameSave:"保存名称",nameEdit:"✎ 编辑账户名称",nameSaved:"好，就这样称呼你。",sendCode:"寄验证码",code:"验证码",login:"登录",
+bindPhone:"绑手机号（防刷号，一支手机只能绑一个账号；绑好才能用点数）",bind:"绑定手机",
+s2t:"上传你的乐谱",s2s:"选一份 PDF（25MB 内），凯爷立刻数好页数。",pickPdf:"点这里选乐谱 PDF",pickHint:"也可以把文件拖进来",
+scanning:"凯爷翻谱估价中…",badPdf:"这份 PDF 读不了，换一份试试。",tooBig:"文件超过 25MB，换一份小一点的。",
+pages:n=>n+" 页",verses:n=>" · "+n+" 段歌词全标",
+s3t:"抄什么语言？要什么格式？",s3s:"歌词翻译抄在乐句上方，语言你选；格式决定要几点。",annoLang:"标注语言",fmt:"交付格式",
+s4t:"需要几 K点？",needCap:"这份谱需要",haveCap:"你现在有",
+s4sub:(f,p)=>f+" · "+p+" 页 · 1 点抄 1 页 PDF，格式加版按比例算。",
+enough:"点数够了，可以开抄！",short:n=>"还差 "+n+" K点，下一步补上就好。",toBuy:"去补 K点",
+s5t:"补一点 K点",s5sub:n=>"还差 "+n+" 点。点一包去付款，补上马上开抄；点数不过期。",rec:"推荐",off:d=>d+" 折",perPt:a=>"每点 US$"+a,
+bought:(amt,pts,bal)=>"付款 US$"+amt+" 成功（原型模拟），+"+pts+" K点到账！现在有 "+bal+" 点。",
+s6t:"确认，凯爷开抄",s6s:"看一眼，没问题就扣点开抄。",
+sumScore:"乐谱",sumLang:"标注语言",sumFmt:"交付格式",sumCost:"扣点",sumAfter:"扣完剩",
+go:n=>"扣 "+n+" 点，开始抄",
+s7t:"凯爷抄谱中",s7s:"不用离开这一页，抄好直接在这里下载。",
+stages:["凯爷收到了，排队中","抄谱中，蓝字歌词一句一句来","绿字术语＋像素自检","抄好了！"],
+s8t:"抄好了，快打开唱！",s8s:"成品在这里下载。",
+download:"下载成品 PDF",again:"再抄一份",dlSim:"（原型模拟，正式版直接下载成品）",
+proto:"内测原型：报价为浏览器即时估算；账号验证码在原型直接显示（正式版寄到邮箱）；付款、抄谱进度、成品下载为模拟。",
+pHello:"你好，音乐家",greet:n=>"你好，"+n,pLoginSub:"登录凯爷账号，新账号送 10 K点，马上抄 10 页。",pLogin:"登录 / 注册",
+buyK:"买 K点",buyMore:"买更多 K点",toPointsPage:"去买 K点页充值",logout:"登出",pts:n=>n+" K点",
+acctInfo:(e,p,ph)=>e+" · "+p+" K点"+(ph?" · 手机已绑 "+ph:" · 还没绑手机"),
+pMeta:(ph)=>(ph?"手机已绑 "+ph:"还没绑手机")+" · 1 点抄 1 页 PDF",
+badEmail:"email 格式不对",codeSim:c=>"原型模拟：验证码是 "+c+"（正式版寄到你的邮箱）",
+codeSent:"验证码寄到邮箱了，10 分钟内有效。",badCode:"验证码不对",welcome:"新账号，送你 10 点！",
+badPhone:"手机号格式不对",phoneUsed:"这支手机已经绑过账号了",phoneOk:"绑好了，点数可以用了。",
+needPhone:"先绑手机号才能用点数",capOut:"本月免费额度用完了，下个月再来",noPts:"点数不足",
+fmts:{pdf:["PDF 标注版","1 点／页"],fs:["PDF + forScore","1.25 点／页"],gn:["PDF + GoodNotes","1.25 点／页"],all:["三版全要","1.4 点／页"]}},
+en:{backHome:"Home",step:(a,b)=>"Step "+a+" of "+b,next:"Next",back:"Back",
+s1t:"Log in to Mr. K",s1s:"Email code, no password. New accounts get 10 free K points — 1 point copies 1 PDF page.",
+yourEmail:"Your email",acctName:"Account name",namePh:"What should Mr. K call you?",nameHint:"Required (1–30 characters) — so Mr. K knows what to call you.",nameNeed:"Add your account name first, so Mr. K knows what to call you.",nameLong:"Keep it to 30 characters or fewer.",nameSave:"Save name",nameEdit:"✎ Edit account name",nameSaved:"Got it — that's what we'll call you.",sendCode:"Send code",code:"Verification code",login:"Log in",
+bindPhone:"Link your phone (one phone per account; points unlock after linking)",bind:"Link phone",
+s2t:"Upload your score",s2s:"Pick a PDF (up to 25 MB) and Mr. K counts the pages right away.",pickPdf:"Tap to choose your score PDF",pickHint:"or drag the file here",
+scanning:"Mr. K is reading your score…",badPdf:"That PDF could not be read — try another one.",tooBig:"File is over 25 MB — try a smaller one.",
+pages:n=>n+(n===1?" page":" pages"),verses:n=>" · all "+n+" verses annotated",
+s3t:"Which language? Which format?",s3s:"The translation goes above every phrase. You pick the language; the format sets the points.",annoLang:"Annotation language",fmt:"Delivery format",
+s4t:"How many K points?",needCap:"This score needs",haveCap:"You have",
+s4sub:(f,p)=>f+" · "+p+" pages · 1 point per PDF page, extra formats scale up.",
+enough:"You have enough — ready to copy!",short:n=>n+" K points short. Top up in the next step.",toBuy:"Top up K points",
+s5t:"Top up K points",s5sub:n=>n+" points short. Tap a pack to pay; points never expire.",rec:"Best fit",off:d=>d+"% off",perPt:a=>"US$"+a+" / point",
+bought:(amt,pts,bal)=>"Paid US$"+amt+" (prototype simulation) — +"+pts+" K points! Balance: "+bal+".",
+s6t:"Confirm and start",s6s:"One quick look, then points are deducted and copying begins.",
+sumScore:"Score",sumLang:"Language",sumFmt:"Format",sumCost:"Points",sumAfter:"Left after",
+go:n=>"Use "+n+" points — start copying",
+s7t:"Mr. K is copying",s7s:"Stay on this page — download here when it is done.",
+stages:["Received — in the queue","Copying: blue lyrics, phrase by phrase","Green terms + pixel self-check","Done!"],
+s8t:"Done — open it and sing!",s8s:"Download your finished score here.",
+download:"Download finished PDF",again:"Copy another score",dlSim:"(prototype simulation — the real version downloads here)",
+proto:"Prototype: quotes are estimated in your browser; the login code is shown here (the real version emails it); payment, progress and download are simulated.",
+pHello:"Hello, musician",greet:n=>"Hello, "+n,pLoginSub:"Log in to Mr. K — new accounts get 10 free K points, enough for 10 pages.",pLogin:"Log in / Sign up",
+buyK:"Buy K points",buyMore:"Buy more K points",toPointsPage:"Go to the K points page",logout:"Log out",pts:n=>n+" K pts",
+acctInfo:(e,p,ph)=>e+" · "+p+" K points"+(ph?" · phone linked "+ph:" · phone not linked"),
+pMeta:(ph)=>(ph?"Phone linked "+ph:"Phone not linked")+" · 1 point = 1 PDF page",
+badEmail:"That email looks off",codeSim:c=>"Prototype: your code is "+c+" (the real version emails it)",
+codeSent:"Code sent to your inbox — valid for 10 minutes.",badCode:"Wrong code",welcome:"New account — 10 free points added!",
+badPhone:"That phone number looks off",phoneUsed:"This phone is already linked to an account",phoneOk:"Linked — your points are ready to use.",
+needPhone:"Link your phone before using points",capOut:"This month's free quota is used up — come back next month",noPts:"Not enough points",
+fmts:{pdf:["Annotated PDF","1 pt / page"],fs:["PDF + forScore","1.25 pts / page"],gn:["PDF + GoodNotes","1.25 pts / page"],all:["All three","1.4 pts / page"]}}
+};
+const t=()=>T[L];
+const ANNO=["简体中文","繁體中文","English","日本語","한국어","Deutsch","Français","Español","Italiano","Português","Русский"];
+const FMTS=[{id:"pdf",mult:1},{id:"fs",mult:1.25},{id:"gn",mult:1.25},{id:"all",mult:1.4}];
+const PACKS=[{pts:10,amt:"9.5",off:{tc:"9.5",sc:"9.5",en:"5"},per:"0.95"},
+{pts:30,amt:"25.5",off:{tc:"8.5",sc:"8.5",en:"15"},per:"0.85"},
+{pts:50,amt:"37.5",off:{tc:"7.5",sc:"7.5",en:"25"},per:"0.75"},
+{pts:100,amt:"70",off:{tc:"7",sc:"7",en:"30"},per:"0.70"}];
+let annoLang={sc:"简体中文",tc:"繁體中文",en:"English"}[L], fmtId="pdf";
+let quote=null,pages=0,fileName="",cur=1,spent=false;
+
+/* ---------- 精靈步驟：買點步（5）只在點數不足時進序列 ---------- */
+function needPoints(){return Math.ceil(pages*FMTS.find(f=>f.id===fmtId).mult);}
+function shortBy(){return Math.max(0,needPoints()-(acct?acct.points:0));}
+function sequence(){const s=[1,2,3,4];if(pages&&!spent&&shortBy()>0)s.push(5);return s.concat([6,7,8]);}
+function canEnter(n){
+  if(n===1)return true;
+  if(!acct||!acct.phone)return false;
+  if(n===2)return true;
+  if(!quote)return false;
+  if(n===5)return shortBy()>0;
+  if(n>=6)return spent||shortBy()===0;
+  return true;
+}
+function show(n){
+  if(!canEnter(n)){n=!acct||!acct.phone?1:(!quote?2:4);}
+  cur=n;
+  document.querySelectorAll(".wstep").forEach(s=>s.classList.toggle("on",+s.dataset.step===n));
+  const seq=sequence(),pos=seq.indexOf(n)+1;
+  $("progLabel").textContent=t().step(pos,seq.length);
+  $("progFill").style.width=(pos/seq.length*100)+"%";
+  $("progPts").textContent=acct?t().pts(acct.points):"";
+  if(n===4)renderStep4(); if(n===5)renderStep5(); if(n===6)renderStep6();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function goNext(){const seq=sequence(),i=seq.indexOf(cur);if(i<seq.length-1)show(seq[i+1]);}
+function goBack(){const seq=sequence(),i=seq.indexOf(cur);if(i>0)show(seq[i-1]);}
+document.querySelectorAll("[data-next]").forEach(b=>b.addEventListener("click",goNext));
+document.querySelectorAll("[data-back]").forEach(b=>b.addEventListener("click",goBack));
+
+/* ---------- 語言/格式/買點卡 ---------- */
+function renderPickers(){
+  $("langChips").innerHTML=ANNO.map(a=>'<button class="chip'+(a===annoLang?" on":"")+'" data-anno="'+a+'">'+a+"</button>").join("");
+  $("langChips").querySelectorAll(".chip").forEach(c=>c.addEventListener("click",()=>{annoLang=c.dataset.anno;renderPickers();}));
+  $("fmtCards").innerHTML=FMTS.map(f=>'<button class="fmt'+(f.id===fmtId?" on":"")+'" data-fmt="'+f.id+'"><b>'+t().fmts[f.id][0]+"</b><span class='mut'>"+t().fmts[f.id][1]+"</span></button>").join("");
+  $("fmtCards").querySelectorAll(".fmt").forEach(c=>c.addEventListener("click",()=>{fmtId=c.dataset.fmt;renderPickers();}));
+}
+function renderStep4(){
+  const need=needPoints(),have=acct?acct.points:0,short=shortBy();
+  $("s4sub").textContent=t().s4sub(fileName,pages);
+  $("needNum").textContent=need;$("haveNum").textContent=have;
+  $("enoughBox").innerHTML=short===0?'<div class="okbox">'+t().enough+"</div>":'<div class="warnbox">'+t().short(short)+"</div>";
+  $("next4").textContent=short===0?t().next:t().toBuy;
+}
+function renderStep5(){
+  const short=shortBy();
+  $("s5sub").textContent=t().s5sub(short);
+  const rec=PACKS.find(p=>p.pts>=short);
+  $("packs").innerHTML=PACKS.map(p=>'<button class="pack'+(rec&&p.pts===rec.pts?" rec":"")+'" data-pts="'+p.pts+'" data-amt="'+p.amt+'">'+
+    '<span class="off">'+t().off(p.off[L])+(rec&&p.pts===rec.pts?" · "+t().rec:"")+"</span><b>"+p.pts+" K點</b>"+
+    '<span class="amt">US$'+p.amt+'</span><div class="mut">'+t().perPt(p.per)+"</div></button>").join("");
+  $("packs").querySelectorAll(".pack").forEach(pk=>pk.addEventListener("click",()=>goPay(+pk.dataset.pts)));
+}
+function renderStep6(){
+  const need=needPoints();
+  $("summary").innerHTML=
+    t().sumScore+"：<b>"+fileName+"</b>（"+t().pages(pages)+"）<br>"+
+    t().sumLang+"：<b>"+annoLang+"</b><br>"+
+    t().sumFmt+"：<b>"+t().fmts[fmtId][0]+"</b><br>"+
+    t().sumCost+"：<b>"+need+" K點</b> · "+t().sumAfter+" <b>"+((acct?acct.points:0)-need)+" K點</b>";
+  $("goBtn").textContent=t().go(need);$("gateMsg").textContent="";
+}
+function applyLang(lang,persist){
+  L=lang;if(persist)try{localStorage.setItem("mrk-lang",lang);}catch(e){}
+  document.documentElement.lang={tc:"zh-Hant",sc:"zh-Hans",en:"en"}[L];
+  document.querySelectorAll("[data-i18n]").forEach(el=>{const v=t()[el.dataset.i18n];if(typeof v==="string")el.textContent=v;});
+  document.querySelectorAll("[data-i18n-ph]").forEach(el=>{const v=t()[el.dataset.i18nPh];if(typeof v==="string")el.placeholder=v;});
+  renderPickers();showAcct();show(cur);
+}
+
+/* ---------- 帳號面板（右上角圖標） ---------- */
+let panelOpen=false;
+function setPanel(open){
+  panelOpen=open;
+  $("panel").classList.toggle("on",open);$("scrim").classList.toggle("on",open);
+  $("panel").setAttribute("aria-hidden",String(!open));
+  $("acctBtn").setAttribute("aria-expanded",String(open));
+  document.body.style.overflow=open?"hidden":"";
+}
+$("acctBtn").addEventListener("click",()=>setPanel(!panelOpen));
+$("scrim").addEventListener("click",()=>setPanel(false));
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&panelOpen)setPanel(false);});
+(function(){const p=$("panel"),s=$("scrim"),zone=$("panelDrag");let startY=0,dy=0,drag=false,pid=null,samples=[];
+const reduced=()=>{try{return matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){return false}};
+zone.addEventListener("pointerdown",e=>{if(!panelOpen||drag)return;drag=true;pid=e.pointerId;startY=e.clientY;dy=0;samples=[{t:performance.now(),y:e.clientY}];p.style.transition="none";try{zone.setPointerCapture(pid)}catch(err){}e.preventDefault();});
+zone.addEventListener("pointermove",e=>{if(!drag||e.pointerId!==pid)return;const raw=e.clientY-startY;dy=raw<=0?raw:Math.min(raw*.25,14);samples.push({t:performance.now(),y:e.clientY});while(samples.length>2&&samples[0].t<performance.now()-120)samples.shift();p.style.transform="translateY("+dy+"px)";s.style.opacity=String(Math.max(0,Math.min(1,1-Math.max(0,-dy)/320)));});
+function end(e){if(!drag||(e&&e.pointerId!==undefined&&e.pointerId!==pid))return;drag=false;let v=0;if(samples.length>1){const a=samples[0],b=samples[samples.length-1];if(b.t>a.t)v=(b.y-a.y)/(b.t-a.t);}
+const close=dy<-90||(dy<-24&&v<-0.55);const clear=()=>{p.style.transform="";p.style.transition="";s.style.opacity="";s.style.transition="";};
+if(reduced()){if(close)setPanel(false);clear();return;}
+if(close){p.style.transition="transform .26s cubic-bezier(.32,.72,.24,1)";p.style.transform="translateY(-105%)";s.style.transition="opacity .26s";s.style.opacity="0";setTimeout(()=>{setPanel(false);clear();},270);}
+else{p.style.transition="transform .2s cubic-bezier(.32,.72,.24,1)";p.style.transform="translateY(0)";s.style.opacity="";setTimeout(clear,210);}dy=0;}
+zone.addEventListener("pointerup",end);zone.addEventListener("pointercancel",end);})();
+
+$("panelLogin").addEventListener("click",()=>{setPanel(false);show(1);});
+$("panelBuy").addEventListener("click",()=>{setPanel(false);saveWizard();location.href="../points/";});
+$("ptsPill").addEventListener("click",saveWizard);
+$("buyMore").addEventListener("click",saveWizard);
+$("panelLogout").addEventListener("click",()=>{
+  if(acctToken&&!acctToken.startsWith("sim:"))api("logout",{},true); /* 後端刪 session */
+  acct=null;acctToken=null;simCode=null;
+  try{localStorage.removeItem("mrk-token");}catch(e){}
+  $("code").value="";$("codeRow").style.display="none";$("acctMsg").textContent="";
+  setPanel(false);showAcct();show(1);
+});
+
+/* ---------- 上傳＋估價（estimator v2 原邏輯保留） ---------- */
+/* JS estimator v2（原邏輯逐字保留） */
+function estimateInk(ink,W,H){
+  const lineY=[];let run=[];
+  for(let y=0;y<H;y++){let s=0;for(let x=0;x<W;x++)s+=ink[y*W+x];
+    if(s>0.32*W)run.push(y);
+    else if(run.length){if(run[run.length-1]-run[0]<=6)lineY.push(run.reduce((a,b)=>a+b)/run.length);run=[];}}
+  const diffs=[];for(let i=1;i<lineY.length;i++){const d=lineY[i]-lineY[i-1];if(d>4&&d<25)diffs.push(d);}
+  diffs.sort((a,b)=>a-b);const sp=diffs.length?diffs[Math.floor(diffs.length/2)]:10;
+  const st=[];let cur=[];
+  for(const y of lineY){
+    if(cur.length&&(y-cur[cur.length-1]>2.2*sp||cur.length>=5)){
+      if(cur.length>=4)st.push(cur);cur=[];}
+    cur.push(y);}
+  if(cur.length>=4)st.push(cur);
+  /* connected components (4-connectivity union-find), staff lines masked */
+  const mask=new Uint8Array(ink);
+  for(const y of lineY)for(let dy=-1;dy<=1;dy++){const yy=Math.round(y)+dy;
+    if(yy>=0&&yy<H)mask.fill(0,yy*W,(yy+1)*W);}
+  const lab=new Int32Array(W*H),parent=[0];
+  const find=a=>{while(parent[a]!==a){parent[a]=parent[parent[a]];a=parent[a];}return a;};
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x;if(!mask[i])continue;
+    const l=x>0?lab[i-1]:0,u=y>0?lab[i-W]:0;
+    if(!l&&!u){parent.push(parent.length);lab[i]=parent.length-1;}
+    else if(l&&u&&find(l)!==find(u)){lab[i]=find(l);parent[find(u)]=find(l);}
+    else lab[i]=l||u;}
+  const boxes=new Map();
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x;if(!lab[i])continue;
+    const r=find(lab[i]);let b=boxes.get(r);
+    if(!b){b=[y,y+1,x,x+1,0];boxes.set(r,b);}
+    if(y<b[0])b[0]=y;if(y+1>b[1])b[1]=y+1;if(x<b[2])b[2]=x;if(x+1>b[3])b[3]=x+1;b[4]++;}
+  const comps=[];
+  for(const b of boxes.values()){const h=b[1]-b[0],w=b[3]-b[2];
+    if(h>=5&&h<=22&&w>=2&&w<=26&&b[4]>=6&&b[4]<=300)comps.push(b);}
+  let bands=0,lyricRows=0,syllMax=0,syllAll=0;const bandGaps=[];
+  for(let i=0;i<st.length-1;i++){
+    const ylo=st[i][st[i].length-1]+1,yhi=st[i+1][0]-1;
+    const bc=comps.filter(c=>{const cy=(c[0]+c[1])/2;return cy>=ylo&&cy<=yhi;})
+      .sort((a,b)=>(a[0]+a[1])-(b[0]+b[1]));
+    const rows=[];
+    for(const c of bc){const cy=(c[0]+c[1])/2;
+      if(rows.length&&cy-rows[rows.length-1][0]<=1.2*sp)rows[rows.length-1][1].push(c);
+      else rows.push([cy,[c]]);}
+    const lyr=[];
+    for(const[,rc0]of rows){const rc=rc0.slice().sort((a,b)=>a[2]-b[2]);
+      let words=0,prev=null;
+      for(const c of rc){if(prev===null||c[2]-prev>1.1*sp)words++;prev=c[3];}
+      const span=(Math.max(...rc.map(c=>c[3]))-Math.min(...rc.map(c=>c[2])))/W;
+      if(rc.length>=18&&words>=6&&span>=0.5&&rc.length/words>=1.8)
+        lyr.push(Math.min(words,16));}
+    if(lyr.length){bands++;lyricRows+=lyr.length;
+      syllMax+=Math.max(...lyr);syllAll+=lyr.reduce((a,b)=>a+b,0);
+      bandGaps.push((yhi-ylo)/sp);}
+  }
+  bandGaps.sort((a,b)=>a-b);
+  const medGap=bandGaps.length?bandGaps[Math.floor(bandGaps.length/2)]:0;
+  const strophic=bands>0&&lyricRows>=1.5*bands&&medGap>13;
+  return {staves:st.length,bands,lyricRows,syllMax,syllAll,strophic};
+}
 async function estimate(file){
   pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
   const doc=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;
-  pages=doc.numPages; let staves=0,systems=0,words=0,verseRows=1;
-  for(let p=1;p<=Math.min(pages,12);p++){
+  pages=doc.numPages;
+  const tot={staves:0,bands:0,lyricRows:0,syllMax:0,syllAll:0};
+  let strophicPages=0;const sampled=Math.min(pages,12);
+  for(let p=1;p<=sampled;p++){
     const page=await doc.getPage(p), vp0=page.getViewport({scale:1});
     const vp=page.getViewport({scale:1300/vp0.width});
     const cv=document.createElement("canvas");cv.width=vp.width;cv.height=vp.height;
@@ -78,97 +512,199 @@ async function estimate(file){
     const d=ctx.getImageData(0,0,cv.width,cv.height).data,W=cv.width,H=cv.height;
     const ink=new Uint8Array(W*H);
     for(let i=0;i<W*H;i++) ink[i]=d[i*4]<170?1:0;
-    const rowSum=new Int32Array(H);
-    for(let y=0;y<H;y++){let s=0;for(let x=0;x<W;x++)s+=ink[y*W+x];rowSum[y]=s;}
-    const lineY=[];let run=[];
-    for(let y=0;y<H;y++){ if(rowSum[y]>0.32*W) run.push(y);
-      else if(run.length){ if(run[run.length-1]-run[0]<=6)lineY.push(run.reduce((a,b)=>a+b)/run.length); run=[]; } }
-    /* relative spacing: line spacing sp; staff = up to 5 lines within 2.2sp;
-       system break only when gap > 12sp (dense Lied gaps 48-93px stay in-system) */
-    const diffs=[];for(let i=1;i<lineY.length;i++){const d=lineY[i]-lineY[i-1];if(d>4&&d<25)diffs.push(d);}
-    diffs.sort((a,b)=>a-b);const sp=diffs.length?diffs[Math.floor(diffs.length/2)]:10;
-    const st=[];let cur=[];
-    for(const y of lineY){
-      if(cur.length&&(y-cur[cur.length-1]>2.2*sp||cur.length>=5)){
-        if(cur.length>=4)st.push(cur);cur=[];}
-      cur.push(y);}
-    if(cur.length>=4)st.push(cur);
-    staves+=st.length;
-    const sys=[];for(let i=0;i<st.length;i++){const s=st[i];
-      if(i>0&&s[0]-st[i-1][st[i-1].length-1]>12*sp)sys.push([s]);
-      else if(sys.length)sys[sys.length-1].push(s);else sys.push([s]);}
-    systems+=sys.length;
-    /* lyric band components via column projection rows between vocal & piano staff */
-    for(const s of sys){ if(s.length<2)continue;
-      const ylo=Math.floor(s[0][s[0].length-1])+1, yhi=Math.ceil(s[1][0])-1;
-      if(yhi-ylo<8)continue;
-      const bandRows=[];
-      for(let y=ylo;y<yhi;y++){let c=0;for(let x=0;x<W;x++)c+=ink[y*W+x];bandRows.push(c>2?1:0);}
-      let rows=0,inRow=false;
-      for(const v of bandRows){if(v&&!inRow){rows++;inRow=true;}else if(!v)inRow=false;}
-      verseRows=Math.max(verseRows,Math.min(rows,4));
-      /* word blocks: column gaps in band */
-      let inWord=false,gap=0;
-      for(let x=0;x<W;x++){let c=0;for(let y=ylo;y<yhi;y++)c+=ink[y*W+x];
-        if(c>0){if(!inWord){words++;inWord=true;}gap=0;}
-        else if(inWord&&++gap>14)inWord=false;}
-    }
+    const f=estimateInk(ink,W,H);
+    for(const k in tot)tot[k]+=f[k];
+    if(f.strophic)strophicPages++;
   }
   const scale=pages>12?pages/12:1;
-  staves*=scale;systems*=scale;words*=scale;
-  let blue=Math.max(1,(1.300*staves-0.094*words+1.333*staves-0.123*words)/2);
-  /* strophic fix: multiple verse rows -> each verse annotated */
-  if(verseRows>1) blue*= (1+(verseRows-1)*0.85);
-  const green=0.50*systems;
-  return {blue,green,verseRows};
+  for(const k in tot)tot[k]*=scale;
+  const strophic=strophicPages>sampled/2;
+  let blue=(tot.syllMax/4+0.8*tot.staves)/2;
+  if(strophic)blue=Math.max(blue,tot.syllAll/3.2);
+  blue=Math.max(1,blue);
+  const green=0.50*tot.bands;
+  return {blue,green,verseRows:strophic?Math.max(2,Math.round(tot.lyricRows/Math.max(1,tot.bands))):1};
 }
 function priceOf(blue,green,mult){
   let base=blue*0.12+green*0.08, items=blue+green;
   if(items>=300)base*=0.68;else if(items>=100)base*=0.80;
   return Math.max(3,base*1.15*mult);
 }
-function refreshPrice(){
-  if(!quote)return;
-  const mult=parseFloat($("plan").value);
-  const full=priceOf(quote.blue,quote.green,mult);
-  if(isFree&&pages<=3){$("price").textContent="US$0";$("goBtn").textContent="免費開始抄";}
-  else if(isFree){$("price").textContent="前 3 頁免費／全首 US$"+full.toFixed(1);
-    $("goBtn").textContent="免費抄前 3 頁";}
-  else{$("price").textContent="US$"+full.toFixed(1);$("goBtn").textContent="付款並開始抄";}
-  const big=full>15||pages>20;
-  $("gateMsg").textContent=big?"這份譜比較大，凱爺親自確認接件（30 分鐘內沒回應自動接件）。":"凱爺自動接件，不用等。";
+
+async function handleFile(f){
+  if(!f)return;
+  if(f.size>25*1024*1024){$("scanMsg").textContent=t().tooBig;return;}
+  $("scanMsg").textContent=t().scanning;$("next2").disabled=true;
+  try{quote=await estimate(f);}catch(err){$("scanMsg").textContent=t().badPdf;return;}
+  fileName=f.name;
+  $("fileInfo").style.display="block";
+  $("fileInfo").textContent="🎼 "+fileName+" · "+t().pages(pages)+(quote.verseRows>1?t().verses(quote.verseRows):"");
+  $("scanMsg").textContent="";$("next2").disabled=false;
 }
-$("file").addEventListener("change",async e=>{
-  const f=e.target.files[0];if(!f)return;
-  const email=$("email").value.trim().toLowerCase();
-  $("scanMsg").textContent="凱爺翻譜估價中…";
-  try{ quote=await estimate(f); }catch(err){ $("scanMsg").textContent="這份 PDF 讀不了，換一份試試。";return; }
-  const used=JSON.parse(localStorage.getItem("mrk-free-used")||"[]");
-  isFree=email&&!used.includes(email);
-  $("freeTag").innerHTML=isFree?'<span class="free">首單免費 · 3 頁內</span>':"";
-  $("quoteInfo").textContent=f.name+" · "+pages+" 頁"+(quote.verseRows>1?" · "+quote.verseRows+" 段歌詞全標":"")+" · 確定工錢，抄完不加價";
-  $("s2").classList.add("on");refreshPrice();
-  $("s2").scrollIntoView({behavior:"smooth"});
+$("drop").addEventListener("click",()=>$("file").click());
+$("file").addEventListener("change",e=>handleFile(e.target.files[0]));
+["dragover","dragleave","drop"].forEach(ev=>$("drop").addEventListener(ev,e=>{
+  e.preventDefault();$("drop").style.background=ev==="dragover"?"#f7e9bd":"#fdf6dd";
+  if(ev==="drop")handleFile(e.dataTransfer.files[0]);}));
+
+/* ---------- 買點：點檔位進買點頁付款步驟（帶檔位＋來路，精靈狀態先存） ---------- */
+function goPay(pts){
+  if(!acct){show(1);return;}
+  saveWizard();
+  location.href="../points/?pack="+pts+"&from=order";
+}
+
+/* ---------- 確認開抄：扣點 → 進度模擬 → 下載 ---------- */
+$("goBtn").addEventListener("click",async()=>{
+  if(spent)return;
+  const need=needPoints();
+  if(shortBy()>0){show(5);return;}
+  const r=await spendPoints(need);
+  if(!r.ok){$("gateMsg").textContent=r.message;return;}
+  spent=true;showAcct();show(7);
+  t().stages.forEach((s,i)=>setTimeout(()=>{
+    $("statusTxt").textContent=s;$("barFill").style.width=[18,55,82,100][i]+"%";
+    if(i===3)setTimeout(()=>show(8),500);
+  },900*(i+1)));
 });
-$("plan").addEventListener("change",refreshPrice);
-$("lang").addEventListener("change",refreshPrice);
-$("goBtn").addEventListener("click",()=>{
-  const email=$("email").value.trim().toLowerCase();
-  if(isFree&&email){const used=JSON.parse(localStorage.getItem("mrk-free-used")||"[]");
-    if(!used.includes(email)){used.push(email);localStorage.setItem("mrk-free-used",JSON.stringify(used));}}
-  /* paid path (prototype): Stripe link in new tab, status continues here */
-  if(!isFree) window.open("https://buy.stripe.com/7sYfZb8AeeDm0nk9ya3Nm00","_blank");
-  $("s3").classList.add("on");$("s3").scrollIntoView({behavior:"smooth"});
-  const stages=[["凱爺收到了，排隊中",18],["抄譜中，藍字歌詞一句一句來",55],["綠字術語＋像素自檢",82],["抄好了！",100]];
-  stages.forEach(([t,p],i)=>setTimeout(()=>{$("statusTxt").textContent=t;$("barFill").style.width=p+"%";
-    if(p===100){$("s4").classList.add("on");$("s4").scrollIntoView({behavior:"smooth"});}},900*(i+1)));
+$("dlBtn").addEventListener("click",()=>{$("dlBtn").textContent=t().dlSim;});
+$("againBtn").addEventListener("click",()=>{
+  quote=null;pages=0;fileName="";spent=false;try{sessionStorage.removeItem("mrk-wizard");}catch(e){}$("file").value="";
+  $("fileInfo").style.display="none";$("next2").disabled=true;
+  $("dlBtn").textContent=t().download;show(2);
 });
-$("copyBtn").addEventListener("click",async()=>{
-  try{await navigator.clipboard.writeText($("shareTxt").value);$("copyBtn").textContent="複製好了，去分享吧";}
-  catch(e){$("shareTxt").select();}
+
+/* ===== 帳號＋點數：先打 /api/auth，後端未接（或內測預覽）時退回本機模擬 ===== */
+let acct=null,acctToken=null,simCode=null;
+try{acctToken=localStorage.getItem("mrk-token")||null;}catch(e){}
+const MONTHLY_CAP=500;
+const simDB=()=>JSON.parse(localStorage.getItem("mrk-sim-db")||'{"users":{},"phones":{},"usage":{}}');
+const simSave=d=>localStorage.setItem("mrk-sim-db",JSON.stringify(d));
+async function api(action,data={},auth=false){
+  try{
+    const r=await fetch("/api/auth",{method:"POST",headers:{"content-type":"application/json",
+      ...(auth&&acctToken?{authorization:"Bearer "+acctToken}:{})},
+      body:JSON.stringify({action,...data})});
+    if(r.status===503||r.status===404)return null;
+    return await r.json();
+  }catch(e){return null;}
+}
+function showAcct(){
+  $("acctOut").style.display=acct?"none":"block";
+  $("acctIn").style.display=acct?"block":"none";
+  $("panelOut").style.display=acct?"none":"block";
+  $("panelIn").style.display=acct?"block":"none";
+  $("ptsPill").style.display=acct?"inline-flex":"none"; /* 未登入不催儲值 */
+  const dot=$("acctDot");
+  if(acct){
+    $("acctInfo").textContent=t().acctInfo(acct.name||acct.email,acct.points,acct.phone);
+    $("phoneRow").style.display=acct.phone?"none":"block";
+            $("pHi").textContent=acct.name?t().greet(acct.name):t().pHello;$("pEmail").textContent=acct.email;$("pPoints").textContent=acct.points;$("pNameEdit").textContent=t().nameEdit;
+    $("pMeta").textContent=t().pMeta(acct.phone);
+    dot.style.display="flex";dot.textContent=acct.points>99?"99+":acct.points;
+  }else dot.style.display="none";
+  if(window.MrkInvite)window.MrkInvite.renderAll();
+  $("next1").disabled=!(acct&&acct.phone);
+  $("progPts").textContent=acct?t().pts(acct.points):"";
+}
+window.__mrkOrderRefresh=function(){try{acctToken=localStorage.getItem("mrk-token");}catch(e){}
+  if(!acctToken){acct=null;simCode=null;$("code").value="";$("codeRow").style.display="none";}
+  else if(acctToken.startsWith("sim:")){try{const u=simDB().users[acctToken.slice(4)];if(u)acct=u;}catch(e){}}
+  if(acct&&acct.name)$("name").value=acct.name;showAcct();};
+const validName=s=>{const n=String(s||"").trim();return n&&[...n].length<=30?n:null;};
+async function saveName(name){const r=await api("update-name",{name},true);
+  if(r){if(r.ok){acct=r.user;$("name").value=name;}return r;}
+  const d=simDB(),u=d.users[acct.email];if(!u)return{ok:false,message:t().nameNeed};
+  u.name=name;simSave(d);acct=u;$("name").value=name;return{ok:true};}
+$("pNameEdit").addEventListener("click",()=>{const row=$("pNameRow");const open=row.style.display==="none";row.style.display=open?"flex":"none";$("pNameMsg").textContent="";if(open){$("pNameInput").value=(acct&&acct.name)||"";$("pNameInput").focus();}});
+$("pNameSave").addEventListener("click",async()=>{const raw=$("pNameInput").value,n=validName(raw);if(!n){$("pNameMsg").textContent=[...raw.trim()].length>30?t().nameLong:t().nameNeed;return;}const r=await saveName(n);if(r&&!r.ok){$("pNameMsg").textContent=r.message||t().nameNeed;return;}try{localStorage.setItem("mrk-last-name",n);}catch(e){}showAcct();$("pNameRow").style.display="none";$("pNameMsg").textContent=t().nameSaved;});
+$("codeBtn").addEventListener("click",async()=>{
+  const email=$("email").value.trim().toLowerCase(),name=$("name").value.trim();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){$("acctMsg").textContent=t().badEmail;return;}
+  if(!validName(name)){$("acctMsg").textContent=[...name].length>30?t().nameLong:t().nameNeed;$("name").focus();return;}
+  const r=await api("request-code",{email,name});
+  if(r&&!r.ok){$("acctMsg").textContent=r.error==="name_required"?t().nameNeed:(r.message||t().badEmail);if(r.error==="name_required")$("name").focus();return;}
+  if(!r){simCode=String(100000+Math.floor(Math.random()*900000));
+    $("acctMsg").textContent=t().codeSim(simCode);}
+  else $("acctMsg").textContent=t().codeSent;
+  $("codeRow").style.display="block";
 });
-$("shot").addEventListener("change",e=>{
-  if(e.target.files[0])$("verifyMsg").textContent="收到截圖，首單免費結清，謝謝你幫凱爺傳話。";
+$("loginBtn").addEventListener("click",async()=>{
+  const email=$("email").value.trim().toLowerCase(),code=$("code").value.trim(),name=$("name").value.trim();
+  if(!validName(name)){$("acctMsg").textContent=[...name].length>30?t().nameLong:t().nameNeed;$("name").focus();return;}
+  const ref=new URLSearchParams(location.search).get("ref")||"";
+  const r=await api("verify",{email,code,ref,name});
+  if(r){
+    if(!r.ok){$("acctMsg").textContent=r.error==="name_required"?t().nameNeed:r.message;if(r.error==="name_required")$("name").focus();return;}
+    acctToken=r.token;try{localStorage.setItem("mrk-token",acctToken);}catch(e){}acct=r.user;
+  }else{
+    if(code!==simCode){$("acctMsg").textContent=t().badCode;return;}
+    const d=simDB();let u=d.users[email];
+    if(!u){const ALPH="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";let code="";
+      do{code="";for(let i=0;i<6;i++)code+=ALPH[Math.floor(Math.random()*ALPH.length)];}
+      while(Object.values(d.users).some(x=>x.inviteCode===code));
+      u={email,name:validName(name),phone:null,points:10,inviteCode:code,refCode:code,createdAt:Date.now(),
+      inviteCount:0,inviteEarned:0,redeemedInvite:false};
+      d.users[email]=u;simSave(d);$("acctMsg").textContent=t().welcome;}
+    else if(validName(name)&&u.name!==validName(name)){u.name=validName(name);simSave(d);}
+    acct=u;acctToken="sim:"+email;try{localStorage.setItem("mrk-token",acctToken);}catch(e){}
+  }
+  simCode=null;$("code").value="";$("codeRow").style.display="none";
+  try{localStorage.setItem("mrk-last-name",validName(name));}catch(e){}
+  showAcct();
 });
-$("dlBtn").addEventListener("click",()=>{$("dlBtn").textContent="（原型模擬，正式版直接下載成品）";});
-</script></body></html>
+$("phoneBtn").addEventListener("click",async()=>{
+  const phone=$("phone").value.trim();
+  const r=await api("bind-phone",{phone},true);
+  if(r){if(!r.ok){$("phoneMsg").textContent=r.message;return;}acct=r.user;}
+  else{
+    const norm=phone.replace(/[^\d+]/g,"");
+    if(!/^\+?\d{8,15}$/.test(norm)){$("phoneMsg").textContent=t().badPhone;return;}
+    const d=simDB();
+    if(d.phones[norm]&&d.phones[norm]!==acct.email){$("phoneMsg").textContent=t().phoneUsed;return;}
+    d.phones[norm]=acct.email;const u=d.users[acct.email];u.phone=norm;
+    simSave(d);acct=u;
+  }
+  $("phoneMsg").textContent=t().phoneOk;showAcct();
+});
+async function spendPoints(pts){
+  const r=await api("spend",{pages:pts},true);
+  if(r){if(r.ok)acct=r.user;return r;}
+  const d=simDB(),u=d.users[acct.email];
+  if(!u||!u.phone)return{ok:false,message:t().needPhone};
+  if(u.points<pts)return{ok:false,message:t().noPts};
+  const month=new Date().toISOString().slice(0,7);
+  const used=d.usage[month]||0;
+  if(used+pts>MONTHLY_CAP)return{ok:false,message:t().capOut};
+  u.points-=pts;d.usage[month]=used+pts;simSave(d);acct=u;showAcct();
+  return{ok:true,usedPoints:pts};
+}
+/* 去買點頁前存精靈狀態，回來不丟上傳/選擇（檔案本身已估價完，不需重傳） */
+let pendingStep=null;
+function saveWizard(){try{sessionStorage.setItem("mrk-wizard",JSON.stringify(
+ {cur,quote,pages,fileName,annoLang,fmtId,spent}));}catch(e){}}
+function restoreWizard(){try{const w=JSON.parse(sessionStorage.getItem("mrk-wizard")||"null");
+ if(!w)return;quote=w.quote;pages=w.pages||0;fileName=w.fileName||"";
+ annoLang=w.annoLang||annoLang;fmtId=w.fmtId||fmtId;spent=!!w.spent;cur=w.cur||1;pendingStep=cur;
+ if(quote){$("fileInfo").style.display="block";
+  $("fileInfo").textContent="🎼 "+fileName+" · "+t().pages(pages)+(quote.verseRows>1?t().verses(quote.verseRows):"");
+  $("next2").disabled=false;}
+ }catch(e){}}
+restoreWizard();applyLang(L,false);show(cur);
+try{const ln=localStorage.getItem("mrk-last-name");if(ln&&!$("name").value)$("name").value=ln;}catch(e){}
+(async()=>{ /* 已登入就恢復 */
+  if(!acctToken)return;
+  const r=await api("me",{},true);
+  if(r&&r.ok){acct=r.user;$("email").value=acct.email;$("name").value=acct.name||"";showAcct();show(pendingStep||cur);return;}
+  if(acctToken.startsWith("sim:")){const d=simDB();const u=d.users[acctToken.slice(4)];
+    if(u){acct=u;$("email").value=u.email;$("name").value=u.name||"";showAcct();show(pendingStep||cur);}}
+})();
+</script>
+<script>
+window.MrkInviteConfig={heroImg:"../assets/kaiye-singers-full.webp",deskHref:"../desk/",deskImg:"../assets/kaiye-desk-full.webp",
+getUser:function(){return acct;},setUser:function(u){acct=u;showAcct();},
+onChange:function(){window.__mrkOrderRefresh();},
+onLogin:function(){setPanel(false);show(1);}};
+</script>
+<script src="../assets/invite.js"></script>
+</body></html>
