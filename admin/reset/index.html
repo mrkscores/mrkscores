@@ -31,7 +31,8 @@
   <p id="msg"></p>
 </div>
 <script>
-const token = localStorage.getItem('mrk-token');
+let token = localStorage.getItem('mrk-token');
+if (token && token.startsWith('sim:')) { localStorage.removeItem('mrk-token'); token = null; }
 const nums = document.getElementById('nums');
 const msg = document.getElementById('msg');
 const go = document.getElementById('go');
@@ -48,8 +49,14 @@ async function load(){
     nums.innerHTML = '<span class="warn">尚未登入。</span><br>先回<a href="/">首頁</a>用管理員信箱登入，再回來這一頁。';
     return;
   }
-  const r = await fetch('/api/admin/reset-test-data', {headers:{authorization:'Bearer '+token}});
-  const d = await r.json().catch(()=>({}));
+  let r, d;
+  try {
+    r = await fetch('/api/admin/reset-test-data', {headers:{authorization:'Bearer '+token}});
+    d = await r.json().catch(()=>({}));
+  } catch(e) {
+    nums.innerHTML = '<span class="warn">連不上伺服器（' + e.message + '）。</span><br><a href="">點這裡重新整理</a>再試一次。';
+    return;
+  }
   if(!r.ok || !d.ok){
     nums.innerHTML = '<span class="warn">讀不到數字（' + (d.message||r.status) + '）。</span><br>先回<a href="/">首頁</a>用管理員信箱重新登入，再回來這一頁。';
     return;
@@ -60,12 +67,19 @@ async function load(){
 go.onclick = async () => {
   go.disabled = true;
   msg.textContent = '刪除中…';
-  const r = await fetch('/api/admin/reset-test-data', {
-    method:'POST',
-    headers:{'content-type':'application/json', authorization:'Bearer '+token},
-    body: JSON.stringify({confirm:'WIPE_ALL_DATA'})
-  });
-  const d = await r.json().catch(()=>({}));
+  let r, d;
+  try {
+    r = await fetch('/api/admin/reset-test-data', {
+      method:'POST',
+      headers:{'content-type':'application/json', authorization:'Bearer '+token},
+      body: JSON.stringify({confirm:'WIPE_ALL_DATA'})
+    });
+    d = await r.json().catch(()=>({}));
+  } catch(e) {
+    msg.innerHTML = '<span class="warn">連不上伺服器（' + e.message + '），沒有刪除。重新整理再試。</span>';
+    go.disabled = false;
+    return;
+  }
   if(r.ok && d.ok){
     show('重置後：', d.after);
     localStorage.removeItem('mrk-token');
