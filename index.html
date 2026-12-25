@@ -252,7 +252,9 @@ textarea{resize:vertical;line-height:1.7}
 .faq summary::after{content:"＋";color:var(--brass);font-weight:900;flex:none}
 .faq details[open] summary::after{content:"－"}
 .faq .a{padding:0 22px 20px;color:var(--muted);line-height:1.85;font-size:15px}
-.faq .a b{color:var(--ink)}
+.faq .a b{color:var(--ink);font-size:1.12em}
+.faq .a p{margin:0 0 12px}
+.faq .a p:last-child{margin-bottom:0}
 
 /* final */
 .final{margin:84px 0 0;background:var(--green);border-radius:30px;padding:clamp(40px,7vw,68px) 26px;text-align:center;color:#f0e8d4}
@@ -1140,10 +1142,10 @@ footer .foot-intro,footer .foot-service{display:none}
     <h2>問凱爺。</h2>
     <p class="one">四個問題，答完。</p>
     <div class="faq" style="text-align:left">
-      <details><summary>字會擋住音符嗎？</summary><div class="a">不會，這是凱爺的第一條規矩：藍字翻譯寫在聲樂譜表上方、離原句最近的空白處，水平對準你正唱的那一句；綠字術語則貼在原標記旁邊。每一條都避開音符、歌詞、力度記號與你自己的手寫筆記，交付前逐頁檢查有沒有壓到墨。遇到樂句很擠的段落，字會縮小或往上挪一層，但絕不蓋住譜面——你排練時低頭一瞥，看到的是意思，不是遮擋。</div></details>
-      <details><summary>是逐字直譯嗎？</summary><div class="a">不是逐字對照，而是逐句譯意思。凱爺先查原劇本與詩文，確認每一句在上下文裡真正說什麼，再用你選的語言把完整意思寫出來：語序會調整成自然的說法，詩人省略的主詞與連接詞會補齊，古字、雙關或文化典故會用小字附註。重複的樂句每次都重新標注，宣敘調裡誰對誰說話也看得出來。目標只有一個：你唱到那一句時，心裡想的畫面和角色一樣。</div></details>
-      <details><summary>forScore／GoodNotes 能改字嗎？</summary><div class="a">能，而且是真正的原生文字，不是貼上去的圖片。forScore 版（.4sc）與 GoodNotes 版裡，每一條藍字、綠字都是獨立的文字框：點選就能改字、拖動位置、調整大小，不想要的整條刪掉也行；你的手寫筆記、畫線、呼吸記號照常疊加在上面，互不干擾。角色高光在 forScore 裡也可以擦除或改色。PDF 版則是定版，適合列印與演出當天使用。三種格式都在 iPad 上實測過，匯入就能用。</div></details>
-      <details><summary>我的譜會被留下來嗎？</summary><div class="a">你的譜只用於完成你的訂單，不會分享、出售，也不會拿去做其他用途。成品會留在你的帳號「我的訂單」裡，方便你隨時重新下載；原譜與成品都只有凱爺本人處理。想刪除的話，到客服專區留言，客服會在一個工作日內把原譜與成品一併刪掉並回覆確認。付款由 Stripe 處理，本站不經手、也不儲存你的卡號。</div></details>
+      <details><summary>字會擋住音符嗎？</summary><div class="a"><p><b>不會。一個音符都不會被蓋住。</b></p><p>藍字翻譯就寫在你唱的那一句正上方，緊貼原句、水平對齊，眼睛一瞥就對得上。</p><p>綠字術語貼在原標記旁邊——意思就在記號旁邊，不用翻字典、不用猜。</p><p>音符、歌詞、力度記號、你自己的手寫筆記，每一條都繞開。樂句再擠，字只會縮小或往上挪，絕不壓墨。</p><p>交付前由凱爺本人逐頁檢查，保證你排練、演出都順暢。</p></div></details>
+      <details><summary>是逐字直譯嗎？</summary><div class="a"><p><b>不是。凱爺譯的是意思，不是字典。</b></p><p>每一首先查原劇本與詩文，弄清這一句在上下文裡真正說什麼，再用你選的語言，逐句寫成自然好懂的話。</p><p>詩人省略的主詞與連接詞會補齊；古字、雙關、文化典故，用小字附註。</p><p>重複的樂句每次重新標注；宣敘調裡誰對誰說話，也看得出來。</p><p>目標只有一個：你唱到那一句時，心裡想的畫面和角色一樣。</p></div></details>
+      <details><summary>forScore／GoodNotes 能改字嗎？</summary><div class="a"><p><b>能。而且是真正的原生文字，不是貼上去的圖片。</b></p><p>forScore（.4sc）與 GoodNotes 版裡，每一條藍字、綠字都是獨立的文字框：點選就能改字、拖動位置、調整大小，不想要的整條刪掉也行。</p><p>你的手寫筆記、畫線、呼吸記號照常疊在上面，互不干擾。角色高光在 forScore 裡也可以擦除或改色。</p><p>PDF 版則是定版，適合列印與演出當天使用。</p><p>三種格式都在 iPad 上實測過，匯入就能用。</p></div></details>
+      <details><summary>我的譜會被留下來嗎？</summary><div class="a"><p><b>只為完成你的訂單，不作其他用途。</b></p><p>你的譜不會分享、不會出售，也不會拿去做別的事。原譜與成品都只有凱爺本人處理。</p><p>成品會留在你的帳號「我的訂單」裡，隨時可以重新下載。</p><p>想刪除的話，到客服專區留言，客服會在一個工作日內把原譜與成品一併刪掉，並回覆確認。</p><p>付款由 Stripe 處理，本站不經手、也不儲存你的卡號，保障你的付款安全。</p></div></details>
     </div>
   </section>
 

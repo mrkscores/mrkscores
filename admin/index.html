@@ -1,13 +1,135 @@
-<!DOCTYPE html>
-<html lang="zh-Hant">
-<head>
-<meta charset="utf-8">
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="refresh" content="0;url=/admin/orders">
-<title>凱爺抄譜後台</title>
-</head>
-<body>
-<p>前往<a href="/admin/orders">訂單後台</a>…</p>
-<script>location.replace('/admin/orders');</script>
-</body>
-</html>
+<title>凱爺抄譜｜站長後台</title>
+<style>
+:root{--green:#123a2b;--brass:#c9a227;--cream:#f7efdb;--ink:#1d2b24}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang TC","Noto Sans TC",sans-serif;background:#f4efe3;color:var(--ink)}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+.card{background:#fffdf6;border:1px solid #e3d9bd;border-radius:20px;padding:20px;margin:16px 0}
+h1{color:var(--green);font-size:26px;margin:0 0 6px}h2{color:var(--green);font-size:19px;margin:0 0 10px}
+.sub,.mut{color:#5c6a60;line-height:1.6;font-size:14px}
+input{width:100%;padding:11px;border:2px solid #d8cda6;border-radius:12px;font-size:15px;margin:6px 0;background:#fff}
+.btn{display:inline-block;padding:11px 18px;border:0;border-radius:13px;background:var(--green);color:var(--cream);
+font-size:15px;font-weight:800;cursor:pointer;margin:6px 6px 0 0;text-decoration:none}
+.btn.gold{background:var(--brass);color:#0b2a1f}.btn.ghost{background:transparent;color:var(--green);border:2px solid #d8cda6}
+.btn:disabled{opacity:.5}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px;margin-top:12px}
+.stat{background:#fff;border:2px solid #e3d9bd;border-radius:14px;padding:12px;text-align:center}
+.stat b{display:block;color:var(--green);font-size:24px;line-height:1.2}
+.stat span{color:#5c6a60;font-size:12px;font-weight:700}
+.stat.hot{border-color:var(--brass);background:#fff8e2}
+.user{border:2px solid #e3d9bd;border-radius:14px;padding:13px 15px;margin-top:10px;background:#fff;cursor:pointer}
+.user.on{border-color:var(--brass);background:#fff8e2}.user b{color:var(--green)}
+.meta{color:#5c6a60;font-size:13px;line-height:1.65;word-break:break-all}
+.pill{display:inline-block;background:#e7f4e9;color:#17663a;border-radius:999px;padding:3px 11px;font-weight:800;font-size:12px}
+.pill.pts{background:#fdf3d7;color:#8a6d1a}
+.detail{margin-top:10px;border-top:1px dashed #d8cda6;padding-top:10px;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row input{flex:1;min-width:140px;width:auto}
+label{font-size:13px;font-weight:700;color:var(--green)}
+</style></head><body>
+<div class="wrap">
+<section class="card">
+<h1>凱爺抄譜｜站長後台</h1>
+<p class="sub">全部訂單狀態與全部帳號狀態一頁看完。訂單的接件、上傳成品、完成交付在訂單管理頁。</p>
+<div>
+<a class="btn gold" href="orders">訂單管理（接件／交付）</a>
+<button class="btn" id="load">重新載入</button>
+</div>
+<p class="sub" id="loginHint" hidden>先回首頁用管理員信箱登入，再回來。
+<a class="btn gold" href="../">回首頁登入</a></p>
+<span class="mut" id="msg"></span>
+<div class="grid" id="totals"></div>
+</section>
+
+<section class="card">
+<h2>全部帳號</h2>
+<input id="search" type="search" placeholder="搜尋 email／名稱／手機">
+<div id="list"></div>
+</section>
+</div>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let users=[];
+function tok(){try{const v=localStorage.getItem("mrk-token")||"";
+ return v.startsWith("sim:")?"":v;}catch(e){return "";}}
+async function api(path,opts={}){
+ const v=tok();
+ const r=await fetch(path,{...opts,headers:{...(opts.headers||{}),
+  ...(v?{authorization:"Bearer "+v}:{})}});
+ const j=await r.json().catch(()=>null);
+ if(r.status===401||r.status===403)$("loginHint").hidden=false;
+ return{r,j};
+}
+function say(m){$("msg").textContent=m;}
+function fmtDate(t){return t?new Date(t).toLocaleString("zh-TW",{hour12:false}):"—";}
+function renderTotals(t){
+ const cells=[
+  ["帳號總數",t.users],["待確認接件",t.pending,1],["抄譜中",t.inProgress,1],
+  ["待交付確認",t.awaiting,1],["已完成訂單",t.completed],["已取消",t.cancelled],
+  ["訂單總數",t.orders],["完成頁數",t.pagesDone],
+  ["流通中點數",t.pointsOutstanding],["累計買點",t.purchasedPoints],
+ ];
+ if(t.views!==null&&t.views!==undefined)cells.push(["首頁瀏覽",t.views]);
+ $("totals").innerHTML=cells.map(c=>
+  '<div class="stat'+(c[2]&&c[1]>0?" hot":"")+'"><b>'+esc(c[1])+"</b><span>"+esc(c[0])+"</span></div>").join("");
+}
+function renderUsers(){
+ const q=$("search").value.trim().toLowerCase();
+ const rows=users.filter(u=>!q||
+  (u.email+" "+(u.name||"")+" "+(u.phone||"")).toLowerCase().includes(q));
+ $("list").innerHTML=rows.map(u=>
+  '<div class="user" data-i="'+users.indexOf(u)+'"><b>'+esc(u.name||"（未填名稱）")+'</b> '+
+  '<span class="pill pts">'+esc(u.points)+' 點</span> '+
+  '<span class="pill">訂單 '+esc(u.ordersTotal)+'（完成 '+esc(u.ordersDone)+'）</span>'+
+  '<div class="meta">'+esc(u.email)+(u.phone?" · "+esc(u.phone):" · 未綁手機")+
+  "<br>註冊："+esc(fmtDate(u.created))+" · 買過 "+esc(u.purchasedPoints)+" 點"+
+  " · 邀請碼 "+esc(u.inviteCode||"—")+"（成功邀請 "+esc(u.inviteCount)+" 人、賺 "+esc(u.inviteEarned)+" 點"+
+  (u.redeemedInvite?"、已兌換他人邀請":"")+"）"+
+  "<br>掃臉："+(u.passkeys>0?"已綁 "+esc(u.passkeys)+" 把":"未綁")+
+  " · 登入中裝置 "+esc(u.activeSessions)+
+  " · 最近訂單："+esc(fmtDate(u.lastOrder))+"</div>"+
+  '<div class="detail" hidden>'+
+  '<label>手動調整點數（正數贈點、負數扣點，會寫入點數紀錄）</label>'+
+  '<div class="row"><input type="number" step="1" placeholder="例如 10 或 -5" data-adj>'+
+  '<button class="btn gold" data-apply>套用調整</button></div>'+
+  '<span class="mut" data-adjmsg></span></div></div>').join("")
+  ||'<p class="mut">沒有符合的帳號。</p>';
+ $("list").querySelectorAll(".user").forEach(el=>{
+  el.addEventListener("click",e=>{
+   if(e.target.closest(".detail"))return;
+   const d=el.querySelector(".detail");
+   d.hidden=!d.hidden;el.classList.toggle("on",!d.hidden);
+  });
+  el.querySelector("[data-apply]").addEventListener("click",async()=>{
+   const u=users[Number(el.dataset.i)];
+   const input=el.querySelector("[data-adj]"),m=el.querySelector("[data-adjmsg]");
+   const delta=Number(input.value);
+   if(!Number.isSafeInteger(delta)||delta===0){m.textContent="輸入非零整數。";return;}
+   if(!confirm("確定把 "+u.email+" 的點數調整 "+(delta>0?"+"+delta:delta)+" 點？目前 "+u.points+" 點。"))return;
+   m.textContent="調整中…";
+   const{r,j}=await api("/api/admin/users",{method:"POST",
+    headers:{"content-type":"application/json"},
+    body:JSON.stringify({email:u.email,delta})});
+   if(j&&j.ok){m.textContent="完成，現在 "+j.points+" 點。";input.value="";load();}
+   else m.textContent="失敗："+((j&&(j.message||j.error))||r.status);
+  });
+ });
+}
+async function load(){
+ if(!tok()){$("loginHint").hidden=false;say("尚未登入。");return;}
+ $("loginHint").hidden=true;say("載入中…");
+ const{r,j}=await api("/api/admin/users");
+ if(!j||!j.ok){say("載入失敗："+((j&&(j.message||j.error))||r.status));return;}
+ users=j.users||[];
+ renderTotals(j.totals||{});
+ renderUsers();
+ say("共 "+users.length+" 個帳號。");
+}
+$("load").addEventListener("click",load);
+$("search").addEventListener("input",renderUsers);
+load();
+</script>
+</body></html>
