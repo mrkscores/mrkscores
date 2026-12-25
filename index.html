@@ -327,8 +327,6 @@ html[lang="en"] .hero .bubble p span:first-child{margin-left:-.45em}
 .copy-btn{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:9px 18px;font-weight:700;color:var(--green);min-height:44px}
 .pay-row{margin-top:24px;border-top:1px dashed var(--line);padding-top:24px;text-align:center}
 .pay-note{margin:0 auto 16px;max-width:520px;color:var(--muted);font-size:14.5px;line-height:1.75}
-.btn.paypal{background:#ffc439;color:#003087;box-shadow:0 5px 0 #cf9a1d}
-.btn.paypal:active{box-shadow:0 2px 0 #cf9a1d}
 footer img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid var(--brass2);box-shadow:0 8px 20px rgba(20,52,43,.16);display:block;margin:0 auto 12px}
 
 .audience-badge{display:inline-flex;align-items:center;gap:8px;max-width:100%;text-align:center;background:var(--green);color:#f6e8c8;border:1px solid var(--brass);border-radius:999px;padding:9px 18px;font-weight:900;font-size:15px;letter-spacing:.04em;margin-bottom:20px;box-shadow:0 8px 20px rgba(20,52,43,.22)}
@@ -374,6 +372,13 @@ html[lang="zh-Hans"] .who-note{font-family:"Noto Serif SC","Songti SC",serif}
 .lang-switch button.on{background:var(--green);color:#fff;box-shadow:0 2px 8px rgba(20,52,43,.25)}
 .lang-switch button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
 footer .lang-switch{width:fit-content;margin:24px auto 0}
+.foot-legal{margin-top:26px;display:flex;gap:10px;justify-content:center;align-items:center;font-size:13px;color:var(--muted)}
+.foot-legal a{color:var(--muted);text-decoration:none;font-weight:600}
+.foot-legal a:hover{color:var(--green);text-decoration:underline}
+.foot-copy{margin:14px 0 0;font-size:12.5px;color:var(--muted);letter-spacing:.02em}
+.foot-meta{margin:5px 0 0;font-size:12.5px;color:var(--muted)}
+.foot-meta a{color:var(--muted);text-decoration:none}
+.foot-meta a:hover{text-decoration:underline}
 .cta-short{display:none}
 @media(max-width:760px){.lang-more{display:none}.lang-switch button{padding:7px 9px}}
 @media(max-width:640px){
@@ -699,6 +704,32 @@ p,li,.lede,.faq .a,.quote p,.final p,.about p,.scene p,.who-card p,
 .tile .glyph{font-family:"Noto Serif TC","Noto Serif SC",serif;font-weight:900;font-size:84px;line-height:1;margin-bottom:auto;opacity:.92}
 .tile h3{font-size:27px;margin:18px 0 6px}
 .tile p{margin:0;font-size:16.5px;line-height:1.55;opacity:.88}
+/* 藍綠黃三卡：小動畫示範（新版視覺） */
+.tile-anim::after{content:"";position:absolute;top:0;bottom:0;width:45%;left:0;background:linear-gradient(105deg,transparent,rgba(255,255,255,.45),transparent);transform:translateX(-160%) skewX(-18deg);animation:tileSheen 7s ease-in-out infinite;pointer-events:none}
+.tile-anim:nth-child(2)::after{animation-delay:1.4s}
+.tile-anim:nth-child(3)::after{animation-delay:2.8s}
+.tile-anim:nth-child(4)::after{animation-delay:4.2s}
+@keyframes tileSheen{0%,55%{transform:translateX(-160%) skewX(-18deg)}80%,100%{transform:translateX(320%) skewX(-18deg)}}
+.tile-anim .glyph{animation:glyphFloat 5s ease-in-out infinite alternate}
+@keyframes glyphFloat{from{transform:translateY(0)}to{transform:translateY(-5px)}}
+.tile .demo{margin-top:16px;min-height:46px;font-size:15.5px;line-height:1.5;position:relative}
+.demo-blue{background:repeating-linear-gradient(to bottom,transparent 0 10px,rgba(29,58,87,.14) 10px 11px);padding:2px 2px 0}
+.demo-blue .trans{display:block;color:#0085e0;font-weight:800;animation:transIn 4.8s ease-in-out infinite}
+.demo-blue .orig{display:block;color:rgba(29,58,87,.6);font-style:italic;font-family:Georgia,"Times New Roman",serif}
+@keyframes transIn{0%,10%{opacity:0;transform:translateY(7px)}28%,80%{opacity:1;transform:translateY(0)}94%,100%{opacity:0;transform:translateY(-4px)}}
+.demo-green .tempo{color:#009444;font-weight:900;font-size:19px;font-family:Georgia,serif}
+.demo-green .beat{display:inline-block;width:11px;height:11px;border-radius:50%;background:#00bf63;margin-left:10px;vertical-align:middle;animation:beatPulse .833s ease-in-out infinite}
+@keyframes beatPulse{0%,100%{transform:scale(1);opacity:.55}18%{transform:scale(1.45);opacity:1}}
+.demo-green .hair{display:block;color:#009444;font-weight:900;font-size:20px;letter-spacing:2px;transform-origin:left center;animation:hairGrow 4.8s ease-in-out infinite}
+@keyframes hairGrow{0%,12%{transform:scaleX(.25);opacity:.35}55%,85%{transform:scaleX(1);opacity:1}100%{transform:scaleX(.25);opacity:.35}}
+.tile-hl{background:linear-gradient(150deg,#fffde7,#fff59d 52%,#ffee58);color:#4a3f00}
+.tile-hl .glyph{color:#e8a800;text-shadow:0 0 22px rgba(255,234,0,.95),0 2px 0 rgba(255,255,255,.7)}
+.hl-line{position:relative;display:inline-block;padding:3px 8px;font-weight:800;color:#3d3400}
+.hl-line::before{content:"";position:absolute;inset:6% -3px;background:rgba(255,234,0,.72);border-radius:4px;box-shadow:0 0 14px rgba(255,234,0,.65);transform:skewX(-9deg) scaleX(0);transform-origin:left center;animation:hlSweep 4.8s ease-in-out infinite}
+.hl-line span{position:relative}
+@keyframes hlSweep{0%,14%{transform:skewX(-9deg) scaleX(0);opacity:1}46%,82%{transform:skewX(-9deg) scaleX(1);opacity:1}96%,100%{transform:skewX(-9deg) scaleX(1);opacity:0}}
+@media (prefers-reduced-motion: reduce){.tile-anim::after,.tile-anim .glyph,.demo-blue .trans,.demo-green .beat,.demo-green .hair,.hl-line::before{animation:none}.hl-line::before{transform:skewX(-9deg) scaleX(1)}}
+
 .tile.sticker{overflow:visible}
 .app-sticker{position:absolute;top:-20px;right:-16px;width:78px;height:78px;border-radius:22%;transform:rotate(12deg);box-shadow:0 0 0 4px #fff,0 10px 22px rgba(20,40,32,.28);z-index:2;pointer-events:none}
 @media(max-width:820px){.app-sticker{width:17vw;height:17vw;top:-4vw;right:-3vw}}
@@ -717,6 +748,71 @@ p,li,.lede,.faq .a,.quote p,.final p,.about p,.scene p,.who-card p,
 @media(max-width:820px){.flow4{grid-template-columns:1fr 1fr}}
 .flow4 .tile{min-height:210px}
 .flow4 .glyph{font-size:64px}
+/* 數字膠囊＋四步卡：小動畫（同藍綠黃設計語言） */
+.num-card{position:relative;overflow:hidden}
+.num-card::after{content:"";position:absolute;top:0;bottom:0;width:45%;left:0;background:linear-gradient(105deg,transparent,rgba(255,255,255,.5),transparent);transform:translateX(-160%) skewX(-18deg);animation:tileSheen 7s ease-in-out infinite;pointer-events:none}
+.num-card:nth-child(2)::after{animation-delay:1.1s}
+.num-card:nth-child(3)::after{animation-delay:2.2s}
+.num-card:nth-child(4)::after{animation-delay:3.3s}
+.num-card .n{white-space:nowrap;font-size:clamp(40px,6.2vw,64px);animation:glyphFloat 5s ease-in-out infinite alternate}
+.num-card:nth-child(2) .n{animation-delay:.7s}
+.num-card:nth-child(3) .n{animation-delay:1.4s}
+.num-card:nth-child(4) .n{animation-delay:2.1s}
+.num-card .n small{font-size:.34em}
+.stat-demo,.flow-demo{height:44px;margin-top:18px;display:flex;align-items:center;justify-content:center;gap:8px;position:relative}
+.flow-demo{justify-content:flex-start;margin:14px 0 2px}
+.demo-staff{width:80%;height:34px;position:relative;background:repeating-linear-gradient(to bottom,transparent 0 7px,rgba(18,58,43,.25) 7px 8px)}
+.demo-staff i{position:absolute;top:-5px;left:2%;width:13px;height:13px;border-radius:50%;background:#0085e0;box-shadow:0 3px 8px rgba(0,133,224,.45);animation:staffGlide 4.8s ease-in-out infinite}
+@keyframes staffGlide{0%,10%{left:2%;transform:translateY(0);opacity:0}22%{opacity:1}52%{left:48%;transform:translateY(-6px);opacity:1}84%{left:90%;transform:translateY(0);opacity:1}96%,100%{left:94%;opacity:0}}
+.lang-chips span{min-width:38px;padding:6px 8px;border-radius:999px;background:rgba(255,255,255,.6);font-size:14px;font-weight:900;text-align:center;animation:chipCycle 4.8s ease-in-out infinite}
+.lang-chips span:nth-child(2){animation-delay:1.2s}
+.lang-chips span:nth-child(3){animation-delay:2.4s}
+.lang-chips span:nth-child(4){animation-delay:3.6s}
+@keyframes chipCycle{0%,18%{background:#123a2b;color:#fff;transform:translateY(-3px) scale(1.07)}30%,100%{background:rgba(255,255,255,.6);color:inherit;transform:none}}
+.demo-clock{width:40px;height:40px;border:3px solid #1d3a57;border-radius:50%;position:relative;background:rgba(255,255,255,.6);box-shadow:inset 0 0 0 3px rgba(255,255,255,.5)}
+.demo-clock::before,.demo-clock::after{content:"";position:absolute;left:calc(50% - 1.5px);bottom:50%;width:3px;border-radius:99px;background:#1d3a57;transform-origin:50% 100%}
+.demo-clock::before{height:15px;animation:clockSpin 10s linear infinite}
+.demo-clock::after{height:10px;transform:rotate(305deg)}
+@keyframes clockSpin{to{transform:rotate(360deg)}}
+.demo-save{width:80%;height:13px;border-radius:999px;background:rgba(92,52,24,.18);overflow:hidden}
+.demo-save i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#e8a33d,#c96f2e);transform-origin:left center;animation:saveFill 4.8s ease-in-out infinite}
+@keyframes saveFill{0%,12%{transform:scaleX(0)}58%,86%{transform:scaleX(1);opacity:1}97%,100%{transform:scaleX(1);opacity:0}}
+.up-doc{width:36px;height:44px;background:#fff;border-radius:7px;box-shadow:0 8px 18px rgba(74,58,20,.22);display:grid;place-items:center;font-size:11px;font-weight:900;color:#b03a2e;animation:docUp 3.6s ease-in-out infinite}
+.up-arrow{font-size:26px;font-weight:900;color:#8a6d1f;animation:arrowBounce 1.8s ease-in-out infinite}
+@keyframes docUp{0%,100%{transform:translateY(5px) rotate(-2deg)}50%{transform:translateY(-6px) rotate(2deg)}}
+@keyframes arrowBounce{0%,100%{transform:translateY(3px);opacity:.55}50%{transform:translateY(-4px);opacity:1}}
+.write-lines{width:84%}
+.write-lines i{display:block;height:8px;border-radius:999px;margin:8px 0;transform-origin:left center;animation:writeLine 4.2s ease-in-out infinite}
+.write-lines i:nth-child(1){width:90%;background:#0085e0}
+.write-lines i:nth-child(2){width:62%;background:#00a651;animation-delay:.4s}
+.write-lines i:nth-child(3){width:76%;background:#0085e0;animation-delay:.8s}
+@keyframes writeLine{0%,12%{transform:scaleX(0);opacity:.4}48%,86%{transform:scaleX(1);opacity:1}97%,100%{transform:scaleX(1);opacity:0}}
+.tile-done{background:linear-gradient(150deg,#e2f6e6,#b9e8c6);color:#123a2b}
+.done-check{width:44px;height:44px;border-radius:50%;background:#00a651;color:#fff;display:grid;place-items:center;font-size:25px;font-weight:900;animation:checkPop 3.6s ease-in-out infinite}
+@keyframes checkPop{0%,100%{transform:scale(.88);box-shadow:0 0 0 0 rgba(0,166,81,.4)}35%{transform:scale(1.1);box-shadow:0 0 0 13px rgba(0,166,81,0)}55%{transform:scale(1);box-shadow:0 0 0 0 rgba(0,166,81,0)}}
+.done-spark{color:#e8a800;font-size:20px;animation:sparkTwinkle 1.8s ease-in-out infinite}
+.done-spark:last-child{animation-delay:.9s;font-size:15px}
+@keyframes sparkTwinkle{0%,100%{opacity:.25;transform:scale(.75) rotate(0deg)}50%{opacity:1;transform:scale(1.2) rotate(24deg)}}
+
+/* 唱教奏三卡：小動畫 */
+.tile-sing{background:linear-gradient(150deg,#e2f6e6,#b9e8c6);color:#123a2b}
+.eq{display:flex;align-items:flex-end;gap:6px;height:44px}
+.eq i{width:9px;height:38px;border-radius:99px;background:linear-gradient(180deg,#00bf63,#0085e0);transform-origin:bottom center;animation:eqBounce 1.5s ease-in-out infinite}
+.eq i:nth-child(2){animation-delay:.18s}.eq i:nth-child(3){animation-delay:.36s}.eq i:nth-child(4){animation-delay:.54s}.eq i:nth-child(5){animation-delay:.72s}.eq i:nth-child(6){animation-delay:.9s}.eq i:nth-child(7){animation-delay:1.08s}
+@keyframes eqBounce{0%,100%{transform:scaleY(.35)}45%{transform:scaleY(1)}70%{transform:scaleY(.55)}}
+.piano{display:flex;gap:3px}
+.piano i{width:24px;height:44px;background:linear-gradient(180deg,#fff,#f3ead6);border-radius:0 0 6px 6px;box-shadow:0 4px 8px rgba(74,58,20,.18),inset 0 -6px 0 rgba(74,58,20,.08);animation:keyPress 3.6s ease-in-out infinite}
+.piano i:nth-child(2){animation-delay:.45s}.piano i:nth-child(3){animation-delay:.9s}.piano i:nth-child(4){animation-delay:1.35s}.piano i:nth-child(5){animation-delay:1.8s}.piano i:nth-child(6){animation-delay:2.25s}.piano i:nth-child(7){animation-delay:2.7s}
+@keyframes keyPress{0%,16%,100%{transform:translateY(0);background:linear-gradient(180deg,#fff,#f3ead6)}7%{transform:translateY(4px);background:linear-gradient(180deg,#ffe9a8,#f6d47c)}}
+.float-notes{display:flex;gap:16px;font-size:34px;line-height:1;color:#009444}
+.float-notes span{animation:noteFloat 2.8s ease-in-out infinite}
+.float-notes span:nth-child(2){animation-delay:.55s;color:#c96f2e;font-size:28px}
+.float-notes span:nth-child(3){animation-delay:1.1s}
+.float-notes span:nth-child(4){animation-delay:1.65s;color:#c96f2e;font-size:28px}
+@keyframes noteFloat{0%,100%{transform:translateY(5px) rotate(-5deg);opacity:.65}50%{transform:translateY(-7px) rotate(6deg);opacity:1}}
+@media (prefers-reduced-motion: reduce){.eq i,.piano i,.float-notes span{animation:none}}
+@media (prefers-reduced-motion: reduce){.num-card::after,.num-card .n,.demo-staff i,.lang-chips span,.demo-clock::before,.demo-save i,.up-doc,.up-arrow,.write-lines i,.done-check,.done-spark{animation:none}.demo-save i,.write-lines i{transform:scaleX(1);opacity:1}.demo-staff i{left:46%;opacity:1}}
+
 .big-cta{display:inline-flex;margin-top:44px;background:var(--green);color:#f7efdb;border-radius:999px;padding:20px 52px;font-size:21px;font-weight:800;text-decoration:none;box-shadow:0 6px 0 #0b211a}
 .big-cta:active{transform:translateY(3px);box-shadow:0 3px 0 #0b211a}
 .kaiye-big{border-radius:32px;overflow:hidden;position:relative;box-shadow:var(--shadow)}
@@ -729,6 +825,73 @@ p,li,.lede,.faq .a,.quote p,.final p,.about p,.scene p,.who-card p,
 .final h2{font-size:clamp(36px,7vw,60px)}
 .final p{display:none}
 .final .btn{padding:20px 52px;font-size:21px;border-radius:999px}
+/* 凱爺大圖＋結尾大方塊＋格式三卡：全新動畫主視覺 */
+.tile.img img{transition:opacity .35s ease}
+.kaiye-big img{animation:kbZoom 18s ease-in-out infinite alternate}
+@keyframes kbZoom{from{transform:scale(1.02) translateY(0)}to{transform:scale(1.1) translateY(-1.6%)}}
+.kaiye-big::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(circle at 86% 58%,rgba(255,190,80,.5),transparent 26%);animation:candleGlow 2.6s ease-in-out infinite}
+@keyframes candleGlow{0%,100%{opacity:.45}38%{opacity:.9}62%{opacity:.6}80%{opacity:1}}
+.kaiye-big .cap{z-index:2;background:linear-gradient(180deg,transparent 0%,rgba(18,58,43,.38) 46%,rgba(18,58,43,.78) 100%)}
+.kaiye-big .cap .t{position:relative;display:inline-block}
+.kaiye-big .cap .t::after{content:"";position:absolute;left:4%;right:4%;bottom:-8px;height:4px;border-radius:99px;background:linear-gradient(90deg,#d9b877,#fff0c2,#d9b877);transform-origin:left center;animation:titleSweep 4.8s ease-in-out infinite}
+@keyframes titleSweep{0%,14%{transform:scaleX(0);opacity:.4}52%,88%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:.35}}
+.kb-note{position:absolute;z-index:1;color:rgba(255,244,205,.95);text-shadow:0 2px 10px rgba(90,60,0,.45);animation:noteFloat 3.4s ease-in-out infinite;pointer-events:none}
+.final{position:relative;overflow:hidden;background:linear-gradient(150deg,#e9f6ec 0%,#fdf6e3 52%,#e3eef8 100%);color:#123a2b;box-shadow:var(--shadow)}
+.final::before,.final::after{content:"";position:absolute;border-radius:50%;pointer-events:none;filter:blur(2px)}
+.final::before{width:420px;height:420px;left:-140px;top:-190px;background:radial-gradient(circle,rgba(0,191,99,.28),transparent 68%);animation:blobDrift 9s ease-in-out infinite alternate}
+.final::after{width:460px;height:460px;right:-160px;bottom:-230px;background:radial-gradient(circle,rgba(0,133,224,.24),transparent 68%);animation:blobDrift 11s ease-in-out infinite alternate-reverse}
+@keyframes blobDrift{from{transform:translate(0,0) scale(1)}to{transform:translate(56px,34px) scale(1.14)}}
+.final>*{position:relative;z-index:1}
+.final h2{color:#123a2b}
+.final-ava{animation:avaFloat 4.6s ease-in-out infinite;box-shadow:0 0 0 6px rgba(217,184,119,.35),0 14px 30px rgba(18,58,43,.22)}
+@keyframes avaFloat{0%,100%{transform:translateY(0);box-shadow:0 0 0 4px rgba(217,184,119,.3),0 14px 30px rgba(18,58,43,.22)}50%{transform:translateY(-7px);box-shadow:0 0 0 11px rgba(217,184,119,.16),0 20px 36px rgba(18,58,43,.26)}}
+.fin-note{position:absolute;z-index:0;color:rgba(18,58,43,.34);animation:noteFloat 3.8s ease-in-out infinite;pointer-events:none}
+.final .btn{position:relative;overflow:hidden;box-shadow:0 10px 24px rgba(18,58,43,.28);animation:ctaBob 3.2s ease-in-out infinite}
+.final .btn::after{content:"";position:absolute;top:0;bottom:0;width:42%;left:0;background:linear-gradient(105deg,transparent,rgba(255,255,255,.42),transparent);transform:translateX(-170%) skewX(-18deg);animation:tileSheen 4.6s ease-in-out infinite}
+@keyframes ctaBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.fmt-anim .glyph{animation:glyphFloat 5s ease-in-out infinite alternate}
+.app-sticker{animation:stickerFloat 4.4s ease-in-out infinite}
+@keyframes stickerFloat{0%,100%{transform:rotate(9deg) translateY(0)}50%{transform:rotate(15deg) translateY(-6px)}}
+.fmt-pages{position:relative;width:58px;height:44px}
+.fmt-pages i{position:absolute;left:10px;top:2px;width:34px;height:42px;background:#fff;border-radius:6px;box-shadow:0 6px 14px rgba(124,36,26,.2);transform-origin:50% 92%}
+.fmt-pages i:nth-child(1){animation:pageFan1 4.2s ease-in-out infinite}
+.fmt-pages i:nth-child(2){animation:pageFan2 4.2s ease-in-out infinite}
+.fmt-pages i:nth-child(3){background:linear-gradient(180deg,#fff 55%,#f3d9d4);animation:pageFan3 4.2s ease-in-out infinite}
+@keyframes pageFan1{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(-15deg) translateX(-7px)}}
+@keyframes pageFan2{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-2deg) translateY(-4px)}}
+@keyframes pageFan3{0%,100%{transform:rotate(3deg)}50%{transform:rotate(14deg) translateX(8px)}}
+.edit-bars{width:84%}
+.edit-bars i{display:block;height:9px;border-radius:999px;margin:8px 0;background:rgba(29,58,110,.2);position:relative}
+.edit-bars i:nth-child(1){width:88%}
+.edit-bars i:nth-child(2){width:58%;background:#0085e0}
+.edit-bars i:nth-child(2)::after{content:"";position:absolute;right:-9px;top:-4px;width:3px;height:17px;border-radius:99px;background:#1d3a6e;animation:caretBlink 1.1s steps(1) infinite}
+.edit-bars i:nth-child(3){width:72%;background:rgba(0,166,81,.55)}
+@keyframes caretBlink{0%,55%{opacity:1}56%,100%{opacity:0}}
+.ink-draw{width:120px;height:44px;overflow:visible}
+.ink-draw path{fill:none;stroke:#0a7ea4;stroke-width:4;stroke-linecap:round;stroke-dasharray:190;stroke-dashoffset:190;animation:inkWrite 4.2s ease-in-out infinite}
+@keyframes inkWrite{0%,12%{stroke-dashoffset:190;opacity:1}55%,86%{stroke-dashoffset:0;opacity:1}97%,100%{stroke-dashoffset:0;opacity:0}}
+
+/* 首屏凱爺主視覺：高級動畫版 */
+.kaiye-fig{border-radius:28px;overflow:hidden;box-shadow:0 30px 70px rgba(20,52,43,.22),0 8px 22px rgba(20,52,43,.14)}
+.kaiye-fig>img{border:0;box-shadow:none;animation:heroZoom 16s ease-in-out infinite alternate}
+@keyframes heroZoom{from{transform:scale(1.03) translateY(0)}to{transform:scale(1.1) translateY(-1.4%)}}
+.kaiye-fig::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(circle at 84% 60%,rgba(255,190,80,.52),transparent 27%),linear-gradient(180deg,transparent 52%,rgba(18,58,43,.22));animation:candleGlow 2.6s ease-in-out infinite}
+.kaiye-fig::after{content:"";position:absolute;inset:11px;z-index:2;pointer-events:none;border:1.5px solid rgba(217,184,119,.75);border-radius:21px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);animation:ringShimmer 5.2s ease-in-out infinite}
+@keyframes ringShimmer{0%,100%{opacity:.55}50%{opacity:1}}
+.fig-sheen{position:absolute;top:0;bottom:0;left:0;width:42%;z-index:2;pointer-events:none;background:linear-gradient(105deg,transparent,rgba(255,255,255,.34),transparent);transform:translateX(-175%) skewX(-18deg);animation:tileSheen 8.5s ease-in-out infinite}
+.fig-note{position:absolute;z-index:3;pointer-events:none;color:rgba(255,244,205,.96);text-shadow:0 2px 12px rgba(90,60,0,.5);animation:noteFloat 3.6s ease-in-out infinite}
+.kaiye-fig .bubble{z-index:4;background:linear-gradient(160deg,rgba(255,253,248,.94),rgba(253,246,231,.88));backdrop-filter:blur(14px) saturate(1.25);-webkit-backdrop-filter:blur(14px) saturate(1.25);border:1px solid rgba(217,184,119,.65);box-shadow:0 20px 44px rgba(20,52,43,.28),inset 0 1px 0 #fff;animation:bubbleFloat 5.4s ease-in-out infinite}
+@keyframes bubbleFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.kaiye-fig .bubble img{animation:avaFloat 4.6s ease-in-out infinite}
+.kaiye-fig .bubble-head::after{animation:sparkTwinkle 2.2s ease-in-out infinite}
+.hero .bubble p span{animation:lineGlow 7.2s ease-in-out infinite}
+.hero .bubble p span:nth-child(2){animation-delay:1.1s}
+.hero .bubble p span:nth-child(3){animation-delay:2.2s}
+@keyframes lineGlow{0%,100%{opacity:.62}22%,58%{opacity:1}}
+html[lang="en"] .tiles .tile .glyph{font-size:clamp(42px,5.6vw,62px)}
+@media (prefers-reduced-motion: reduce){.kaiye-fig>img,.kaiye-fig::before,.kaiye-fig::after,.fig-sheen,.fig-note,.kaiye-fig .bubble,.kaiye-fig .bubble img,.kaiye-fig .bubble-head::after,.hero .bubble p span{animation:none}.hero .bubble p span{opacity:1}}
+@media (prefers-reduced-motion: reduce){.kaiye-big img,.kaiye-big::before,.kaiye-big .cap .t::after,.kb-note,.final::before,.final::after,.final-ava,.fin-note,.final .btn,.final .btn::after,.fmt-anim .glyph,.app-sticker,.fmt-pages i,.edit-bars i:nth-child(2)::after,.ink-draw path{animation:none}.ink-draw path{stroke-dashoffset:0}.kaiye-big .cap .t::after{transform:scaleX(1)}}
+
 footer .foot-intro,footer .foot-service{display:none}
 @media(max-width:640px){
  .big-sec{padding:16vw 0 2vw}
@@ -835,6 +998,7 @@ footer .foot-intro,footer .foot-service{display:none}
       </div>
       <figure class="kaiye-fig">
         <img src="assets/img-2bef93f9.webp" alt="凱爺：圓眼鏡、假髮綁綠緞帶、手指沾墨，燭光下伏案抄譜的老抄譜員" width="1200" height="1200">
+        <span class="fig-sheen" aria-hidden="true"></span><span class="fig-note" style="right:10%;top:9%;font-size:32px" aria-hidden="true">♪</span><span class="fig-note" style="right:20%;top:22%;font-size:22px;animation-delay:.8s" aria-hidden="true">♩</span><span class="fig-note" style="left:8%;top:13%;font-size:24px;animation-delay:1.6s" aria-hidden="true">✦</span>
         <figcaption class="bubble">
           <div class="bubble-head"><img src="assets/img-4c460909.webp" alt="" aria-hidden="true"><b>凱爺</b></div>
           <p><span>「譜放這兒吧。</span><span>抄好了叫你—</span><span>唱之前，先看懂自己在唱什麼。」</span></p>
@@ -872,12 +1036,12 @@ footer .foot-intro,footer .foot-service{display:none}
 
   <!-- 精簡：藍綠字 -->
   <section class="big-sec">
-    <h2><span class="b">藍字</span>歌詞。<span class="g">綠字</span>術語。</h2>
+    <h2><span class="b">藍字</span>歌詞。<br><span class="g">綠字</span>術語。</h2>
     <p class="one">一句一句，抄在樂句上方。不擋音符。</p>
     <div class="tiles">
-      <div class="tile s3"><div class="glyph" style="color:var(--blue)">藍</div><h3>歌詞翻譯</h3><p>你唱的每一句，意思都在。</p></div>
-      <div class="tile" style="background:linear-gradient(150deg,#dff2e2,#bfe6c9);color:#14532d"><div class="glyph" style="color:var(--mark)">綠</div><h3>術語翻譯</h3><p>速度、表情，一眼看懂。</p></div>
-      <div class="tile s2"><div class="glyph" style="color:var(--brass2)">黃</div><h3>角色高光</h3><p>你要唱的樂句，先標好。</p></div>
+      <div class="tile s3 tile-anim"><div class="glyph" style="color:var(--blue)">藍</div><div class="demo demo-blue"><span class="trans">我心中不再感到</span><span class="orig">Nel cor più non mi sento</span></div><h3>歌詞翻譯</h3><p>你唱的每一句，意思都在。</p></div>
+      <div class="tile tile-anim" style="background:linear-gradient(150deg,#e2f6e6,#b9e8c6);color:#14532d"><div class="glyph" style="color:var(--mark)">綠</div><div class="demo demo-green"><span class="tempo">Andante ♩= 72</span><span class="beat"></span><span class="hair">＜ ＜ ＜</span></div><h3>術語翻譯</h3><p>速度、表情，一眼看懂。</p></div>
+      <div class="tile tile-hl tile-anim"><div class="glyph">黃</div><div class="demo"><span class="hl-line"><span>你要唱的這一句</span></span></div><h3>角色高光</h3><p>你要唱的樂句，先標好。</p></div>
     </div>
   </section>
 
@@ -886,9 +1050,9 @@ footer .foot-intro,footer .foot-service{display:none}
     <h2>為歌手而抄。</h2>
     <p class="one">有歌詞的譜，就是凱爺的主場。</p>
     <div class="tiles">
-      <div class="tile s2"><div class="glyph">唱</div><h3>歌手</h3><p>唱之前，先看懂。</p></div>
-      <div class="tile s1"><div class="glyph">教</div><h3>老師・伴奏</h3><p>課堂時間，花在音樂上。</p></div>
-      <div class="tile s4"><div class="glyph">奏</div><h3>器樂朋友</h3><p>沒有歌詞？綠字一樣抄。</p></div>
+      <div class="tile tile-sing tile-anim"><div class="glyph">唱</div><div class="flow-demo" aria-hidden="true"><span class="eq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><h3>歌手</h3><p>唱之前，先看懂。</p></div>
+      <div class="tile s1 tile-anim"><div class="glyph">教</div><div class="flow-demo" aria-hidden="true"><span class="piano"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><h3>老師・伴奏</h3><p>課堂時間，花在音樂上。</p></div>
+      <div class="tile s4 tile-anim"><div class="glyph">奏</div><div class="flow-demo" aria-hidden="true"><span class="float-notes"><span>♪</span><span>♩</span><span>♬</span><span>♪</span></span></div><h3>器樂朋友</h3><p>沒有歌詞？術語一樣抄。</p></div>
     </div>
   </section>
 
@@ -897,10 +1061,10 @@ footer .foot-intro,footer .foot-service{display:none}
     <h2>什麼譜都能交。</h2>
     <p class="one">一首詠嘆調，到整部歌劇。</p>
     <div class="tiles four">
-      <div class="tile img"><img src="assets/score2-tc-1.webp" alt="" loading="lazy"><div class="cap"><h3>歌劇詠嘆調</h3></div></div>
-      <div class="tile img"><img src="assets/score4-tc-1.webp" alt="" loading="lazy"><div class="cap"><h3>藝術歌曲</h3></div></div>
-      <div class="tile img"><img src="assets/score-tc-1.webp" alt="" loading="lazy"><div class="cap"><h3>整套歌曲集</h3></div></div>
-      <div class="tile img"><img src="assets/score3-tc-1.webp" alt="" loading="lazy"><div class="cap"><h3>整部歌劇</h3></div></div>
+      <div class="tile img"><img data-score="score2" src="assets/score2-tc-1.webp" alt="" loading="lazy"><div class="cap"><h3>歌劇詠嘆調</h3></div></div>
+      <div class="tile img"><img data-score="score4" src="assets/score4-tc-1.webp" alt="" loading="lazy"><div class="cap"><h3>藝術歌曲</h3></div></div>
+      <div class="tile img"><img data-score="score" src="assets/score-tc-1.webp" alt="" loading="lazy"><div class="cap"><h3>整套歌曲集</h3></div></div>
+      <div class="tile img"><img data-score="score3" src="assets/score3-tc-1.webp" alt="" loading="lazy"><div class="cap"><h3>整部歌劇</h3></div></div>
     </div>
   </section>
 
@@ -911,8 +1075,8 @@ footer .foot-intro,footer .foot-service{display:none}
 
     <div class="live-cards">
       <div class="live-card desk">
-        <div class="lab">今日凱爺抄了</div>
-        <div class="odo" data-odo data-start="12847" data-step="1,3" data-every="900" aria-label="12847"></div>
+        <div class="lab">凱爺已抄了</div>
+        <div class="odo" data-odo data-stat="scores" data-start="362" aria-label="362"></div>
         <div class="unit">份樂譜</div>
         <div class="live-art" role="img" aria-label="凱爺全身坐在書桌前抄譜，羽毛筆、燭光與音符">
           <video src="assets/kaiye-desk-loop.mp4" poster="assets/kaiye-desk-full.webp" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
@@ -920,7 +1084,7 @@ footer .foot-intro,footer .foot-service{display:none}
       </div>
       <div class="live-card crowd">
         <div class="lab">凱爺已服務</div>
-        <div class="odo" data-odo data-start="48392" data-step="1,1" data-every="2600" aria-label="48392"></div>
+        <div class="odo" data-odo data-stat="singers" data-start="69" aria-label="69"></div>
         <div class="unit">位歌手</div>
         <div class="live-art" role="img" aria-label="凱爺全身站在歌手群中央，揮手迎接大家">
           <video src="assets/kaiye-singers-loop.mp4" poster="assets/kaiye-singers-full.webp" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
@@ -929,10 +1093,10 @@ footer .foot-intro,footer .foot-service{display:none}
     </div>
 
     <div class="nums">
-      <div class="num-card" style="background:var(--green);color:#f0e8d4"><div class="n">447<small> 條</small></div><div class="c">一本歌集的翻譯</div></div>
-      <div class="num-card" style="background:#e4dccb;color:var(--green)"><div class="n">11<small> 種</small></div><div class="c">抄上譜的語言</div></div>
-      <div class="num-card" style="background:#d9e6f2;color:#1d3a57"><div class="n">1<small> 小時</small></div><div class="c">一般歌曲交件</div></div>
-      <div class="num-card" style="background:#f0d9c8;color:#5c3418"><div class="n">60<small> 分鐘</small></div><div class="c">每首省下的查詞時間</div></div>
+      <div class="num-card" style="background:linear-gradient(150deg,#e4f3e9,#bfe6cf);color:#123a2b"><div class="n">0<small> 壓墨</small></div><div class="c">翻譯不遮音符歌詞</div><div class="stat-demo" aria-hidden="true"><span class="demo-staff"><i></i></span></div></div>
+      <div class="num-card" style="background:linear-gradient(150deg,#f2ecdc,#e4dccb);color:var(--green)"><div class="n">11<small> 種</small></div><div class="c">抄上譜的語言</div><div class="stat-demo lang-chips" aria-hidden="true"><span>中</span><span>EN</span><span>日</span><span>한</span></div></div>
+      <div class="num-card" style="background:linear-gradient(150deg,#e3eef8,#bfd6ec);color:#1d3a57"><div class="n">10<small> 分鐘左右</small></div><div class="c">一般歌曲交件</div><div class="stat-demo" aria-hidden="true"><span class="demo-clock"></span></div></div>
+      <div class="num-card" style="background:linear-gradient(150deg,#f6e3d3,#ecc9ae);color:#5c3418"><div class="n">60<small> 分鐘以上</small></div><div class="c">每首可省下的查詢時間</div><div class="stat-demo" aria-hidden="true"><span class="demo-save"><i></i></span></div></div>
     </div>
   </section>
 
@@ -940,6 +1104,7 @@ footer .foot-intro,footer .foot-service{display:none}
   <section id="about" class="big-sec">
     <div class="kaiye-big">
       <img src="assets/img-2bef93f9.webp" alt="凱爺" loading="lazy">
+      <span class="kb-note" style="right:9%;top:14%;font-size:34px" aria-hidden="true">♪</span><span class="kb-note" style="right:17%;top:30%;font-size:24px;animation-delay:.8s" aria-hidden="true">♩</span><span class="kb-note" style="left:7%;top:18%;font-size:26px;animation-delay:1.6s" aria-hidden="true">♬</span>
       <div class="cap"><div class="t">巴哈的抄譜員。</div><div class="s">三百年後，還在抄。Johann Peter Kellner（1705–1772）</div></div>
     </div>
   </section>
@@ -949,9 +1114,9 @@ footer .foot-intro,footer .foot-service{display:none}
     <h2>抄好，怎麼給你？</h2>
     <p class="one">三種格式，打開就能唱。</p>
     <div class="tiles">
-      <div class="tile" style="background:#f6e3e0;color:#7c241a"><div class="glyph">PDF</div><h3>打開就能唱</h3><p>任何裝置，列印也行。</p></div>
-      <div class="tile sticker" style="background:#e3ebfb;color:#1d3a6e"><img class="app-sticker" src="assets/forscore-icon.png" alt="forScore" loading="lazy"><div class="glyph">4SC</div><h3>forScore 原生</h3><p>每條翻譯，都能改。</p></div>
-      <div class="tile sticker" style="background:#dff2f5;color:#0a5568"><img class="app-sticker" src="assets/goodnotes-icon.png" alt="GoodNotes" loading="lazy"><div class="glyph">GN</div><h3>GoodNotes 可編輯</h3><p>點選、拖動、改字。</p></div>
+      <div class="tile fmt-anim" style="background:linear-gradient(150deg,#f9e9e6,#f3d2cb);color:#7c241a"><div class="glyph">PDF</div><div class="flow-demo" aria-hidden="true"><span class="fmt-pages"><i></i><i></i><i></i></span></div><h3>打開就能唱</h3><p>任何裝置，列印也行。</p></div>
+      <div class="tile sticker fmt-anim" style="background:linear-gradient(150deg,#e9effc,#c9d9f6);color:#1d3a6e"><img class="app-sticker" src="assets/forscore-icon.png" alt="forScore" loading="lazy"><div class="glyph">4SC</div><div class="flow-demo" aria-hidden="true"><span class="edit-bars"><i></i><i></i><i></i></span></div><h3>forScore 原生</h3><p>每條翻譯，都能改。</p></div>
+      <div class="tile sticker fmt-anim" style="background:linear-gradient(150deg,#e6f5f7,#bfe6ec);color:#0a5568"><img class="app-sticker" src="assets/goodnotes-icon.png" alt="GoodNotes" loading="lazy"><div class="glyph">GN</div><div class="flow-demo" aria-hidden="true"><svg class="ink-draw" viewBox="0 0 120 44"><path d="M4 32 C22 6 34 42 50 20 S82 4 94 24 S112 34 117 16"/></svg></div><h3>GoodNotes 可編輯</h3><p>點選、拖動、改字。</p></div>
     </div>
   </section>
 
@@ -960,10 +1125,10 @@ footer .foot-intro,footer .foot-service{display:none}
     <h2>四步，拿到成品。</h2>
     <p class="one">交譜、選語言、凱爺開抄、收到成品。</p>
     <div class="flow4">
-      <div class="tile s1"><div class="glyph">1</div><h3>交譜</h3><p>上傳你的 PDF。</p></div>
-      <div class="tile s3"><div class="glyph">2</div><h3>選語言</h3><p>抄成你的母語。</p></div>
-      <div class="tile s4"><div class="glyph">3</div><h3>凱爺開抄</h3><p>一句一句，抄上去。</p></div>
-      <div class="tile s2"><div class="glyph">4</div><h3>收到</h3><p>一般歌曲一小時內寄回。</p></div>
+      <div class="tile s1 tile-anim"><div class="glyph">1</div><div class="flow-demo" aria-hidden="true"><span class="up-doc">PDF</span><span class="up-arrow">↑</span></div><h3>交譜</h3><p>上傳你的 PDF。</p></div>
+      <div class="tile s3 tile-anim"><div class="glyph">2</div><div class="flow-demo lang-chips" aria-hidden="true"><span>中</span><span>EN</span><span>日</span><span>한</span></div><h3>選語言</h3><p>抄成你的母語。</p></div>
+      <div class="tile s4 tile-anim"><div class="glyph">3</div><div class="flow-demo" aria-hidden="true"><span class="write-lines"><i></i><i></i><i></i></span></div><h3>凱爺開抄</h3><p>一句一句，抄上去。</p></div>
+      <div class="tile tile-done tile-anim"><div class="glyph">4</div><div class="flow-demo" aria-hidden="true"><span class="done-check">✓</span><span class="done-spark">✦</span><span class="done-spark">✦</span></div><h3>收到</h3><p>一般歌曲 10 分鐘左右交件。</p></div>
     </div>
     <a class="big-cta" href="order/">交譜給凱爺 →</a>
   </section>
@@ -975,15 +1140,16 @@ footer .foot-intro,footer .foot-service{display:none}
     <h2>問凱爺。</h2>
     <p class="one">四個問題，答完。</p>
     <div class="faq" style="text-align:left">
-      <details><summary>字會擋住音符嗎？</summary><div class="a">不會。藍字寫在樂句上方空白處。</div></details>
-      <details><summary>是逐字直譯嗎？</summary><div class="a">不是。一句一句譯意思。</div></details>
-      <details><summary>forScore／GoodNotes 能改字嗎？</summary><div class="a">能。每條都是真文字，不是圖片。</div></details>
-      <details><summary>我的譜會被留下來嗎？</summary><div class="a">不會。抄完就刪，不留底。</div></details>
+      <details><summary>字會擋住音符嗎？</summary><div class="a">不會，這是凱爺的第一條規矩：藍字翻譯寫在聲樂譜表上方、離原句最近的空白處，水平對準你正唱的那一句；綠字術語則貼在原標記旁邊。每一條都避開音符、歌詞、力度記號與你自己的手寫筆記，交付前逐頁檢查有沒有壓到墨。遇到樂句很擠的段落，字會縮小或往上挪一層，但絕不蓋住譜面——你排練時低頭一瞥，看到的是意思，不是遮擋。</div></details>
+      <details><summary>是逐字直譯嗎？</summary><div class="a">不是逐字對照，而是逐句譯意思。凱爺先查原劇本與詩文，確認每一句在上下文裡真正說什麼，再用你選的語言把完整意思寫出來：語序會調整成自然的說法，詩人省略的主詞與連接詞會補齊，古字、雙關或文化典故會用小字附註。重複的樂句每次都重新標注，宣敘調裡誰對誰說話也看得出來。目標只有一個：你唱到那一句時，心裡想的畫面和角色一樣。</div></details>
+      <details><summary>forScore／GoodNotes 能改字嗎？</summary><div class="a">能，而且是真正的原生文字，不是貼上去的圖片。forScore 版（.4sc）與 GoodNotes 版裡，每一條藍字、綠字都是獨立的文字框：點選就能改字、拖動位置、調整大小，不想要的整條刪掉也行；你的手寫筆記、畫線、呼吸記號照常疊加在上面，互不干擾。角色高光在 forScore 裡也可以擦除或改色。PDF 版則是定版，適合列印與演出當天使用。三種格式都在 iPad 上實測過，匯入就能用。</div></details>
+      <details><summary>我的譜會被留下來嗎？</summary><div class="a">你的譜只用於完成你的訂單，不會分享、出售，也不會拿去做其他用途。成品會留在你的帳號「我的訂單」裡，方便你隨時重新下載；原譜與成品都只有凱爺本人處理。想刪除的話，到客服專區留言，客服會在一個工作日內把原譜與成品一併刪掉並回覆確認。付款由 Stripe 處理，本站不經手、也不儲存你的卡號。</div></details>
     </div>
   </section>
 
   <!-- final -->
   <div class="final">
+    <span class="fin-note" style="left:8%;top:20%;font-size:36px" aria-hidden="true">♪</span><span class="fin-note" style="left:16%;bottom:18%;font-size:24px;animation-delay:.9s" aria-hidden="true">♩</span><span class="fin-note" style="right:9%;top:24%;font-size:30px;animation-delay:1.7s" aria-hidden="true">♬</span><span class="fin-note" style="right:17%;bottom:16%;font-size:22px;animation-delay:2.4s" aria-hidden="true">♪</span>
     <img class="final-ava" src="assets/img-4c460909.webp" alt="凱爺">
     <h2>下一首新曲目，<br>交給凱爺就好。</h2>
     <p>「譜放這兒吧，抄好了叫你。」附上 PDF 寄到 hello@mrkscores.com，把查字典的一小時，還給音樂本身。</p>
@@ -996,12 +1162,18 @@ footer .foot-intro,footer .foot-service{display:none}
     <div class="foot-rule" aria-hidden="true"><span>♪</span></div>
     <p class="foot-intro">凱爺（Johann Peter Kellner，1705–1772）・巴哈的抄譜員，三百年後還在抄</p>
     <p class="foot-service">聲樂樂譜歌詞翻譯，逐句寫在樂句上方・PDF 基礎版，可加 forScore／GoodNotes</p>
-    <div class="foot-contact">試營運・一鍵交譜，或寄到 <a href="mailto:hello@mrkscores.com">hello@mrkscores.com</a>（記得附上 PDF）・把時間還給音樂</div>
+    <div class="foot-support"><a href="support/" style="display:inline-block;margin-top:18px;padding:11px 26px;border-radius:999px;border:1.5px solid var(--brass2,#c9a227);color:var(--green);font-weight:800;text-decoration:none">客服專區</a><div style="margin-top:9px;font-size:13px">付款或訂單有任何疑慮，寫給凱爺，客服一個工作日內回覆</div></div>
     <div class="lang-switch foot-lang" role="group" aria-label="語言 / 语言 / Language">
       <button type="button" data-lang="sc" class="on" aria-pressed="true" title="简体中文" lang="zh-Hans">简体</button>
       <button type="button" data-lang="tc" aria-pressed="false" title="繁體中文" lang="zh-Hant">繁體</button>
       <button type="button" data-lang="en" aria-pressed="false" title="English" lang="en">English</button>
     </div>
+    <nav class="foot-legal" aria-label="Legal">
+      <a href="terms/">服務條款</a><span aria-hidden="true">·</span><a href="privacy/">隱私政策</a>
+    </nav>
+    <p class="foot-copy">© 2026 凱爺抄譜 Mr. K Scores. All rights reserved.</p>
+    <p class="foot-meta">Michigan, USA · <a href="mailto:hello@mrkscores.com">hello@mrkscores.com</a></p>
+    <p class="foot-meta">付款由 Stripe 安全處理，本站不儲存你的卡號</p>
   </footer>
 </div>
 </main>
@@ -1018,6 +1190,11 @@ fetch('content.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():n
   if(I18N.en['試營運・一鍵交譜，或寄到']===undefined)I18N.en['試營運・一鍵交譜，或寄到']='Soft launch · one-click submission, or email';
   if(I18N.sc['（記得附上 PDF）・把時間還給音樂']===undefined)I18N.sc['（記得附上 PDF）・把時間還給音樂']='（记得附上 PDF）・把时间还给音乐';
   if(I18N.en['（記得附上 PDF）・把時間還給音樂']===undefined)I18N.en['（記得附上 PDF）・把時間還給音樂']='(attach the PDF) · price confirmed before he starts';
+  if(I18N.sc['客服專區']===undefined)I18N.sc['客服專區']='客服专区';
+  if(I18N.en['客服專區']===undefined)I18N.en['客服專區']='Support';
+  if(I18N.sc['付款或訂單有任何疑慮，寫給凱爺，客服一個工作日內回覆']===undefined)I18N.sc['付款或訂單有任何疑慮，寫給凱爺，客服一個工作日內回覆']='付款或订单有任何疑虑，写给凯爷，客服一个工作日内回复';
+  if(I18N.en['付款或訂單有任何疑慮，寫給凱爺，客服一個工作日內回覆']===undefined)I18N.en['付款或訂單有任何疑慮，寫給凱爺，客服一個工作日內回覆']='Any worry about payment or your order? Write to Mr. K — support replies within one business day';
+  [['服務條款','服务条款','Terms of Service'],['隱私政策','隐私政策','Privacy Policy'],['聯繫客服','联系客服','Contact Support'],['付款由 Stripe 安全處理，本站不儲存你的卡號','付款由 Stripe 安全处理，本站不储存你的卡号','Payments are processed securely by Stripe. We never store your card number.']].forEach(function(r){if(I18N.sc[r[0]]===undefined)I18N.sc[r[0]]=r[1];if(I18N.en[r[0]]===undefined)I18N.en[r[0]]=r[2];});
   if(window.__applyLangReady)applyLang(currentLang);
 }).catch(function(){});
 var TITLES = {
@@ -1123,32 +1300,32 @@ var DYN = {
   },
   en:{
     toggleOn:'Mr. K’s English: on', toggleOff:'Mr. K’s English: off',
-    tagOn:'Mr. K’s done', tagOff:'Not sent yet',
+    tagOn:'Done by Mr. K', tagOff:'Not sent yet',
     notPdf:'Mr. K squints over his spectacles: “That’s not a PDF.” Pick a score PDF (.pdf) and try again.',
     counting:' · Mr. K is counting pages…',
     pagesMeta:function(p){return ' · '+p+' pages. Mr. K nods.';},
     pagesUnknown:' · couldn’t count the pages automatically — Mr. K will count them himself',
     pagesUnknownShort:' · couldn’t count the pages automatically',
     estDefaultPrice:'Pick a file for an estimate', estUnknownPrice:'Exact price after he sees it',
-    estDefaultNote:'Pick a score PDF and Mr. K will give you an estimated range. Pricing follows the actual amount of annotation; once he receives your score he replies with the exact price, and copying starts only after you confirm. Picking a file only counts pages in your browser — nothing is uploaded; remember to attach the same PDF in your mail app before sending.',
-    estUnknownNote:'Couldn’t count the pages automatically, so no estimate this time — pricing follows the actual amount of annotation, and Mr. K replies with the exact price once he receives your score.',
-    estNote:function(p,plan){return 'Mr. K flips through it: '+p+' pages, on the “'+plan+'” plan. That’s an estimated range — pricing follows the actual amount of annotation, and he’ll reply with the exact price once he receives your score. Copying starts only after you confirm.';},
+    estDefaultNote:'Pick a score PDF and Mr. K will give you an estimated range. You pay for the annotation your score actually needs — Mr. K confirms the exact price by email, and work starts only after you approve it. Picking a file only counts pages in your browser — nothing is uploaded; remember to attach the same PDF in your mail app before sending.',
+    estUnknownNote:'Couldn’t count the pages automatically, so no estimate this time — you pay for the annotation your score actually needs, and Mr. K confirms the exact price once he sees it.',
+    estNote:function(p,plan){return 'Mr. K flips through it: '+p+' pages, on the “'+plan+'” plan. That’s a ballpark range — you pay for the annotation your score actually needs, and he’ll confirm the exact price once he sees it. Work starts only after you approve.';},
     copyDone:'Copied. Mr. K nods approvingly.', copyFail:'Copy didn’t work — type the address above by hand.',
     titlePlaceholder:'[Title]',
     fmtLabel:{pdf:'Annotated PDF (base)','pdf-forscore':'PDF + forScore','pdf-goodnotes':'PDF + GoodNotes',all:'All three (PDF + forScore + GoodNotes)'},
-    planEstDefault:'Estimate after you pick a file', planEstUnknown:'Quoted after he sees it',
+    planEstDefault:'Pick a file to see your estimate', planEstUnknown:'Quoted after he sees it',
     langLabel:{auto:'Detect it for me',de:'German',it:'Italian',fr:'French',en:'English',other:'Something else / a mix'},
     genericMail:function(annoWord,annoLabel){return{
       subject:'Score for Mr. K: [Title]',
-      body:['Hi Mr. K — I’d like '+(annoWord==='your language'?'words in your language':('the '+annoWord+' translation'))+' written onto my score.','',
+      body:['Hi Mr. K — I’d like '+(annoWord==='your language'?'words in your language':('the '+annoWord+' translation'))+' written into my score.','',
         'Annotation language (words written on the score): '+annoLabel,
         'Title / composer:',
         'Format I’d like: annotated PDF (base) / PDF + forScore / PDF + GoodNotes / all three (delete the ones I don’t want)',
         'Notes (rush job, phrasing preferences, anything else):','',
         '※ I’ll attach the score PDF before sending.',
-        '※ I understand Mr. K replies with price and turnaround first, and copying starts once I confirm.'].join('\n')};},
+        '※ I understand Mr. K replies with price and turnaround first, and work starts once I’ve confirmed the price.'].join('\n')};},
     mail:function(o){
-      var lines=['Hi Mr. K — I’d like '+(o.annoWord==='your language'?'words in your language':('the '+o.annoWord+' translation'))+' written onto my score.',''];
+      var lines=['Hi Mr. K — I’d like '+(o.annoWord==='your language'?'words in your language':('the '+o.annoWord+' translation'))+' written into my score.',''];
       if(o.name)lines.push('Call me: '+o.name);
       if(o.email)lines.push('My email: '+o.email);
       if(o.replyLang)lines.push('Reply to me in: '+o.replyLang);
@@ -1162,7 +1339,7 @@ var DYN = {
       }
       lines.push('Notes (rush job, phrasing preferences, anything else): '+(o.note||''),'',
         '※ I’ll attach the score PDF before sending.',
-        '※ I understand Mr. K replies with price and turnaround first, and copying starts once I confirm.');
+        '※ I understand Mr. K replies with price and turnaround first, and work starts once I’ve confirmed the price.');
       return{subject:'Score for Mr. K: '+o.title,body:lines.join('\n')};
     }
   }
@@ -1315,6 +1492,10 @@ function applyLang(lang,persist){
     btn.setAttribute('aria-pressed',String(on));
   });
   if(window.refreshDynamicUI)window.refreshDynamicUI();
+  document.querySelectorAll('img[data-score]').forEach(function(img){
+    var next='assets/'+img.getAttribute('data-score')+'-'+lang+'-1.webp';
+    if(img.getAttribute('src')!==next){img.style.opacity='0.25';img.onload=function(){img.style.opacity='1';};img.src=next;}
+  });
   document.documentElement.classList.remove('i18n-pending');
 }
 document.querySelectorAll('.lang-switch button').forEach(function(btn){
@@ -1512,11 +1693,11 @@ window.__applyLangReady=true;applyLang(currentLang);
 </script>
 
 <script>
-// 每一天凱爺：展示數字里程表一直跑（只在畫面內跑，離開暫停）
+// 每一天凱爺：真實數字（362+完成訂單 / 69+首頁瀏覽），不再假跳
 (function(){
-  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var els={};
   document.querySelectorAll('[data-odo]').forEach(function(el){
-    var val=parseInt(el.getAttribute('data-start'),10), step=el.getAttribute('data-step').split(',').map(Number), every=parseInt(el.getAttribute('data-every'),10), timer=null;
+    var val=parseInt(el.getAttribute('data-start'),10);
     function build(){
       var str=String(val), html='';
       for(var i=0;i<str.length;i++){
@@ -1531,21 +1712,22 @@ window.__applyLangReady=true;applyLang(currentLang);
       ds.forEach(function(strip,i){strip.style.transform='translateY(-'+(Number(str[i])*1.18)+'em)';});
       el.setAttribute('aria-label',val.toLocaleString('en-US'));
     }
-    function tick(){val+=step[0]+Math.floor(Math.random()*(step[1]-step[0]+1));paint();}
     build();
-    if(reduced)return;
-    function start(){if(!timer)timer=setInterval(tick,every);}
-    function stop(){if(timer){clearInterval(timer);timer=null;}}
-    if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?start():stop();});},{threshold:.12}).observe(el);}
-    else start();
-    document.addEventListener('visibilitychange',function(){document.hidden?stop():start();});
+    els[el.getAttribute('data-stat')]={set:function(v){if(Number.isFinite(v)&&v>=val){val=v;paint();}}};
   });
+  var count=1;
+  try{if(sessionStorage.getItem('mrk-viewed'))count=0;else sessionStorage.setItem('mrk-viewed','1');}catch(e){}
+  fetch('api/stats?count='+count).then(function(r){return r.ok?r.json():null;}).then(function(d){
+    if(!d)return;
+    if(els.scores)els.scores.set(d.scores);
+    if(els.singers)els.singers.set(d.singers);
+  }).catch(function(){});
 })();
 </script>
 <script>if(matchMedia("(prefers-reduced-motion: reduce)").matches){document.querySelectorAll(".live-art video").forEach(function(v){v.removeAttribute("autoplay");v.pause();});}</script>
 <script>
 window.MrkInviteConfig={
-  deskHref:"desk/",deskImg:"assets/kaiye-desk-full.webp",buyHref:"points/",loginHref:"order/",
+  ordersHref:"orders/",supportHref:"support/",deskHref:"desk/",deskImg:"assets/kaiye-desk-full.webp",buyHref:"points/",loginHref:"order/",
   getUser:function(){return window.__mrkHomeUser||null;},
   setUser:function(u){window.__mrkHomeUser=u;window.__mrkHomeAcctRefresh&&window.__mrkHomeAcctRefresh();},
   onChange:function(){window.__mrkHomeAcctRefresh&&window.__mrkHomeAcctRefresh();}
@@ -1555,18 +1737,10 @@ window.MrkInviteConfig={
 <script>
 (function(){
   var cta=document.getElementById("topCta"),btn=document.getElementById("homeAcct"),dot=document.getElementById("homeAcctDot");
-  function simUser(){
-    try{
-      var tk=localStorage.getItem("mrk-token")||"";
-      if(tk.indexOf("sim:")!==0)return null;
-      var db=JSON.parse(localStorage.getItem("mrk-sim-db")||"{}");
-      var email=tk.slice(4),u=db.users&&db.users[email];
-      return u?{email:email,name:u.name||"",points:u.points|0}:null;
-    }catch(e){return null;}
-  }
   window.__mrkHomeAcctRefresh=function(){
-    var tk="";try{tk=localStorage.getItem("mrk-token")||"";}catch(e){}
-    var u=tk.indexOf("sim:")===0?simUser():(tk?window.__mrkHomeUser||null:null);
+    var tk="";try{tk=localStorage.getItem("mrk-token")||"";
+      if(tk.indexOf("sim:")===0){localStorage.removeItem("mrk-token");tk="";window.__mrkHomeUser=null;}}catch(e){}
+    var u=tk?window.__mrkHomeUser||null:null;
     if(u){cta.hidden=true;btn.hidden=false;dot.textContent=String(u.points|0);}
     else{cta.hidden=false;btn.hidden=true;}
   };
@@ -1576,7 +1750,7 @@ window.MrkInviteConfig={
   window.__mrkHomeAcctRefresh();
   try{
     var tk2=localStorage.getItem("mrk-token")||"";
-    if(tk2&&tk2.indexOf("sim:")!==0){
+    if(tk2){
       fetch("/api/auth",{method:"POST",headers:{"content-type":"application/json",authorization:"Bearer "+tk2},
         body:JSON.stringify({action:"me"})}).then(function(r){return r.json();})
         .then(function(r){if(r&&r.ok&&r.user){window.__mrkHomeUser=r.user;window.__mrkHomeAcctRefresh();}

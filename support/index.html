@@ -1,0 +1,122 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>凱爺抄譜｜客服專區</title>
+<style>
+:root{--green:#123a2b;--green2:#0b2a1f;--brass:#c9a227;--gold:#f0d48a;--cream:#f7efdb;--ink:#1d2b24}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang TC","Noto Sans TC","Noto Sans SC",sans-serif;background:#f4efe3;color:var(--ink)}
+.topbar{position:sticky;top:0;background:rgba(18,58,43,.96);color:var(--cream);z-index:5}
+.topin{max-width:680px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:10px}
+.brand{font-weight:900;font-size:17px;margin-right:auto}.brand span{color:var(--gold)}
+.backpill{color:var(--cream);text-decoration:none;font-size:13px;font-weight:700;padding:7px 13px;border-radius:999px;border:1px solid rgba(240,212,138,.45)}
+.wrap{max-width:640px;margin:0 auto;padding:10px 16px 56px}.wrap>.card:first-child{margin-top:0}
+.card{background:#fffdf6;border:1px solid #e3d9bd;border-radius:24px;padding:24px 22px;margin:10px 0;box-shadow:0 6px 24px rgba(18,58,43,.08)}
+h1{font-size:28px;color:var(--green);margin:0 0 8px}
+.sub{color:#5c6a60;line-height:1.7;margin:0}
+.promise{display:flex;gap:10px;align-items:flex-start;background:#eef5ee;border:1px solid #cfe3cf;border-radius:16px;padding:13px 15px;margin:16px 0 4px;color:#24513a;line-height:1.65;font-size:15px}
+.promise b{color:var(--green)}
+label{display:block;font-weight:800;color:var(--green);font-size:14px;margin:18px 0 8px}
+input,textarea{width:100%;border:1.5px solid #ddd2ae;border-radius:14px;padding:13px 14px;font-size:16px;font-family:inherit;background:#fff;color:var(--ink)}
+input:focus,textarea:focus{outline:none;border-color:var(--brass);box-shadow:0 0 0 3px rgba(201,162,39,.25)}
+textarea{min-height:150px;resize:vertical;line-height:1.65}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid #ddd2ae;background:#fff;color:var(--ink);border-radius:999px;padding:9px 16px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}
+.chip.on{background:var(--green);border-color:var(--green);color:var(--gold)}
+.btn{display:block;width:100%;padding:15px;border:0;border-radius:16px;background:var(--green);color:var(--cream);font-size:17px;font-weight:800;cursor:pointer;margin-top:22px;font-family:inherit}
+.btn:disabled{opacity:.45;cursor:default}
+.msg{margin-top:14px;line-height:1.65;font-size:15px;display:none}
+.msg.err{display:block;color:#a33}
+.done{text-align:center;padding:14px 0 4px;display:none}
+.done .big{font-size:46px}
+.done h2{color:var(--green);margin:8px 0}
+.done p{color:#5c6a60;line-height:1.7;margin:0}
+.hp{position:absolute;left:-9999px;top:-9999px}
+.alt{color:#5c6a60;font-size:14px;text-align:center;margin-top:16px;line-height:1.7}
+.alt a{color:var(--green);font-weight:700}
+</style><link rel="stylesheet" href="../assets/design-system.css"></head>
+<body>
+<header class="topbar"><div class="topin">
+<a class="backpill" href="../">← <span id="tHome">回主頁</span></a>
+<div class="brand" id="brandName">凱爺<span>抄譜</span></div>
+</div></header>
+<div class="wrap">
+<section class="card">
+<h1 id="tTitle">客服專區</h1>
+<p class="sub" id="tSub">付款、訂單、樂譜，任何問題都寫在這裡，直接寄給凱爺本人。</p>
+<div class="promise"><span>🕐</span><span id="tPromise"><b>客服會在一個工作日以內回覆</b>，並處理你的問題。回覆會寄到你填的信箱，送出後也會先收到一封確認信。</span></div>
+
+<form id="form" novalidate>
+<label id="tCat">問題分類</label>
+<div class="chips" id="chips"></div>
+<label id="tName" for="name">你的稱呼（選填）</label>
+<input id="name" maxlength="60" autocomplete="name">
+<label id="tEmail" for="email">回覆信箱</label>
+<input id="email" type="email" maxlength="120" autocomplete="email" placeholder="you@example.com">
+<label id="tMsg" for="message">想說的話</label>
+<textarea id="message" maxlength="4000"></textarea>
+<input class="hp" id="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="btn" id="send" type="submit">送出訊息</button>
+<p class="msg" id="err"></p>
+</form>
+
+<div class="done" id="done">
+<div class="big">✉️</div>
+<h2 id="tDoneT">送出了，凱爺收到了</h2>
+<p id="tDoneP">確認信已寄到你的信箱。客服會在一個工作日以內回覆並處理你的問題。</p>
+<button class="btn" id="again" type="button">再寫一封</button>
+</div>
+
+<p class="alt" id="tAlt">也可以直接寄信到 <a href="mailto:hello@mrkscores.com">hello@mrkscores.com</a></p>
+</section>
+</div>
+<script>
+var T={
+tc:{home:"回主頁",title:"客服專區",sub:"付款、訂單、樂譜，任何問題都寫在這裡，直接寄給凱爺本人。",promise:"<b>客服會在一個工作日以內回覆</b>，並處理你的問題。回覆會寄到你填的信箱，送出後也會先收到一封確認信。",cat:"問題分類",cats:{pay:"付款問題",order:"訂單問題",score:"樂譜問題",other:"其他"},name:"你的稱呼（選填）",namePh:"凱爺該怎麼稱呼你？",email:"回覆信箱",msg:"想說的話",msgPh:"例如：我剛買了 30 K點但餘額沒變，訂單是……",send:"送出訊息",sending:"送出中…",doneT:"送出了，凱爺收到了",doneP:"確認信已寄到你的信箱。客服會在一個工作日以內回覆並處理你的問題。",again:"再寫一封",alt:'也可以直接寄信到 <a href="mailto:hello@mrkscores.com">hello@mrkscores.com</a>',eEmail:"信箱格式好像不對，再檢查一下。",eShort:"內容太短了，多寫一點，凱爺才幫得上忙。",eRate:"送太多次了，稍等一下再試，或直接寄信到 hello@mrkscores.com。",eFail:"送出失敗，網路可能不穩。再試一次，或直接寄信到 hello@mrkscores.com。"},
+sc:{home:"回主页",title:"客服专区",sub:"付款、订单、乐谱，任何问题都写在这里，直接寄给凯爷本人。",promise:"<b>客服会在一个工作日以内回复</b>，并处理你的问题。回复会寄到你填的邮箱，送出后也会先收到一封确认信。",cat:"问题分类",cats:{pay:"付款问题",order:"订单问题",score:"乐谱问题",other:"其他"},name:"你的称呼（选填）",namePh:"凯爷该怎么称呼你？",email:"回复邮箱",msg:"想说的话",msgPh:"例如：我刚买了 30 K点但余额没变，订单是……",send:"送出讯息",sending:"送出中…",doneT:"送出了，凯爷收到了",doneP:"确认信已寄到你的邮箱。客服会在一个工作日以内回复并处理你的问题。",again:"再写一封",alt:'也可以直接寄信到 <a href="mailto:hello@mrkscores.com">hello@mrkscores.com</a>',eEmail:"邮箱格式好像不对，再检查一下。",eShort:"内容太短了，多写一点，凯爷才帮得上忙。",eRate:"送太多次了，稍等一下再试，或直接寄信到 hello@mrkscores.com。",eFail:"送出失败，网络可能不稳。再试一次，或直接寄信到 hello@mrkscores.com。"},
+en:{home:"Home",title:"Support",sub:"Payment, orders, scores — write anything here and it goes straight to Mr. K himself.",promise:"<b>Support replies within one business day</b> and will sort out your issue. The reply goes to the email you enter, and you'll get a confirmation email right away.",cat:"Topic",cats:{pay:"Payment",order:"My order",score:"The score",other:"Other"},name:"Your name (optional)",namePh:"What should Mr. K call you?",email:"Reply email",msg:"Your message",msgPh:"e.g. I just bought 30 K points but my balance didn't change…",send:"Send message",sending:"Sending…",doneT:"Sent — Mr. K has it",doneP:"A confirmation email is on its way to your inbox. Support will reply within one business day.",again:"Write another",alt:'You can also email <a href="mailto:hello@mrkscores.com">hello@mrkscores.com</a> directly',eEmail:"That email doesn't look right — please check it.",eShort:"A little more detail will help Mr. K help you.",eRate:"Too many messages just now. Please wait a bit, or email hello@mrkscores.com.",eFail:"Sending failed — the connection may be unstable. Try again, or email hello@mrkscores.com."}
+};
+var L="tc";try{var s=localStorage.getItem("mrk-lang");if(s==="sc"||s==="tc"||s==="en")L=s;else if(/^zh-(Hans|CN|SG)/i.test(navigator.language))L="sc";else if(!/^zh/i.test(navigator.language))L="en";}catch(e){}
+var x=T[L],cat="pay";
+document.documentElement.lang=L==="en"?"en":(L==="sc"?"zh-Hans":"zh-Hant");
+document.title=(L==="en"?"Mr. K Scores｜Support":(L==="sc"?"凯爷抄谱｜客服专区":"凱爺抄譜｜客服專區"));
+var _bn=document.getElementById("brandName");if(_bn)_bn.innerHTML=L==="en"?"Mr. K <span>Scores</span>":(L==="sc"?"凯爷<span>抄谱</span>":"凱爺<span>抄譜</span>");
+function set(id,v){document.getElementById(id).textContent=v;}
+set("tHome",x.home);set("tTitle",x.title);set("tSub",x.sub);document.getElementById("tPromise").innerHTML=x.promise;
+set("tCat",x.cat);set("tName",x.name);set("tEmail",x.email);set("tMsg",x.msg);
+document.getElementById("name").placeholder=x.namePh;document.getElementById("message").placeholder=x.msgPh;
+set("send",x.send);set("tDoneT",x.doneT);set("tDoneP",x.doneP);set("again",x.again);
+document.getElementById("tAlt").innerHTML=x.alt;
+var chips=document.getElementById("chips");
+Object.keys(x.cats).forEach(function(k){
+  var b=document.createElement("button");b.type="button";b.className="chip"+(k===cat?" on":"");b.textContent=x.cats[k];
+  b.addEventListener("click",function(){cat=k;chips.querySelectorAll(".chip").forEach(function(c){c.classList.remove("on");});b.classList.add("on");});
+  chips.appendChild(b);
+});
+try{localStorage.removeItem("mrk-last-name");}catch(e){}
+try{var tk=localStorage.getItem("mrk-token");
+  if(tk&&tk.indexOf("sim:")!==0){fetch("../api/auth",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+tk},body:JSON.stringify({action:"me"})}).then(function(r){return r.ok?r.json():null;}).then(function(d){
+    var u=d&&(d.user||d);if(u&&u.email&&!document.getElementById("email").value)document.getElementById("email").value=u.email;
+    if(u&&u.name&&!document.getElementById("name").value)document.getElementById("name").value=u.name;
+  }).catch(function(){});}
+}catch(e){}
+var form=document.getElementById("form"),err=document.getElementById("err"),send=document.getElementById("send");
+form.addEventListener("submit",function(e){
+  e.preventDefault();err.className="msg";err.textContent="";
+  var email=document.getElementById("email").value.trim(),message=document.getElementById("message").value.trim();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){err.textContent=x.eEmail;err.className="msg err";return;}
+  if(message.length<5){err.textContent=x.eShort;err.className="msg err";return;}
+  send.disabled=true;send.textContent=x.sending;
+  fetch("../api/support",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
+    name:document.getElementById("name").value.trim(),email:email,category:cat,message:message,lang:L,
+    _honeypot:document.getElementById("honeypot").value
+  })}).then(function(r){return r.json().catch(function(){return{};}).then(function(d){return{ok:r.ok,d:d};});})
+  .then(function(res){
+    send.disabled=false;send.textContent=x.send;
+    if(res.ok&&res.d.ok){form.style.display="none";document.getElementById("done").style.display="block";window.scrollTo({top:0,behavior:"smooth"});}
+    else{err.textContent=res.d.error==="rate_limited"?x.eRate:(res.d.error==="bad_email"?x.eEmail:x.eFail);err.className="msg err";}
+  }).catch(function(){send.disabled=false;send.textContent=x.send;err.textContent=x.eFail;err.className="msg err";});
+});
+document.getElementById("again").addEventListener("click",function(){
+  document.getElementById("message").value="";document.getElementById("done").style.display="none";form.style.display="";
+});
+</script>
+</body></html>

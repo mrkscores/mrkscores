@@ -41,11 +41,11 @@ h1,h2,p,label{text-wrap:balance}
 .panel .prow{display:flex;gap:10px;margin-top:14px}.panel .prow .btn{margin-top:0}
 .panel input{background:rgba(255,255,255,.1);color:var(--cream);border-color:rgba(240,212,138,.5)}
 .panel .mut{color:#cfe0d4}
-.wrap{max-width:640px;margin:0 auto;padding:18px 16px 56px}
+.wrap{max-width:640px;margin:0 auto;padding:10px 16px 56px}.wrap>.card:first-child{margin-top:0}
 .prog{margin:6px 0 4px}.progTop{display:flex;justify-content:space-between;font-size:14px;font-weight:800;color:var(--green)}
 .bar{height:10px;background:#eee3c2;border-radius:99px;overflow:hidden;margin-top:8px}
 .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brass),var(--gold));transition:width .55s cubic-bezier(.32,.72,.24,1)}
-.card{background:#fffdf6;border:1px solid #e3d9bd;border-radius:24px;padding:26px 22px;margin:16px 0;box-shadow:0 6px 24px rgba(18,58,43,.08)}
+.card{background:#fffdf6;border:1px solid #e3d9bd;border-radius:24px;padding:26px 22px;margin:10px 0;box-shadow:0 6px 24px rgba(18,58,43,.08)}
 .wstep{display:none}.wstep.on{display:block;animation:fade .45s cubic-bezier(.34,1.3,.64,1)}
 @keyframes fade{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 h1{font-size:32px;color:var(--green);margin:0 0 8px;line-height:1.25}
@@ -54,6 +54,12 @@ h1{font-size:32px;color:var(--green);margin:0 0 8px;line-height:1.25}
 .btn.blue{background:var(--green);color:var(--cream)}.btn.gold{background:var(--brass);color:var(--green2)}
 .btn.ghost{background:transparent;color:var(--green);border:2px solid #d8cda6}
 .btn:disabled{opacity:.4;cursor:not-allowed}
+#humanBox{display:flex;align-items:center;gap:12px;width:100%;background:#fff;border:1.5px solid #d8cda6;border-radius:12px;padding:15px 16px;font:inherit;font-size:16px;font-weight:700;color:#333;cursor:pointer;text-align:left}
+#humanBox .hbBox{flex:none;width:26px;height:26px;border:2px solid #b9ac7d;border-radius:7px;display:grid;place-items:center;color:#fff;font-size:17px;line-height:1;transition:background 60ms,border-color 60ms}
+#humanBox.on .hbBox{background:#1a7f37;border-color:#1a7f37}
+#humanBox.on .hbBox::after{content:"✓"}
+#tsWidget{margin-top:8px}
+#tsWidget:empty{margin-top:0}
 .nav{display:grid;grid-template-columns:1fr 2fr;gap:10px;margin-top:18px}.nav .btn{margin-top:0}
 .nav.single{grid-template-columns:1fr}
 input,select,textarea{width:100%;padding:14px;border:1.5px solid #d8cda6;border-radius:12px;font-size:16px;margin:6px 0 12px;background:#fff;color:var(--ink)}
@@ -86,12 +92,13 @@ textarea{height:96px}
 .free{display:inline-block;background:#e7f4e9;color:#17663a;padding:5px 14px;border-radius:999px;font-weight:800}
 .proto{color:#8a927f;font-size:12.5px;line-height:1.6;text-align:center;margin-top:22px}
 @media(max-width:420px){.big{font-size:44px}h1{font-size:27px}.packs,.fmts{grid-template-columns:1fr 1fr}}
+.authToggle{text-align:center;margin:18px 0 2px}p.authToggle>button#authToggle{background:none!important;border:0!important;box-shadow:none!important;color:#a8842a;font:inherit;font-size:15.5px;font-weight:800;cursor:pointer;text-decoration:underline;text-underline-offset:4px;padding:6px 10px;min-height:0;width:auto}
 </style><link rel="stylesheet" href="../assets/design-system.css">
 </head><body data-page="order">
 
 <header class="topbar"><div class="topin">
 <nav class="backnav" aria-label="Back"><a class="backpill" href="../"><span class="arr">←</span><span data-i18n="backHome">回主頁</span></a></nav>
-<div class="brand">凱爺<span>抄譜</span></div>
+<div class="brand" id="brandName">凱爺<span>抄譜</span></div>
 <a class="ptsPill" id="ptsPill" href="../points/" style="display:none"><span aria-hidden="true">＋</span><span data-i18n="buyK">買 K點</span></a>
 <button class="acctBtn" id="acctBtn" aria-label="Account" aria-expanded="false">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4"/></svg>
@@ -111,7 +118,7 @@ textarea{height:96px}
 <button type="button" class="pnameEdit" id="pNameEdit"></button>
 <div class="pnameRow" id="pNameRow" style="display:none"><input id="pNameInput" maxlength="30" autocomplete="name" data-i18n-ph="namePh" placeholder="凱爺該怎麼稱呼你？"><button type="button" class="btn gold" id="pNameSave" data-i18n="nameSave">儲存名稱</button></div>
 <p class="mut" id="pNameMsg"></p>
-<div class="pbal"><span id="pPoints">0</span> <small>K點</small></div>
+<div class="pbal"><span id="pPoints">0</span> <small data-i18n="kUnit">K點</small></div>
 <p class="mut" id="pMeta"></p>
 <div class="prow">
 <button class="btn gold" id="panelBuy" data-i18n="buyK">買 K點</button>
@@ -128,21 +135,28 @@ textarea{height:96px}
 
 <!-- 1 登入 -->
 <section class="card wstep" data-step="1">
-<h1 data-i18n="s1t">先登入凱爺帳號</h1>
-<p class="sub" data-i18n="s1s">email 驗證碼登入，免密碼。新帳號送 10 K點，1 點抄 1 頁 PDF。</p>
+<h1 id="s1Title" data-i18n="s1t">你好，音樂家</h1>
+<p class="sub" id="s1Sub" data-i18n="s1s">email 驗證碼登入，免密碼。新帳號送 10 K點，1 點抄 1 頁 PDF。</p>
 <div id="acctOut">
 <label data-i18n="yourEmail">你的 email</label>
 <input id="email" type="email" placeholder="you@example.com" autocomplete="email">
+<div id="nameRow" style="display:none">
 <label data-i18n="acctName">帳戶名稱</label>
 <input id="name" maxlength="30" autocomplete="name" data-i18n-ph="namePh" placeholder="凱爺該怎麼稱呼你？">
 <p class="mut" data-i18n="nameHint">必填（1–30 字），凱爺才知道怎麼稱呼你。</p>
+</div>
+<div id="tsBox" style="display:none;margin:14px 0 2px">
+<div id="tsWidget"></div>
+</div>
 <button class="btn" id="codeBtn" data-i18n="sendCode">寄驗證碼</button>
+<button class="btn ghost" id="pkLoginBtn" style="display:none;margin-top:10px" data-i18n="pkLogin">用通行密鑰登入（Face ID／指紋）</button>
 <div id="codeRow" style="display:none;margin-top:14px">
 <label data-i18n="code">驗證碼</label>
 <input id="code" inputmode="numeric" placeholder="6 位數字">
 <button class="btn blue" id="loginBtn" data-i18n="login">登入</button>
 </div>
 <p class="mut" id="acctMsg"></p>
+<p class="authToggle"><button type="button" id="authToggle"></button></p>
 </div>
 <div id="acctIn" style="display:none">
 <p><span class="free" id="acctInfo"></span></p>
@@ -152,6 +166,7 @@ textarea{height:96px}
 <button class="btn" id="phoneBtn" data-i18n="bind">綁定手機</button>
 </div>
 <p class="mut" id="phoneMsg"></p>
+<button class="btn ghost" id="pkBindBtn" style="display:none;margin-top:6px" data-i18n="pkBind">綁定通行密鑰，下次 Face ID 直接登入</button>
 </div>
 <div class="nav single"><button class="btn gold" data-next disabled id="next1" data-i18n="next">下一步</button></div>
 </section>
@@ -175,10 +190,14 @@ textarea{height:96px}
 <p class="sub" data-i18n="s3s">歌詞翻譯抄在樂句上方，語言你選；格式決定要幾點。</p>
 <label data-i18n="annoLang">標注語言</label>
 <div class="chips" id="langChips"></div>
+<label data-i18n="hl">角色高光（歌劇譜用）</label>
+<p class="sub" style="margin:4px 0 8px" data-i18n="hlHint">交的是歌劇譜、只想盯自己的角色？選「要高光」並填角色在譜上的正式原文名稱，凱爺把這個角色的聲樂行整段黃色高光。藝術歌曲不用選。</p>
+<div class="chips" id="hlChips" style="grid-template-columns:1fr 1fr;margin-bottom:8px"></div>
+<div id="hlBox" style="display:none"><input id="hlRole" maxlength="60" autocomplete="off" data-i18n-ph="hlPh" placeholder="角色正式原文名稱，例：Guglielmo"><p class="sub" id="hlMsg" style="margin:0 0 8px;color:#b3261e"></p></div>
 <label data-i18n="fmt">交付格式</label>
 <div class="fmts" id="fmtCards"></div>
 <div class="nav"><button class="btn ghost" data-back data-i18n="back">上一步</button>
-<button class="btn gold" data-next data-i18n="next">下一步</button></div>
+<button class="btn gold" data-next id="next3" data-i18n="next">下一步</button></div>
 </section>
 
 <!-- 4 點數夠不夠 -->
@@ -186,9 +205,9 @@ textarea{height:96px}
 <h1 data-i18n="s4t">需要幾 K點？</h1>
 <p class="sub" id="s4sub"></p>
 <div class="vs">
-<div><div class="cap" data-i18n="needCap">這份譜需要</div><div class="big"><span id="needNum">—</span><small> K點</small></div></div>
+<div><div class="cap" data-i18n="needCap">這份譜需要</div><div class="big"><span id="needNum">—</span><small> <span data-i18n="kUnit">K點</span></small></div></div>
 <div class="big" style="font-size:30px;color:#b7a86a">／</div>
-<div><div class="cap" data-i18n="haveCap">你現在有</div><div class="big"><span id="haveNum">—</span><small> K點</small></div></div>
+<div><div class="cap" data-i18n="haveCap">你現在有</div><div class="big"><span id="haveNum">—</span><small> <span data-i18n="kUnit">K點</span></small></div></div>
 </div>
 <div id="enoughBox"></div>
 <div class="nav"><button class="btn ghost" data-back data-i18n="back">上一步</button>
@@ -219,19 +238,22 @@ textarea{height:96px}
 <p class="sub" data-i18n="s7s">不用離開這一頁，抄好直接在這裡下載。</p>
 <div class="status" id="statusTxt"></div>
 <div class="bar" style="height:14px"><i id="barFill"></i></div>
+<p class="mut" id="orderMeta" style="text-align:center"></p>
+<button class="btn ghost" id="orderRefresh" data-i18n="refreshStatus">重新整理狀態</button>
+<a class="btn ghost" href="../orders/" style="text-align:center;text-decoration:none" data-i18n="myOrders">我的訂單</a>
 </section>
 
 <!-- 8 下載＋分享 -->
 <section class="card wstep" data-step="8">
 <h1 data-i18n="s8t">抄好了，快打開唱！</h1>
 <p class="sub" data-i18n="s8s">成品在這裡下載。</p>
-<button class="btn" id="dlBtn" data-i18n="download">下載成品 PDF</button>
+<div id="dlList"></div><p class="mut" id="dlMsg"></p>
 <a class="btn gold" id="buyMore" href="../points/" style="text-align:center;text-decoration:none" data-i18n="buyMore">買更多 K點</a>
 <div data-invite-card></div>
 <button class="btn ghost" id="againBtn" data-i18n="again">再抄一份</button>
 </section>
 
-<p class="proto" data-i18n="proto">內測原型：報價為瀏覽器即時估算；帳號驗證碼在原型直接顯示（正式版寄到信箱）；付款、抄譜進度、成品下載為模擬。</p>
+<p class="proto" data-i18n="proto">報價在你的裝置上即時估算；確認後樂譜上傳到凱爺訂單系統，成品完成後在「我的訂單」下載。</p>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -246,92 +268,86 @@ function detectLang(){const list=(navigator.languages&&navigator.languages.lengt
 let L=detectLang();
 try{const s=localStorage.getItem("mrk-lang");if(s==="sc"||s==="tc"||s==="en")L=s;}catch(e){}
 const T={
-tc:{backHome:"回主頁",step:(a,b)=>"第 "+a+" 步／共 "+b+" 步",next:"下一步",back:"上一步",
-s1t:"先登入凱爺帳號",s1s:"email 驗證碼登入，免密碼。新帳號送 10 K點，1 點抄 1 頁 PDF。",
-yourEmail:"你的 email",acctName:"帳戶名稱",namePh:"凱爺該怎麼稱呼你？",nameHint:"必填（1–30 字），凱爺才知道怎麼稱呼你。",nameNeed:"先填帳戶名稱，凱爺才知道怎麼稱呼你。",nameLong:"名稱太長了，30 字以內就好。",nameSave:"儲存名稱",nameEdit:"✎ 編輯帳戶名稱",nameSaved:"好，就這樣稱呼你。",sendCode:"寄驗證碼",code:"驗證碼",login:"登入",
+tc:{backHome:"回主頁",kUnit:"K點",step:(a,b)=>"第 "+a+" 步／共 "+b+" 步",next:"下一步",back:"上一步",
+s1t:"你好，音樂家",s1s:"email 驗證碼登入，免密碼。",s1tReg:"註冊凱爺帳號",s1sReg:"新帳號送 10 K點，1 點抄 1 頁 PDF。email 驗證碼註冊，免密碼。",toRegister:"沒有帳號嗎？點這裡註冊帳號",toLogin:"已經有帳號了？點這裡登入",regBtn:"完成註冊",notReg:"這個 email 還沒有帳號，填個稱呼就能註冊。",alreadyReg:"這個 email 已有帳號，直接登入就好。",s1sIn:"譜準備好，按下一步交給凱爺。",captchaFail:"人機驗證沒過，再試一次。",disposable:"這個信箱看起來是一次性的，換個常用信箱吧。",rateLimited:"操作太頻繁了，休息一下再試。",
+yourEmail:"你的 email",acctName:"帳戶名稱",namePh:"凱爺該怎麼稱呼你？",nameHint:"必填（1–30 字），凱爺才知道怎麼稱呼你。",nameNeed:"先填帳戶名稱，凱爺才知道怎麼稱呼你。",nameLong:"名稱太長了，30 字以內就好。",nameSave:"儲存名稱",nameEdit:"✎ 編輯帳戶名稱",nameSaved:"好，就這樣稱呼你。",sendCode:"寄驗證碼",pkLogin:"用通行密鑰登入（Face ID／指紋）",humanCheck:"驗證你是人類",pkBind:"綁定通行密鑰，下次 Face ID 直接登入",pkBound:"通行密鑰綁好了，下次掃臉就能登入 ✓",pkFail:"通行密鑰沒成功，改用驗證碼登入也可以。",code:"驗證碼",login:"登入",
 bindPhone:"綁手機號（防刷號，一支手機只能綁一個帳號；綁好才能用點數）",bind:"綁定手機",
 s2t:"上傳你的樂譜",s2s:"選一份 PDF（25MB 內），凱爺立刻數好頁數。",pickPdf:"點這裡選樂譜 PDF",pickHint:"也可以把檔案拖進來",
 scanning:"凱爺翻譜估價中…",badPdf:"這份 PDF 讀不了，換一份試試。",tooBig:"檔案超過 25MB，換一份小一點的。",
 pages:n=>n+" 頁",verses:n=>" · "+n+" 段歌詞全標",
-s3t:"抄什麼語言？要什麼格式？",s3s:"歌詞翻譯抄在樂句上方，語言你選；格式決定要幾點。",annoLang:"標注語言",fmt:"交付格式",
+s3t:"抄什麼語言？要什麼格式？",s3s:"歌詞翻譯抄在樂句上方，語言你選；格式決定要幾點。",annoLang:"標注語言",fmt:"交付格式",hl:"角色高光（歌劇譜用）",hlHint:"交的是歌劇譜、只想盯自己的角色？選「要高光」並填角色在譜上的正式原文名稱，凱爺把這個角色的聲樂行整段黃色高光。藝術歌曲不用選。",hlNo:"不需要",hlYes:"要高光",hlPh:"角色正式原文名稱，例：Guglielmo",hlNeed:"填一下角色的正式原文名稱，凱爺才知道高光誰。",sumHl:"角色高光",
 s4t:"需要幾 K點？",needCap:"這份譜需要",haveCap:"你現在有",
 s4sub:(f,p)=>f+" · "+p+" 頁 · 1 點抄 1 頁 PDF，格式加版按比例算。",
 enough:"點數夠了，可以開抄！",short:n=>"還差 "+n+" K點，下一步補上就好。",toBuy:"去補 K點",
 s5t:"補一點 K點",s5sub:n=>"還差 "+n+" 點。點一包去付款，補上馬上開抄；點數不過期。",rec:"推薦",off:d=>d+" 折",perPt:a=>"每點 US$"+a,
-bought:(amt,pts,bal)=>"付款 US$"+amt+" 成功（原型模擬），+"+pts+" K點到帳！現在有 "+bal+" 點。",
 s6t:"確認，凱爺開抄",s6s:"看一眼，沒問題就扣點開抄。",
 sumScore:"樂譜",sumLang:"標注語言",sumFmt:"交付格式",sumCost:"扣點",sumAfter:"扣完剩",
 go:n=>"扣 "+n+" 點，開始抄",
-s7t:"凱爺抄譜中",s7s:"不用離開這一頁，抄好直接在這裡下載。",
+s7t:"凱爺抄譜中",s7s:"可以離開這一頁，之後在「我的訂單」看狀態與下載。",
 stages:["凱爺收到了，排隊中","抄譜中，藍字歌詞一句一句來","綠字術語＋像素自檢","抄好了！"],
 s8t:"抄好了，快打開唱！",s8s:"成品在這裡下載。",
-download:"下載成品 PDF",again:"再抄一份",dlSim:"（原型模擬，正式版直接下載成品）",
-proto:"內測原型：報價為瀏覽器即時估算；帳號驗證碼在原型直接顯示（正式版寄到信箱）；付款、抄譜進度、成品下載為模擬。",
+download:"下載成品 PDF",again:"再抄一份",
+proto:"報價在你的裝置上即時估算；確認後樂譜上傳到凱爺訂單系統，成品完成後在「我的訂單」下載。",backendDown:"後端暫時連不上，點數沒有被扣。稍後再試，或寄信到 hello@mrkscores.com。",refreshStatus:"重新整理狀態",myOrders:"我的訂單",orderNo:id=>"訂單編號 "+id,orderCreated:"訂單建立好了，凱爺收到通知了。",reselect:"檔案不在這台裝置上了，請重新選一次 PDF（點數還沒扣）。",dlKind:{pdf:"下載成品 PDF",forscore:"下載 forScore（.4sc）",goodnotes:"下載 GoodNotes（.goodnotes）",original:"下載原譜"},statusMap:{pending_confirmation:"凱爺確認接件中",in_progress:"抄譜中，藍字歌詞一句一句來",awaiting_delivery_confirmation:"抄好了，凱爺最後檢查中",completed:"抄好了！",cancelled:"訂單已取消，點數已退回"},
 pHello:"你好，音樂家",greet:n=>"你好，"+n,pLoginSub:"登入凱爺帳號，新帳號送 10 K點，馬上抄 10 頁。",pLogin:"登入 / 註冊",
 buyK:"買 K點",buyMore:"買更多 K點",toPointsPage:"去買 K點頁儲值",logout:"登出",pts:n=>n+" K點",
 acctInfo:(e,p,ph)=>e+" · "+p+" K點"+(ph?" · 手機已綁 "+ph:" · 還沒綁手機"),
 pMeta:(ph)=>(ph?"手機已綁 "+ph:"還沒綁手機")+" · 1 點抄 1 頁 PDF",
-badEmail:"email 格式不對",codeSim:c=>"原型模擬：驗證碼是 "+c+"（正式版寄到你的信箱）",
 codeSent:"驗證碼寄到信箱了，10 分鐘內有效。",badCode:"驗證碼不對",welcome:"新帳號，送你 10 點！",
 badPhone:"手機號格式不對",phoneUsed:"這支手機已經綁過帳號了",phoneOk:"綁好了，點數可以用了。",
 needPhone:"先綁手機號才能用點數",capOut:"本月免費額度用完了，下個月再來",noPts:"點數不足",
 fmts:{pdf:["PDF 標注版","1 點／頁"],fs:["PDF + forScore","1.25 點／頁"],gn:["PDF + GoodNotes","1.25 點／頁"],all:["三版全要","1.4 點／頁"]}},
-sc:{backHome:"回主页",step:(a,b)=>"第 "+a+" 步／共 "+b+" 步",next:"下一步",back:"上一步",
-s1t:"先登录凯爷账号",s1s:"email 验证码登录，免密码。新账号送 10 K点，1 点抄 1 页 PDF。",
-yourEmail:"你的 email",acctName:"账户名称",namePh:"凯爷该怎么称呼你？",nameHint:"必填（1–30 字），凯爷才知道怎么称呼你。",nameNeed:"先填账户名称，凯爷才知道怎么称呼你。",nameLong:"名称太长了，30 字以内就好。",nameSave:"保存名称",nameEdit:"✎ 编辑账户名称",nameSaved:"好，就这样称呼你。",sendCode:"寄验证码",code:"验证码",login:"登录",
+sc:{backHome:"回主页",kUnit:"K点",step:(a,b)=>"第 "+a+" 步／共 "+b+" 步",next:"下一步",back:"上一步",
+s1t:"你好，音乐家",s1s:"email 验证码登录，免密码。",s1tReg:"注册凯爷账号",s1sReg:"新账号送 10 K点，1 点抄 1 页 PDF。email 验证码注册，免密码。",toRegister:"没有账号吗？点这里注册账号",toLogin:"已经有账号了？点这里登录",regBtn:"完成注册",notReg:"这个 email 还没有账号，填个称呼就能注册。",alreadyReg:"这个 email 已有账号，直接登录就好。",s1sIn:"谱准备好，按下一步交给凯爷。",captchaFail:"人机验证没过，再试一次。",disposable:"这个邮箱看起来是一次性的，换个常用邮箱吧。",rateLimited:"操作太频繁了，休息一下再试。",
+yourEmail:"你的 email",acctName:"账户名称",namePh:"凯爷该怎么称呼你？",nameHint:"必填（1–30 字），凯爷才知道怎么称呼你。",nameNeed:"先填账户名称，凯爷才知道怎么称呼你。",nameLong:"名称太长了，30 字以内就好。",nameSave:"保存名称",nameEdit:"✎ 编辑账户名称",nameSaved:"好，就这样称呼你。",sendCode:"寄验证码",pkLogin:"用通行密钥登录（Face ID／指纹）",humanCheck:"验证你是人类",pkBind:"绑定通行密钥，下次 Face ID 直接登录",pkBound:"通行密钥绑好了，下次扫脸就能登录 ✓",pkFail:"通行密钥没成功，改用验证码登录也可以。",code:"验证码",login:"登录",
 bindPhone:"绑手机号（防刷号，一支手机只能绑一个账号；绑好才能用点数）",bind:"绑定手机",
 s2t:"上传你的乐谱",s2s:"选一份 PDF（25MB 内），凯爷立刻数好页数。",pickPdf:"点这里选乐谱 PDF",pickHint:"也可以把文件拖进来",
 scanning:"凯爷翻谱估价中…",badPdf:"这份 PDF 读不了，换一份试试。",tooBig:"文件超过 25MB，换一份小一点的。",
 pages:n=>n+" 页",verses:n=>" · "+n+" 段歌词全标",
-s3t:"抄什么语言？要什么格式？",s3s:"歌词翻译抄在乐句上方，语言你选；格式决定要几点。",annoLang:"标注语言",fmt:"交付格式",
+s3t:"抄什么语言？要什么格式？",s3s:"歌词翻译抄在乐句上方，语言你选；格式决定要几点。",annoLang:"标注语言",fmt:"交付格式",hl:"角色高光（歌剧谱用）",hlHint:"交的是歌剧谱、只想盯自己的角色？选「要高光」并填角色在谱上的正式原文名称，凯爷把这个角色的声乐行整段黄色高光。艺术歌曲不用选。",hlNo:"不需要",hlYes:"要高光",hlPh:"角色正式原文名称，例：Guglielmo",hlNeed:"填一下角色的正式原文名称，凯爷才知道高光谁。",sumHl:"角色高光",
 s4t:"需要几 K点？",needCap:"这份谱需要",haveCap:"你现在有",
 s4sub:(f,p)=>f+" · "+p+" 页 · 1 点抄 1 页 PDF，格式加版按比例算。",
 enough:"点数够了，可以开抄！",short:n=>"还差 "+n+" K点，下一步补上就好。",toBuy:"去补 K点",
 s5t:"补一点 K点",s5sub:n=>"还差 "+n+" 点。点一包去付款，补上马上开抄；点数不过期。",rec:"推荐",off:d=>d+" 折",perPt:a=>"每点 US$"+a,
-bought:(amt,pts,bal)=>"付款 US$"+amt+" 成功（原型模拟），+"+pts+" K点到账！现在有 "+bal+" 点。",
 s6t:"确认，凯爷开抄",s6s:"看一眼，没问题就扣点开抄。",
 sumScore:"乐谱",sumLang:"标注语言",sumFmt:"交付格式",sumCost:"扣点",sumAfter:"扣完剩",
 go:n=>"扣 "+n+" 点，开始抄",
-s7t:"凯爷抄谱中",s7s:"不用离开这一页，抄好直接在这里下载。",
+s7t:"凯爷抄谱中",s7s:"可以离开这一页，之后在「我的订单」看状态与下载。",
 stages:["凯爷收到了，排队中","抄谱中，蓝字歌词一句一句来","绿字术语＋像素自检","抄好了！"],
 s8t:"抄好了，快打开唱！",s8s:"成品在这里下载。",
-download:"下载成品 PDF",again:"再抄一份",dlSim:"（原型模拟，正式版直接下载成品）",
-proto:"内测原型：报价为浏览器即时估算；账号验证码在原型直接显示（正式版寄到邮箱）；付款、抄谱进度、成品下载为模拟。",
+download:"下载成品 PDF",again:"再抄一份",
+proto:"报价在你的设备上即时估算；确认后乐谱上传到凯爷订单系统，成品完成后在「我的订单」下载。",backendDown:"后端暂时连不上，点数没有被扣。稍后再试，或寄信到 hello@mrkscores.com。",refreshStatus:"重新整理状态",myOrders:"我的订单",orderNo:id=>"订单编号 "+id,orderCreated:"订单建立好了，凯爷收到通知了。",reselect:"文件不在这台设备上了，请重新选一次 PDF（点数还没扣）。",dlKind:{pdf:"下载成品 PDF",forscore:"下载 forScore（.4sc）",goodnotes:"下载 GoodNotes（.goodnotes）",original:"下载原谱"},statusMap:{pending_confirmation:"凯爷确认接件中",in_progress:"抄谱中，蓝字歌词一句一句来",awaiting_delivery_confirmation:"抄好了，凯爷最后检查中",completed:"抄好了！",cancelled:"订单已取消，点数已退回"},
 pHello:"你好，音乐家",greet:n=>"你好，"+n,pLoginSub:"登录凯爷账号，新账号送 10 K点，马上抄 10 页。",pLogin:"登录 / 注册",
 buyK:"买 K点",buyMore:"买更多 K点",toPointsPage:"去买 K点页充值",logout:"登出",pts:n=>n+" K点",
 acctInfo:(e,p,ph)=>e+" · "+p+" K点"+(ph?" · 手机已绑 "+ph:" · 还没绑手机"),
 pMeta:(ph)=>(ph?"手机已绑 "+ph:"还没绑手机")+" · 1 点抄 1 页 PDF",
-badEmail:"email 格式不对",codeSim:c=>"原型模拟：验证码是 "+c+"（正式版寄到你的邮箱）",
 codeSent:"验证码寄到邮箱了，10 分钟内有效。",badCode:"验证码不对",welcome:"新账号，送你 10 点！",
 badPhone:"手机号格式不对",phoneUsed:"这支手机已经绑过账号了",phoneOk:"绑好了，点数可以用了。",
 needPhone:"先绑手机号才能用点数",capOut:"本月免费额度用完了，下个月再来",noPts:"点数不足",
 fmts:{pdf:["PDF 标注版","1 点／页"],fs:["PDF + forScore","1.25 点／页"],gn:["PDF + GoodNotes","1.25 点／页"],all:["三版全要","1.4 点／页"]}},
-en:{backHome:"Home",step:(a,b)=>"Step "+a+" of "+b,next:"Next",back:"Back",
-s1t:"Log in to Mr. K",s1s:"Email code, no password. New accounts get 10 free K points — 1 point copies 1 PDF page.",
-yourEmail:"Your email",acctName:"Account name",namePh:"What should Mr. K call you?",nameHint:"Required (1–30 characters) — so Mr. K knows what to call you.",nameNeed:"Add your account name first, so Mr. K knows what to call you.",nameLong:"Keep it to 30 characters or fewer.",nameSave:"Save name",nameEdit:"✎ Edit account name",nameSaved:"Got it — that's what we'll call you.",sendCode:"Send code",code:"Verification code",login:"Log in",
-bindPhone:"Link your phone (one phone per account; points unlock after linking)",bind:"Link phone",
+en:{backHome:"Home",kUnit:"K pts",step:(a,b)=>"Step "+a+" of "+b,next:"Next",back:"Back",
+s1t:"Hello, musician",s1s:"Email code, no password.",s1tReg:"Create your Mr. K account",s1sReg:"New accounts get 10 free K points — 1 point covers 1 PDF page. Email code, no password.",toRegister:"No account yet? Register here",toLogin:"Already have an account? Log in here",regBtn:"Create account",notReg:"No account for this email yet — add a name to register.",alreadyReg:"This email already has an account — just log in.",s1sIn:"Score ready? Hit next and hand it to Mr. K.",captchaFail:"Human check failed — try again.",disposable:"That looks like a disposable inbox — use an email you keep.",rateLimited:"Too many tries — take a short break and retry.",
+yourEmail:"Your email",acctName:"Account name",namePh:"What should Mr. K call you?",nameHint:"Required (1–30 characters) — so Mr. K knows what to call you.",nameNeed:"Add your account name first, so Mr. K knows what to call you.",nameLong:"Keep it to 30 characters or fewer.",nameSave:"Save name",nameEdit:"✎ Edit account name",nameSaved:"Got it — that's what we'll call you.",sendCode:"Send code",pkLogin:"Log in with a passkey (Face ID / fingerprint)",humanCheck:"Verify you are human",pkBind:"Add a passkey for Face ID sign-in next time",pkBound:"Passkey added — Face ID sign-in is ready ✓",pkFail:"Passkey didn't work — the email code still works.",code:"Verification code",login:"Log in",
+bindPhone:"Link your phone to unlock your points (one phone per account)",bind:"Link phone",
 s2t:"Upload your score",s2s:"Pick a PDF (up to 25 MB) and Mr. K counts the pages right away.",pickPdf:"Tap to choose your score PDF",pickHint:"or drag the file here",
 scanning:"Mr. K is reading your score…",badPdf:"That PDF could not be read — try another one.",tooBig:"File is over 25 MB — try a smaller one.",
 pages:n=>n+(n===1?" page":" pages"),verses:n=>" · all "+n+" verses annotated",
-s3t:"Which language? Which format?",s3s:"The translation goes above every phrase. You pick the language; the format sets the points.",annoLang:"Annotation language",fmt:"Delivery format",
+s3t:"Which language? Which format?",s3s:"The translation goes above every phrase. You pick the language; the format sets the points.",annoLang:"Annotation language",fmt:"Delivery format",hl:"Role highlight (for opera scores)",hlHint:"Sending an opera score and only tracking your own role? Choose highlight and enter the role\u2019s exact name as printed in the score \u2014 Mr. K highlights that role\u2019s vocal line in yellow throughout. Not needed for art songs.",hlNo:"No highlight",hlYes:"Highlight my role",hlPh:"Exact role name as printed, e.g. Guglielmo",hlNeed:"Enter the role\u2019s exact printed name so Mr. K knows who to highlight.",sumHl:"Role highlight",
 s4t:"How many K points?",needCap:"This score needs",haveCap:"You have",
 s4sub:(f,p)=>f+" · "+p+" pages · 1 point per PDF page, extra formats scale up.",
-enough:"You have enough — ready to copy!",short:n=>n+" K points short. Top up in the next step.",toBuy:"Top up K points",
+enough:"You’re covered — ready when you are.",short:n=>n+" K points short. Top up in the next step.",toBuy:"Top up K points",
 s5t:"Top up K points",s5sub:n=>n+" points short. Tap a pack to pay; points never expire.",rec:"Best fit",off:d=>d+"% off",perPt:a=>"US$"+a+" / point",
-bought:(amt,pts,bal)=>"Paid US$"+amt+" (prototype simulation) — +"+pts+" K points! Balance: "+bal+".",
 s6t:"Confirm and start",s6s:"One quick look, then points are deducted and copying begins.",
 sumScore:"Score",sumLang:"Language",sumFmt:"Format",sumCost:"Points",sumAfter:"Left after",
-go:n=>"Use "+n+" points — start copying",
-s7t:"Mr. K is copying",s7s:"Stay on this page — download here when it is done.",
-stages:["Received — in the queue","Copying: blue lyrics, phrase by phrase","Green terms + pixel self-check","Done!"],
+go:n=>"Use "+n+" points — let’s start",
+s7t:"Mr. K is on it",s7s:"You can leave this page — track and download from My orders.",
+stages:["Received — in the queue","Writing the blue lyrics, phrase by phrase","Green markings + final check","Done!"],
 s8t:"Done — open it and sing!",s8s:"Download your finished score here.",
-download:"Download finished PDF",again:"Copy another score",dlSim:"(prototype simulation — the real version downloads here)",
-proto:"Prototype: quotes are estimated in your browser; the login code is shown here (the real version emails it); payment, progress and download are simulated.",
+download:"Download finished PDF",again:"Send another score",
+proto:"Estimates happen right on your device. Once you confirm, your score joins Mr. K’s queue; finished files download from My orders.",backendDown:"We can’t reach the order system right now — no points were deducted. Try again shortly, or email hello@mrkscores.com.",refreshStatus:"Refresh status",myOrders:"My orders",orderNo:id=>"Order "+id,orderCreated:"Order created — Mr. K has been notified.",reselect:"The file is no longer on this device. Please choose the PDF again (no points deducted yet).",dlKind:{pdf:"Download finished PDF",forscore:"Download forScore (.4sc)",goodnotes:"Download GoodNotes (.goodnotes)",original:"Download original"},statusMap:{pending_confirmation:"Mr. K is confirming your order",in_progress:"Writing the blue lyrics, phrase by phrase",awaiting_delivery_confirmation:"Finished — final check under way",completed:"Done!",cancelled:"Order cancelled — points refunded"},
 pHello:"Hello, musician",greet:n=>"Hello, "+n,pLoginSub:"Log in to Mr. K — new accounts get 10 free K points, enough for 10 pages.",pLogin:"Log in / Sign up",
 buyK:"Buy K points",buyMore:"Buy more K points",toPointsPage:"Go to the K points page",logout:"Log out",pts:n=>n+" K pts",
 acctInfo:(e,p,ph)=>e+" · "+p+" K points"+(ph?" · phone linked "+ph:" · phone not linked"),
 pMeta:(ph)=>(ph?"Phone linked "+ph:"Phone not linked")+" · 1 point = 1 PDF page",
-badEmail:"That email looks off",codeSim:c=>"Prototype: your code is "+c+" (the real version emails it)",
 codeSent:"Code sent to your inbox — valid for 10 minutes.",badCode:"Wrong code",welcome:"New account — 10 free points added!",
 badPhone:"That phone number looks off",phoneUsed:"This phone is already linked to an account",phoneOk:"Linked — your points are ready to use.",
 needPhone:"Link your phone before using points",capOut:"This month's free quota is used up — come back next month",noPts:"Not enough points",
@@ -344,8 +360,8 @@ const PACKS=[{pts:10,amt:"9.5",off:{tc:"9.5",sc:"9.5",en:"5"},per:"0.95"},
 {pts:30,amt:"25.5",off:{tc:"8.5",sc:"8.5",en:"15"},per:"0.85"},
 {pts:50,amt:"37.5",off:{tc:"7.5",sc:"7.5",en:"25"},per:"0.75"},
 {pts:100,amt:"70",off:{tc:"7",sc:"7",en:"30"},per:"0.70"}];
-let annoLang={sc:"简体中文",tc:"繁體中文",en:"English"}[L], fmtId="pdf";
-let quote=null,pages=0,fileName="",cur=1,spent=false;
+let annoLang={sc:"简体中文",tc:"繁體中文",en:"English"}[L], fmtId="pdf", hlOn=false, hlRole="";
+let quote=null,pages=0,fileName="",cur=1,spent=false,selectedFile=null,currentOrder=null,orderTimer=null;
 
 /* ---------- 精靈步驟：買點步（5）只在點數不足時進序列 ---------- */
 function needPoints(){return Math.ceil(pages*FMTS.find(f=>f.id===fmtId).mult);}
@@ -382,7 +398,15 @@ function renderPickers(){
   $("langChips").querySelectorAll(".chip").forEach(c=>c.addEventListener("click",()=>{annoLang=c.dataset.anno;renderPickers();}));
   $("fmtCards").innerHTML=FMTS.map(f=>'<button class="fmt'+(f.id===fmtId?" on":"")+'" data-fmt="'+f.id+'"><b>'+t().fmts[f.id][0]+"</b><span class='mut'>"+t().fmts[f.id][1]+"</span></button>").join("");
   $("fmtCards").querySelectorAll(".fmt").forEach(c=>c.addEventListener("click",()=>{fmtId=c.dataset.fmt;renderPickers();}));
+  $("hlChips").innerHTML=[["0",t().hlNo],["1",t().hlYes]].map(x=>'<button class="chip'+((x[0]==="1")===hlOn?" on":"")+'" data-hl="'+x[0]+'">'+x[1]+"</button>").join("");
+  $("hlChips").querySelectorAll(".chip").forEach(c=>c.addEventListener("click",()=>{hlOn=c.dataset.hl==="1";renderPickers();if(hlOn)$("hlRole").focus();}));
+  $("hlBox").style.display=hlOn?"block":"none";
+  if($("hlRole").value!==hlRole)$("hlRole").value=hlRole;
+  const hlBad=hlOn&&!hlRole.trim();
+  $("hlMsg").textContent=hlBad?t().hlNeed:"";
+  $("next3").disabled=hlBad;
 }
+$("hlRole").addEventListener("input",e=>{hlRole=e.target.value;const hlBad=hlOn&&!hlRole.trim();$("hlMsg").textContent=hlBad?t().hlNeed:"";$("next3").disabled=hlBad;});
 function renderStep4(){
   const need=needPoints(),have=acct?acct.points:0,short=shortBy();
   $("s4sub").textContent=t().s4sub(fileName,pages);
@@ -395,25 +419,27 @@ function renderStep5(){
   $("s5sub").textContent=t().s5sub(short);
   const rec=PACKS.find(p=>p.pts>=short);
   $("packs").innerHTML=PACKS.map(p=>'<button class="pack'+(rec&&p.pts===rec.pts?" rec":"")+'" data-pts="'+p.pts+'" data-amt="'+p.amt+'">'+
-    '<span class="off">'+t().off(p.off[L])+(rec&&p.pts===rec.pts?" · "+t().rec:"")+"</span><b>"+p.pts+" K點</b>"+
+    '<span class="off">'+t().off(p.off[L])+(rec&&p.pts===rec.pts?" · "+t().rec:"")+"</span><b>"+t().pts(p.pts)+"</b>"+
     '<span class="amt">US$'+p.amt+'</span><div class="mut">'+t().perPt(p.per)+"</div></button>").join("");
   $("packs").querySelectorAll(".pack").forEach(pk=>pk.addEventListener("click",()=>goPay(+pk.dataset.pts)));
 }
 function renderStep6(){
   const need=needPoints();
   $("summary").innerHTML=
-    t().sumScore+"：<b>"+fileName+"</b>（"+t().pages(pages)+"）<br>"+
-    t().sumLang+"：<b>"+annoLang+"</b><br>"+
-    t().sumFmt+"：<b>"+t().fmts[fmtId][0]+"</b><br>"+
-    t().sumCost+"：<b>"+need+" K點</b> · "+t().sumAfter+" <b>"+((acct?acct.points:0)-need)+" K點</b>";
+    t().sumScore+": <b>"+fileName+"</b> ("+t().pages(pages)+")<br>"+
+    t().sumLang+": <b>"+annoLang+"</b><br>"+
+    t().sumFmt+": <b>"+t().fmts[fmtId][0]+"</b><br>"+
+    (hlOn&&hlRole.trim()?t().sumHl+": <b>"+hlRole.trim()+"</b><br>":"")+
+    t().sumCost+": <b>"+t().pts(need)+"</b> · "+t().sumAfter+" <b>"+t().pts((acct?acct.points:0)-need)+"</b>";
   $("goBtn").textContent=t().go(need);$("gateMsg").textContent="";
 }
 function applyLang(lang,persist){
   L=lang;if(persist)try{localStorage.setItem("mrk-lang",lang);}catch(e){}
   document.documentElement.lang={tc:"zh-Hant",sc:"zh-Hans",en:"en"}[L];
+var _bn=document.getElementById("brandName");if(_bn)_bn.innerHTML=L==="en"?"Mr. K <span>Scores</span>":(L==="sc"?"凯爷<span>抄谱</span>":"凱爺<span>抄譜</span>");
   document.querySelectorAll("[data-i18n]").forEach(el=>{const v=t()[el.dataset.i18n];if(typeof v==="string")el.textContent=v;});
   document.querySelectorAll("[data-i18n-ph]").forEach(el=>{const v=t()[el.dataset.i18nPh];if(typeof v==="string")el.placeholder=v;});
-  renderPickers();showAcct();show(cur);
+  renderPickers();showAcct();show(cur);if(typeof setAuthMode==="function")setAuthMode(authMode,true);
 }
 
 /* ---------- 帳號面板（右上角圖標） ---------- */
@@ -444,8 +470,8 @@ $("panelBuy").addEventListener("click",()=>{setPanel(false);saveWizard();locatio
 $("ptsPill").addEventListener("click",saveWizard);
 $("buyMore").addEventListener("click",saveWizard);
 $("panelLogout").addEventListener("click",()=>{
-  if(acctToken&&!acctToken.startsWith("sim:"))api("logout",{},true); /* 後端刪 session */
-  acct=null;acctToken=null;simCode=null;
+  if(acctToken)api("logout",{},true); /* 後端刪 session */
+  acct=null;acctToken=null;
   try{localStorage.removeItem("mrk-token");}catch(e){}
   $("code").value="";$("codeRow").style.display="none";$("acctMsg").textContent="";
   setPanel(false);showAcct();show(1);
@@ -549,7 +575,7 @@ async function handleFile(f){
   if(f.size>25*1024*1024){$("scanMsg").textContent=t().tooBig;return;}
   $("scanMsg").textContent=t().scanning;$("next2").disabled=true;
   try{quote=await estimate(f);}catch(err){$("scanMsg").textContent=t().badPdf;return;}
-  fileName=f.name;
+  fileName=f.name;selectedFile=f;stashFile(f);
   $("fileInfo").style.display="block";
   $("fileInfo").textContent="🎼 "+fileName+" · "+t().pages(pages)+(quote.verseRows>1?t().verses(quote.verseRows):"");
   $("scanMsg").textContent="";$("next2").disabled=false;
@@ -567,154 +593,274 @@ function goPay(pts){
   location.href="../points/?pack="+pts+"&from=order";
 }
 
-/* ---------- 確認開抄：扣點 → 進度模擬 → 下載 ---------- */
+/* ---------- 確認開抄：真建單（後端扣點）→ 真狀態 → 真下載 ---------- */
+const FMT_API={pdf:"pdf",fs:"pdf_forscore",gn:"pdf_goodnotes",all:"all"};
+function idb(){return new Promise((res,rej)=>{const r=indexedDB.open("mrk-files",1);
+  r.onupgradeneeded=()=>r.result.createObjectStore("kv");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});}
+async function stashFile(f){try{const db=await idb();db.transaction("kv","readwrite").objectStore("kv")
+  .put({blob:f,name:f.name,type:f.type},"score");}catch(e){}}
+async function unstashFile(){try{const db=await idb();return await new Promise(res=>{
+  const q=db.transaction("kv").objectStore("kv").get("score");
+  q.onsuccess=()=>{const v=q.result;res(v?new File([v.blob],v.name,{type:v.type||"application/pdf"}):null);};
+  q.onerror=()=>res(null);});}catch(e){return null;}}
+async function clearStash(){try{const db=await idb();db.transaction("kv","readwrite").objectStore("kv").delete("score");}catch(e){}}
+
+async function createOrder(){
+  if(!selectedFile)selectedFile=await unstashFile();
+  if(!selectedFile)return{ok:false,message:t().reselect};
+  const fd=new FormData();
+  fd.append("file",selectedFile,fileName||selectedFile.name);
+  fd.append("pages",String(pages));fd.append("language",annoLang);fd.append("format",FMT_API[fmtId]);
+  if(hlOn&&hlRole.trim())fd.append("highlight_role",hlRole.trim());
+  try{
+    const r=await fetch("/api/orders",{method:"POST",headers:{authorization:"Bearer "+acctToken},body:fd});
+    const j=await r.json().catch(()=>null);
+    if(j)return j;
+    return{ok:false,message:t().backendDown};
+  }catch(e){return{ok:false,message:t().backendDown};}
+}
+function orderFiles(o){return (o&&o.files||[]).map(f=>typeof f==="string"?f:f.kind).filter(Boolean);}
+function renderOrder(o){
+  if(!o)return;currentOrder=o;
+  const st=o.status||"pending_confirmation";
+  $("statusTxt").textContent=(t().statusMap&&t().statusMap[st])||st;
+  $("barFill").style.width=({pending_confirmation:18,in_progress:55,awaiting_delivery_confirmation:82,completed:100,cancelled:100}[st]||18)+"%";
+  $("orderMeta").textContent=t().orderNo(o.id)+" · "+t().pts(o.points??needPoints());
+  if(st==="completed"){renderDownloads(o);if(cur===7)show(8);}
+}
+function renderDownloads(o){
+  const kinds=orderFiles(o).filter(k=>k!=="original");
+  const list=kinds.length?kinds:["pdf"];
+  $("dlList").innerHTML=list.map(k=>'<button class="btn" data-dl="'+k+'">'+((t().dlKind&&t().dlKind[k])||k)+"</button>").join("");
+  $("dlList").querySelectorAll("[data-dl]").forEach(b=>b.addEventListener("click",()=>downloadKind(o.id,b.dataset.dl)));
+  $("dlMsg").textContent=t().orderNo(o.id);
+}
+async function downloadKind(id,kind){
+  $("dlMsg").textContent="…";
+  try{
+    const r=await fetch("/api/orders/"+encodeURIComponent(id)+"/download?kind="+encodeURIComponent(kind),
+      {headers:{authorization:"Bearer "+acctToken}});
+    if(!r.ok){const j=await r.json().catch(()=>null);$("dlMsg").textContent=(j&&j.message)||t().backendDown;return;}
+    const blob=await r.blob();
+    const cd=r.headers.get("content-disposition")||"";
+    const m=cd.match(/filename\*?=(?:UTF-8''|")?([^";]+)/i);
+    const ext={pdf:"pdf",forscore:"4sc",goodnotes:"goodnotes",original:"pdf"}[kind]||"bin";
+    const name=m?decodeURIComponent(m[1].replace(/"$/,"")):("MrK-Scores-"+id+"."+ext);
+    const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),4000);$("dlMsg").textContent="";
+  }catch(e){$("dlMsg").textContent=t().backendDown;}
+}
+async function refreshOrder(){
+  if(!currentOrder||!acctToken)return;
+  try{const r=await fetch("/api/orders/"+encodeURIComponent(currentOrder.id),
+    {headers:{authorization:"Bearer "+acctToken}});const j=await r.json().catch(()=>null);
+    if(j&&j.ok)renderOrder(j.order);}catch(e){}
+}
+function pollOrder(){clearInterval(orderTimer);
+  orderTimer=setInterval(()=>{if(!currentOrder||currentOrder.status==="completed"||currentOrder.status==="cancelled"){clearInterval(orderTimer);return;}refreshOrder();},8000);}
+$("orderRefresh").addEventListener("click",refreshOrder);
 $("goBtn").addEventListener("click",async()=>{
-  if(spent)return;
-  const need=needPoints();
+  if(spent){show(currentOrder&&currentOrder.status==="completed"?8:7);return;}
   if(shortBy()>0){show(5);return;}
-  const r=await spendPoints(need);
-  if(!r.ok){$("gateMsg").textContent=r.message;return;}
-  spent=true;showAcct();show(7);
-  t().stages.forEach((s,i)=>setTimeout(()=>{
-    $("statusTxt").textContent=s;$("barFill").style.width=[18,55,82,100][i]+"%";
-    if(i===3)setTimeout(()=>show(8),500);
-  },900*(i+1)));
+  $("goBtn").disabled=true;$("gateMsg").textContent="…";
+  const r=await createOrder();
+  $("goBtn").disabled=false;
+  if(!r.ok){$("gateMsg").textContent=r.message||t().backendDown;if(r.error==="insufficient_points"||r.error==="no_points")show(5);return;}
+  spent=true;currentOrder=r.order;
+  if(r.user)acct=r.user;else if(typeof r.points==="number"&&acct)acct.points=r.points;
+  saveWizard();showAcct();show(7);renderOrder(currentOrder);
+  $("orderMeta").textContent=t().orderCreated+" "+t().orderNo(currentOrder.id);
+  pollOrder();
 });
-$("dlBtn").addEventListener("click",()=>{$("dlBtn").textContent=t().dlSim;});
 $("againBtn").addEventListener("click",()=>{
-  quote=null;pages=0;fileName="";spent=false;try{sessionStorage.removeItem("mrk-wizard");}catch(e){}$("file").value="";
-  $("fileInfo").style.display="none";$("next2").disabled=true;
-  $("dlBtn").textContent=t().download;show(2);
+  quote=null;pages=0;fileName="";spent=false;selectedFile=null;currentOrder=null;clearInterval(orderTimer);clearStash();
+  try{sessionStorage.removeItem("mrk-wizard");}catch(e){}$("file").value="";
+  $("fileInfo").style.display="none";$("next2").disabled=true;$("dlList").innerHTML="";show(2);
 });
 
-/* ===== 帳號＋點數：先打 /api/auth，後端未接（或內測預覽）時退回本機模擬 ===== */
-let acct=null,acctToken=null,simCode=null;
-try{acctToken=localStorage.getItem("mrk-token")||null;}catch(e){}
-const MONTHLY_CAP=500;
-const simDB=()=>JSON.parse(localStorage.getItem("mrk-sim-db")||'{"users":{},"phones":{},"usage":{}}');
-const simSave=d=>localStorage.setItem("mrk-sim-db",JSON.stringify(d));
+/* ===== 帳號＋點數：只走正式 /api/auth；後端不可用就誠實報錯，不假裝登入 ===== */
+let acct=null,acctToken=null;
+try{acctToken=localStorage.getItem("mrk-token")||null;
+  if(acctToken&&acctToken.startsWith("sim:")){localStorage.removeItem("mrk-token");acctToken=null;}}catch(e){}
 async function api(action,data={},auth=false){
   try{
     const r=await fetch("/api/auth",{method:"POST",headers:{"content-type":"application/json",
       ...(auth&&acctToken?{authorization:"Bearer "+acctToken}:{})},
       body:JSON.stringify({action,...data})});
-    if(r.status===503||r.status===404)return null;
-    return await r.json();
-  }catch(e){return null;}
+    const j=await r.json().catch(()=>null);
+    return j||{ok:false,error:"backend_down",message:t().backendDown};
+  }catch(e){return{ok:false,error:"network",message:t().backendDown};}
 }
 function showAcct(){
   $("acctOut").style.display=acct?"none":"block";
   $("acctIn").style.display=acct?"block":"none";
+  $("pkBindBtn").style.display=(acct&&window.PublicKeyCredential&&!acct.hasPasskey)?"block":"none";
   $("panelOut").style.display=acct?"none":"block";
   $("panelIn").style.display=acct?"block":"none";
-  $("ptsPill").style.display=acct?"inline-flex":"none"; /* 未登入不催儲值 */
+  $("ptsPill").style.display=acct?"inline-flex":"none";
   const dot=$("acctDot");
   if(acct){
     $("acctInfo").textContent=t().acctInfo(acct.name||acct.email,acct.points,acct.phone);
     $("phoneRow").style.display=acct.phone?"none":"block";
-            $("pHi").textContent=acct.name?t().greet(acct.name):t().pHello;$("pEmail").textContent=acct.email;$("pPoints").textContent=acct.points;$("pNameEdit").textContent=t().nameEdit;
+    $("pHi").textContent=acct.name?t().greet(acct.name):t().pHello;$("pEmail").textContent=acct.email;$("pPoints").textContent=acct.points;$("pNameEdit").textContent=t().nameEdit;
     $("pMeta").textContent=t().pMeta(acct.phone);
     dot.style.display="flex";dot.textContent=acct.points>99?"99+":acct.points;
   }else dot.style.display="none";
   if(window.MrkInvite)window.MrkInvite.renderAll();
   $("next1").disabled=!(acct&&acct.phone);
+  $("next1").parentElement.style.display=(acct&&acct.phone)?"":"none";
   $("progPts").textContent=acct?t().pts(acct.points):"";
+  if(typeof setAuthMode==="function")setAuthMode(authMode,true);
 }
 window.__mrkOrderRefresh=function(){try{acctToken=localStorage.getItem("mrk-token");}catch(e){}
-  if(!acctToken){acct=null;simCode=null;$("code").value="";$("codeRow").style.display="none";}
-  else if(acctToken.startsWith("sim:")){try{const u=simDB().users[acctToken.slice(4)];if(u)acct=u;}catch(e){}}
+  if(!acctToken||acctToken.startsWith("sim:")){acct=null;acctToken=null;$("code").value="";$("codeRow").style.display="none";}
   if(acct&&acct.name)$("name").value=acct.name;showAcct();};
 const validName=s=>{const n=String(s||"").trim();return n&&[...n].length<=30?n:null;};
 async function saveName(name){const r=await api("update-name",{name},true);
-  if(r){if(r.ok){acct=r.user;$("name").value=name;}return r;}
-  const d=simDB(),u=d.users[acct.email];if(!u)return{ok:false,message:t().nameNeed};
-  u.name=name;simSave(d);acct=u;$("name").value=name;return{ok:true};}
+  if(r.ok){acct=r.user;$("name").value=name;}return r;}
 $("pNameEdit").addEventListener("click",()=>{const row=$("pNameRow");const open=row.style.display==="none";row.style.display=open?"flex":"none";$("pNameMsg").textContent="";if(open){$("pNameInput").value=(acct&&acct.name)||"";$("pNameInput").focus();}});
-$("pNameSave").addEventListener("click",async()=>{const raw=$("pNameInput").value,n=validName(raw);if(!n){$("pNameMsg").textContent=[...raw.trim()].length>30?t().nameLong:t().nameNeed;return;}const r=await saveName(n);if(r&&!r.ok){$("pNameMsg").textContent=r.message||t().nameNeed;return;}try{localStorage.setItem("mrk-last-name",n);}catch(e){}showAcct();$("pNameRow").style.display="none";$("pNameMsg").textContent=t().nameSaved;});
+$("pNameSave").addEventListener("click",async()=>{const raw=$("pNameInput").value,n=validName(raw);if(!n){$("pNameMsg").textContent=[...raw.trim()].length>30?t().nameLong:t().nameNeed;return;}const r=await saveName(n);if(!r.ok){$("pNameMsg").textContent=r.message||t().backendDown;return;}showAcct();$("pNameRow").style.display="none";$("pNameMsg").textContent=t().nameSaved;});
+const TS_SITEKEY="0x4AAAAAAHAlmd7osrnULC3D";
+let tsToken="",tsWidgetId=null,tsLoading=false;
+function loadTurnstile(){
+  if(TS_SITEKEY.indexOf("__")===0||tsWidgetId!==null||tsLoading)return;
+  tsLoading=true;
+  const render=()=>{try{tsWidgetId=window.turnstile.render("#tsWidget",{sitekey:TS_SITEKEY,appearance:"always",size:"flexible",language:(L==="tc"?"zh-tw":L==="sc"?"zh-cn":"en"),
+    callback:tok=>{tsToken=tok;syncCodeBtn();},"expired-callback":()=>{tsToken="";syncCodeBtn();},
+    "error-callback":()=>{tsToken="";syncCodeBtn();}});}catch(e){}tsLoading=false;};
+  if(window.turnstile){render();return;}
+  const sc=document.createElement("script");
+  sc.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+  sc.async=true;sc.defer=true;sc.onload=render;document.head.appendChild(sc);
+}
+function resetTurnstile(){tsToken="";
+  syncCodeBtn();try{if(window.turnstile&&tsWidgetId!==null)window.turnstile.reset(tsWidgetId);}catch(e){}}
+function syncCodeBtn(){const emailOk=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($("email").value.trim());
+  const nameOk=authMode!=="register"||$("name").value.trim().length>0;
+  $("codeBtn").disabled=!(tsToken&&emailOk&&nameOk);}
+$("email").addEventListener("input",syncCodeBtn);
+$("name").addEventListener("input",syncCodeBtn);
+let authMode="login";
+function setAuthMode(mode,keepMsg){
+  authMode=mode==="register"?"register":"login";
+  if(acct){$("s1Title").textContent=acct.name?t().greet(acct.name):t().pHello;$("s1Sub").textContent=t().s1sIn;return;}
+  const reg=authMode==="register";
+  $("nameRow").style.display=reg?"block":"none";
+  $("tsBox").style.display=(TS_SITEKEY.indexOf("__")!==0)?"block":"none";
+  loadTurnstile();syncCodeBtn();
+  $("pkLoginBtn").style.display=(!reg&&window.PublicKeyCredential)?"block":"none";
+  $("s1Title").textContent=reg?t().s1tReg:t().s1t;
+  $("s1Sub").textContent=reg?t().s1sReg:t().s1s;
+  $("authToggle").textContent=reg?t().toLogin:t().toRegister;
+  $("loginBtn").textContent=reg?t().regBtn:t().login;
+  if(!keepMsg){$("codeRow").style.display="none";$("acctMsg").textContent="";}
+}
+$("authToggle").addEventListener("click",()=>{
+  setAuthMode(authMode==="login"?"register":"login");
+  (authMode==="register"&&$("email").value.trim()?$("name"):$("email")).focus();
+});
+/* 通行密鑰（Passkey）：登入免驗證碼；email 驗證碼永遠保留備援 */
+const b64uToBuf=s=>{s=s.replace(/-/g,"+").replace(/_/g,"/");const bin=atob(s+"=".repeat((4-s.length%4)%4));return Uint8Array.from(bin,c=>c.charCodeAt(0)).buffer;};
+const bufToB64u=b=>{let s="";new Uint8Array(b).forEach(x=>s+=String.fromCharCode(x));return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");};
+$("pkLoginBtn").addEventListener("click",async()=>{
+  try{
+    const o=await api("passkey-login-options");
+    if(!o.ok)throw new Error(o.error);
+    const cred=await navigator.credentials.get({publicKey:{
+      challenge:b64uToBuf(o.challenge),rpId:o.rpId,timeout:o.timeout,
+      userVerification:o.userVerification}});
+    const r=await api("passkey-login-verify",{
+      credentialId:bufToB64u(cred.rawId),
+      clientDataJSON:bufToB64u(cred.response.clientDataJSON),
+      authenticatorData:bufToB64u(cred.response.authenticatorData),
+      signature:bufToB64u(cred.response.signature)});
+    if(!r.ok){$("acctMsg").textContent=r.message||t().pkFail;return;}
+    acctToken=r.token;try{localStorage.setItem("mrk-token",acctToken);}catch(e){}
+    acct=r.user;$("acctMsg").textContent="";showAcct();
+  }catch(e){if(e&&e.name!=="NotAllowedError")$("acctMsg").textContent=t().pkFail;}
+});
+$("pkBindBtn").addEventListener("click",async()=>{
+  try{
+    const o=await api("passkey-register-options",{},true);
+    if(!o.ok)throw new Error(o.error);
+    const cred=await navigator.credentials.create({publicKey:{
+      challenge:b64uToBuf(o.challenge),
+      rp:{id:o.rpId,name:o.rpName},
+      user:{id:b64uToBuf(o.userId),name:o.userName,displayName:o.userDisplayName},
+      pubKeyCredParams:[{type:"public-key",alg:-7},{type:"public-key",alg:-257}],
+      excludeCredentials:(o.excludeCredentials||[]).map(id=>({type:"public-key",id:b64uToBuf(id)})),
+      authenticatorSelection:{residentKey:"preferred",userVerification:"preferred"},
+      attestation:"none",timeout:o.timeout}});
+    const r=await api("passkey-register-verify",{
+      clientDataJSON:bufToB64u(cred.response.clientDataJSON),
+      attestationObject:bufToB64u(cred.response.attestationObject)},true);
+    if(r.ok){acct=r.user;showAcct();}
+    $("phoneMsg").textContent=r.ok?t().pkBound:(r.message||t().pkFail);
+  }catch(e){
+    if(e&&e.name==="InvalidStateError"&&acct){acct.hasPasskey=true;showAcct();}
+    $("phoneMsg").textContent=(e&&e.name==="InvalidStateError")?t().pkBound:t().pkFail;
+  }
+});
 $("codeBtn").addEventListener("click",async()=>{
-  const email=$("email").value.trim().toLowerCase(),name=$("name").value.trim();
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){$("acctMsg").textContent=t().badEmail;return;}
-  if(!validName(name)){$("acctMsg").textContent=[...name].length>30?t().nameLong:t().nameNeed;$("name").focus();return;}
-  const r=await api("request-code",{email,name});
-  if(r&&!r.ok){$("acctMsg").textContent=r.error==="name_required"?t().nameNeed:(r.message||t().badEmail);if(r.error==="name_required")$("name").focus();return;}
-  if(!r){simCode=String(100000+Math.floor(Math.random()*900000));
-    $("acctMsg").textContent=t().codeSim(simCode);}
-  else $("acctMsg").textContent=t().codeSent;
-  $("codeRow").style.display="block";
+  const email=$("email").value.trim().toLowerCase(),name=$("name").value.trim(),reg=authMode==="register";
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){$("acctMsg").textContent=t().badEmail;$("email").focus();return;}
+  if(reg&&!validName(name)){$("acctMsg").textContent=[...name].length>30?t().nameLong:t().nameNeed;$("name").focus();return;}
+  $("codeBtn").disabled=true;
+  const r=await api("request-code",reg?{email,name,mode:"register",turnstile:tsToken,lang:L}:{email,mode:"login",turnstile:tsToken,lang:L});
+  resetTurnstile();
+  $("codeBtn").disabled=false;
+  if(!r.ok){
+    if(r.error==="not_registered"){setAuthMode("register",true);$("acctMsg").textContent=t().notReg;$("name").focus();return;}
+    if(r.error==="already_registered"){setAuthMode("login",true);$("acctMsg").textContent=t().alreadyReg;return;}
+    $("acctMsg").textContent=r.error==="name_required"?t().nameNeed:r.error==="captcha_failed"?t().captchaFail:r.error==="disposable_email"?t().disposable:r.error==="rate_limited"?t().rateLimited:(r.message||t().backendDown);return;}
+  $("acctMsg").textContent=t().codeSent;$("codeRow").style.display="block";$("code").focus();
 });
 $("loginBtn").addEventListener("click",async()=>{
-  const email=$("email").value.trim().toLowerCase(),code=$("code").value.trim(),name=$("name").value.trim();
-  if(!validName(name)){$("acctMsg").textContent=[...name].length>30?t().nameLong:t().nameNeed;$("name").focus();return;}
-  const ref=new URLSearchParams(location.search).get("ref")||"";
-  const r=await api("verify",{email,code,ref,name});
-  if(r){
-    if(!r.ok){$("acctMsg").textContent=r.error==="name_required"?t().nameNeed:r.message;if(r.error==="name_required")$("name").focus();return;}
-    acctToken=r.token;try{localStorage.setItem("mrk-token",acctToken);}catch(e){}acct=r.user;
-  }else{
-    if(code!==simCode){$("acctMsg").textContent=t().badCode;return;}
-    const d=simDB();let u=d.users[email];
-    if(!u){const ALPH="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";let code="";
-      do{code="";for(let i=0;i<6;i++)code+=ALPH[Math.floor(Math.random()*ALPH.length)];}
-      while(Object.values(d.users).some(x=>x.inviteCode===code));
-      u={email,name:validName(name),phone:null,points:10,inviteCode:code,refCode:code,createdAt:Date.now(),
-      inviteCount:0,inviteEarned:0,redeemedInvite:false};
-      d.users[email]=u;simSave(d);$("acctMsg").textContent=t().welcome;}
-    else if(validName(name)&&u.name!==validName(name)){u.name=validName(name);simSave(d);}
-    acct=u;acctToken="sim:"+email;try{localStorage.setItem("mrk-token",acctToken);}catch(e){}
-  }
-  simCode=null;$("code").value="";$("codeRow").style.display="none";
-  try{localStorage.setItem("mrk-last-name",validName(name));}catch(e){}
+  const email=$("email").value.trim().toLowerCase(),code=$("code").value.trim(),name=$("name").value.trim(),reg=authMode==="register";
+  if(reg&&!validName(name)){$("acctMsg").textContent=[...name].length>30?t().nameLong:t().nameNeed;$("name").focus();return;}
+  $("loginBtn").disabled=true;
+  const r=await api("verify",reg?{email,code,name,mode:"register"}:{email,code,mode:"login"});
+  $("loginBtn").disabled=false;
+  if(!r.ok){
+    if(r.error==="name_required"){setAuthMode("register",true);$("codeRow").style.display="block";$("acctMsg").textContent=t().notReg;$("name").focus();return;}
+    $("acctMsg").textContent=r.message||t().badCode;return;}
+  acctToken=r.token;try{localStorage.setItem("mrk-token",acctToken);}catch(e){}acct=r.user;
+  $("code").value="";$("codeRow").style.display="none";$("acctMsg").textContent=r.isNew?t().welcome:"";
+  
   showAcct();
 });
 $("phoneBtn").addEventListener("click",async()=>{
-  const phone=$("phone").value.trim();
-  const r=await api("bind-phone",{phone},true);
-  if(r){if(!r.ok){$("phoneMsg").textContent=r.message;return;}acct=r.user;}
-  else{
-    const norm=phone.replace(/[^\d+]/g,"");
-    if(!/^\+?\d{8,15}$/.test(norm)){$("phoneMsg").textContent=t().badPhone;return;}
-    const d=simDB();
-    if(d.phones[norm]&&d.phones[norm]!==acct.email){$("phoneMsg").textContent=t().phoneUsed;return;}
-    d.phones[norm]=acct.email;const u=d.users[acct.email];u.phone=norm;
-    simSave(d);acct=u;
-  }
-  $("phoneMsg").textContent=t().phoneOk;showAcct();
+  const r=await api("bind-phone",{phone:$("phone").value.trim()},true);
+  if(!r.ok){$("phoneMsg").textContent=r.message||t().backendDown;return;}
+  acct=r.user;$("phoneMsg").textContent=t().phoneOk;showAcct();
 });
-async function spendPoints(pts){
-  const r=await api("spend",{pages:pts},true);
-  if(r){if(r.ok)acct=r.user;return r;}
-  const d=simDB(),u=d.users[acct.email];
-  if(!u||!u.phone)return{ok:false,message:t().needPhone};
-  if(u.points<pts)return{ok:false,message:t().noPts};
-  const month=new Date().toISOString().slice(0,7);
-  const used=d.usage[month]||0;
-  if(used+pts>MONTHLY_CAP)return{ok:false,message:t().capOut};
-  u.points-=pts;d.usage[month]=used+pts;simSave(d);acct=u;showAcct();
-  return{ok:true,usedPoints:pts};
-}
-/* 去買點頁前存精靈狀態，回來不丟上傳/選擇（檔案本身已估價完，不需重傳） */
+/* 去買點頁前存精靈狀態；PDF 本體暫存 IndexedDB，回來不需重選 */
 let pendingStep=null;
 function saveWizard(){try{sessionStorage.setItem("mrk-wizard",JSON.stringify(
- {cur,quote,pages,fileName,annoLang,fmtId,spent}));}catch(e){}}
+ {cur,quote,pages,fileName,annoLang,fmtId,hlOn,hlRole,spent,orderId:currentOrder?currentOrder.id:null}));}catch(e){}}
 function restoreWizard(){try{const w=JSON.parse(sessionStorage.getItem("mrk-wizard")||"null");
  if(!w)return;quote=w.quote;pages=w.pages||0;fileName=w.fileName||"";
- annoLang=w.annoLang||annoLang;fmtId=w.fmtId||fmtId;spent=!!w.spent;cur=w.cur||1;pendingStep=cur;
+ annoLang=w.annoLang||annoLang;fmtId=w.fmtId||fmtId;hlOn=!!w.hlOn;hlRole=w.hlRole||"";spent=!!w.spent;cur=w.cur||1;pendingStep=cur;
+ if(w.orderId)currentOrder={id:w.orderId,status:spent?"pending_confirmation":undefined};
  if(quote){$("fileInfo").style.display="block";
   $("fileInfo").textContent="🎼 "+fileName+" · "+t().pages(pages)+(quote.verseRows>1?t().verses(quote.verseRows):"");
   $("next2").disabled=false;}
  }catch(e){}}
 restoreWizard();applyLang(L,false);show(cur);
-try{const ln=localStorage.getItem("mrk-last-name");if(ln&&!$("name").value)$("name").value=ln;}catch(e){}
-(async()=>{ /* 已登入就恢復 */
-  if(!acctToken)return;
+try{localStorage.removeItem("mrk-last-name");}catch(e){}
+(async()=>{
+  if(quote&&!selectedFile)selectedFile=await unstashFile();
+  if(!acctToken){showAcct();return;}
   const r=await api("me",{},true);
-  if(r&&r.ok){acct=r.user;$("email").value=acct.email;$("name").value=acct.name||"";showAcct();show(pendingStep||cur);return;}
-  if(acctToken.startsWith("sim:")){const d=simDB();const u=d.users[acctToken.slice(4)];
-    if(u){acct=u;$("email").value=u.email;$("name").value=u.name||"";showAcct();show(pendingStep||cur);}}
+  if(r.ok){acct=r.user;$("email").value=acct.email;$("name").value=acct.name||"";showAcct();show(pendingStep||cur);
+    if(currentOrder){await refreshOrder();pollOrder();}return;}
+  if(r.error==="unauthorized"){acct=null;acctToken=null;try{localStorage.removeItem("mrk-token");}catch(e){}}
+  showAcct();show(1);
 })();
 </script>
 <script>
-window.MrkInviteConfig={heroImg:"../assets/kaiye-singers-full.webp",deskHref:"../desk/",deskImg:"../assets/kaiye-desk-full.webp",
+window.MrkInviteConfig={heroImg:"../assets/kaiye-singers-full.webp",ordersHref:"../orders/",deskHref:"../desk/",deskImg:"../assets/kaiye-desk-full.webp",
 getUser:function(){return acct;},setUser:function(u){acct=u;showAcct();},
 onChange:function(){window.__mrkOrderRefresh();},
 onLogin:function(){setPanel(false);show(1);}};

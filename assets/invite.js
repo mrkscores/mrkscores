@@ -1,7 +1,7 @@
 /* 凱爺抄譜 邀請朋友（代碼制）：每帳號一組 6 碼邀請碼；新帳號註冊後 48 小時內
    兌換他人代碼，雙方各 +10 K點；邀請人最多成功 10 次（100 K點）。
    共用元件：帳號面板禮物鈕＋兌換欄、邀請 sheet、下載頁邀請卡、帳號 sheet（points/pay）。
-   設定 window.MrkInviteConfig = {heroImg, protoSim, simAcceptAny, getUser, setUser, onChange, onLogin} */
+   設定 window.MrkInviteConfig = {heroImg, getUser, setUser, onChange, onLogin} */
 (function () {
   "use strict";
   if (window.MrkInvite) return;
@@ -11,7 +11,7 @@
   var WINDOW_MS = 48 * 3600 * 1000, MAX = 10, PTS = 10;
 
   var T = {
-    tc: { invite: "邀請朋友", account: "我的帳號", balance: "目前餘額", logout: "登出", buyK: "買 K點",
+    tc: { kUnit: "K點", invite: "邀請朋友", orders: "我的訂單", ordersSub: "看抄譜狀態、下載成品", support: "聯繫客服", supportSub: "付款、訂單有問題？一個工作日內回覆", account: "我的帳號", balance: "目前餘額", logout: "登出", buyK: "買 K點",
       helloMusician: "你好，音樂家", greet: function (n) { return "你好，" + n; }, nameLabel: "帳戶名稱", namePh: "凱爺該怎麼稱呼你？",
       nameSave: "儲存", nameEdit: "✎ 編輯帳戶名稱", nameNeed: "填個名稱吧，1–30 字。",
       loginFirst: "先登入凱爺帳號", loginSub: "登入後就有你的專屬邀請碼，新帳號再送 10 K點。",
@@ -34,13 +34,12 @@
       errAlready: "你已經兌換過邀請碼了，一個帳號只能兌換一次。",
       errExpired: "超過註冊後 48 小時了，沒辦法再兌換。",
       errFull: "這組代碼的邀請次數已經用完了（10 次）。", errNotFound: "找不到這組代碼，再核對一次。",
-      errGeneric: "兌換沒成功，稍後再試一次。",
+      errGeneric: "兌換沒成功，稍後再試一次。", errCaptcha: "人機驗證沒過，再試一次。", errRate: "操作太頻繁了，休息一下再試。",
       cardTitle: "邀請朋友，雙方各得 10 K點",
       cardDesc: "朋友註冊後 48 小時內兌換你的代碼，你們各得 10 K點——等於各免費抄 10 頁譜。",
       cardBtn: "邀請朋友", yourCode: "你的邀請碼",
-      deskTitle: "凱爺書桌", deskSub: "進去坐坐，翻翻凱爺抄好的譜。",
-      simFriend: "原型模擬：一位朋友兌換了我的代碼", simFull: "已滿 10 次（原型）" },
-    sc: { invite: "邀请朋友", account: "我的账号", balance: "目前余额", logout: "登出", buyK: "买 K点",
+      deskTitle: "凱爺書桌", deskSub: "進去坐坐，翻翻凱爺抄好的譜。" },
+    sc: { kUnit: "K点", invite: "邀请朋友", orders: "我的订单", ordersSub: "看抄谱状态、下载成品", support: "联系客服", supportSub: "付款、订单有问题？一个工作日内回复", account: "我的账号", balance: "目前余额", logout: "登出", buyK: "买 K点",
       helloMusician: "你好，音乐家", greet: function (n) { return "你好，" + n; }, nameLabel: "账户名称", namePh: "凯爷该怎么称呼你？",
       nameSave: "保存", nameEdit: "✎ 编辑账户名称", nameNeed: "填个名称吧，1–30 字。",
       loginFirst: "先登录凯爷账号", loginSub: "登录后就有你的专属邀请码，新账号再送 10 K点。",
@@ -63,13 +62,12 @@
       errAlready: "你已经兑换过邀请码了，一个账号只能兑换一次。",
       errExpired: "超过注册后 48 小时了，没办法再兑换。",
       errFull: "这组代码的邀请次数已经用完了（10 次）。", errNotFound: "找不到这组代码，再核对一次。",
-      errGeneric: "兑换没成功，稍后再试一次。",
+      errGeneric: "兑换没成功，稍后再试一次。", errCaptcha: "人机验证没过，再试一次。", errRate: "操作太频繁了，休息一下再试。",
       cardTitle: "邀请朋友，双方各得 10 K点",
       cardDesc: "朋友注册后 48 小时内兑换你的代码，你们各得 10 K点——等于各免费抄 10 页谱。",
       cardBtn: "邀请朋友", yourCode: "你的邀请码",
-      deskTitle: "凯爷书桌", deskSub: "进去坐坐，翻翻凯爷抄好的谱。",
-      simFriend: "原型模拟：一位朋友兑换了我的代码", simFull: "已满 10 次（原型）" },
-    en: { invite: "Invite friends", account: "My account", balance: "Balance", logout: "Log out", buyK: "Buy K points",
+      deskTitle: "凯爷书桌", deskSub: "进去坐坐，翻翻凯爷抄好的谱。" },
+    en: { kUnit: "K pts", invite: "Invite friends", orders: "My orders", ordersSub: "Track your scores and download finished files", support: "Contact support", supportSub: "Payment or order trouble? Reply within one business day", account: "My account", balance: "Balance", logout: "Log out", buyK: "Buy K points",
       helloMusician: "Hello, musician", greet: function (n) { return "Hello, " + n; }, nameLabel: "Account name", namePh: "What should Mr. K call you?",
       nameSave: "Save", nameEdit: "✎ Edit account name", nameNeed: "Add a name — 1 to 30 characters.",
       loginFirst: "Log in to Mr. K first", loginSub: "Log in to get your own invite code — new accounts also get 10 free K points.",
@@ -82,7 +80,7 @@
       wechatToast: "Invite copied — paste it into WeChat to send to a friend",
       msgrToast: "Invite copied — paste it into Messenger to send to a friend",
       copyFail: function (c) { return "Copy didn't work — your code is " + c + ". Long-press the code above to copy it manually."; },
-      shareText: function (c, u) { return "I use Mr. K Scores to write lyric translations above every phrase, so I know what I'm singing. Redeem my invite code " + c + " within 48 hours of signing up and we each get 10 K points (10 pages copied free):\n" + u; },
+      shareText: function (c, u) { return "I use Mr. K Scores to write lyric translations above every phrase, so I know what I'm singing. Redeem my invite code " + c + " within 48 hours of signing up and we each get 10 K points (enough for 10 pages free):\n" + u; },
       redeemTitle: "Redeem an invite code", redeemPh: "Friend's 6-character code", redeemBtn: "Redeem +10 K points",
       redeemHint: function (h) { return "New accounts only: valid within 48 hours of signup — about " + h + (h === 1 ? " hour" : " hours") + " left."; },
       redeemedDone: "Invite code redeemed — +10 K points added ✓",
@@ -92,12 +90,11 @@
       errAlready: "You've already redeemed an invite code; one per account.",
       errExpired: "More than 48 hours since signup — redemption has closed.",
       errFull: "That code has used all 10 invites.", errNotFound: "We couldn't find that code — check it once more.",
-      errGeneric: "Redemption didn't go through — try again in a bit.",
+      errGeneric: "Redemption didn't go through — try again in a bit.", errCaptcha: "Human check failed — try again.", errRate: "Too many tries — take a short break and retry.",
       cardTitle: "Invite a friend — you each get 10 K points",
-      cardDesc: "When a friend redeems your code within 48 hours of signing up, you each get 10 K points — 10 pages copied free.",
+      cardDesc: "When a friend redeems your code within 48 hours of signing up, you each get 10 K points — enough for 10 pages free.",
       cardBtn: "Invite friends", yourCode: "Your invite code",
-      deskTitle: "Mr. K's Desk", deskSub: "Come in, sit a while, and flip through scores Mr. K has copied.",
-      simFriend: "Prototype: simulate a friend redeeming my code", simFull: "All 10 used (prototype)" }
+      deskTitle: "Mr. K's Desk", deskSub: "Come in, sit a while, and flip through finished scores." }
   };
   function lang() {
     try { var s = localStorage.getItem("mrk-lang"); if (s === "sc" || s === "tc" || s === "en") return s; } catch (e) {}
@@ -108,39 +105,10 @@
   }
   var t = function () { return T[lang()]; };
 
-  /* ---------- 帳號狀態：本機模擬 DB 或正式 API ---------- */
-  var simDB = function () { try { return JSON.parse(localStorage.getItem("mrk-sim-db") || '{"users":{},"phones":{},"usage":{}}'); } catch (e) { return { users: {}, phones: {}, usage: {} }; } };
-  var simSave = function (d) { try { localStorage.setItem("mrk-sim-db", JSON.stringify(d)); } catch (e) {} };
-  var token = function () { try { return localStorage.getItem("mrk-token"); } catch (e) { return null; } };
-  var isSim = function () { var tk = token(); return !tk || tk.indexOf("sim:") === 0; };
-  function genCode(db) {
-    var taken = {}; Object.keys(db.users || {}).forEach(function (k) { var u = db.users[k]; if (u.inviteCode) taken[u.inviteCode] = 1; });
-    for (var i = 0; i < 200; i++) {
-      var c = ""; for (var j = 0; j < 6; j++) c += ALPH[Math.floor(Math.random() * ALPH.length)];
-      if (!taken[c]) return c;
-    }
-    return "K" + Date.now().toString(36).toUpperCase().slice(-5);
-  }
-  function normalizeSim(u, db) {
-    var dirty = false;
-    if (!u.inviteCode || !CODE_RE.test(u.inviteCode)) { u.inviteCode = genCode(db); dirty = true; }
-    if (u.refCode !== u.inviteCode) { u.refCode = u.inviteCode; dirty = true; }
-    if (!u.createdAt) { u.createdAt = u.created || Date.now(); dirty = true; }
-    if (typeof u.inviteCount !== "number") { u.inviteCount = 0; dirty = true; }
-    if (typeof u.inviteEarned !== "number") { u.inviteEarned = u.inviteCount * PTS; dirty = true; }
-    if (typeof u.redeemedInvite !== "boolean") { u.redeemedInvite = false; dirty = true; }
-    return dirty;
-  }
+  /* ---------- 帳號狀態：只認正式 API session；舊原型 sim token 一律失效 ---------- */
+  var token = function () { try { var tk = localStorage.getItem("mrk-token"); if (tk && tk.indexOf("sim:") === 0) { localStorage.removeItem("mrk-token"); return null; } return tk; } catch (e) { return null; } };
   function vm() {
     var tk = token();
-    if (tk && tk.indexOf("sim:") === 0) {
-      var db = simDB(), u = db.users[tk.slice(4)];
-      if (!u) return null;
-      if (normalizeSim(u, db)) simSave(db);
-      return { email: u.email, name: u.name || "", points: u.points, code: u.inviteCode, count: u.inviteCount,
-        earned: u.inviteEarned, remaining: Math.max(0, MAX - u.inviteCount),
-        redeemed: !!u.redeemedInvite, createdAt: u.createdAt };
-    }
     if (tk && cfg.getUser) {
       var a = cfg.getUser(); if (!a) return null;
       var count = (typeof a.redeemedCount === "number") ? a.redeemedCount : (a.inviteCount || 0);
@@ -204,6 +172,7 @@
     ".mki-acct .mki-acct-hi{margin-top:8px}",
     ".mki-x{position:absolute;right:0;top:-6px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(247,239,219,.14);color:#f7efdb;font-size:20px;cursor:pointer;line-height:1;transition:background 60ms}",
     ".mki-x:hover{background:rgba(247,239,219,.26)}",
+    ".mki-back{right:auto;left:0;width:38px;height:38px;min-width:38px;padding:0;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;flex:none;box-sizing:border-box}",
     ".mki-hero{display:block;width:100%;height:190px;object-fit:cover;object-position:center 32%;border-radius:20px;margin:12px 0 0}",
     ".mki-code{display:flex;align-items:center;justify-content:center;gap:14px;width:100%;margin-top:-26px;position:relative;padding:20px 18px;border-radius:20px;border:1px solid rgba(240,212,138,.5);background:rgba(11,42,31,.92);color:#f7efdb;cursor:pointer;font:inherit;transition:background 60ms,transform 60ms}",
     ".mki-code:hover{background:rgba(20,56,42,.95)}.mki-code:active{transform:translateY(1px)}",
@@ -225,8 +194,6 @@
     "@media(min-width:560px){.mki-shares{justify-content:center;gap:16px;padding:2px 22px}.mki-share{font-size:11.5px}.mki-share .circ{width:52px;height:52px}.mki-share svg{width:25px;height:25px}}",
     ".mki-toast{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom,0px));z-index:95;transform:translate(-50%,8px);max-width:min(92vw,480px);padding:12px 20px;border-radius:999px;background:#f0d48a;color:#0b2a1f;font-family:-apple-system,'PingFang TC','Noto Sans TC','Noto Sans SC',sans-serif;font-size:14.5px;font-weight:800;line-height:1.5;text-align:center;box-shadow:0 14px 36px rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity 60ms,transform 60ms}",
     ".mki-toast.on{opacity:1;transform:translate(-50%,0)}",
-    ".mki-sim{display:block;margin:22px auto 0;background:none;border:1px dashed rgba(240,212,138,.45);border-radius:999px;color:#d8c690;font:inherit;font-size:12.5px;font-weight:700;padding:7px 16px;cursor:pointer}",
-    ".mki-sim:disabled{opacity:.45;cursor:default}",
     ".mki-acct-hi{color:#f7efdb;font-size:30px;font-weight:900;line-height:1.25;text-align:center;margin-top:16px;word-break:break-word}",
     ".mki-acct-email{color:#cfe0d4;font-size:13.5px;word-break:break-all;text-align:center;margin-top:2px}",
     ".mki-nameedit{display:block;margin:4px auto 0;background:none;border:0;color:#f0d48a;font:inherit;font-size:13.5px;font-weight:800;cursor:pointer;padding:6px 0;transition:opacity 60ms}",
@@ -307,9 +274,9 @@
   function redeemHTML(u) {
     var x = t();
     if (!u) return "";
-    if (u.redeemed) return '<div class="mki-done">' + esc(x.redeemedDone) + "</div>";
+    if (u.redeemed) return redeemMsgOk ? '<div class="mki-done">' + esc(x.redeemOk) + "</div>" : "";
     var left = u.createdAt + WINDOW_MS - Date.now();
-    if (left <= 0) return '<p class="mki-hint" style="margin-top:18px">' + esc(x.redeemExpired) + "</p>";
+    if (left <= 0) return "";
     var hours = Math.max(1, Math.ceil(left / 3600000));
     return '<div class="mki-redeem"><label>' + esc(x.redeemTitle) + '</label>' +
       '<div class="row"><input data-mki-redeem-input maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="' + esc(x.redeemPh) + '" value="' + esc(prefill()) + '">' +
@@ -326,7 +293,11 @@
   function panelHTML(u) {
     var x = t();
     var sub = u ? (u.remaining > 0 ? x.desc(u.remaining) : x.descFull) : x.loginSub;
-    return (u ? deskCardHTML() : "") +
+    return (u ? deskCardHTML() +
+      '<a class="mki-desk" href="' + esc(cfg.ordersHref || "../orders/") + '"><span><b>' + esc(x.orders) +
+      '</b><small>' + esc(x.ordersSub) + '</small></span><span class="chev">›</span></a>' +
+      '<a class="mki-desk" href="' + esc(cfg.supportHref || "../support/") + '"><span><b>' + esc(x.support) +
+      '</b><small>' + esc(x.supportSub) + '</small></span><span class="chev">›</span></a>' : "") +
       '<button type="button" class="mki-gift" data-mki-open>' + GIFT +
       "<span>" + esc(x.invite) + "<small>" + esc(sub) + '</small></span><span class="chev">›</span></button>' +
       redeemHTML(u);
@@ -373,7 +344,7 @@
     if (code === u.code) return fail(x.errOwn);
     if (u.redeemed) return fail(x.errAlready);
     if (Date.now() > u.createdAt + WINDOW_MS) return fail(x.errExpired);
-    if (!isSim()) {
+    {
       fetch("/api/auth", { method: "POST", headers: { "content-type": "application/json", authorization: "Bearer " + token() },
         body: JSON.stringify({ action: "redeem", code: code }) })
         .then(function (r) { return r.json(); })
@@ -385,25 +356,14 @@
             changed();
           } else {
             var map = { bad_format: x.errFormat, own_code: x.errOwn, already_redeemed: x.errAlready,
-              expired_window: x.errExpired, inviter_full: x.errFull, code_not_found: x.errNotFound };
+              expired_window: x.errExpired, inviter_full: x.errFull, code_not_found: x.errNotFound,
+              captcha_failed: x.errCaptcha, rate_limited: x.errRate };
             fail((r && map[r.error]) || x.errGeneric);
           }
         })
         .catch(function () { fail(x.errGeneric); });
       return;
     }
-    var db = simDB(), me = db.users[u.email];
-    var inviter = null;
-    Object.keys(db.users).forEach(function (k) { var o = db.users[k]; normalizeSim(o, db); if (o.inviteCode === code) inviter = o; });
-    if (inviter && inviter.email === u.email) return fail(x.errOwn);
-    if (inviter && inviter.inviteCount >= MAX) return fail(x.errFull);
-    if (!inviter && !cfg.simAcceptAny) return fail(x.errNotFound);
-    me.points += PTS; me.redeemedInvite = true; me.redeemedCode = code;
-    if (inviter) { inviter.points += PTS; inviter.inviteCount += 1; inviter.inviteEarned += PTS; }
-    simSave(db);
-    redeemMsg = x.redeemOk; redeemMsgOk = true; typedCode = "";
-    try { localStorage.removeItem("mrk-ref-code"); } catch (e) {}
-    changed();
   }
 
   /* ---------- 邀請 sheet ---------- */
@@ -427,7 +387,7 @@
   function closeSheets() {
     if (!scrim) return;
     scrim.classList.remove("on");
-    [sheet, acctSheet].forEach(function (s) { s.classList.remove("on"); s.setAttribute("aria-hidden", "true"); });
+    [sheet, acctSheet].forEach(function (s) { s.classList.remove("on"); s.setAttribute("aria-hidden", "true");  redeemMsg = ""; redeemMsgOk = false; });
     document.body.style.overflow = "";
   }
   /* ---------- sheet 拖曳收起：拖小橫條/標題列往下，>90px 或快甩關閉，否則彈回 ---------- */
@@ -486,7 +446,7 @@
     if (!u) { closeSheets(); return; }
     var url = inviteUrl(u.code), text = x.shareText(u.code, url), enc = encodeURIComponent(text);
     sheet.innerHTML = '<div class="mki-in"><div class="mki-handle"></div>' +
-      '<div class="mki-head"><h2>' + esc(x.invite) + '</h2><button type="button" class="mki-x" data-mki-close aria-label="Close">×</button></div>' +
+      '<div class="mki-head"><h2>' + esc(x.invite) + '</h2><button type="button" class="mki-x mki-back" data-mki-back aria-label="Back">←</button></div>' +
       '<img class="mki-hero" alt="" src="' + esc(cfg.heroImg || "../assets/kaiye-singers-full.webp") + '">' +
       '<button type="button" class="mki-code" data-mki-copycode aria-label="' + esc(x.copyCode) + '"><b>' + esc(u.code) + '</b><span class="fb"></span>' + COPY + "</button>" +
       '<p class="mki-desc">' + esc(u.remaining > 0 ? x.desc(u.remaining) : x.descFull) + "</p>" +
@@ -500,11 +460,9 @@
       '<a class="mki-share" href="https://line.me/R/share?text=' + enc + '" target="_blank" rel="noopener"><span class="circ">' + LINE_IC + "</span>" + esc(x.line) + "</a>" +
       '<button type="button" class="mki-share" data-mki-share="link"><span class="circ">' + LINK_IC + "</span>" + esc(x.copyLink) + "</button>" +
       "</div></div>" +
-      (cfg.protoSim ? '<button type="button" class="mki-sim" data-mki-sim ' + (u.remaining <= 0 ? "disabled" : "") + ">" +
-        esc(u.remaining > 0 ? x.simFriend : x.simFull) + "</button>" : "") +
       "</div>";
     bindScope(sheet);
-    sheet.querySelector("[data-mki-close]").addEventListener("click", closeSheets);
+    sheet.querySelector("[data-mki-back]").addEventListener("click", openAccount);
     sheet.querySelectorAll("[data-mki-share]").forEach(function (b) {
       b.addEventListener("click", function () {
         var kind = b.dataset.mkiShare;
@@ -535,13 +493,6 @@
         else copyText(text, null);
       });
     });
-    var sim = sheet.querySelector("[data-mki-sim]");
-    if (sim) sim.addEventListener("click", function () {
-      var db = simDB(), me = db.users[u.email];
-      if (!me || me.inviteCount >= MAX) return;
-      me.inviteCount += 1; me.inviteEarned += PTS; me.points += PTS; simSave(db);
-      changed();
-    });
   }
   function openInvite() {
     var u = vm();
@@ -562,8 +513,8 @@
     var name = inp ? inp.value.trim() : "";
     if (!name || [...name].length > 30) { nameMsg = x.nameNeed; renderAcctSheet(); return; }
     function done() { nameEditing = false; nameMsg = "";
-      try { localStorage.setItem("mrk-last-name", name); } catch (e) {} changed(); }
-    if (!isSim()) {
+      changed(); }
+    {
       fetch("/api/auth", { method: "POST", headers: { "content-type": "application/json", authorization: "Bearer " + token() },
         body: JSON.stringify({ action: "update-name", name: name }) })
         .then(function (r) { return r.json(); })
@@ -572,8 +523,6 @@
         .catch(function () { nameMsg = x.nameNeed; renderAcctSheet(); });
       return;
     }
-    var db = simDB(), me = db.users[u.email]; if (!me) return;
-    me.name = name; simSave(db); done();
   }
 
   /* ---------- 帳號 sheet（points / pay 右上角帳號圖標） ---------- */
@@ -591,7 +540,7 @@
         '<div class="mki-acct-email">' + esc(u.email) + "</div>" +
         (nameEditing ? nameRowHTML(u, x)
           : '<button type="button" class="mki-nameedit" data-mki-name-edit>' + esc(x.nameEdit) + "</button>") +
-        '<div class="mki-acct-cap">' + esc(x.balance) + '</div><div class="mki-acct-bal">' + u.points + " <small>K點</small></div>" +
+        '<div class="mki-acct-cap">' + esc(x.balance) + '</div><div class="mki-acct-bal">' + u.points + " <small>" + x.kUnit + "</small></div>" +
         '<button type="button" class="mki-btn" data-mki-buy>' + esc(x.buyK) + "</button>" +
         panelHTML(u) +
         '<button type="button" class="mki-btn ghost" data-mki-logout>' + esc(x.logout) + "</button></div>";
@@ -612,7 +561,7 @@
     var lo = acctSheet.querySelector("[data-mki-logout]");
     if (lo) lo.addEventListener("click", function () {
       var tk = token();
-      if (tk && tk.indexOf("sim:") !== 0) { try { fetch("/api/auth", { method: "POST",
+      if (tk) { try { fetch("/api/auth", { method: "POST",
         headers: { "content-type": "application/json", authorization: "Bearer " + tk },
         body: JSON.stringify({ action: "logout" }) }); } catch (e) {} }
       try { localStorage.removeItem("mrk-token"); } catch (e) {}

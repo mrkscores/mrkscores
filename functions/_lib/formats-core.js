@@ -589,13 +589,13 @@ export function validateGoodnotes(members, nPages, pageUuids) {
 export async function annotateAllFormats({ PDFLib, fontkit, pdfBytes, fontBytes,
     watermarkBytes, annotations, masks = [], highlights = [], title = 'score',
     fileName = null, formats = ['pdf', 'forscore', 'goodnotes'],
-    watermark = true, thumbnailBytes = null, dpi = 150 }) {
+    watermark = true, thumbnailBytes = null, dpi = 150, subsetFont = null }) {
   const { annotatePdf, bakeWatermark } = await import('./annotate-core.js');
   const basePdf = watermark && watermarkBytes
     ? await bakeWatermark({ PDFLib, pdfBytes, watermarkBytes }) : pdfBytes;
   const { pdfBytes: outPdf, items, report } = await annotatePdf({
     PDFLib, fontkit, pdfBytes: basePdf, fontBytes, watermarkBytes: null,
-    annotations, masks, watermark: false, dpi });
+    annotations, masks, watermark: false, dpi, subsetFont });
   report.watermark = Boolean(watermark && watermarkBytes);
   const doc = await PDFLib.PDFDocument.load(basePdf);
   const pageSizes = doc.getPages().map((p) => p.getSize());

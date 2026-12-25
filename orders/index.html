@@ -1,0 +1,149 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>凱爺抄譜｜我的訂單</title>
+<style>
+:root{--green:#123a2b;--green2:#0b2a1f;--brass:#c9a227;--gold:#f0d48a;--cream:#f7efdb;--ink:#1d2b24}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang TC","Noto Sans TC","Noto Sans SC",sans-serif;background:#f4efe3;color:var(--ink)}
+.topbar{position:sticky;top:0;background:rgba(18,58,43,.96);color:var(--cream)}
+.topin{max-width:680px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:10px}
+.brand{font-weight:900;font-size:17px;margin-right:auto}.brand span{color:var(--gold)}
+.backpill{color:var(--cream);text-decoration:none;font-size:13px;font-weight:700;padding:7px 13px;border-radius:999px;border:1px solid rgba(240,212,138,.45)}
+.wrap{max-width:640px;margin:0 auto;padding:10px 16px 56px}.wrap>.card:first-child{margin-top:0}
+.card{background:#fffdf6;border:1px solid #e3d9bd;border-radius:24px;padding:22px;margin:10px 0;box-shadow:0 6px 24px rgba(18,58,43,.08)}
+h1{font-size:30px;color:var(--green);margin:0 0 8px}.sub,.mut{color:#5c6a60;line-height:1.65}
+.btn{display:block;width:100%;padding:15px;border:0;border-radius:16px;background:var(--green);color:var(--cream);font-size:17px;font-weight:800;cursor:pointer;margin-top:12px;text-align:center;text-decoration:none}
+.btn.gold{background:var(--brass);color:var(--green2)}.btn.ghost{background:transparent;color:var(--green);border:2px solid #d8cda6}
+.order{border:2px solid #e3d9bd;border-radius:18px;padding:18px;margin-top:14px;background:#fff}
+.order.focus{border-color:#c9a227;box-shadow:0 0 0 4px rgba(201,162,39,.35),0 10px 28px rgba(18,58,43,.18)}
+.order b{color:var(--green);word-break:break-all}.status{display:inline-block;background:#e7f4e9;color:#17663a;border-radius:999px;padding:4px 12px;font-weight:800;font-size:13px;margin:8px 0}
+.meta{color:#5c6a60;font-size:14px;line-height:1.7;word-break:break-all}
+.ledger{width:100%;border-collapse:collapse;font-size:14px}.ledger td,.ledger th{padding:8px 4px;border-bottom:1px solid #eee3c2;text-align:left}
+.ledger td:last-child,.ledger th:last-child{text-align:right}.plus{color:#17663a;font-weight:800}.minus{color:#a33;font-weight:800}
+</style><link rel="stylesheet" href="../assets/design-system.css"></head>
+<body data-page="orders">
+<header class="topbar"><div class="topin">
+<a class="backpill" href="../">← <span data-i18n="home">回主頁</span></a>
+<div class="brand" id="brandName">凱爺<span>抄譜</span></div>
+<a class="backpill" href="../order/" data-i18n="newOrder">交新譜</a>
+</div></header>
+<div class="wrap">
+<section class="card">
+<h1 data-i18n="title">我的訂單</h1>
+<p class="sub" id="who"></p>
+<div id="list"><p class="mut" data-i18n="loading">載入中…</p></div>
+<button class="btn ghost" id="refresh" data-i18n="refresh">重新整理</button>
+</section>
+<section class="card">
+<h1 style="font-size:22px" data-i18n="ledgerTitle">點數流水</h1>
+<div id="ledger"><p class="mut">—</p></div>
+</section>
+</div>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+function detectLang(){const t=String((navigator.languages&&navigator.languages[0])||navigator.language||"").toLowerCase();
+ if(t.indexOf("zh")===0)return(t.indexOf("hant")>-1||/-(tw|hk|mo)(-|$)/.test(t))?"tc":"sc";return"en";}
+let L=detectLang();try{const s=localStorage.getItem("mrk-lang");if(["sc","tc","en"].includes(s))L=s;}catch(e){}
+const T={
+tc:{home:"回主頁",newOrder:"交新譜",title:"我的訂單",loading:"載入中…",refresh:"重新整理",ledgerTitle:"點數流水",
+login:"先登入，才能看你的訂單。",loginBtn:"去登入",empty:"還沒有訂單。交一份譜，凱爺馬上開抄。",fail:"訂單載入失敗，稍後再試。",
+balance:(n,e)=>"目前餘額 "+n+" K點 · "+e,order:"訂單",points:"扣點",pages:"頁",lang:"標注語言",fmt:"格式",created:"建立",
+status:{pending_confirmation:"凱爺確認接件中",in_progress:"抄譜中",awaiting_delivery_confirmation:"凱爺最後檢查中",completed:"抄好了，可下載",cancelled:"已取消，點數已退回"},
+dl:{pdf:"下載成品 PDF",forscore:"下載 forScore（.4sc）",goodnotes:"下載 GoodNotes",original:"下載原譜"},
+kind:{signup:"新帳號贈點",invite_redeem:"兌換邀請碼",invite_reward:"邀請朋友獎勵",stripe_purchase:"買 K點",order_debit:"交譜扣點",order_refund:"訂單取消退點",spend:"使用點數"},
+colWhen:"時間",colKind:"項目",colDelta:"異動",colBal:"餘額",noLedger:"還沒有流水。"},
+sc:{home:"回主页",newOrder:"交新谱",title:"我的订单",loading:"载入中…",refresh:"重新整理",ledgerTitle:"点数流水",
+login:"先登录，才能看你的订单。",loginBtn:"去登录",empty:"还没有订单。交一份谱，凯爷马上开抄。",fail:"订单载入失败，稍后再试。",
+balance:(n,e)=>"目前余额 "+n+" K点 · "+e,order:"订单",points:"扣点",pages:"页",lang:"标注语言",fmt:"格式",created:"建立",
+status:{pending_confirmation:"凯爷确认接件中",in_progress:"抄谱中",awaiting_delivery_confirmation:"凯爷最后检查中",completed:"抄好了，可下载",cancelled:"已取消，点数已退回"},
+dl:{pdf:"下载成品 PDF",forscore:"下载 forScore（.4sc）",goodnotes:"下载 GoodNotes",original:"下载原谱"},
+kind:{signup:"新账号赠点",invite_redeem:"兑换邀请码",invite_reward:"邀请朋友奖励",stripe_purchase:"买 K点",order_debit:"交谱扣点",order_refund:"订单取消退点",spend:"使用点数"},
+colWhen:"时间",colKind:"项目",colDelta:"异动",colBal:"余额",noLedger:"还没有流水。"},
+en:{home:"Home",newOrder:"New score",title:"My orders",loading:"Loading…",refresh:"Refresh",ledgerTitle:"Points history",
+login:"Log in to see your orders.",loginBtn:"Log in",empty:"No orders yet. Send a score and Mr. K gets to work.",fail:"Could not load orders. Try again shortly.",
+balance:(n,e)=>"Balance "+n+" K points · "+e,order:"Order",points:"Points",pages:"Pages",lang:"Language",fmt:"Format",created:"Created",
+status:{pending_confirmation:"Confirming your order",in_progress:"Mr. K is on it",awaiting_delivery_confirmation:"Final check",completed:"Done — ready to download",cancelled:"Cancelled — points refunded"},
+dl:{pdf:"Download finished PDF",forscore:"Download forScore (.4sc)",goodnotes:"Download GoodNotes",original:"Download original"},
+kind:{signup:"Signup bonus",invite_redeem:"Invite redeemed",invite_reward:"Invite reward",stripe_purchase:"K points purchase",order_debit:"Score order",order_refund:"Order refund",spend:"Points used"},
+colWhen:"When",colKind:"Item",colDelta:"Change",colBal:"Balance",noLedger:"No history yet."}};
+const t=()=>T[L];
+document.documentElement.lang={tc:"zh-Hant",sc:"zh-Hans",en:"en"}[L];
+var _bn=document.getElementById("brandName");if(_bn)_bn.innerHTML=L==="en"?"Mr. K <span>Scores</span>":(L==="sc"?"凯爷<span>抄谱</span>":"凱爺<span>抄譜</span>");
+document.querySelectorAll("[data-i18n]").forEach(el=>{const v=t()[el.dataset.i18n];if(typeof v==="string")el.textContent=v;});
+let token=null;try{token=localStorage.getItem("mrk-token");
+ if(token&&token.startsWith("sim:")){localStorage.removeItem("mrk-token");token=null;}}catch(e){}
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+async function api(path,opts={}){const r=await fetch(path,{...opts,headers:{...(opts.headers||{}),authorization:"Bearer "+token}});
+ const j=await r.json().catch(()=>null);return{r,j};}
+async function download(id,kind,btn){
+ btn.disabled=true;const old=btn.textContent;btn.textContent="…";
+ try{const r=await fetch("/api/orders/"+encodeURIComponent(id)+"/download?kind="+encodeURIComponent(kind),
+   {headers:{authorization:"Bearer "+token}});
+  if(!r.ok)throw new Error("dl");
+  const blob=await r.blob(),cd=r.headers.get("content-disposition")||"";
+  const m=cd.match(/filename\*?=(?:UTF-8''|")?([^";]+)/i);
+  const ext={pdf:"pdf",forscore:"4sc",goodnotes:"goodnotes",original:"pdf"}[kind]||"bin";
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download=m?decodeURIComponent(m[1].replace(/"$/,"")):("MrK-Scores-"+id+"."+ext);
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+ }catch(e){btn.textContent=t().fail;setTimeout(()=>btn.textContent=old,2400);btn.disabled=false;return;}
+ btn.textContent=old;btn.disabled=false;
+}
+function renderOrders(orders){
+ const box=$("list");
+ if(!orders.length){box.innerHTML='<p class="mut">'+esc(t().empty)+'</p><a class="btn gold" href="../order/">'+esc(t().newOrder)+"</a>";return;}
+ const focusId=new URLSearchParams(location.search).get("order");
+ if(focusId)orders=[...orders].sort((a,b)=>(b.id===focusId)-(a.id===focusId));
+ box.innerHTML=orders.map(o=>{
+  const files=(o.files||[]).map(f=>typeof f==="string"?f:f.kind).filter(Boolean);
+  const kinds=o.status==="completed"?files.filter(k=>k!=="original"):[];
+  const LOC={tc:"zh-TW",sc:"zh-CN",en:"en-US"}[L];
+  const LANGNAME={en:{"简体中文":"Simplified Chinese","繁體中文":"Traditional Chinese","English":"English","日本語":"Japanese","한국어":"Korean","Deutsch":"German","Français":"French","Español":"Spanish","Italiano":"Italian","Português":"Portuguese","Русский":"Russian"},tc:{"简体中文":"簡體中文"},sc:{"繁體中文":"繁体中文"}}[L]||{};
+  const FMTNAME={pdf:"PDF",fs:"PDF + forScore",gn:"PDF + GoodNotes",all:{tc:"三版全要",sc:"三版全要",en:"All three"}[L],pdf_forscore:"PDF + forScore",pdf_goodnotes:"PDF + GoodNotes",forscore:"forScore",goodnotes:"GoodNotes"};
+  const when=o.created?new Date(o.created).toLocaleString(LOC):"";
+  return '<div class="order'+(o.id===focusId?" focus":"")+'" id="order-'+esc(o.id)+'"><b>'+esc(o.original_name||o.originalName||o.id)+'</b><br>'+
+   '<span class="status">'+esc(t().status[o.status]||o.status)+'</span>'+
+   '<div class="meta">'+esc(t().order)+" "+esc(o.id)+"<br>"+esc(t().pages)+" "+esc(o.pages)+" · "+esc(t().points)+" "+esc(o.points)+
+   " · "+esc(t().lang)+" "+esc(LANGNAME[o.language]||o.language||"")+" · "+esc(t().fmt)+" "+esc(FMTNAME[o.format]||o.format||"")+(o.highlight_role?" · "+esc(o.highlight_role):"")+
+   (when?"<br>"+esc(t().created)+" "+esc(when):"")+"</div>"+
+   kinds.map(k=>'<button class="btn" data-dl="'+esc(k)+'" data-id="'+esc(o.id)+'">'+esc(t().dl[k]||k)+"</button>").join("")+
+   '<button class="btn ghost" data-dl="original" data-id="'+esc(o.id)+'">'+esc(t().dl.original)+"</button></div>";
+ }).join("");
+ box.querySelectorAll("[data-dl]").forEach(b=>b.addEventListener("click",()=>download(b.dataset.id,b.dataset.dl,b)));
+ if(focusId){const el=document.getElementById("order-"+focusId);
+  if(el)setTimeout(()=>el.scrollIntoView({behavior:"smooth",block:"center"}),60);}
+}
+function renderLedger(rows){
+ const box=$("ledger");
+ if(!rows||!rows.length){box.innerHTML='<p class="mut">'+esc(t().noLedger)+"</p>";return;}
+ box.innerHTML='<table class="ledger"><tr><th>'+esc(t().colWhen)+"</th><th>"+esc(t().colKind)+"</th><th>"+
+  esc(t().colDelta)+"</th><th>"+esc(t().colBal)+"</th></tr>"+
+  rows.map(r=>"<tr><td>"+esc((r.createdAt||r.created)?new Date(r.createdAt||r.created).toLocaleDateString({tc:"zh-TW",sc:"zh-CN",en:"en-US"}[L]):"")+"</td><td>"+
+   esc(t().kind[r.kind]||r.kind)+'</td><td class="'+(r.delta>=0?"plus":"minus")+'">'+
+   (r.delta>=0?"+":"")+esc(r.delta)+"</td><td>"+esc(r.balance_after??r.balanceAfter??"")+"</td></tr>").join("")+"</table>";
+}
+async function load(){
+ if(!token){$("who").textContent=t().login;
+  $("list").innerHTML='<a class="btn gold" href="../order/">'+esc(t().loginBtn)+"</a>";
+  $("ledger").innerHTML='<p class="mut">—</p>';return;}
+ try{
+  const me=await api("/api/auth",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({action:"me"})});
+  if(me.j&&me.j.ok)$("who").textContent=t().balance(me.j.user.points,me.j.user.email);
+  else if(me.r.status===401){try{localStorage.removeItem("mrk-token");}catch(e){}token=null;return load();}
+  const od=await api("/api/orders");
+  if(od.j&&od.j.ok)renderOrders(od.j.orders||[]);else $("list").innerHTML='<p class="mut">'+esc((od.j&&od.j.message)||t().fail)+"</p>";
+  const lg=await api("/api/auth",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({action:"ledger"})});
+  renderLedger(lg.j&&lg.j.ok?(lg.j.ledger||lg.j.rows||[]):[]);
+ }catch(e){$("list").innerHTML='<p class="mut">'+esc(t().fail)+"</p>";}
+}
+$("refresh").addEventListener("click",load);
+load();
+</script>
+<script>
+window.MrkInviteConfig={ordersHref:"../orders/",deskHref:"../desk/",deskImg:"../assets/kaiye-desk-full.webp",buyHref:"../points/",
+getUser:function(){return window.__mrkOrdersUser||null;},
+setUser:function(u){window.__mrkOrdersUser=u;if(!u)location.reload();},
+onChange:function(){},onLogin:function(){location.href="../order/";}};
+</script>
+<script src="../assets/invite.js"></script>
+</body></html>

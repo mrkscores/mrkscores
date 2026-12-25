@@ -179,16 +179,14 @@ export async function bakeWatermark({ PDFLib, pdfBytes, watermarkBytes }) {
 
 // ---- 主流程：校準 + 生成成品 PDF + 自檢報告 ----
 export async function annotatePdf({ PDFLib, fontkit, pdfBytes, fontBytes, watermarkBytes,
-                                    annotations, masks = [], watermark = true, dpi = 150 }) {
+                                    annotations, masks = [], watermark = true, dpi = 150,
+                                    subsetFont = null }) {
   const { PDFDocument, rgb } = PDFLib;
   const doc = await PDFDocument.load(pdfBytes);
   doc.registerFontkit(fontkit);
-  // subset:false 全字型嵌入：@pdf-lib/fontkit 子集化對 Noto Sans CJK 會掉字形
-  // （2026-12-21 Franco 實測多字空白），與本地 PyMuPDF 全嵌入一致，成品約 +6MB。
-  // 未來優化：harfbuzz-subset.wasm 先子集化再嵌入。
-  const font = await doc.embedFont(fontBytes, { subset: false });
 
-  // 缺字檢查（簡體須 Noto Sans SC、繁體 NotoSansTC，選錯字型在此擋下）
+  // 缺字檢查必須在切字之前、用完整字型做（簡體須 Noto Sans SC、繁體 NotoSansTC，
+  // 選錯字型在此擋下）；順序不可顛倒，否則子集缺字會被誤判成字型本身缺字。
   const fkFont = fontkit.create(new Uint8Array(fontBytes));
   const missingGlyphs = [];
   for (const it of annotations) {
@@ -196,6 +194,43 @@ export async function annotatePdf({ PDFLib, fontkit, pdfBytes, fontBytes, waterm
       if (!fkFont.hasGlyphForCodePoint(ch.codePointAt(0))) missingGlyphs.push(ch);
     }
   }
+
+  // 字型子集（2026-12-23 定案）：呼叫端注入 subsetFont（管理員工具 lazy-load
+  // harfbuzz WASM，見 assets/admin-tools/font-subset.js）時，先切到只剩標注用字
+  // 再嵌入，成品約 6.58MB→142KB、像素差 0。@pdf-lib/fontkit subset:true 對
+  // Noto Sans CJK 會掉複合字形，禁用；一律 subset:false 嵌入（子集或全字型）。
+  // 防呆：切字任何失敗或子集缺字 → fallback 全字型嵌入並在報告標示，絕不掉字。
+  // 未注入 subsetFont（伺服器端 Function）維持原全嵌入行為。
+  let embedBytes = fontBytes;
+  const fontSubset = { applied: false, fallback: false, reason: null,
+                       fontBytesBefore: fontBytes.length, fontBytesAfter: fontBytes.length, ms: 0 };
+  if (subsetFont) {
+    const t0 = Date.now();
+    try {
+      const text = annotations.map((a) => a.text).join('');
+      const sub = await subsetFont(fontBytes, text);
+      const subBytes = sub instanceof Uint8Array ? sub : new Uint8Array(sub);
+      if (!subBytes.length || subBytes.length >= fontBytes.length)
+        throw new Error(`subset size invalid: ${subBytes.length}`);
+      // 子集完整性驗證：完整字型有的字，子集必須全有，缺一即 fallback
+      const subFont = fontkit.create(subBytes);
+      for (const ch of new Set(text)) {
+        const cp = ch.codePointAt(0);
+        if (fkFont.hasGlyphForCodePoint(cp) && !subFont.hasGlyphForCodePoint(cp))
+          throw new Error(`subset missing glyph U+${cp.toString(16).toUpperCase()}`);
+      }
+      embedBytes = subBytes;
+      fontSubset.applied = true;
+      fontSubset.fontBytesAfter = subBytes.length;
+    } catch (e) {
+      embedBytes = fontBytes;
+      fontSubset.fallback = true;
+      fontSubset.reason = String((e && e.message) || e);
+      fontSubset.fontBytesAfter = fontBytes.length;
+    }
+    fontSubset.ms = Date.now() - t0;
+  }
+  const font = await doc.embedFont(embedBytes, { subset: false });
 
   const maskMap = {};
   for (const m of masks) maskMap[m.page] = new InkMask(m.width, m.height, m.data);
@@ -240,6 +275,7 @@ export async function annotatePdf({ PDFLib, fontkit, pdfBytes, fontBytes, waterm
       counts,
       watermark: Boolean(wmImage),
       missingGlyphs: [...new Set(missingGlyphs)],
+      fontSubset,
       inkBefore: report.inkBefore,
       inkAfter: report.inkAfter,
       movedCount: report.moved.length,

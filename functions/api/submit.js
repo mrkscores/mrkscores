@@ -1,11 +1,15 @@
 // Mr. K Scores 交譜表單後端（Cloudflare Pages Function）
-// 收 multipart 表單 + PDF 附件，經 Resend API 寄到 mrkscores@gmail.com。
+// 收 multipart 表單 + PDF 附件，經 Resend API 寄到 hello@mrkscores.com
+// （Cloudflare Email Routing 轉寄至個人信箱）。
 // 環境變數：RESEND_API_KEY（必填，CF Pages Settings > Variables and secrets）
-//           RESEND_FROM（選填，預設 onboarding@resend.dev；驗證自有網域後可換）
+//           RESEND_FROM（選填，正式/測試環境已設
+//           '凱爺抄譜 Mr. K Scores <hello@mrkscores.com>'；未設時 fallback
+//           onboarding@resend.dev）
 
-// TO 暫留 mrkscores@gmail.com：Resend 網域未驗證前只能寄給帳號本人信箱，
-// 改寄 hello@/個人信箱會被 Resend 擋。網域驗證完成後改 'hello@mrkscores.com'。
-const TO = 'mrkscores@gmail.com';
+// Resend 網域 mrkscores.com 已於 2026-12-24 驗證通過（DKIM/SPF/DMARC），
+// 測試交譜信已實測寄達，故收件改為公開客服信箱 hello@mrkscores.com，
+// 不再寄舊的 mrkscores@gmail.com。
+const TO = 'hello@mrkscores.com';
 const MAX_BYTES = 25 * 1024 * 1024;
 
 function esc(s) {
