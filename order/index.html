@@ -382,8 +382,8 @@ function show(n){
   document.querySelectorAll(".wstep").forEach(s=>s.classList.toggle("on",+s.dataset.step===n));
   const seq=sequence(),pos=seq.indexOf(n)+1;
   if(n===1){$("progLabel").textContent=t().loginStep;$("progFill").style.width="0%";}
-  else if(n===6){$("progLabel").textContent=t().doneStep;$("progFill").style.width="100%";}
-  else{$("progLabel").textContent=t().step(pos-1,seq.length-1);$("progFill").style.width=((pos-1)/(seq.length-1)*100)+"%";}
+  else if(n>=7){$("progLabel").textContent=t().doneStep;$("progFill").style.width="100%";}
+  else{$("progLabel").textContent=t().step(pos-1,seq.length-2);$("progFill").style.width=((pos-1)/(seq.length-2)*100)+"%";}
   $("progPts").textContent=acct?t().pts(acct.points):"";
   if(n===4)renderStep4(); if(n===5)renderStep5(); if(n===6)renderStep6();
   window.scrollTo({top:0,behavior:"smooth"});
