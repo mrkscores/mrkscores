@@ -28,12 +28,12 @@ const FORMAT_FACTOR100 = Object.freeze({
   'pdf+forscore+goodnotes': 140,
 });
 
-// 訂單所需點數 = ceil(pages × 係數)。未知格式或頁數不合法回 null。
+// 訂單所需點數 = pages × 係數，五捨六入（小數 ≤.5 捨、≥.6 入；站長 2026-12-26 定案，對客人友善）。未知格式或頁數不合法回 null。
 export function pointsForOrder(pages, format) {
   const factor = FORMAT_FACTOR100[String(format ?? '').trim().toLowerCase()];
   const p = Number(pages);
   if (!factor || !Number.isInteger(p) || p < 1) return null;
-  return Math.ceil((p * factor) / 100);
+  return Math.floor((p * factor + 40) / 100);
 }
 
 export const json = (obj, status = 200) =>
