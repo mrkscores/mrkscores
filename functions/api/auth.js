@@ -1,7 +1,7 @@
 // Mr. K Scores 帳號系統（Cloudflare Pages Function + D1）
 // email 驗證碼登入（Resend 寄）、綁手機號查重、點數（新帳號送 10 點、
 // 邀請代碼制：每帳號一組 6 碼邀請碼，新帳號註冊後 48 小時內兌換他人代碼
-// 雙方各 +10 點、每帳號只能兌換一次、邀請人最多成功 10 次＝100 點、
+// 雙方各 +5 點、每帳號只能兌換一次、邀請人最多成功 10 次＝50 點、
 // 1 點 = 1 頁）、全站每月免費總量上限。
 // 每次點數異動都寫 point_ledger 流水（見 _lib/platform.js 冪等原則）：
 //   signup ref=email／invite_redeem ref=inviter:redeemer／
