@@ -22,7 +22,7 @@
       copyCode: "複製邀請碼", copied: "複製好了", copyLink: "複製連結",
       share: "分享", sms: "訊息", wechat: "WeChat", wa: "WhatsApp", messenger: "Messenger", line: "LINE",
       wechatToast: "文案已複製，貼到微信傳給朋友吧",
-      msgrToast: "文案已複製，貼到 Messenger 傳給朋友吧",
+      msgrToast: "文案已複製！進 Messenger 後貼上，傳給朋友吧",
       copyFail: function (c) { return "複製沒成功，你的邀請碼是 " + c + "，長按上方代碼手動複製吧"; },
       shareText: function (c) { return "快來試試凱爺抄譜！把樂譜交給凱爺，歌詞翻譯和術語意思直接抄在譜上，排練不用再查字典。\n\n註冊後 48 小時內，在帳號面板兌換我的邀請碼，我們雙方各得 10 個K點——註冊本身還再送你 10 點。\n\n邀請碼：" + c + "\nhttps://mrkscores.com"; },
       redeemTitle: "兌換邀請碼", redeemPh: "輸入朋友的 6 碼代碼", redeemBtn: "兌換 +10 K點",
@@ -50,7 +50,7 @@
       copyCode: "复制邀请码", copied: "复制好了", copyLink: "复制链接",
       share: "分享", sms: "信息", wechat: "WeChat", wa: "WhatsApp", messenger: "Messenger", line: "LINE",
       wechatToast: "文案已复制，贴到微信传给朋友吧",
-      msgrToast: "文案已复制，贴到 Messenger 传给朋友吧",
+      msgrToast: "文案已复制！进 Messenger 后贴上，传给朋友吧",
       copyFail: function (c) { return "复制没成功，你的邀请码是 " + c + "，长按上方代码手动复制吧"; },
       shareText: function (c) { return "快来试试凯爷抄谱！把乐谱交给凯爷，歌词翻译和术语意思直接抄在谱上，排练不用再查字典。\n\n注册后 48 小时内，在账号面板兑换我的邀请码，我们双方各得 10 个K点——注册本身还再送你 10 点。\n\n邀请码：" + c + "\nhttps://mrkscores.com"; },
       redeemTitle: "兑换邀请码", redeemPh: "输入朋友的 6 码代码", redeemBtn: "兑换 +10 K点",
@@ -78,7 +78,7 @@
       copyCode: "Copy invite code", copied: "Copied", copyLink: "Copy link",
       share: "Share", sms: "Messages", wechat: "WeChat", wa: "WhatsApp", messenger: "Messenger", line: "LINE",
       wechatToast: "Invite copied — paste it into WeChat to send to a friend",
-      msgrToast: "Invite copied — paste it into Messenger to send to a friend",
+      msgrToast: "Invite copied! Paste it in Messenger to send to a friend",
       copyFail: function (c) { return "Copy didn't work — your code is " + c + ". Long-press the code above to copy it manually."; },
       shareText: function (c) { return "Try Mr. K Scores! Hand your score to Mr. K and the lyric translations and musical markings are written right onto the page — no more dictionary in rehearsal.\n\nRedeem my invite code in your account panel within 48 hours of signing up and we each get 10 K points — signing up itself gives you 10 more.\n\nInvite code: " + c + "\nhttps://mrkscores.com"; },
       redeemTitle: "Redeem an invite code", redeemPh: "Friend's 6-character code", redeemBtn: "Redeem +10 K points",
@@ -456,7 +456,7 @@
       '<a class="mki-share" href="sms:?&body=' + enc + '"><span class="circ">' + SMS_IC + "</span>" + esc(x.sms) + "</a>" +
       '<button type="button" class="mki-share" data-mki-share="wechat" data-mki-href="weixin://"><span class="circ">' + WECHAT_IC + "</span>" + esc(x.wechat) + "</button>" +
       '<a class="mki-share" href="https://wa.me/?text=' + enc + '" target="_blank" rel="noopener"><span class="circ">' + WA_IC + "</span>" + esc(x.wa) + "</a>" +
-      '<button type="button" class="mki-share" data-mki-share="messenger" data-mki-href="fb-messenger://share/?link=' + encodeURIComponent(url) + '"><span class="circ">' + MSGR_IC + "</span>" + esc(x.messenger) + "</button>" +
+      '<button type="button" class="mki-share" data-mki-share="messenger" data-mki-href="fb-messenger://"><span class="circ">' + MSGR_IC + "</span>" + esc(x.messenger) + "</button>" +
       '<a class="mki-share" href="https://line.me/R/share?text=' + enc + '" target="_blank" rel="noopener"><span class="circ">' + LINE_IC + "</span>" + esc(x.line) + "</a>" +
       '<button type="button" class="mki-share" data-mki-share="link"><span class="circ">' + LINK_IC + "</span>" + esc(x.copyLink) + "</button>" +
       "</div></div>" +
@@ -476,16 +476,13 @@
           return;
         }
         if (kind === "messenger") {
-          /* 先複製文案備援，再嘗試開 Messenger；App 沒開（頁面仍可見）就 toast 提示貼上 */
+          /* Messenger 分享連結只能帶網址、禁止預填文案：改為複製整段文案，
+             先 toast 告知，再開 Messenger 讓用戶貼上傳送 */
           copyTextAsync(text).then(function (ok) {
-            var opened = false;
-            function onVis() { if (document.hidden) opened = true; }
-            document.addEventListener("visibilitychange", onVis);
-            try { location.href = b.dataset.mkiHref; } catch (e) {}
-            setTimeout(function () {
-              document.removeEventListener("visibilitychange", onVis);
-              if (!opened && !document.hidden) showToast(ok ? x.msgrToast : x.copyFail(u.code));
-            }, 1200);
+            showToast(ok ? x.msgrToast : x.copyFail(u.code));
+            if (ok) setTimeout(function () {
+              try { location.href = b.dataset.mkiHref; } catch (e) {}
+            }, 1000);
           });
           return;
         }
