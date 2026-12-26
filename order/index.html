@@ -840,7 +840,8 @@ let pendingStep=null;
 function saveWizard(){try{sessionStorage.setItem("mrk-wizard",JSON.stringify(
  {cur,quote,pages,fileName,annoLang,fmtId,hlOn,hlRole,spent,orderId:currentOrder?currentOrder.id:null}));}catch(e){}}
 function restoreWizard(){try{const w=JSON.parse(sessionStorage.getItem("mrk-wizard")||"null");
- if(!w)return;quote=w.quote;pages=w.pages||0;fileName=w.fileName||"";
+ if(!w)return;
+ if(w.spent||w.orderId||(w.cur||1)>=6){sessionStorage.removeItem("mrk-wizard");clearStash();cur=1;return;}quote=w.quote;pages=w.pages||0;fileName=w.fileName||"";
  annoLang=w.annoLang||annoLang;fmtId=w.fmtId||fmtId;hlOn=!!w.hlOn;hlRole=w.hlRole||"";spent=!!w.spent;cur=w.cur||1;pendingStep=cur;
  if(w.orderId)currentOrder={id:w.orderId,status:spent?"pending_confirmation":undefined};
  if(quote){$("fileInfo").style.display="block";
