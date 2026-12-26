@@ -325,3 +325,35 @@ export async function onRequestPost({ request, env, params }) {
   }
   return uploadDeliverable(db, env, id, request);
 }
+
+// DELETE 永久抹除訂單：退回未退點數、刪 R2 原譜與成品、刪 order_files、
+// point_ledger（ref=id）、monthly_usage 扣回頁數、刪 orders 列。
+// 如同用戶從未提交（站長 2026-12-26 要求）。
+export async function onRequestDelete({ request, env, params }) {
+  const { db, denied } = await guard(request, env);
+  if (denied) return denied;
+  const id = String(params?.id ?? '');
+  if (!id || id.length > 128) return err(404, 'not_found', '找不到這筆訂單。');
+  const row = await db.prepare('SELECT * FROM orders WHERE id=?').bind(id).first();
+  if (!row) return err(404, 'not_found', '找不到這筆訂單。');
+  const files = (await db.prepare('SELECT r2_key FROM order_files WHERE order_id=?')
+    .bind(id).all()).results || [];
+  if (env.FILES) {
+    const keys = [row.original_key, ...files.map(f => f.r2_key)].filter(Boolean);
+    for (const k of keys) { try { await env.FILES.delete(k); } catch {} }
+  }
+  const month = new Date(row.created || Date.now()).toISOString().slice(0, 7);
+  const stmts = [
+    db.prepare('DELETE FROM order_files WHERE order_id=?').bind(id),
+    db.prepare('DELETE FROM point_ledger WHERE ref=?').bind(id),
+    db.prepare('UPDATE monthly_usage SET pages_used=MAX(0,pages_used-?) WHERE month=?')
+      .bind(row.pages || 0, month),
+    db.prepare('DELETE FROM orders WHERE id=?').bind(id),
+  ];
+  if (row.status !== 'cancelled' && row.points > 0)
+    stmts.unshift(db.prepare('UPDATE users SET points=points+? WHERE email=?')
+      .bind(row.points, row.email));
+  await db.batch(stmts);
+  return json({ ok: true, deleted: id,
+    refundedPoints: row.status !== 'cancelled' ? (row.points || 0) : 0 });
+}

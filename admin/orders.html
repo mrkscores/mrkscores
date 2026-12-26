@@ -26,7 +26,7 @@ label{font-size:13px;font-weight:700;color:var(--green)}
 <div class="wrap">
 <section class="card">
 <h1>凱爺抄譜｜管理交付</h1>
-<p class="sub"><a href="./">← 站長後台（總覽＋全部帳號）</a></p>
+<p><a class="btn ghost" href="./" style="text-decoration:none">← 回站長後台（總覽＋全部帳號）</a></p>
 <p class="sub">閘門1：確認接件與點數 → 抄譜中。閘門2：成品先給 Ting-Yi 檢查 → 才按「完成」開放用戶下載。取消會自動退點（只退一次）。</p>
 <p class="sub" id="loginHint" hidden>先回首頁用管理員信箱登入，再回來載入訂單。
 <a class="btn gold" href="../">回首頁登入</a></p>
@@ -43,6 +43,7 @@ label{font-size:13px;font-weight:700;color:var(--green)}
 <button class="btn" data-status="awaiting_delivery_confirmation">成品待 Ting-Yi 確認</button>
 <button class="btn gold" data-status="completed">完成（開放下載）</button>
 <button class="btn danger" id="cancelBtn">取消並退點</button>
+<button class="btn danger" id="deleteBtn" style="background:#5c0f0f">🗑 刪除此訂單紀錄與資料</button>
 </div>
 <div>
 <button class="btn ghost" data-dl="original">下載原譜</button>
@@ -141,6 +142,14 @@ $("cancelBtn").addEventListener("click",async()=>{
  say(j&&j.ok?(j.alreadyCancelled?"已取消過，沒有重複退點":"已取消，退 "+(j.refundPoints??current.points)+" 點")
    :"取消失敗："+((j&&(j.message||j.error))||r.status));
  if(j&&j.ok)select(current.id);
+});
+$("deleteBtn").addEventListener("click",async()=>{
+ if(!current)return say("先選一張訂單");
+ if(!confirm("永久抹除這筆訂單？原譜、成品、扣點紀錄全部刪除，如同用戶從未提交。無法復原。"))return;
+ if(!confirm("再次確認：真的要永久刪除「"+(current.original_name||current.id)+"」？"))return;
+ const{r,j}=await api("/api/admin/orders/"+encodeURIComponent(current.id),{method:"DELETE"});
+ say(j&&j.ok?"已永久刪除，退回 "+(j.refundedPoints||0)+" 點":"刪除失敗："+((j&&(j.message||j.error))||r.status));
+ if(j&&j.ok){current=null;$("detailCard").hidden=true;load();}
 });
 document.querySelectorAll("[data-dl]").forEach(b=>b.addEventListener("click",async()=>{
  if(!current)return say("先選一張訂單");
