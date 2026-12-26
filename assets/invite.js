@@ -24,7 +24,7 @@
       wechatToast: "文案已複製，貼到微信傳給朋友吧",
       msgrToast: "文案已複製，貼到 Messenger 傳給朋友吧",
       copyFail: function (c) { return "複製沒成功，你的邀請碼是 " + c + "，長按上方代碼手動複製吧"; },
-      shareText: function (c, u) { return "我用凱爺抄譜把歌詞翻譯抄在樂句上方，唱之前先看懂自己在唱什麼。註冊後 48 小時內兌換我的邀請碼 " + c + "，我們各得 10 K點（抄 10 頁譜）：\n" + u; },
+      shareText: function (c) { return "快來試試凱爺抄譜！把樂譜交給凱爺，歌詞翻譯和術語意思直接抄在譜上，排練不用再查字典。\n\n註冊後 48 小時內，在帳號面板兌換我的邀請碼，我們雙方各得 10 個K點——註冊本身還再送你 10 點。\n\n邀請碼：" + c + "\nhttps://mrkscores.com"; },
       redeemTitle: "兌換邀請碼", redeemPh: "輸入朋友的 6 碼代碼", redeemBtn: "兌換 +10 K點",
       redeemHint: function (h) { return "新帳號限定：註冊後 48 小時內有效，還剩約 " + h + " 小時。"; },
       redeemedDone: "已兌換邀請碼，+10 K點入帳 ✓",
@@ -52,7 +52,7 @@
       wechatToast: "文案已复制，贴到微信传给朋友吧",
       msgrToast: "文案已复制，贴到 Messenger 传给朋友吧",
       copyFail: function (c) { return "复制没成功，你的邀请码是 " + c + "，长按上方代码手动复制吧"; },
-      shareText: function (c, u) { return "我用凯爷抄谱把歌词翻译抄在乐句上方，唱之前先看懂自己在唱什么。注册后 48 小时内兑换我的邀请码 " + c + "，我们各得 10 K点（抄 10 页谱）：\n" + u; },
+      shareText: function (c) { return "快来试试凯爷抄谱！把乐谱交给凯爷，歌词翻译和术语意思直接抄在谱上，排练不用再查字典。\n\n注册后 48 小时内，在账号面板兑换我的邀请码，我们双方各得 10 个K点——注册本身还再送你 10 点。\n\n邀请码：" + c + "\nhttps://mrkscores.com"; },
       redeemTitle: "兑换邀请码", redeemPh: "输入朋友的 6 码代码", redeemBtn: "兑换 +10 K点",
       redeemHint: function (h) { return "新账号限定：注册后 48 小时内有效，还剩约 " + h + " 小时。"; },
       redeemedDone: "已兑换邀请码，+10 K点入账 ✓",
@@ -80,7 +80,7 @@
       wechatToast: "Invite copied — paste it into WeChat to send to a friend",
       msgrToast: "Invite copied — paste it into Messenger to send to a friend",
       copyFail: function (c) { return "Copy didn't work — your code is " + c + ". Long-press the code above to copy it manually."; },
-      shareText: function (c, u) { return "I use Mr. K Scores to write lyric translations above every phrase, so I know what I'm singing. Redeem my invite code " + c + " within 48 hours of signing up and we each get 10 K points (enough for 10 pages free):\n" + u; },
+      shareText: function (c) { return "Try Mr. K Scores! Hand your score to Mr. K and the lyric translations and musical markings are written right onto the page — no more dictionary in rehearsal.\n\nRedeem my invite code in your account panel within 48 hours of signing up and we each get 10 K points — signing up itself gives you 10 more.\n\nInvite code: " + c + "\nhttps://mrkscores.com"; },
       redeemTitle: "Redeem an invite code", redeemPh: "Friend's 6-character code", redeemBtn: "Redeem +10 K points",
       redeemHint: function (h) { return "New accounts only: valid within 48 hours of signup — about " + h + (h === 1 ? " hour" : " hours") + " left."; },
       redeemedDone: "Invite code redeemed — +10 K points added ✓",
@@ -318,7 +318,7 @@
     root.querySelectorAll("[data-mki-open]").forEach(function (b) { b.addEventListener("click", openInvite); });
     root.querySelectorAll("[data-mki-login]").forEach(function (b) { b.addEventListener("click", goLogin); });
     root.querySelectorAll("[data-mki-copycode]").forEach(function (b) {
-      b.addEventListener("click", function () { var u = vm(); if (u) copyText(u.code, b.querySelector(".fb")); });
+      b.addEventListener("click", function () { var u = vm(); if (u) copyText(t().shareText(u.code), b.querySelector(".fb")); });
     });
     root.querySelectorAll("[data-mki-redeem-input]").forEach(function (inp) {
       inp.addEventListener("input", function () { typedCode = inp.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6); inp.value = typedCode; });
@@ -466,7 +466,7 @@
     sheet.querySelectorAll("[data-mki-share]").forEach(function (b) {
       b.addEventListener("click", function () {
         var kind = b.dataset.mkiShare;
-        if (kind === "link") { copyText(url, null); b.lastChild.textContent = x.copied; setTimeout(renderSheet, 1600); return; }
+        if (kind === "link") { copyText(text, null); b.lastChild.textContent = x.copied; setTimeout(renderSheet, 1600); return; }
         if (kind === "wechat") {
           /* 微信網頁無分享 intent：先複製文案＋toast，再嘗試開微信，失敗留在原頁 */
           copyTextAsync(text).then(function (ok) {
