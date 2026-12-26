@@ -268,7 +268,7 @@ function detectLang(){const list=(navigator.languages&&navigator.languages.lengt
 let L=detectLang();
 try{const s=localStorage.getItem("mrk-lang");if(s==="sc"||s==="tc"||s==="en")L=s;}catch(e){}
 const T={
-tc:{backHome:"回主頁",kUnit:"K點",step:(a,b)=>"交譜第 "+a+" 步／共 "+b+" 步",loginStep:"登入／註冊",next:"下一步",back:"上一步",
+tc:{backHome:"回主頁",kUnit:"K點",step:(a,b)=>"交譜第 "+a+" 步／共 "+b+" 步",loginStep:"登入／註冊",doneStep:"交譜成功！",next:"下一步",back:"上一步",
 s1t:"你好，音樂家",s1s:"email 驗證碼登入，免密碼。",s1tReg:"註冊凱爺帳號",s1sReg:"新帳號送 10 K點，1 點抄 1 頁 PDF。email 驗證碼註冊，免密碼。",toRegister:"沒有帳號嗎？點這裡註冊帳號",toLogin:"已經有帳號了？點這裡登入",regBtn:"完成註冊",notReg:"這個 email 還沒有帳號，填個稱呼就能註冊。",alreadyReg:"這個 email 已有帳號，直接登入就好。",s1sIn:"譜準備好，按下一步交給凱爺。",captchaFail:"人機驗證沒過，再試一次。",disposable:"這個信箱看起來是一次性的，換個常用信箱吧。",rateLimited:"操作太頻繁了，休息一下再試。",
 yourEmail:"你的 email",acctName:"帳戶名稱",namePh:"凱爺該怎麼稱呼你？",nameHint:"必填（1–30 字），凱爺才知道怎麼稱呼你。",nameNeed:"先填帳戶名稱，凱爺才知道怎麼稱呼你。",nameLong:"名稱太長了，30 字以內就好。",nameSave:"儲存名稱",nameEdit:"✎ 編輯帳戶名稱",nameSaved:"好，就這樣稱呼你。",sendCode:"寄驗證碼",pkLogin:"用通行密鑰登入（Face ID／指紋）",humanCheck:"驗證你是人類",pkBind:"綁定通行密鑰，下次 Face ID 直接登入",pkBound:"通行密鑰綁好了，下次掃臉就能登入 ✓",pkFail:"通行密鑰沒成功，改用驗證碼登入也可以。",code:"驗證碼",login:"登入",
 bindPhone:"綁手機號（防刷號，一支手機只能綁一個帳號；綁好才能用點數）",bind:"綁定手機",
@@ -296,7 +296,7 @@ codeSent:"驗證碼寄到信箱了，10 分鐘內有效。",badCode:"驗證碼�
 badPhone:"手機號格式不對",phoneUsed:"這支手機已經綁過帳號了",phoneOk:"綁好了，點數可以用了。",
 needPhone:"先綁手機號才能用點數",capOut:"本月免費額度用完了，下個月再來",noPts:"點數不足",
 fmts:{pdf:["PDF 標注版","1 點／頁"],fs:["PDF + forScore","1.25 點／頁・總點五捨六入"],gn:["PDF + GoodNotes","1.25 點／頁・總點五捨六入"],all:["三版全要","1.4 點／頁・總點五捨六入"]}},
-sc:{backHome:"回主页",kUnit:"K点",step:(a,b)=>"交谱第 "+a+" 步／共 "+b+" 步",loginStep:"登录／注册",next:"下一步",back:"上一步",
+sc:{backHome:"回主页",kUnit:"K点",step:(a,b)=>"交谱第 "+a+" 步／共 "+b+" 步",loginStep:"登录／注册",doneStep:"交谱成功！",next:"下一步",back:"上一步",
 s1t:"你好，音乐家",s1s:"email 验证码登录，免密码。",s1tReg:"注册凯爷账号",s1sReg:"新账号送 10 K点，1 点抄 1 页 PDF。email 验证码注册，免密码。",toRegister:"没有账号吗？点这里注册账号",toLogin:"已经有账号了？点这里登录",regBtn:"完成注册",notReg:"这个 email 还没有账号，填个称呼就能注册。",alreadyReg:"这个 email 已有账号，直接登录就好。",s1sIn:"谱准备好，按下一步交给凯爷。",captchaFail:"人机验证没过，再试一次。",disposable:"这个邮箱看起来是一次性的，换个常用邮箱吧。",rateLimited:"操作太频繁了，休息一下再试。",
 yourEmail:"你的 email",acctName:"账户名称",namePh:"凯爷该怎么称呼你？",nameHint:"必填（1–30 字），凯爷才知道怎么称呼你。",nameNeed:"先填账户名称，凯爷才知道怎么称呼你。",nameLong:"名称太长了，30 字以内就好。",nameSave:"保存名称",nameEdit:"✎ 编辑账户名称",nameSaved:"好，就这样称呼你。",sendCode:"寄验证码",pkLogin:"用通行密钥登录（Face ID／指纹）",humanCheck:"验证你是人类",pkBind:"绑定通行密钥，下次 Face ID 直接登录",pkBound:"通行密钥绑好了，下次扫脸就能登录 ✓",pkFail:"通行密钥没成功，改用验证码登录也可以。",code:"验证码",login:"登录",
 bindPhone:"绑手机号（防刷号，一支手机只能绑一个账号；绑好才能用点数）",bind:"绑定手机",
@@ -324,7 +324,7 @@ codeSent:"验证码寄到邮箱了，10 分钟内有效。",badCode:"验证码�
 badPhone:"手机号格式不对",phoneUsed:"这支手机已经绑过账号了",phoneOk:"绑好了，点数可以用了。",
 needPhone:"先绑手机号才能用点数",capOut:"本月免费额度用完了，下个月再来",noPts:"点数不足",
 fmts:{pdf:["PDF 标注版","1 点／页"],fs:["PDF + forScore","1.25 点／页・总点五舍六入"],gn:["PDF + GoodNotes","1.25 点／页・总点五舍六入"],all:["三版全要","1.4 点／页・总点五舍六入"]}},
-en:{backHome:"Home",kUnit:"K pts",step:(a,b)=>"Order step "+a+" of "+b,loginStep:"Sign in / Register",next:"Next",back:"Back",
+en:{backHome:"Home",kUnit:"K pts",step:(a,b)=>"Order step "+a+" of "+b,loginStep:"Sign in / Register",doneStep:"Score received!",next:"Next",back:"Back",
 s1t:"Hello, musician",s1s:"Email code, no password.",s1tReg:"Create your Mr. K account",s1sReg:"New accounts get 10 free K points — 1 point covers 1 PDF page. Email code, no password.",toRegister:"No account yet? Register here",toLogin:"Already have an account? Log in here",regBtn:"Create account",notReg:"No account for this email yet — add a name to register.",alreadyReg:"This email already has an account — just log in.",s1sIn:"Score ready? Hit next and hand it to Mr. K.",captchaFail:"Human check failed — try again.",disposable:"That looks like a disposable inbox — use an email you keep.",rateLimited:"Too many tries — take a short break and retry.",
 yourEmail:"Your email",acctName:"Account name",namePh:"What should Mr. K call you?",nameHint:"Required (1–30 characters) — so Mr. K knows what to call you.",nameNeed:"Add your account name first, so Mr. K knows what to call you.",nameLong:"Keep it to 30 characters or fewer.",nameSave:"Save name",nameEdit:"✎ Edit account name",nameSaved:"Got it — that's what we'll call you.",sendCode:"Send code",pkLogin:"Log in with a passkey (Face ID / fingerprint)",humanCheck:"Verify you are human",pkBind:"Add a passkey for Face ID sign-in next time",pkBound:"Passkey added — Face ID sign-in is ready ✓",pkFail:"Passkey didn't work — the email code still works.",code:"Verification code",login:"Log in",
 bindPhone:"Link your phone to unlock your points (one phone per account)",bind:"Link phone",
@@ -382,6 +382,7 @@ function show(n){
   document.querySelectorAll(".wstep").forEach(s=>s.classList.toggle("on",+s.dataset.step===n));
   const seq=sequence(),pos=seq.indexOf(n)+1;
   if(n===1){$("progLabel").textContent=t().loginStep;$("progFill").style.width="0%";}
+  else if(n===6){$("progLabel").textContent=t().doneStep;$("progFill").style.width="100%";}
   else{$("progLabel").textContent=t().step(pos-1,seq.length-1);$("progFill").style.width=((pos-1)/(seq.length-1)*100)+"%";}
   $("progPts").textContent=acct?t().pts(acct.points):"";
   if(n===4)renderStep4(); if(n===5)renderStep5(); if(n===6)renderStep6();
