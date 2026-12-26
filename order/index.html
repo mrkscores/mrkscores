@@ -854,7 +854,7 @@ try{localStorage.removeItem("mrk-last-name");}catch(e){}
   if(quote&&!selectedFile)selectedFile=await unstashFile();
   if(!acctToken){showAcct();return;}
   const r=await api("me",{},true);
-  if(r.ok){acct=r.user;$("email").value=acct.email;$("name").value=acct.name||"";showAcct();show(pendingStep||cur);
+  if(r.ok){acct=r.user;$("email").value=acct.email;$("name").value=acct.name||"";showAcct();show((pendingStep||cur)===1&&acct.phone?2:(pendingStep||cur));
     if(currentOrder){await refreshOrder();pollOrder();}return;}
   if(r.error==="unauthorized"){acct=null;acctToken=null;try{localStorage.removeItem("mrk-token");}catch(e){}}
   showAcct();show(1);
