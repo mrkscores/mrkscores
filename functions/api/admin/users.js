@@ -6,6 +6,29 @@ import { json, ensureSchema, authorizeAdmin, ledgerInsertStmt } from '../../_lib
 
 const err = (status, error, message) => json({ ok: false, error, message }, status);
 
+// 美東（America/New_York，站長所在地）今日 00:00 的 epoch 毫秒。
+// orders.created 存 Date.now()（UTC epoch ms），以此起點即時計算，
+// 每天美東凌晨 12 點自然歸零，不需排程。含夏令時間換算。
+function nyDayStartMs(now = new Date()) {
+  const tz = 'America/New_York';
+  const parts = {};
+  for (const p of new Intl.DateTimeFormat('en-US', {
+    timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit',
+  }).formatToParts(now)) parts[p.type] = Number(p.value);
+  let start = Date.UTC(parts.year, parts.month - 1, parts.day);
+  for (let i = 0; i < 2; i++) {
+    const seen = {};
+    for (const p of new Intl.DateTimeFormat('en-US', {
+      timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit',
+      hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23',
+    }).formatToParts(new Date(start))) seen[p.type] = Number(p.value);
+    const asUtc = Date.UTC(seen.year, seen.month - 1, seen.day,
+      seen.hour, seen.minute, seen.second);
+    start += Date.UTC(parts.year, parts.month - 1, parts.day) - asUtc;
+  }
+  return start;
+}
+
 export async function onRequestGet({ request, env }) {
   if (!env.DB) return err(503, 'not_configured', '尚未接上資料庫。');
   const db = env.DB;
@@ -50,8 +73,9 @@ export async function onRequestGet({ request, env }) {
             (SELECT COUNT(*) FROM orders WHERE status='completed') AS completed,
             (SELECT COUNT(*) FROM orders WHERE status='cancelled') AS cancelled,
             (SELECT COALESCE(SUM(pages),0) FROM orders WHERE status='completed') AS pages_done,
-            (SELECT COALESCE(SUM(points),0) FROM stripe_events WHERE credited=1) AS purchased_points`
-  ).first();
+            (SELECT COALESCE(SUM(points),0) FROM stripe_events WHERE credited=1) AS purchased_points,
+            (SELECT COUNT(*) FROM orders WHERE created>=?) AS today_orders`
+  ).bind(nyDayStartMs()).first();
   let views = null;
   try {
     const v = await db.prepare(
@@ -73,6 +97,7 @@ export async function onRequestGet({ request, env }) {
       cancelled: totalsRow?.cancelled || 0,
       pagesDone: totalsRow?.pages_done || 0,
       purchasedPoints: totalsRow?.purchased_points || 0,
+      todayOrders: totalsRow?.today_orders || 0,
       views,
     },
   });

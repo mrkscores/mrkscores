@@ -74,6 +74,7 @@ function renderTotals(t){
   ["流通中點數",t.pointsOutstanding],["累計買點",t.purchasedPoints],
  ];
  if(t.views!==null&&t.views!==undefined)cells.push(["首頁瀏覽",t.views]);
+ cells.push(["今日新訂單",t.todayOrders??0,1]);
  $("totals").innerHTML=cells.map(c=>
   '<div class="stat'+(c[2]&&c[1]>0?" hot":"")+'"><b>'+esc(c[1])+"</b><span>"+esc(c[0])+"</span></div>").join("");
 }
