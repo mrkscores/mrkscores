@@ -95,7 +95,9 @@ function renderUsers(){
   '<label>手動調整點數（正數贈點、負數扣點，會寫入點數紀錄）</label>'+
   '<div class="row"><input type="number" step="1" placeholder="例如 10 或 -5" data-adj>'+
   '<button class="btn gold" data-apply>套用調整</button></div>'+
-  '<span class="mut" data-adjmsg></span></div></div>').join("")
+  '<span class="mut" data-adjmsg></span>'+
+  '<div style="margin-top:14px"><button class="btn" data-deluser style="background:#5c0f0f;color:#fff;border:0">🗑 刪除此帳號與全部資料</button></div>'+
+  '</div></div>').join("")
   ||'<p class="mut">沒有符合的帳號。</p>';
  $("list").querySelectorAll(".user").forEach(el=>{
   el.addEventListener("click",e=>{
@@ -115,6 +117,16 @@ function renderUsers(){
     body:JSON.stringify({email:u.email,delta})});
    if(j&&j.ok){m.textContent="完成，現在 "+j.points+" 點。";input.value="";load();}
    else m.textContent="失敗："+((j&&(j.message||j.error))||r.status);
+  });
+  el.querySelector("[data-deluser]").addEventListener("click",async()=>{
+   const u=users[Number(el.dataset.i)];
+   if(!confirm("永久刪除帳號 "+u.email+"？訂單、原譜、成品、點數紀錄全部移除，無法復原。"))return;
+   if(!confirm("再次確認：真的要刪除「"+(u.name||u.email)+"」整個帳號？"))return;
+   const{r,j}=await api("/api/admin/users",{method:"DELETE",
+    headers:{"content-type":"application/json"},
+    body:JSON.stringify({email:u.email})});
+   if(j&&j.ok){say("已刪除 "+u.email);load();}
+   else say("刪除失敗："+((j&&(j.message||j.error))||r.status));
   });
  });
 }

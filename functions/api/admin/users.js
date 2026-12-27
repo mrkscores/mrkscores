@@ -108,3 +108,45 @@ export async function onRequestPost({ request, env }) {
     .bind(email).first();
   return json({ ok: true, email, delta, points: fresh?.points ?? null });
 }
+
+// DELETE /api/admin/users {email}：站長最高權限，永久刪除帳號全部資料
+// （訂單+R2原譜/成品、點數紀錄、session、passkey、驗證碼、買點紀錄、users列）。
+// 管理員本人帳號不可刪。
+export async function onRequestDelete({ request, env }) {
+  if (!env.DB) return err(503, 'not_configured', '尚未接上資料庫。');
+  const db = env.DB;
+  await ensureSchema(db);
+  const denied = await authorizeAdmin(request, env);
+  if (denied) return denied;
+  let body;
+  try { body = await request.json(); } catch { return err(400, 'bad_json', '請送 JSON {email}。'); }
+  const email = String(body?.email || '').trim().toLowerCase();
+  if (!email) return err(400, 'bad_email', '缺 email。');
+  const admins = String(env.ADMIN_EMAIL || 'tingyichenbaritone@gmail.com')
+    .split(',').map(s => s.trim().toLowerCase());
+  if (admins.includes(email)) return err(403, 'cannot_delete_admin', '管理員帳號不可刪除。');
+  const user = await db.prepare('SELECT email FROM users WHERE email=?').bind(email).first();
+  if (!user) return err(404, 'not_found', '找不到這個帳號。');
+  const orders = (await db.prepare('SELECT id, original_key FROM orders WHERE email=?')
+    .bind(email).all()).results || [];
+  if (env.FILES) {
+    for (const o of orders) {
+      const files = (await db.prepare('SELECT r2_key FROM order_files WHERE order_id=?')
+        .bind(o.id).all()).results || [];
+      for (const k of [o.original_key, ...files.map(f => f.r2_key)].filter(Boolean)) {
+        try { await env.FILES.delete(k); } catch {}
+      }
+    }
+  }
+  await db.batch([
+    db.prepare('DELETE FROM order_files WHERE order_id IN (SELECT id FROM orders WHERE email=?)').bind(email),
+    db.prepare('DELETE FROM orders WHERE email=?').bind(email),
+    db.prepare('DELETE FROM point_ledger WHERE email=?').bind(email),
+    db.prepare('DELETE FROM sessions WHERE email=?').bind(email),
+    db.prepare('DELETE FROM passkeys WHERE email=?').bind(email),
+    db.prepare('DELETE FROM codes WHERE email=?').bind(email),
+    db.prepare('DELETE FROM stripe_events WHERE email=?').bind(email),
+    db.prepare('DELETE FROM users WHERE email=?').bind(email),
+  ]);
+  return json({ ok: true, deleted: email, ordersDeleted: orders.length });
+}
