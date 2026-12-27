@@ -150,3 +150,61 @@ export async function onRequestDelete({ request, env }) {
   ]);
   return json({ ok: true, deleted: email, ordersDeleted: orders.length });
 }
+
+// PATCH /api/admin/users {email, newEmail?, phone?}：站長編輯客戶資料。
+// phone: null 清空；字串須完整國際格式（+國碼號碼）。改 email 同步所有
+// 以 email 為鍵的表（交易式 batch）。管理員本人 email 不可改（防鎖死後台）。
+export async function onRequestPatch({ request, env }) {
+  if (!env.DB) return err(503, 'not_configured', '尚未接上資料庫。');
+  const db = env.DB;
+  await ensureSchema(db);
+  const denied = await authorizeAdmin(request, env);
+  if (denied) return denied;
+  let body;
+  try { body = await request.json(); } catch { return err(400, 'bad_json', '請送 JSON。'); }
+  const email = String(body?.email || '').trim().toLowerCase();
+  if (!email) return err(400, 'bad_email', '缺 email。');
+  const user = await db.prepare('SELECT email, phone FROM users WHERE email=?')
+    .bind(email).first();
+  if (!user) return err(404, 'not_found', '找不到這個帳號。');
+
+  const admins = String(env.ADMIN_EMAIL || 'tingyichenbaritone@gmail.com')
+    .split(',').map(s => s.trim().toLowerCase());
+  let newEmail = email;
+  if (body.newEmail !== undefined && body.newEmail !== null &&
+      String(body.newEmail).trim().toLowerCase() !== email) {
+    newEmail = String(body.newEmail).trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(newEmail))
+      return err(400, 'bad_new_email', '新 email 格式不對。');
+    if (admins.includes(email))
+      return err(403, 'cannot_change_admin_email',
+        '這是管理員帳號，email 改了會與 ADMIN_EMAIL 名單對不上、鎖死後台，已擋下。電話仍可改。');
+    const dup = await db.prepare('SELECT email FROM users WHERE email=?')
+      .bind(newEmail).first();
+    if (dup) return err(409, 'email_used', '新 email 已被其他帳號使用。');
+  }
+
+  let phone = user.phone || null;
+  if (body.phone !== undefined) {
+    if (body.phone === null || String(body.phone).trim() === '') phone = null;
+    else {
+      phone = String(body.phone).replace(/[\s\-()]/g, '');
+      if (!/^\+\d{8,15}$/.test(phone))
+        return err(400, 'bad_phone', '電話須完整國際格式（+國碼加號碼），例如 +886912345678。');
+      const dup = await db.prepare('SELECT email FROM users WHERE phone=? AND email<>?')
+        .bind(phone, email).first();
+      if (dup) return err(409, 'phone_used', '這支電話已被其他帳號綁定。');
+    }
+  }
+
+  const stmts = [];
+  if (newEmail !== email) {
+    for (const t of ['codes', 'sessions', 'point_ledger', 'orders',
+                     'stripe_events', 'passkeys', 'auth_challenges'])
+      stmts.push(db.prepare(`UPDATE ${t} SET email=? WHERE email=?`).bind(newEmail, email));
+  }
+  stmts.push(db.prepare('UPDATE users SET email=?, phone=? WHERE email=?')
+    .bind(newEmail, phone, email));
+  await db.batch(stmts);
+  return json({ ok: true, email: newEmail, phone });
+}

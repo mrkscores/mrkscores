@@ -9,7 +9,7 @@
 .card{background:#fffdf6;border:1px solid #e3d9bd;border-radius:20px;padding:20px;margin:16px 0}
 h1{color:var(--green);font-size:26px;margin:0 0 6px}h2{color:var(--green);font-size:19px;margin:0 0 10px}
 .sub,.mut{color:#5c6a60;line-height:1.6;font-size:14px}
-input{width:100%;padding:11px;border:2px solid #d8cda6;border-radius:12px;font-size:15px;margin:6px 0;background:#fff}
+input,select{width:100%;padding:11px;border:2px solid #d8cda6;border-radius:12px;font-size:15px;margin:6px 0;background:#fff}
 .btn{display:inline-block;padding:11px 18px;border:0;border-radius:13px;background:var(--green);color:var(--cream);
 font-size:15px;font-weight:800;cursor:pointer;margin:6px 6px 0 0;text-decoration:none}
 .btn.gold{background:var(--brass);color:#0b2a1f}.btn.ghost{background:transparent;color:var(--green);border:2px solid #d8cda6}
@@ -25,6 +25,7 @@ font-size:15px;font-weight:800;cursor:pointer;margin:6px 6px 0 0;text-decoration
 .pill{display:inline-block;background:#e7f4e9;color:#17663a;border-radius:999px;padding:3px 11px;font-weight:800;font-size:12px}
 .pill.pts{background:#fdf3d7;color:#8a6d1a}
 .detail{margin-top:10px;border-top:1px dashed #d8cda6;padding-top:10px;cursor:default}
+.phoneWrap{display:flex;gap:8px}.phoneWrap select{width:150px;flex:none}.phoneWrap input{flex:1;min-width:0}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row input{flex:1;min-width:140px;width:auto}
 label{font-size:13px;font-weight:700;color:var(--green)}
 </style></head><body>
@@ -76,6 +77,21 @@ function renderTotals(t){
  $("totals").innerHTML=cells.map(c=>
   '<div class="stat'+(c[2]&&c[1]>0?" hot":"")+'"><b>'+esc(c[1])+"</b><span>"+esc(c[0])+"</span></div>").join("");
 }
+
+const PHONE_CC=[["TW","886"],["CN","86"],["HK","852"],["US","1"],["CA","1"],["JP","81"],["KR","82"],["SG","65"],["MY","60"],["GB","44"],["DE","49"],["FR","33"],["IT","39"],["AU","61"],["MO","853"],["TH","66"],["VN","84"],["PH","63"],["ID","62"],["IN","91"],["NZ","64"],["AT","43"],["CH","41"],["NL","31"],["BE","32"],["ES","34"],["PT","351"],["SE","46"],["NO","47"],["DK","45"],["FI","358"],["IE","353"],["PL","48"],["CZ","420"],["HU","36"],["GR","30"],["TR","90"],["RU","7"],["UA","380"],["IL","972"],["AE","971"],["SA","966"],["QA","974"],["EG","20"],["ZA","27"],["NG","234"],["KE","254"],["BR","55"],["MX","52"],["AR","54"],["CL","56"],["CO","57"],["PE","51"],["IS","354"],["HR","385"],["RS","381"],["BG","359"],["RO","40"],["SK","421"],["SI","386"],["EE","372"],["LV","371"],["LT","370"],["LU","352"],["MT","356"],["CY","357"]];
+function flagOf(iso){return iso.replace(/./g,c=>String.fromCodePoint(127397+c.charCodeAt(0)));}
+function ccOptions(){
+ let dn=null;try{dn=new Intl.DisplayNames(["zh-Hant"],{type:"region"});}catch(e){}
+ return PHONE_CC.map(([iso,code])=>{let n=iso;try{if(dn)n=dn.of(iso)||iso;}catch(e){}
+  return '<option value="'+code+'">'+flagOf(iso)+" "+n+" +"+code+"</option>";}).join("");
+}
+function splitPhone(ph){
+ if(!ph)return{code:"886",num:""};
+ const d=String(ph).replace(/\D/g,"");
+ const codes=[...new Set(PHONE_CC.map(c=>c[1]))].sort((a,b)=>b.length-a.length);
+ for(const c of codes)if(d.startsWith(c)&&d.length>c.length)return{code:c,num:d.slice(c.length)};
+ return{code:"886",num:d};
+}
 function renderUsers(){
  const q=$("search").value.trim().toLowerCase();
  const rows=users.filter(u=>!q||
@@ -92,6 +108,12 @@ function renderUsers(){
   " · 登入中裝置 "+esc(u.activeSessions)+
   " · 最近訂單："+esc(fmtDate(u.lastOrder))+"</div>"+
   '<div class="detail" hidden>'+
+  '<label>編輯客戶資料（email／電話）</label>'+
+  '<input type="email" data-editemail value="'+esc(u.email)+'">'+
+  '<div class="phoneWrap"><select data-editcc></select>'+
+  '<input type="tel" data-editphone placeholder="912 345 678（清空＝解除綁定）"></div>'+
+  '<button class="btn gold" data-editsave>儲存資料</button> <span class="mut" data-editmsg></span>'+
+  '<div style="height:12px"></div>'+
   '<label>手動調整點數（正數贈點、負數扣點，會寫入點數紀錄）</label>'+
   '<div class="row"><input type="number" step="1" placeholder="例如 10 或 -5" data-adj>'+
   '<button class="btn gold" data-apply>套用調整</button></div>'+
@@ -118,6 +140,23 @@ function renderUsers(){
    if(j&&j.ok){m.textContent="完成，現在 "+j.points+" 點。";input.value="";load();}
    else m.textContent="失敗："+((j&&(j.message||j.error))||r.status);
   });
+  {const u=users[Number(el.dataset.i)];
+   const cc=el.querySelector("[data-editcc]"),ph=el.querySelector("[data-editphone]");
+   cc.innerHTML=ccOptions();
+   const sp=splitPhone(u.phone);cc.value=sp.code;ph.value=sp.num;
+   el.querySelector("[data-editsave]").addEventListener("click",async()=>{
+    const m=el.querySelector("[data-editmsg]");
+    const newEmail=el.querySelector("[data-editemail]").value.trim().toLowerCase();
+    const raw=ph.value.trim().replace(/[\s\-()]/g,"");
+    const phone=raw===""?null:(raw.startsWith("+")?raw:"+"+cc.value+raw.replace(/^0+/,""));
+    if(!confirm("確定儲存？\nemail："+u.email+" → "+newEmail+"\n電話："+(u.phone||"（未綁）")+" → "+(phone||"（清空）")))return;
+    m.textContent="儲存中…";
+    const{r,j}=await api("/api/admin/users",{method:"PATCH",
+     headers:{"content-type":"application/json"},
+     body:JSON.stringify({email:u.email,newEmail,phone})});
+    if(j&&j.ok){m.textContent="已儲存。";load();}
+    else m.textContent="失敗："+((j&&(j.message||j.error))||r.status);
+   });}
   el.querySelector("[data-deluser]").addEventListener("click",async()=>{
    const u=users[Number(el.dataset.i)];
    if(!confirm("永久刪除帳號 "+u.email+"？訂單、原譜、成品、點數紀錄全部移除，無法復原。"))return;
