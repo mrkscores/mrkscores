@@ -93,6 +93,7 @@ textarea{height:96px}
 .proto{color:#8a927f;font-size:12.5px;line-height:1.6;text-align:center;margin-top:22px}
 @media(max-width:420px){.big{font-size:44px}h1{font-size:27px}.packs,.fmts{grid-template-columns:1fr 1fr}}
 .authToggle{text-align:center;margin:18px 0 2px}p.authToggle>button#authToggle{background:none!important;border:0!important;box-shadow:none!important;color:#a8842a;font:inherit;font-size:15.5px;font-weight:800;cursor:pointer;text-decoration:underline;text-underline-offset:4px;padding:6px 10px;min-height:0;width:auto}
+.phoneWrap{display:flex;gap:8px;margin:6px 0 12px}.phoneWrap select{width:118px;flex:none;margin:0;padding:14px 8px}.phoneWrap input{flex:1;min-width:0;margin:0}
 </style><link rel="stylesheet" href="../assets/design-system.css">
 </head><body data-page="order">
 
@@ -162,7 +163,7 @@ textarea{height:96px}
 <p><span class="free" id="acctInfo"></span></p>
 <div id="phoneRow">
 <label data-i18n="bindPhone">綁手機號（防刷號，一支手機只能綁一個帳號；綁好才能用點數）</label>
-<input id="phone" type="tel" placeholder="+1 929 000 0000" autocomplete="tel">
+<div class="phoneWrap"><select id="phoneCC" aria-label="Country code"></select><input id="phone" type="tel" placeholder="912 345 678" autocomplete="tel-national"></div>
 <button class="btn" id="phoneBtn" data-i18n="bind">綁定手機</button>
 </div>
 <p class="mut" id="phoneMsg"></p>
@@ -440,7 +441,7 @@ function applyLang(lang,persist){
 var _bn=document.getElementById("brandName");if(_bn)_bn.innerHTML=L==="en"?"Mr. K <span>Scores</span>":(L==="sc"?"凯爷<span>抄谱</span>":"凱爺<span>抄譜</span>");
   document.querySelectorAll("[data-i18n]").forEach(el=>{const v=t()[el.dataset.i18n];if(typeof v==="string")el.textContent=v;});
   document.querySelectorAll("[data-i18n-ph]").forEach(el=>{const v=t()[el.dataset.i18nPh];if(typeof v==="string")el.placeholder=v;});
-  renderPickers();showAcct();show(cur);if(typeof setAuthMode==="function")setAuthMode(authMode,true);
+  renderPickers();showAcct();show(cur);if(typeof buildPhoneCC==="function")buildPhoneCC();if(typeof setAuthMode==="function")setAuthMode(authMode,true);
 }
 
 /* ---------- 帳號面板（右上角圖標） ---------- */
@@ -831,8 +832,27 @@ $("loginBtn").addEventListener("click",async()=>{
   
   showAcct();
 });
+
+/* ---------- 手機國碼選單 ---------- */
+const PHONE_CC=[["TW","886"],["CN","86"],["HK","852"],["US","1"],["CA","1"],["JP","81"],["KR","82"],["SG","65"],["MY","60"],["GB","44"],["DE","49"],["FR","33"],["IT","39"],["AU","61"],["MO","853"],["TH","66"],["VN","84"],["PH","63"],["ID","62"],["IN","91"],["NZ","64"],["AT","43"],["CH","41"],["NL","31"],["BE","32"],["ES","34"],["PT","351"],["SE","46"],["NO","47"],["DK","45"],["FI","358"],["IE","353"],["PL","48"],["CZ","420"],["HU","36"],["GR","30"],["TR","90"],["RU","7"],["UA","380"],["IL","972"],["AE","971"],["SA","966"],["QA","974"],["EG","20"],["ZA","27"],["NG","234"],["KE","254"],["BR","55"],["MX","52"],["AR","54"],["CL","56"],["CO","57"],["PE","51"],["IS","354"],["HR","385"],["RS","381"],["BG","359"],["RO","40"],["SK","421"],["SI","386"],["EE","372"],["LV","371"],["LT","370"],["LU","352"],["MT","356"],["CY","357"]];
+function flagOf(iso){return iso.replace(/./g,c=>String.fromCodePoint(127397+c.charCodeAt(0)));}
+function buildPhoneCC(){
+  const sel=$("phoneCC");if(!sel)return;
+  const prev=sel.value;
+  const loc=L==="tc"?"zh-Hant":L==="sc"?"zh-Hans":"en";
+  let dn=null;try{dn=new Intl.DisplayNames([loc],{type:"region"});}catch(e){}
+  sel.innerHTML=PHONE_CC.map(([iso,code])=>{
+    let name=iso;try{if(dn)name=dn.of(iso)||iso;}catch(e){}
+    return '<option value="'+code+'" data-iso="'+iso+'">'+flagOf(iso)+" "+name+" +"+code+"</option>";
+  }).join("");
+  const def=L==="tc"?"886":L==="sc"?"86":"1";
+  sel.value=prev||def;
+  if(!sel.value)sel.value=def;
+}
 $("phoneBtn").addEventListener("click",async()=>{
-  const r=await api("bind-phone",{phone:$("phone").value.trim()},true);
+  let ph=$("phone").value.trim().replace(/[\s\-()]/g,"");
+  if(ph&&!ph.startsWith("+"))ph="+"+$("phoneCC").value+ph.replace(/^0+/,"");
+  const r=await api("bind-phone",{phone:ph},true);
   if(!r.ok){$("phoneMsg").textContent=r.message||t().backendDown;return;}
   acct=r.user;$("phoneMsg").textContent=t().phoneOk;showAcct();
 });
