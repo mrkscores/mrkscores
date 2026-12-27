@@ -19,6 +19,8 @@ font-size:15px;font-weight:800;cursor:pointer;margin:6px 6px 0 0;text-decoration
 .stat b{display:block;color:var(--green);font-size:24px;line-height:1.2}
 .stat span{color:#5c6a60;font-size:12px;font-weight:700}
 .stat.hot{border-color:var(--brass);background:#fff8e2}
+.stat.key{border:3px solid var(--green)}
+.stat.key.hot{border-color:var(--brass)}
 .user{border:2px solid #e3d9bd;border-radius:14px;padding:13px 15px;margin-top:10px;background:#fff;cursor:pointer}
 .user.on{border-color:var(--brass);background:#fff8e2}.user b{color:var(--green)}
 .meta{color:#5c6a60;font-size:13px;line-height:1.65;word-break:break-all}
@@ -69,14 +71,14 @@ function fmtDate(t){return t?new Date(t).toLocaleString("zh-TW",{hour12:false}):
 function renderTotals(t){
  const cells=[
   ["帳號總數",t.users],["待確認接件",t.pending,1],["抄譜中",t.inProgress,1],
-  ["待交付確認",t.awaiting,1],["已完成訂單",t.completed],["已取消",t.cancelled],
+  ["待交付確認",t.awaiting,1],["已完成訂單",t.completed],["今日新註冊帳號數",t.todayUsers??0,2],
   ["訂單總數",t.orders],["完成頁數",t.pagesDone],
-  ["流通中點數",t.pointsOutstanding],["累計買點",t.purchasedPoints],
+  ["流通中點數",t.pointsOutstanding],["累計買點",t.purchasedPoints,2],
  ];
  if(t.views!==null&&t.views!==undefined)cells.push(["首頁瀏覽",t.views]);
- cells.push(["今日新訂單",t.todayOrders??0,1]);
+ cells.push(["今日新訂單",t.todayOrders??0,2]);
  $("totals").innerHTML=cells.map(c=>
-  '<div class="stat'+(c[2]&&c[1]>0?" hot":"")+'"><b>'+esc(c[1])+"</b><span>"+esc(c[0])+"</span></div>").join("");
+  '<div class="stat'+(c[2]===2?" key":"")+(c[2]&&c[1]>0?" hot":"")+'"><b>'+esc(c[1])+"</b><span>"+esc(c[0])+"</span></div>").join("");
 }
 
 const PHONE_CC=[["TW","886"],["CN","86"],["HK","852"],["US","1"],["CA","1"],["JP","81"],["KR","82"],["SG","65"],["MY","60"],["GB","44"],["DE","49"],["FR","33"],["IT","39"],["AU","61"],["MO","853"],["TH","66"],["VN","84"],["PH","63"],["ID","62"],["IN","91"],["NZ","64"],["AT","43"],["CH","41"],["NL","31"],["BE","32"],["ES","34"],["PT","351"],["SE","46"],["NO","47"],["DK","45"],["FI","358"],["IE","353"],["PL","48"],["CZ","420"],["HU","36"],["GR","30"],["TR","90"],["RU","7"],["UA","380"],["IL","972"],["AE","971"],["SA","966"],["QA","974"],["EG","20"],["ZA","27"],["NG","234"],["KE","254"],["BR","55"],["MX","52"],["AR","54"],["CL","56"],["CO","57"],["PE","51"],["IS","354"],["HR","385"],["RS","381"],["BG","359"],["RO","40"],["SK","421"],["SI","386"],["EE","372"],["LV","371"],["LT","370"],["LU","352"],["MT","356"],["CY","357"]];

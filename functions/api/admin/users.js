@@ -74,8 +74,9 @@ export async function onRequestGet({ request, env }) {
             (SELECT COUNT(*) FROM orders WHERE status='cancelled') AS cancelled,
             (SELECT COALESCE(SUM(pages),0) FROM orders WHERE status='completed') AS pages_done,
             (SELECT COALESCE(SUM(points),0) FROM stripe_events WHERE credited=1) AS purchased_points,
-            (SELECT COUNT(*) FROM orders WHERE created>=?) AS today_orders`
-  ).bind(nyDayStartMs()).first();
+            (SELECT COUNT(*) FROM orders WHERE created>=?) AS today_orders,
+            (SELECT COUNT(*) FROM users WHERE created>=?) AS today_users`
+  ).bind(nyDayStartMs(), nyDayStartMs()).first();
   let views = null;
   try {
     const v = await db.prepare(
@@ -98,6 +99,7 @@ export async function onRequestGet({ request, env }) {
       pagesDone: totalsRow?.pages_done || 0,
       purchasedPoints: totalsRow?.purchased_points || 0,
       todayOrders: totalsRow?.today_orders || 0,
+      todayUsers: totalsRow?.today_users || 0,
       views,
     },
   });
