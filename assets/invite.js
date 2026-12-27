@@ -1,5 +1,5 @@
 /* 凱爺抄譜 邀請朋友（代碼制）：每帳號一組 6 碼邀請碼；新帳號註冊後 48 小時內
-   兌換他人代碼，雙方各 +5 K點；邀請人最多成功 10 次（50 K點）。
+   兌換他人代碼，雙方各 +5 K點；邀請人最多成功 5 次（25 K點）。
    共用元件：帳號面板禮物鈕＋兌換欄、邀請 sheet、下載頁邀請卡、帳號 sheet（points/pay）。
    設定 window.MrkInviteConfig = {heroImg, getUser, setUser, onChange, onLogin} */
 (function () {
@@ -8,7 +8,7 @@
   var cfg = window.MrkInviteConfig || {};
   var ALPH = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; /* 無 0/O/1/I */
   var CODE_RE = /^[A-HJ-NP-Z2-9]{6}$/;
-  var WINDOW_MS = 48 * 3600 * 1000, MAX = 10, PTS = 5;
+  var WINDOW_MS = 48 * 3600 * 1000, MAX = 5, PTS = 5;
 
   var T = {
     tc: { kUnit: "K點", invite: "邀請朋友", orders: "我的訂單", ordersSub: "看抄譜狀態、下載成品", support: "聯繫客服", supportSub: "付款、訂單有問題？一個工作日內回覆", account: "我的帳號", balance: "目前餘額", logout: "登出", buyK: "買 K點",
@@ -16,7 +16,7 @@
       nameSave: "儲存", nameEdit: "✎ 編輯帳戶名稱", nameNeed: "填個名稱吧，1–30 字。",
       loginFirst: "先登入凱爺帳號", loginSub: "登入後就有你的專屬邀請碼，新帳號再送 10 K點。",
       desc: function (r) { return "邀請好友一起唱！朋友註冊後 48 小時內兌換你的代碼，你們雙方各得 5 K點。還剩 " + r + " 次機會。"; },
-      descFull: "你的邀請機會已經用完啦，10 位朋友都兌換成功，50 K點全數入帳。謝謝你幫凱爺傳話！",
+      descFull: "你的邀請機會已經用完啦，5 位朋友都兌換成功，25 K點全數入帳。謝謝你幫凱爺傳話！",
       earned: function (x) { return "你已獲得 " + x + " K點"; },
       friends: function (n) { return n ? n + " 位朋友已兌換你的代碼。" : "還沒有朋友兌換——把代碼傳給第一位朋友吧。"; },
       copyCode: "複製邀請碼", copied: "複製好了", copyLink: "複製連結",
@@ -33,7 +33,7 @@
       errFormat: "代碼是 6 碼英文字母＋數字，再檢查一下。", errOwn: "這是你自己的代碼，要填朋友的喔。",
       errAlready: "你已經兌換過邀請碼了，一個帳號只能兌換一次。",
       errExpired: "超過註冊後 48 小時了，沒辦法再兌換。",
-      errFull: "這組代碼的邀請次數已經用完了（10 次）。", errNotFound: "找不到這組代碼，再核對一次。",
+      errFull: "這組代碼的邀請次數已經用完了（5 次）。", errNotFound: "找不到這組代碼，再核對一次。",
       errGeneric: "兌換沒成功，稍後再試一次。", errCaptcha: "人機驗證沒過，再試一次。", errRate: "操作太頻繁了，休息一下再試。",
       cardTitle: "邀請朋友，雙方各得 5 K點",
       cardDesc: "朋友註冊後 48 小時內兌換你的代碼，你們各得 5 K點——等於各免費抄 5 頁譜。",
@@ -44,7 +44,7 @@
       nameSave: "保存", nameEdit: "✎ 编辑账户名称", nameNeed: "填个名称吧，1–30 字。",
       loginFirst: "先登录凯爷账号", loginSub: "登录后就有你的专属邀请码，新账号再送 10 K点。",
       desc: function (r) { return "邀请好友一起唱！朋友注册后 48 小时内兑换你的代码，你们双方各得 5 K点。还剩 " + r + " 次机会。"; },
-      descFull: "你的邀请机会已经用完啦，10 位朋友都兑换成功，50 K点全数入账。谢谢你帮凯爷传话！",
+      descFull: "你的邀请机会已经用完啦，5 位朋友都兑换成功，25 K点全数入账。谢谢你帮凯爷传话！",
       earned: function (x) { return "你已获得 " + x + " K点"; },
       friends: function (n) { return n ? n + " 位朋友已兑换你的代码。" : "还没有朋友兑换——把代码传给第一位朋友吧。"; },
       copyCode: "复制邀请码", copied: "复制好了", copyLink: "复制链接",
@@ -61,7 +61,7 @@
       errFormat: "代码是 6 码英文字母＋数字，再检查一下。", errOwn: "这是你自己的代码，要填朋友的喔。",
       errAlready: "你已经兑换过邀请码了，一个账号只能兑换一次。",
       errExpired: "超过注册后 48 小时了，没办法再兑换。",
-      errFull: "这组代码的邀请次数已经用完了（10 次）。", errNotFound: "找不到这组代码，再核对一次。",
+      errFull: "这组代码的邀请次数已经用完了（5 次）。", errNotFound: "找不到这组代码，再核对一次。",
       errGeneric: "兑换没成功，稍后再试一次。", errCaptcha: "人机验证没过，再试一次。", errRate: "操作太频繁了，休息一下再试。",
       cardTitle: "邀请朋友，双方各得 5 K点",
       cardDesc: "朋友注册后 48 小时内兑换你的代码，你们各得 5 K点——等于各免费抄 5 页谱。",
@@ -72,7 +72,7 @@
       nameSave: "Save", nameEdit: "✎ Edit account name", nameNeed: "Add a name — 1 to 30 characters.",
       loginFirst: "Log in to Mr. K first", loginSub: "Log in to get your own invite code — new accounts also get 10 free K points.",
       desc: function (r) { return "Invite a friend to sing along! When they redeem your code within 48 hours of signing up, you each get 5 K points. " + r + (r === 1 ? " invite" : " invites") + " left."; },
-      descFull: "All 10 of your invites have been redeemed — 50 K points earned. Thank you for spreading the word!",
+      descFull: "All 5 of your invites have been redeemed — 25 K points earned. Thank you for spreading the word!",
       earned: function (x) { return "You've earned " + x + " K points"; },
       friends: function (n) { return n ? n + (n === 1 ? " friend has" : " friends have") + " redeemed your code." : "No redemptions yet — send your code to a friend."; },
       copyCode: "Copy invite code", copied: "Copied", copyLink: "Copy link",
@@ -89,7 +89,7 @@
       errFormat: "Codes are 6 letters/digits — check it once more.", errOwn: "That's your own code — enter a friend's.",
       errAlready: "You've already redeemed an invite code; one per account.",
       errExpired: "More than 48 hours since signup — redemption has closed.",
-      errFull: "That code has used all 10 invites.", errNotFound: "We couldn't find that code — check it once more.",
+      errFull: "That code has used all 5 invites.", errNotFound: "We couldn't find that code — check it once more.",
       errGeneric: "Redemption didn't go through — try again in a bit.", errCaptcha: "Human check failed — try again.", errRate: "Too many tries — take a short break and retry.",
       cardTitle: "Invite a friend — you each get 5 K points",
       cardDesc: "When a friend redeems your code within 48 hours of signing up, you each get 5 K points — enough for 5 pages free.",

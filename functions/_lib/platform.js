@@ -10,7 +10,7 @@
 
 export const SIGNUP_POINTS = 10;   // 新帳號註冊送點
 export const INVITE_POINTS = 5;   // 邀請兌換成功雙方各得
-export const INVITE_MAX = 10;      // 邀請人最多成功兌換次數（共 50 點）
+export const INVITE_MAX = 5;       // 邀請人最多成功兌換次數（共 25 點）
 
 // 買點包：點數 -> 美金 cents（10點$9.50 / 30點$25.50 / 50點$37.50 / 100點$70）
 export const PACKS = Object.freeze({ 10: 950, 30: 2550, 50: 3750, 100: 7000 });
