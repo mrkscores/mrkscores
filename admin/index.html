@@ -71,12 +71,12 @@ function fmtDate(t){return t?new Date(t).toLocaleString("zh-TW",{hour12:false}):
 function renderTotals(t){
  const cells=[
   ["帳號總數",t.users],["待確認接件",t.pending,1],["抄譜中",t.inProgress,1],
-  ["待交付確認",t.awaiting,1],["已完成訂單",t.completed],["今日新註冊帳號數",t.todayUsers??0,2],
-  ["訂單總數",t.orders],["完成頁數",t.pagesDone],
-  ["流通中點數",t.pointsOutstanding],["累計買點",t.purchasedPoints,2],
+  ["待交付確認",t.awaiting,1],["已完成訂單",t.completed],["完成頁數",t.pagesDone],
+  ["訂單總數",t.orders],["今日新註冊帳號數",t.todayUsers??0,2],
+  ["流通中點數",t.pointsOutstanding],["今日新訂單",t.todayOrders??0,2],
  ];
  if(t.views!==null&&t.views!==undefined)cells.push(["首頁瀏覽",t.views]);
- cells.push(["今日新訂單",t.todayOrders??0,2]);
+ cells.push(["累計買點",t.purchasedPoints,2]);
  $("totals").innerHTML=cells.map(c=>
   '<div class="stat'+(c[2]===2?" key":"")+(c[2]&&c[1]>0?" hot":"")+'"><b>'+esc(c[1])+"</b><span>"+esc(c[0])+"</span></div>").join("");
 }
