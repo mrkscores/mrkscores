@@ -1145,8 +1145,8 @@ html[lang="en"] .vault-mark{font-size:12px;letter-spacing:.03em}
 /* 隱私標題句尾鎖頭（淡酒紅）：斜朝標題，鎖梁高高打開→平滑縮下扣合的形變循環 */
 .title-lock{position:relative;display:inline-block;width:1.38em;height:1.38em;margin-left:.1em;vertical-align:-.3em;transform:rotate(-18deg)}
 .title-lock svg{width:100%;height:100%;display:block;overflow:visible}
-.lock-shackle{transform-origin:32px 30px;animation:lockFlip 6s cubic-bezier(.65,0,.25,1) infinite}
-@keyframes lockFlip{0%,14%{transform:scaleX(1)}32%,44%{transform:scaleX(-1)}62%,100%{transform:scaleX(1)}}
+.lock-shackle{transform-origin:20px 34px;animation:lockFlip 6s cubic-bezier(.65,0,.25,1) infinite}
+@keyframes lockFlip{0%,14%{transform:scaleX(1)}23%{transform:scaleX(.12) translateY(-1.5px)}32%,44%{transform:scaleX(-1)}53%{transform:scaleX(.12) translateY(-1.5px)}62%,100%{transform:scaleX(1)}}
 .lock-body{transform-origin:32px 44px;animation:lockSettle 6s cubic-bezier(.65,0,.25,1) infinite}
 @keyframes lockSettle{0%,68%{transform:scale(1)}76%{transform:scale(.965)}84%,100%{transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){.lock-body,.lock-shackle{animation:none}.lock-shackle animate{display:none}}
