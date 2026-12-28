@@ -1080,7 +1080,7 @@ html[lang="en"] .vault-label h3{font-size:17.5px}
 <script>document.documentElement.classList.add('i18n-pending');setTimeout(function(){document.documentElement.classList.remove('i18n-pending')},1500);if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('reveal-js');setTimeout(function(){if(!window.__revealReady)document.documentElement.classList.remove('reveal-js')},4000);}</script>
 <noscript><style>.i18n-pending body{visibility:visible}</style></noscript>
 <link rel="stylesheet" href="assets/design-system.css">
-</head>
+<link rel="stylesheet" href="assets/motion.css?v=20261228a"></head>
 <body data-page="home">
 
 <header class="topbar">
@@ -1853,52 +1853,6 @@ window.__applyLangReady=true;applyLang(currentLang);
 })();
 </script>
 
-<script>
-// Apple-style scroll reveal: fade + rise once, staggered within each entering batch
-(function(){
-  var root=document.documentElement;
-  if(!root.classList.contains('reveal-js'))return;
-  var SEL=['.hero-copy>*','.kaiye-fig','.lang-demo','main section h2','main section .lede','.rail>*','.rail-nav','.who-note','.wall-note','.about>img','.about>div>*','.stats>*','.works>*','.tile','.vault','.live-card','.num-card','.kaiye-big','.big-cta','.step-card','.steps-cta','.price-note','.faq details','.final>*','footer>*'].join(',');
-  var els=[].slice.call(document.querySelectorAll(SEL));
-  els.forEach(function(el){el.classList.add('rv');});
-  function show(el,instant,delay){
-    if(el.classList.contains('in'))return;
-    if(instant)el.classList.add('instant');
-    el.style.setProperty('--rd',(delay||0)+'ms');
-    el.classList.add('in');
-    setTimeout(function(){el.classList.remove('rv','in','instant');el.style.removeProperty('--rd');},1250+(delay||0));
-  }
-  function showTarget(){
-    if(!location.hash)return;
-    var t=null;try{t=document.querySelector(location.hash);}catch(e){}
-    if(!t)return;
-    if(t.classList.contains('rv'))show(t,true,0);
-    t.querySelectorAll('.rv').forEach(function(el){show(el,true,0);});
-  }
-  if(!('IntersectionObserver' in window)){els.forEach(function(el){show(el,true,0);});window.__revealReady=true;return;}
-  var io=new IntersectionObserver(function(entries){
-    var batch=entries.filter(function(e){return e.isIntersecting;})
-      .sort(function(a,b){return (a.target.compareDocumentPosition(b.target)&Node.DOCUMENT_POSITION_FOLLOWING)?-1:1;});
-    batch.forEach(function(e,i){io.unobserve(e.target);
-      var rail=e.target.parentElement;
-      if(rail&&rail.classList.contains('rail')){
-        [].forEach.call(rail.children,function(c,j){io.unobserve(c);show(c,false,Math.min(j,5)*110);});
-      }else show(e.target,false,Math.min(i,5)*110);});
-  },{threshold:.15});
-  els.forEach(function(el){io.observe(el);});
-  showTarget();
-  window.addEventListener('hashchange',showTarget);
-  document.querySelectorAll('a[href^="#"]').forEach(function(a){
-    a.addEventListener('click',function(){
-      var t=null;try{t=document.querySelector(a.getAttribute('href'));}catch(e){}
-      if(!t)return;
-      if(t.classList.contains('rv'))show(t,true,0);
-      t.querySelectorAll('.rv').forEach(function(el){show(el,true,0);});
-    });
-  });
-  window.__revealReady=true;
-})();
-</script>
 
 <script>
 // 每一天凱爺：真實數字（362+完成訂單 / 69+首頁瀏覽），不再假跳
@@ -1981,5 +1935,5 @@ window.MrkInviteConfig={
   io.observe(v);
 })();
 </script>
-</body>
+<script src="assets/motion.js?v=20261228a"></script></body>
 </html>
