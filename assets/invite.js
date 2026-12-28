@@ -161,9 +161,10 @@
     ".mki-hint{font-size:13px;color:#cfe0d4;margin:8px 0 0;line-height:1.6}",
     ".mki-msg{font-size:14.5px;font-weight:800;margin:10px 0 0;line-height:1.6;color:#f0d48a}",
     ".mki-msg.ok{color:#9fe8b4}.mki-done{margin-top:18px;padding:13px 16px;border-radius:14px;background:rgba(159,232,180,.14);border:1px solid rgba(159,232,180,.4);color:#c9f2d4;font-weight:800;font-size:15px}",
-    ".mki-scrim{position:fixed;inset:0;z-index:90;background:rgba(5,18,12,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity 60ms}",
+    ".mki-scrim{position:fixed;inset:0;z-index:90;background:rgba(5,18,12,.68);opacity:0;pointer-events:none;transition:opacity .3s ease;will-change:opacity}",
     ".mki-scrim.on{opacity:1;pointer-events:auto}",
-    ".mki-sheet{padding:0;margin:0;position:fixed;left:50%;bottom:0;z-index:91;width:min(560px,100%);max-height:94dvh;overflow:auto;transform:translate(-50%,105%);transition:transform .42s cubic-bezier(.32,.72,.24,1);background:linear-gradient(180deg,#14382a,#0b2a1f);color:#f7efdb;border-radius:28px 28px 0 0;border-top:2px solid #c9a227;box-shadow:0 -24px 60px rgba(0,0,0,.45);font-family:-apple-system,'PingFang TC','Noto Sans TC','Noto Sans SC',sans-serif}",
+    "body.mki-open *:not(.mki-sheet):not(.mki-sheet *){animation-play-state:paused!important}",
+    ".mki-sheet{padding:0;margin:0;position:fixed;left:50%;bottom:0;z-index:91;will-change:transform;backface-visibility:hidden;width:min(560px,100%);max-height:94dvh;overflow:auto;transform:translate(-50%,105%);transition:transform .42s cubic-bezier(.32,.72,.24,1);background:linear-gradient(180deg,#14382a,#0b2a1f);color:#f7efdb;border-radius:28px 28px 0 0;border-top:2px solid #c9a227;box-shadow:0 -24px 60px rgba(0,0,0,.45);font-family:-apple-system,'PingFang TC','Noto Sans TC','Noto Sans SC',sans-serif}",
     ".mki-sheet.on{transform:translate(-50%,0)}",
     ".mki-in{padding:6px 22px calc(26px + env(safe-area-inset-bottom,0px))}",
     ".mki-handle{width:44px;height:5px;border-radius:99px;background:rgba(247,239,219,.35);margin:4px auto 8px}",
@@ -337,6 +338,7 @@
     document.querySelectorAll("[data-invite-card]").forEach(function (el) { el.innerHTML = cardHTML(u); bindScope(el); });
     if (sheet && sheet.classList.contains("on")) renderSheet();
     if (acctSheet && acctSheet.classList.contains("on")) renderAcctSheet();
+    else if (acctSheet) schedulePrewarm();
   }
 
   /* ---------- 兌換 ---------- */
@@ -387,13 +389,13 @@
     ensureSheets();
     [sheet, acctSheet].forEach(function (s) { if (s !== el) { s.classList.remove("on"); s.setAttribute("aria-hidden", "true"); } });
     scrim.classList.add("on"); el.classList.add("on"); el.setAttribute("aria-hidden", "false");
-    document.body.style.overflow = "hidden";
+    document.body.style.overflow = "hidden"; document.body.classList.add("mki-open");
   }
   function closeSheets() {
     if (!scrim) return;
     scrim.classList.remove("on");
     [sheet, acctSheet].forEach(function (s) { s.classList.remove("on"); s.setAttribute("aria-hidden", "true");  redeemMsg = ""; redeemMsgOk = false; });
-    document.body.style.overflow = "";
+    document.body.style.overflow = ""; document.body.classList.remove("mki-open");
   }
   /* ---------- sheet 拖曳收起：拖小橫條/標題列往下，>90px 或快甩關閉，否則彈回 ---------- */
   var reducedMotion = function () { try { return window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; } };
@@ -571,12 +573,45 @@
       if (cfg.setUser) cfg.setUser(null);
       closeSheets(); changed();
     });
+    acctRenderKey = acctKey();
   }
-  function openAccount() { ensureSheets(); renderAcctSheet(); showSheet(acctSheet); }
+  var acctRenderKey = null;
+  function acctKey() {
+    var u = vm();
+    return [lang(), u ? [u.email, u.name, u.points, u.code, u.remaining, u.redeemed].join(",") : "",
+      nameEditing ? 1 : 0, redeemMsg, typedCode].join("|");
+  }
+  function openAccount() {
+    ensureSheets();
+    if (acctRenderKey !== acctKey()) renderAcctSheet();
+    showSheet(acctSheet);
+  }
+  /* 閒置預熱：首屏後先建好 sheet DOM、預渲染帳號面板、預解碼圖片，
+     第一次點帳號只剩 transform/opacity 動畫，不再同幀建 DOM＋排版＋解碼 */
+  var prewarmTimer = 0;
+  function prewarm() {
+    try {
+      ensureSheets();
+      if (!sheet.classList.contains("on")) renderSheet();
+      if (!acctSheet.classList.contains("on")) renderAcctSheet();
+      [sheet, acctSheet].forEach(function (el) {
+        el.querySelectorAll("img").forEach(function (im) { if (im.decode) im.decode().catch(function () {}); });
+        void el.offsetHeight; /* 強制先算好排版 */
+      });
+      void scrim.offsetHeight;
+    } catch (e) {}
+  }
+  function schedulePrewarm() {
+    if (prewarmTimer) return;
+    var run = function () { prewarmTimer = 0; prewarm(); };
+    if (window.requestIdleCallback) prewarmTimer = requestIdleCallback(run, { timeout: 2500 });
+    else prewarmTimer = setTimeout(run, 900);
+  }
   document.querySelectorAll("[data-invite-acct]").forEach(function (b) {
     b.addEventListener("click", function (e) { e.preventDefault(); openAccount(); });
   });
 
   window.MrkInvite = { open: openInvite, openAccount: openAccount, close: closeSheets, renderAll: renderAll, vm: vm };
   renderAll();
+  schedulePrewarm();
 })();
