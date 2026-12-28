@@ -1,39 +1,42 @@
 @view-transition{navigation:auto}
-::view-transition-old(root){animation:mrkVtOut .42s cubic-bezier(.22,1,.36,1) both}
-::view-transition-new(root){animation:mrkVtIn .55s cubic-bezier(.22,1,.36,1) both}
-@keyframes mrkVtOut{to{opacity:0;transform:scale(.985)}}
-@keyframes mrkVtIn{from{opacity:0;transform:scale(1.045)}}
-::view-transition-old(mrk-hero),::view-transition-new(mrk-hero){animation-duration:.55s;animation-timing-function:cubic-bezier(.22,1,.36,1)}
+::view-transition-old(root){animation:mrkVtOut .3s cubic-bezier(.22,1,.36,1) both}
+::view-transition-new(root){animation:mrkVtIn .38s cubic-bezier(.22,1,.36,1) both}
+@keyframes mrkVtOut{to{opacity:0}}
+@keyframes mrkVtIn{from{opacity:0;transform:scale(1.02)}}
+::view-transition-old(mrk-hero),::view-transition-new(mrk-hero){animation-duration:.38s;animation-timing-function:cubic-bezier(.22,1,.36,1)}
 
-.reveal-js .rv{opacity:0;transform:translateY(var(--rv-y,42px)) scale(.965);
-  transition:opacity .95s cubic-bezier(.22,1,.36,1) var(--rd,0ms),transform .95s cubic-bezier(.22,1,.36,1) var(--rd,0ms)}
+/* Reveal: transform/opacity only, short + early so fast scrolls never pop */
+.reveal-js .rv{opacity:0;transform:translate3d(0,var(--rv-y,26px),0) scale(.985);
+  transition:opacity .55s cubic-bezier(.22,1,.36,1) var(--rd,0ms),transform .55s cubic-bezier(.22,1,.36,1) var(--rd,0ms)}
 .reveal-js .rv.in{opacity:1;transform:none}
 .reveal-js .rv.instant{transition:none}
 
-html.mrk-enter body{animation:mrkPageIn .6s cubic-bezier(.22,1,.36,1) both}
-html.mrk-back body{animation:mrkPageBack .5s cubic-bezier(.22,1,.36,1) both}
-@keyframes mrkPageIn{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
-@keyframes mrkPageBack{from{opacity:0;transform:scale(.982)}to{opacity:1;transform:none}}
+/* Off-screen sections: freeze their infinite decorative animations */
+.anim-paused,.anim-paused *,.anim-paused *::before,.anim-paused *::after{animation-play-state:paused!important}
 
-.mrk-zoom{position:fixed;z-index:9999;pointer-events:none;overflow:hidden;
-  transition:left .5s cubic-bezier(.22,1,.36,1),top .5s cubic-bezier(.22,1,.36,1),
-  width .5s cubic-bezier(.22,1,.36,1),height .5s cubic-bezier(.22,1,.36,1),
-  border-radius .5s cubic-bezier(.22,1,.36,1),opacity .5s ease;
-  box-shadow:0 30px 80px rgba(10,35,26,.35)}
+html.mrk-enter main,html.mrk-enter .wrap{animation:mrkPageIn .38s cubic-bezier(.22,1,.36,1) both}
+html.mrk-back main,html.mrk-back .wrap{animation:mrkPageBack .32s cubic-bezier(.22,1,.36,1) both}
+@keyframes mrkPageIn{from{opacity:0;transform:translate3d(0,10px,0)}to{opacity:1;transform:none}}
+@keyframes mrkPageBack{from{opacity:0;transform:translate3d(0,-8px,0)}to{opacity:1;transform:none}}
+
+/* Click zoom overlay: full-screen layer moved by transform only (GPU) */
+.mrk-zoom{position:fixed;inset:0;z-index:9999;pointer-events:none;overflow:hidden;
+  transform-origin:0 0;will-change:transform,opacity;
+  transition:transform .42s cubic-bezier(.22,1,.36,1),opacity .42s ease}
 .mrk-zoom::after{content:"";position:absolute;inset:0;
-  background:linear-gradient(115deg,transparent 30%,rgba(246,207,154,.35) 50%,transparent 70%);
-  transform:translateX(-120%);animation:mrkSheen .55s ease both}
+  background:linear-gradient(115deg,transparent 30%,rgba(246,207,154,.3) 50%,transparent 70%);
+  transform:translateX(-120%);animation:mrkSheen .45s ease both}
 @keyframes mrkSheen{to{transform:translateX(120%)}}
 
-.mrk-pressable{transition:transform .18s cubic-bezier(.22,1,.36,1)}
-.mrk-pressable:active{transform:scale(.965)}
+.mrk-pressable{transition:transform .16s cubic-bezier(.22,1,.36,1)}
+.mrk-pressable:active{transform:scale(.97)}
 
-.kaiye-sheet-backdrop .kaiye-sheet{transform:translateY(64px) scale(.96)}
+.kaiye-sheet-backdrop .kaiye-sheet{transform:translateY(48px) scale(.98)}
 .kaiye-sheet-backdrop.open .kaiye-sheet{transform:none}
 
 @media(prefers-reduced-motion:reduce){
   .reveal-js .rv{opacity:1;transform:none;transition:none}
-  html.mrk-enter body,html.mrk-back body{animation:none}
+  html.mrk-enter main,html.mrk-enter .wrap,html.mrk-back main,html.mrk-back .wrap{animation:none}
   .mrk-zoom{display:none}
   .mrk-pressable{transition:none}
   ::view-transition-old(root),::view-transition-new(root),
