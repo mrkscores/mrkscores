@@ -1144,6 +1144,10 @@ html[lang="en"] .vault-mark{font-size:12px;letter-spacing:.03em}
 }
 /* 隱私標題句尾鎖頭（淡酒紅）：斜朝標題；鎖梁為圓柱管——粗細恆定、轉動不變扁，JS 逐幀算投影路徑 */
 [data-page="home"] #privacy-promise h2{white-space:nowrap}
+/* 隱私副標語意斷行：片段不可中途斷（防「不經真／人」），英文自然換行 */
+#privacy-promise .one .ph{display:inline-block}
+html[lang="en"] #privacy-promise .one .ph{display:inline}
+@media(max-width:360px){#privacy-promise .one{font-size:3.9vw}}
 @media(max-width:640px){
  [data-page="home"] #privacy-promise h2{font-size:8.4vw}
  html[lang="en"] [data-page="home"] #privacy-promise h2{font-size:6vw}
@@ -1395,7 +1399,7 @@ html[lang="en"] .vault-mark{font-size:12px;letter-spacing:.03em}
   <!-- 精簡：隱私 -->
   <section id="privacy-promise" class="big-sec">
     <h2>你的譜，只屬於你。<span class="title-lock" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><defs><linearGradient id="lockGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d98a9b"/><stop offset=".55" stop-color="#b84a63"/><stop offset="1" stop-color="#93354e"/></linearGradient><radialGradient id="lockEnd" cx=".38" cy=".35" r=".85"><stop offset="0" stop-color="#f6cdd5"/><stop offset=".55" stop-color="#c65d76"/><stop offset="1" stop-color="#7e2c42"/></radialGradient></defs><g class="lock-tube" fill="none" stroke-linecap="round"><path class="lt-edge" d="M20 34 L20 15 A12 11 0 0 1 44 15 L44 21" stroke="#6f2438" stroke-width="8.2"/><path class="lt-main" d="M20 34 L20 15 A12 11 0 0 1 44 15 L44 21" stroke="#b84a63" stroke-width="6.6"/><path class="lt-shade" d="M20 34 L20 15 A12 11 0 0 1 44 15 L44 21" stroke="#8a3249" stroke-width="2.4" opacity=".55" transform="translate(1.5,1.2)"/><path class="lt-hi" d="M20 34 L20 15 A12 11 0 0 1 44 15 L44 21" stroke="#f3c3cd" stroke-width="2.1" opacity=".95" transform="translate(-1.3,-1.1)"/><path class="lt-spec" d="M20 34 L20 15 A12 11 0 0 1 44 15 L44 21" stroke="#ffe9ed" stroke-width=".85" opacity=".9" transform="translate(-2,-1.7)"/></g><ellipse class="lock-end" cx="44" cy="21" rx="4.1" ry="1.7" fill="url(#lockEnd)"/><g class="lock-body"><rect x="13" y="31" width="38" height="27" rx="8" fill="url(#lockGold)"/><rect x="13" y="31" width="38" height="27" rx="8" stroke="#7e2c42" stroke-width="1.6"/><circle cx="32" cy="42.5" r="4.2" fill="#14342b"/><path d="M32 45v6" stroke="#14342b" stroke-width="4.4" stroke-linecap="round"/></g></svg></span></h2>
-    <p class="one">全程加密傳輸、自動化處理，不經真人逐份翻閱——你的隱私，凱爺守好。</p>
+    <p class="one"><span class="ph">全程加密傳輸、自動化處理，</span><span class="ph">不經真人逐份翻閱——你的隱私，凱爺守好。</span></p>
     <div class="vault" id="vaultScene">
       <div class="vault-points">
         <div class="vault-point"><span class="vault-mark" aria-hidden="true">密</span><div class="vault-card"><h3>全程加密</h3><p>上傳、下載到儲存，全程加密傳輸，檔案加密保存。</p></div></div>
