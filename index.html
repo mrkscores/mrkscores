@@ -690,6 +690,10 @@ p,li,.lede,.faq .a,.quote p,.final p,.about p,.scene p,.who-card p,
 .fx-js .fxr.on{opacity:1;transform:none}
 .fx-js.fx-fast .fxr{transition-duration:.38s;transition-delay:0ms}
 @media(prefers-reduced-motion:reduce){.fx-js .fxr{opacity:1;transform:none;transition:none}}
+/* 語言切換：停浮現 transition 防殘影、停平滑捲動與捲動錨定防跳位 */
+html.lang-switching{scroll-behavior:auto}
+html.lang-switching .fxr{transition:none!important}
+body{overflow-anchor:none}
 /* ===== 2026-12-22 精簡大改：大標題＋一句話＋大圖 ===== */
 .hero-copy>p,.hero-note{display:none}
 .hero .btn{padding:20px 52px;font-size:21px;border-radius:999px}
@@ -1677,8 +1681,13 @@ var i18nNodes=[], i18nAttrs=[];
   });
 })();
 
-function applyLang(lang,persist){
+function applyLang(lang,persist,anchorEl){
   if(lang!=='sc'&&lang!=='tc'&&lang!=='en')lang='sc';
+  /* 使用者切換：錨定被點的語言切換器在視口中的位置，換字後補回捲動差，
+     切換期間停浮現 transition，避免舊新文案重疊殘影與版面跳動 */
+  var anchor=persist?(anchorEl&&anchorEl.closest?anchorEl.closest('.lang-switch'):document.querySelector('footer .lang-switch')):null;
+  var anchorTop=anchor?anchor.getBoundingClientRect().top:null;
+  if(persist)document.documentElement.classList.add('lang-switching');
   currentLang=lang;
   if(persist){try{localStorage.setItem('mrk-lang',lang);}catch(e){}}
   annoId=ANNO_DEFAULT[lang]; annoManual=false;
@@ -1705,9 +1714,22 @@ function applyLang(lang,persist){
     if(img.getAttribute('src')!==next){img.style.opacity='0.25';img.onload=function(){img.style.opacity='1';};img.src=next;}
   });
   document.documentElement.classList.remove('i18n-pending');
+  if(persist){
+    /* 視口內浮現元素直接到位（不重播），切換器位置補回原處 */
+    document.querySelectorAll('.fxr').forEach(function(el){
+      var r=el.getBoundingClientRect();
+      if(r.bottom>0&&r.top<window.innerHeight*0.94)el.classList.add('on');
+    });
+    if(anchor&&anchorTop!==null){
+      var delta=anchor.getBoundingClientRect().top-anchorTop;
+      if(delta)window.scrollBy(0,delta);
+    }
+    /* 等 IntersectionObserver 的版面變化回調消化完再恢復 transition */
+    setTimeout(function(){document.documentElement.classList.remove('lang-switching');},180);
+  }
 }
 document.querySelectorAll('.lang-switch button').forEach(function(btn){
-  btn.addEventListener('click',function(){applyLang(btn.getAttribute('data-lang'),true);});
+  btn.addEventListener('click',function(){applyLang(btn.getAttribute('data-lang'),true,btn);});
 });
 </script>
 
