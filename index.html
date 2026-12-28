@@ -1156,14 +1156,14 @@ html[lang="en"] .vault-label h3{font-size:17.5px}
   </div>
 
   <!-- 精簡：藍綠字 -->
-  <section class="big-sec">
+  <section id="colors" class="big-sec">
     <h2><span class="b">藍字</span>歌詞。<br><span class="g">綠字</span>術語。<br><span class="p">紫字</span>音標。</h2>
     <p class="one">藍綠抄在樂句上方，紫字緊貼歌詞下方。不擋音符。</p>
     <div class="tiles four">
-      <div class="tile s3 tile-anim"><div class="glyph" style="color:var(--blue)">藍</div><div class="demo demo-blue"><span class="trans">我心中不再感到</span><span class="orig">Nel cor più non mi sento</span></div><h3>歌詞翻譯</h3><p>你唱的每一句，意思都在。</p></div>
-      <div class="tile tile-anim" style="background:linear-gradient(150deg,#e2f6e6,#b9e8c6);color:#14532d"><div class="glyph" style="color:var(--mark)">綠</div><div class="demo demo-green"><span class="tempo">Andante ♩= 72</span><span class="beat"></span><span class="hair">＜ ＜ ＜</span></div><h3>術語翻譯</h3><p>速度、表情，一眼看懂。</p></div>
-      <div class="tile tile-anim" style="background:linear-gradient(150deg,#f3e6fa,#dfc2f2);color:#4a145e"><div class="glyph" style="color:#8e2fa8">紫</div><div class="demo"><span class="orig">Excusez-moi</span><span class="trans" style="color:#8e2fa8">ɛks.ky.ze.mwa</span></div><h3>IPA 國際音標</h3><p>逐音節，照著念。</p></div>
-      <div class="tile tile-hl tile-anim"><div class="glyph">黃</div><div class="demo"><span class="hl-line"><span>你要唱的這一句</span></span></div><h3>角色高光</h3><p>你要唱的樂句，先標好。</p></div>
+      <div class="tile s3 fmt-anim"><div class="glyph" style="color:var(--blue)">藍</div><div class="demo demo-blue"><span class="trans">我心中不再感到</span><span class="orig">Nel cor più non mi sento</span></div><h3>歌詞翻譯</h3><p>你唱的每一句，意思都在。</p></div>
+      <div class="tile fmt-anim" style="background:linear-gradient(150deg,#e2f6e6,#b9e8c6);color:#14532d"><div class="glyph" style="color:var(--mark)">綠</div><div class="demo demo-green"><span class="tempo">Andante ♩= 72</span><span class="beat"></span><span class="hair">＜ ＜ ＜</span></div><h3>術語翻譯</h3><p>速度、表情，一眼看懂。</p></div>
+      <div class="tile fmt-anim" style="background:linear-gradient(150deg,#f3e6fa,#dfc2f2);color:#4a145e"><div class="glyph" style="color:#8e2fa8">紫</div><div class="demo"><span class="orig">Excusez-moi</span><span class="trans" style="color:#8e2fa8">ɛks.ky.ze.mwa</span></div><h3>IPA 國際音標</h3><p>逐音節，照著念。</p></div>
+      <div class="tile tile-hl fmt-anim"><div class="glyph">黃</div><div class="demo"><span class="hl-line"><span>你要唱的這一句</span></span></div><h3>角色高光</h3><p>你要唱的樂句，先標好。</p></div>
     </div>
   </section>
 
@@ -1880,7 +1880,15 @@ window.__applyLangReady=true;applyLang(currentLang);
   }
   if(!('IntersectionObserver' in window)){els.forEach(function(el){show(el,true,0);});window.__revealReady=true;return;}
   var io=new IntersectionObserver(function(entries){
-    var batch=entries.filter(function(e){return e.isIntersecting;})
+    /* 全站同一守衛：回調當下再量一次位置，真的進到可見區（視口 88% 線以上）
+       才播；版面未定版／工具列伸縮造成的假觸發不播、繼續觀察，
+       避免離首屏近的區塊（藍綠紫黃四卡）在看不見時先播完 */
+    var vh=window.innerHeight||document.documentElement.clientHeight;
+    var batch=entries.filter(function(e){
+        if(!e.isIntersecting)return false;
+        var r=e.target.getBoundingClientRect();
+        return r.bottom>0&&r.top<vh*0.88;
+      })
       .sort(function(a,b){return (a.target.compareDocumentPosition(b.target)&Node.DOCUMENT_POSITION_FOLLOWING)?-1:1;});
     batch.forEach(function(e,i){io.unobserve(e.target);
       var rail=e.target.parentElement;
@@ -1889,8 +1897,17 @@ window.__applyLangReady=true;applyLang(currentLang);
       }else show(e.target,false,Math.min(i,5)*110);});
   },{threshold:0,rootMargin:'0px 0px -12% 0px'});
   /* 全站同一套 reveal：所有標題與卡片（含藍綠紫黃四卡與其上方標題）
-     走完全相同的觀察與浮現路徑，無任何特例處理 */
-  els.forEach(function(el){io.observe(el);});showTarget();
+     走完全相同的觀察與浮現路徑，無任何特例處理。
+     等 i18n 定版、body 真正可見後才開始觀察（全站一致），
+     不在隱藏狀態下先播掉任何一區的浮現 */
+  function start(){els.forEach(function(el){io.observe(el);});showTarget();}
+  if(root.classList.contains('i18n-pending')){
+    var tries=0;
+    (function wait(){
+      if(!root.classList.contains('i18n-pending')||++tries>80){start();return;}
+      setTimeout(wait,25);
+    })();
+  }else start();
   window.addEventListener('hashchange',showTarget);
   document.querySelectorAll('a[href^="#"]').forEach(function(a){
     a.addEventListener('click',function(){
