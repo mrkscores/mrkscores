@@ -1887,7 +1887,7 @@ window.__applyLangReady=true;applyLang(currentLang);
       if(rail&&rail.classList.contains('rail')){
         [].forEach.call(rail.children,function(c,j){io.unobserve(c);show(c,false,Math.min(j,5)*110);});
       }else show(e.target,false,Math.min(i,5)*110);});
-  },{threshold:0,rootMargin:'0px 0px 12% 0px'});
+  },{threshold:0,rootMargin:'0px 0px -10% 0px'});
   els.forEach(function(el){io.observe(el);});
   showTarget();
   window.addEventListener('hashchange',showTarget);
@@ -1944,7 +1944,7 @@ window.MrkInviteConfig={
   onChange:function(){window.__mrkHomeAcctRefresh&&window.__mrkHomeAcctRefresh();}
 };
 </script>
-<script src="assets/invite.js?v=20261228a"></script>
+<script src="assets/invite.js?v=20261228b"></script>
 <script>
 (function(){
   var cta=document.getElementById("topCta"),btn=document.getElementById("homeAcct"),dot=document.getElementById("homeAcctDot");
