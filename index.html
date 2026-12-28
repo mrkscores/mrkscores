@@ -1142,23 +1142,19 @@ html[lang="en"] .vault-mark{font-size:12px;letter-spacing:.03em}
 @media(prefers-reduced-motion:reduce){
  .vault.play .vault-travel,.vault.play .vault-env,.vault.play .vault-mark,.vault.play .vault-mark::after,.vault.play .vault-card::before,.vault.play .vault-card::after{animation:none}
 }
-/* 隱私標題句尾鎖頭（淡酒紅）：滾動進入鎖上＋光暈輕呼吸 */
-.title-lock{position:relative;display:inline-block;width:1em;height:1em;margin-left:.08em;vertical-align:-.14em}
-.title-lock svg{width:100%;height:100%;display:block;overflow:visible;animation:lockBreathe 3.6s ease-in-out infinite}
+/* 隱私標題句尾鎖頭（淡酒紅）：斜朝標題、放大、鎖梁開合循環 */
+.title-lock{position:relative;display:inline-block;width:1.38em;height:1.38em;margin-left:.1em;vertical-align:-.3em;transform:rotate(-18deg)}
+.title-lock svg{width:100%;height:100%;display:block;overflow:visible;animation:lockBreathe 2.8s ease-in-out infinite}
 .title-lock::after{content:"";position:absolute;inset:-38%;border-radius:50%;z-index:-1;pointer-events:none;
   background:radial-gradient(circle,rgba(190,90,110,.5),rgba(190,90,110,0) 68%);filter:blur(6px);
-  animation:lockGlow 3.6s ease-in-out infinite}
-.lock-shackle{transform-origin:44px 32px}
-html.fx-js h2:not(.on) .lock-shackle{transform:translateY(-6px) rotate(-14deg)}
-html.fx-js h2.on .lock-shackle{animation:lockClose 1s cubic-bezier(.34,1.4,.4,1) .45s both}
-.lock-spark{opacity:0;transform-origin:center;transform-box:fill-box}
-html.fx-js h2.on .lock-spark{animation:lockSpark 1.1s ease-out 1.15s both}
-@keyframes lockClose{0%{transform:translateY(-6px) rotate(-14deg)}55%{transform:translateY(1.5px) rotate(2deg)}75%{transform:translateY(-.8px) rotate(-1deg)}100%{transform:translateY(0) rotate(0)}}
-@keyframes lockBreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
-@keyframes lockGlow{0%,100%{opacity:.45;transform:scale(.92)}50%{opacity:.9;transform:scale(1.08)}}
-@keyframes lockSpark{0%{opacity:0;transform:scale(.3) rotate(0deg)}35%{opacity:1}100%{opacity:0;transform:scale(1.5) rotate(50deg)}}
-@media(prefers-reduced-motion:reduce){.title-lock svg,.title-lock::after,html.fx-js h2.on .lock-shackle,html.fx-js h2.on .lock-spark{animation:none}html.fx-js h2:not(.on) .lock-shackle{transform:none}}
-
+  animation:lockGlow 2.8s ease-in-out infinite}
+.lock-shackle{transform-origin:44px 33px;animation:lockCycle 2.8s ease-in-out infinite}
+.lock-spark{opacity:0;transform-origin:center;transform-box:fill-box;animation:lockSpark 2.8s ease-out infinite}
+@keyframes lockCycle{0%,18%{transform:translateY(-7px) rotate(-42deg)}38%{transform:translateY(1.8px) rotate(3deg)}46%{transform:translateY(-1px) rotate(-1.5deg)}54%,72%{transform:translateY(0) rotate(0)}92%,100%{transform:translateY(-7px) rotate(-42deg)}}
+@keyframes lockBreathe{0%,100%{transform:scale(1)}45%{transform:scale(1.06)}58%{transform:scale(.98)}}
+@keyframes lockGlow{0%,18%{opacity:.3;transform:scale(.9)}54%,72%{opacity:.95;transform:scale(1.12)}100%{opacity:.3;transform:scale(.9)}}
+@keyframes lockSpark{0%,40%{opacity:0;transform:scale(.3) rotate(0deg)}52%{opacity:1}68%,100%{opacity:0;transform:scale(1.6) rotate(50deg)}}
+@media(prefers-reduced-motion:reduce){.title-lock svg,.title-lock::after,.lock-shackle,.lock-spark{animation:none}}
 </style>
 <script>document.documentElement.classList.add('i18n-pending');setTimeout(function(){document.documentElement.classList.remove('i18n-pending')},1500);if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('fx-js');setTimeout(function(){if(!window.__fxReady)document.documentElement.classList.remove('fx-js')},4000);}</script>
 <noscript><style>.i18n-pending body{visibility:visible}</style></noscript>
