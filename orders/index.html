@@ -49,6 +49,7 @@ tc:{home:"回主頁",newOrder:"交新譜",title:"我的訂單",loading:"載入�
 login:"先登入，才能看你的訂單。",loginBtn:"去登入",empty:"還沒有訂單。交一份譜，凱爺馬上開抄。",fail:"訂單載入失敗，稍後再試。",
 balance:(n,e)=>"目前餘額 "+n+" K點 · "+e,order:"訂單",points:"扣點",pages:"頁",lang:"標注語言",fmt:"格式",created:"建立",
 status:{pending_confirmation:"凱爺確認接件中",in_progress:"抄譜中",awaiting_delivery_confirmation:"凱爺最後檢查中",completed:"抄好了，可下載",cancelled:"已取消，點數已退回"},
+del:"刪除這筆訂單的樂譜",delC1:"確定要刪除這筆訂單嗎？原譜與成品會一併移除，刪後不可復原，點數不退回。",delC2:"最後確認：真的要刪？刪了就找不回來了。",delFail:"刪除失敗，稍後再試。",
 dl:{pdf:"下載成品 PDF",forscore:"下載 forScore（.4sc）",goodnotes:"下載 GoodNotes",original:"下載原譜"},
 kind:{signup:"新帳號贈點",invite_redeem:"兌換邀請碼",invite_reward:"邀請朋友獎勵",stripe_purchase:"買 K點",order_debit:"交譜扣點",order_refund:"訂單取消退點",spend:"使用點數"},
 colWhen:"時間",colKind:"項目",colDelta:"異動",colBal:"餘額",noLedger:"還沒有流水。"},
@@ -56,6 +57,7 @@ sc:{home:"回主页",newOrder:"交新谱",title:"我的订单",loading:"载入�
 login:"先登录，才能看你的订单。",loginBtn:"去登录",empty:"还没有订单。交一份谱，凯爷马上开抄。",fail:"订单载入失败，稍后再试。",
 balance:(n,e)=>"目前余额 "+n+" K点 · "+e,order:"订单",points:"扣点",pages:"页",lang:"标注语言",fmt:"格式",created:"建立",
 status:{pending_confirmation:"凯爷确认接件中",in_progress:"抄谱中",awaiting_delivery_confirmation:"凯爷最后检查中",completed:"抄好了，可下载",cancelled:"已取消，点数已退回"},
+del:"删除这笔订单的乐谱",delC1:"确定要删除这笔订单吗？原谱与成品会一并移除，删后不可复原，点数不退回。",delC2:"最后确认：真的要删？删了就找不回来了。",delFail:"删除失败，稍后再试。",
 dl:{pdf:"下载成品 PDF",forscore:"下载 forScore（.4sc）",goodnotes:"下载 GoodNotes",original:"下载原谱"},
 kind:{signup:"新账号赠点",invite_redeem:"兑换邀请码",invite_reward:"邀请朋友奖励",stripe_purchase:"买 K点",order_debit:"交谱扣点",order_refund:"订单取消退点",spend:"使用点数"},
 colWhen:"时间",colKind:"项目",colDelta:"异动",colBal:"余额",noLedger:"还没有流水。"},
@@ -63,6 +65,7 @@ en:{home:"Home",newOrder:"New score",title:"My orders",loading:"Loading…",refr
 login:"Log in to see your orders.",loginBtn:"Log in",empty:"No orders yet. Send a score and Mr. K gets to work.",fail:"Could not load orders. Try again shortly.",
 balance:(n,e)=>"Balance "+n+" K points · "+e,order:"Order",points:"Points",pages:"Pages",lang:"Language",fmt:"Format",created:"Created",
 status:{pending_confirmation:"Confirming your order",in_progress:"Mr. K is on it",awaiting_delivery_confirmation:"Final check",completed:"Done — ready to download",cancelled:"Cancelled — points refunded"},
+del:"Delete this order's files",delC1:"Delete this order? The original score and finished files will be removed for good. This cannot be undone, and points are not refunded.",delC2:"Final check: really delete? There is no way back.",delFail:"Delete failed. Try again shortly.",
 dl:{pdf:"Download finished PDF",forscore:"Download forScore (.4sc)",goodnotes:"Download GoodNotes",original:"Download original"},
 kind:{signup:"Signup bonus",invite_redeem:"Invite redeemed",invite_reward:"Invite reward",stripe_purchase:"K points purchase",order_debit:"Score order",order_refund:"Order refund",spend:"Points used"},
 colWhen:"When",colKind:"Item",colDelta:"Change",colBal:"Balance",noLedger:"No history yet."}};
@@ -107,9 +110,18 @@ function renderOrders(orders){
    " · "+esc(t().lang)+" "+esc(LANGNAME[o.language]||o.language||"")+" · "+esc(t().fmt)+" "+esc(FMTNAME[o.format]||o.format||"")+(o.highlight_role?" · "+esc(o.highlight_role):"")+(o.ipa?" · "+({tc:"紫色 IPA",sc:"紫色 IPA",en:"Purple IPA"}[L]||"IPA"):"")+
    (when?"<br>"+esc(t().created)+" "+esc(when):"")+"</div>"+
    kinds.map(k=>'<button class="btn" data-dl="'+esc(k)+'" data-id="'+esc(o.id)+'">'+esc(t().dl[k]||k)+"</button>").join("")+
-   '<button class="btn ghost" data-dl="original" data-id="'+esc(o.id)+'">'+esc(t().dl.original)+"</button></div>";
+   '<button class="btn ghost" data-dl="original" data-id="'+esc(o.id)+'">'+esc(t().dl.original)+"</button>"+
+   '<button class="btn ghost" style="color:#a33;border-color:#e3b8b8" data-del="'+esc(o.id)+'">'+esc(t().del)+"</button></div>";
  }).join("");
  box.querySelectorAll("[data-dl]").forEach(b=>b.addEventListener("click",()=>download(b.dataset.id,b.dataset.dl,b)));
+ box.querySelectorAll("[data-del]").forEach(b=>b.addEventListener("click",async()=>{
+  if(!confirm(t().delC1))return;
+  if(!confirm(t().delC2))return;
+  b.disabled=true;b.textContent="…";
+  try{const {j}=await api("/api/orders/"+encodeURIComponent(b.dataset.del),{method:"DELETE"});
+   if(j&&j.ok){load();return;}throw new Error("del");
+  }catch(e){b.textContent=t().delFail;b.disabled=false;}
+ }));
  if(focusId){const el=document.getElementById("order-"+focusId);
   if(el)setTimeout(()=>el.scrollIntoView({behavior:"smooth",block:"center"}),60);}
 }
