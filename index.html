@@ -684,12 +684,12 @@ p,li,.lede,.faq .a,.quote p,.final p,.about p,.scene p,.who-card p,
 }
 @media(prefers-reduced-motion:reduce){.rail{scroll-behavior:auto}}
 
-/* Apple-style scroll reveal: hidden only when JS adds .reveal-js (no-JS stays visible) */
-.reveal-js .rv{opacity:0;transform:translateY(44px) scale(.97);will-change:opacity,transform}
-.reveal-js .rv.in{opacity:1;transform:none;transition:opacity 1.05s cubic-bezier(.34,1.4,.64,1) var(--rd,0ms),transform 1.05s cubic-bezier(.34,1.4,.64,1) var(--rd,0ms)}
-.reveal-js .rv.instant{transition:none}
-@media(prefers-reduced-motion:reduce){.reveal-js .rv{opacity:1;transform:none;transition:none}}
 
+/* ===== 主頁滾動浮現（2026-12-28 打掉重做）：全區同一代碼路徑 ===== */
+.fx-js .fxr{opacity:0;transform:translateY(38px) scale(.985);transition:opacity .9s cubic-bezier(.22,1,.36,1) var(--d,0ms),transform .9s cubic-bezier(.22,1,.36,1) var(--d,0ms);backface-visibility:hidden}
+.fx-js .fxr.on{opacity:1;transform:none}
+.fx-js.fx-fast .fxr{transition-duration:.38s;transition-delay:0ms}
+@media(prefers-reduced-motion:reduce){.fx-js .fxr{opacity:1;transform:none;transition:none}}
 /* ===== 2026-12-22 精簡大改：大標題＋一句話＋大圖 ===== */
 .hero-copy>p,.hero-note{display:none}
 .hero .btn{padding:20px 52px;font-size:21px;border-radius:999px}
@@ -1077,7 +1077,7 @@ html[lang="en"] .vault-label h3{font-size:17.5px}
 }
 
 </style>
-<script>document.documentElement.classList.add('i18n-pending');setTimeout(function(){document.documentElement.classList.remove('i18n-pending')},1500);if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('reveal-js');setTimeout(function(){if(!window.__revealReady)document.documentElement.classList.remove('reveal-js')},4000);}</script>
+<script>document.documentElement.classList.add('i18n-pending');setTimeout(function(){document.documentElement.classList.remove('i18n-pending')},1500);if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('fx-js');setTimeout(function(){if(!window.__fxReady)document.documentElement.classList.remove('fx-js')},4000);}</script>
 <noscript><style>.i18n-pending body{visibility:visible}</style></noscript>
 <link rel="stylesheet" href="assets/design-system.css">
 </head>
@@ -1854,49 +1854,49 @@ window.__applyLangReady=true;applyLang(currentLang);
 </script>
 
 <script>
-// Apple-style scroll reveal: fade + rise once, staggered within each entering batch
+// 主頁滾動浮現（打掉重做）：標題/副標/卡片同一代碼路徑，雙向進出視口
 (function(){
   var root=document.documentElement;
-  if(!root.classList.contains('reveal-js'))return;
-  var SEL=['.hero-copy>*','.kaiye-fig','.lang-demo','main section h2','main section .lede','.rail>*','.rail-nav','.who-note','.wall-note','.about>img','.about>div>*','.stats>*','.works>*','.tile','.vault','.live-card','.num-card','.kaiye-big','.big-cta','.step-card','.steps-cta','.price-note','.faq details','.final>*','footer>*'].join(',');
+  if(!root.classList.contains('fx-js'))return;
+  var SEL=['.hero-copy>*','.kaiye-fig','.lang-demo','main section h2','main section .one','main section .lede','.legend','.rail>*','.rail-nav','.who-note','.wall-note','.about>img','.about>div>*','.stats>*','.works>*','.tile','.vault','.live-card','.num-card','.kaiye-big','.big-cta','.steps-cta','.price-note','.faq details','.final>*','footer>*'].join(',');
   var els=[].slice.call(document.querySelectorAll(SEL));
-  els.forEach(function(el){el.classList.add('rv');});
-  function show(el,instant,delay){
-    if(el.classList.contains('in'))return;
-    if(instant)el.classList.add('instant');
-    el.style.setProperty('--rd',(delay||0)+'ms');
-    el.classList.add('in');
-    setTimeout(function(){el.classList.remove('rv','in','instant');el.style.removeProperty('--rd');},1250+(delay||0));
+  els.forEach(function(el){el.classList.add('fxr');});
+  function ready(){return !root.classList.contains('i18n-pending');}
+  function start(){
+    if(!('IntersectionObserver' in window)){els.forEach(function(el){el.classList.add('on');});window.__fxReady=true;return;}
+    var io=new IntersectionObserver(function(entries){
+      var batch=entries.filter(function(e){return e.isIntersecting;})
+        .sort(function(a,b){return (a.target.compareDocumentPosition(b.target)&Node.DOCUMENT_POSITION_FOLLOWING)?-1:1;});
+      batch.forEach(function(e,i){
+        e.target.style.setProperty('--d',(Math.min(i,5)*90)+'ms');
+        e.target.classList.add('on');
+      });
+      entries.forEach(function(e){
+        if(!e.isIntersecting&&e.target.classList.contains('on')){
+          e.target.style.setProperty('--d','0ms');
+          e.target.classList.remove('on');
+        }
+      });
+    },{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+    els.forEach(function(el){io.observe(el);});
+    window.__fxReady=true;
   }
-  function showTarget(){
-    if(!location.hash)return;
-    var t=null;try{t=document.querySelector(location.hash);}catch(e){}
-    if(!t)return;
-    if(t.classList.contains('rv'))show(t,true,0);
-    t.querySelectorAll('.rv').forEach(function(el){show(el,true,0);});
+  if(ready())start();
+  else{
+    var mo=new MutationObserver(function(){if(ready()){mo.disconnect();start();}});
+    mo.observe(root,{attributes:true,attributeFilter:['class']});
+    setTimeout(function(){mo.disconnect();if(!window.__fxReady)start();},1800);
   }
-  if(!('IntersectionObserver' in window)){els.forEach(function(el){show(el,true,0);});window.__revealReady=true;return;}
-  var io=new IntersectionObserver(function(entries){
-    var batch=entries.filter(function(e){return e.isIntersecting;})
-      .sort(function(a,b){return (a.target.compareDocumentPosition(b.target)&Node.DOCUMENT_POSITION_FOLLOWING)?-1:1;});
-    batch.forEach(function(e,i){io.unobserve(e.target);
-      var rail=e.target.parentElement;
-      if(rail&&rail.classList.contains('rail')){
-        [].forEach.call(rail.children,function(c,j){io.unobserve(c);show(c,false,Math.min(j,5)*110);});
-      }else show(e.target,false,Math.min(i,5)*110);});
-  },{threshold:.15});
-  els.forEach(function(el){io.observe(el);});
-  showTarget();
-  window.addEventListener('hashchange',showTarget);
-  document.querySelectorAll('a[href^="#"]').forEach(function(a){
-    a.addEventListener('click',function(){
-      var t=null;try{t=document.querySelector(a.getAttribute('href'));}catch(e){}
-      if(!t)return;
-      if(t.classList.contains('rv'))show(t,true,0);
-      t.querySelectorAll('.rv').forEach(function(el){show(el,true,0);});
-    });
-  });
-  window.__revealReady=true;
+  var lastY=window.scrollY,lastT=performance.now(),fastTimer=0;
+  window.addEventListener('scroll',function(){
+    var now=performance.now(),dt=now-lastT;
+    if(dt>0){
+      var v=Math.abs(window.scrollY-lastY)/dt;
+      if(v>2.2){root.classList.add('fx-fast');clearTimeout(fastTimer);
+        fastTimer=setTimeout(function(){root.classList.remove('fx-fast');},350);}
+    }
+    lastY=window.scrollY;lastT=now;
+  },{passive:true});
 })();
 </script>
 
