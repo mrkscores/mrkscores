@@ -1145,9 +1145,11 @@ html[lang="en"] .vault-mark{font-size:12px;letter-spacing:.03em}
 /* 隱私標題句尾鎖頭（淡酒紅）：斜朝標題，鎖梁高高打開→平滑縮下扣合的形變循環 */
 .title-lock{position:relative;display:inline-block;width:1.38em;height:1.38em;margin-left:.1em;vertical-align:-.3em;transform:rotate(-18deg)}
 .title-lock svg{width:100%;height:100%;display:block;overflow:visible}
-.lock-body{transform-origin:32px 44px;animation:lockSettle 3.6s cubic-bezier(.65,0,.25,1) infinite}
-@keyframes lockSettle{0%,30%{transform:scale(1)}42%{transform:scale(.965)}52%,78%{transform:scale(1)}100%{transform:scale(1)}}
-@media(prefers-reduced-motion:reduce){.lock-body{animation:none}.lock-shackle animate{display:none}}
+.lock-shackle{transform-origin:32px 30px;animation:lockFlip 6s cubic-bezier(.65,0,.25,1) infinite}
+@keyframes lockFlip{0%,14%{transform:scaleX(1)}32%,44%{transform:scaleX(-1)}62%,100%{transform:scaleX(1)}}
+.lock-body{transform-origin:32px 44px;animation:lockSettle 6s cubic-bezier(.65,0,.25,1) infinite}
+@keyframes lockSettle{0%,68%{transform:scale(1)}76%{transform:scale(.965)}84%,100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.lock-body,.lock-shackle{animation:none}.lock-shackle animate{display:none}}
 </style>
 <script>document.documentElement.classList.add('i18n-pending');setTimeout(function(){document.documentElement.classList.remove('i18n-pending')},1500);if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('fx-js');setTimeout(function(){if(!window.__fxReady)document.documentElement.classList.remove('fx-js')},4000);}</script>
 <noscript><style>.i18n-pending body{visibility:visible}</style></noscript>
@@ -1389,7 +1391,7 @@ html[lang="en"] .vault-mark{font-size:12px;letter-spacing:.03em}
 
   <!-- 精簡：隱私 -->
   <section id="privacy-promise" class="big-sec">
-    <h2>你的譜，只屬於你。<span class="title-lock" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><defs><linearGradient id="lockGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d98a9b"/><stop offset=".55" stop-color="#b84a63"/><stop offset="1" stop-color="#93354e"/></linearGradient></defs><path class="lock-shackle" d="M20 34 L20 15 A12 11 0 0 1 44 15 L44 21" stroke="#a83e58" stroke-width="6.5" stroke-linecap="round" fill="none"><animate attributeName="d" dur="3.6s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.28;0.44;0.78;0.94;1" keySplines="0.65 0 0.25 1;0.65 0 0.25 1;0.65 0 0.25 1;0.65 0 0.25 1;0.65 0 0.25 1" values="M20 34 L20 15 A12 11 0 0 1 44 15 L44 21;M20 34 L20 15 A12 11 0 0 1 44 15 L44 21;M20 34 L20 24 A12 10 0 0 1 44 24 L44 34;M20 34 L20 24 A12 10 0 0 1 44 24 L44 34;M20 34 L20 15 A12 11 0 0 1 44 15 L44 21;M20 34 L20 15 A12 11 0 0 1 44 15 L44 21"/></path><g class="lock-body"><rect x="13" y="31" width="38" height="27" rx="8" fill="url(#lockGold)"/><rect x="13" y="31" width="38" height="27" rx="8" stroke="#7e2c42" stroke-width="1.6"/><circle cx="32" cy="42.5" r="4.2" fill="#14342b"/><path d="M32 45v6" stroke="#14342b" stroke-width="4.4" stroke-linecap="round"/></g></svg></span></h2>
+    <h2>你的譜，只屬於你。<span class="title-lock" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><defs><linearGradient id="lockGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d98a9b"/><stop offset=".55" stop-color="#b84a63"/><stop offset="1" stop-color="#93354e"/></linearGradient></defs><path class="lock-shackle" d="M20 34 L20 15 A12 11 0 0 1 44 15 L44 21" stroke="#a83e58" stroke-width="6.5" stroke-linecap="round" fill="none"><animate attributeName="d" dur="6s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.62;0.74;0.9;1" keySplines="0.65 0 0.25 1;0.65 0 0.25 1;0.65 0 0.25 1;0.65 0 0.25 1" values="M20 34 L20 15 A12 11 0 0 1 44 15 L44 21;M20 34 L20 15 A12 11 0 0 1 44 15 L44 21;M20 34 L20 24 A12 10 0 0 1 44 24 L44 34;M20 34 L20 24 A12 10 0 0 1 44 24 L44 34;M20 34 L20 15 A12 11 0 0 1 44 15 L44 21"/></path><g class="lock-body"><rect x="13" y="31" width="38" height="27" rx="8" fill="url(#lockGold)"/><rect x="13" y="31" width="38" height="27" rx="8" stroke="#7e2c42" stroke-width="1.6"/><circle cx="32" cy="42.5" r="4.2" fill="#14342b"/><path d="M32 45v6" stroke="#14342b" stroke-width="4.4" stroke-linecap="round"/></g></svg></span></h2>
     <p class="one">全程加密傳輸、自動化處理，不經真人逐份翻閱——你的隱私，凱爺守好。</p>
     <div class="vault" id="vaultScene">
       <div class="vault-points">
