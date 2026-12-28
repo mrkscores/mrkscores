@@ -1004,10 +1004,13 @@ html[lang="en"] .vault-mark{font-size:12px;letter-spacing:.03em}
 .vault-point:nth-child(2){--c:#177245}
 .vault-point:nth-child(3){--c:#6536c4}
 .vault-point:nth-child(4){--c:#9a6b0f}
-/* 移動的封蠟信 */
-.vault-travel{position:absolute;left:50%;top:var(--y1,12.5%);z-index:3;width:80px;height:56px;
-  transform:translate(-50%,-50%);pointer-events:none}
-.vault-env{position:absolute;inset:0;border-radius:9px;overflow:hidden;
+/* 移動的封蠟信（transform 連續插值，線性時間軸＋smoothstep 取樣，無頓點） */
+.vault-travel{position:absolute;left:50%;top:0;z-index:3;width:80px;height:56px;
+  transform:translate(-50%,-50%) translateY(var(--y1,90px));pointer-events:none;will-change:transform,opacity}
+.vault-travel::after{content:"";position:absolute;inset:-16px;border-radius:50%;z-index:-1;
+  background:radial-gradient(ellipse at center,rgba(240,200,110,.75),rgba(240,200,110,0) 70%);
+  filter:blur(14px)}
+.vault-env{position:absolute;inset:0;border-radius:9px;overflow:hidden;will-change:transform;
   background:linear-gradient(160deg,#ffffff,#fdf0cd);
   border:1.5px solid rgba(160,118,34,.9);box-shadow:0 14px 28px rgba(150,110,30,.35)}
 .vault-env::before{content:"";position:absolute;left:0;right:0;top:0;height:48%;
@@ -1016,29 +1019,115 @@ html[lang="en"] .vault-mark{font-size:12px;letter-spacing:.03em}
 .vault-seal{position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;
   background:radial-gradient(circle at 35% 30%,#f2d488,#b98a2e);color:#5c430f;font-size:13px;font-weight:900;
   display:grid;place-items:center;box-shadow:0 3px 10px rgba(150,110,30,.45)}
-.vault.play .vault-travel{animation:vaultTravel 12s ease-in-out infinite}
+.vault.play .vault-travel{animation:vaultTravel 14s linear infinite}
 @keyframes vaultTravel{
-  0%,16%{top:var(--y1,12.5%);opacity:1}
-  25%,41%{top:var(--y2,37.5%);opacity:1}
-  50%,66%{top:var(--y3,62.5%);opacity:1}
-  75%,90%{top:var(--y4,87.5%);opacity:1}
-  95%{top:var(--y4,87.5%);opacity:0}
-  96%{top:var(--y1,12.5%);opacity:0}
-  100%{top:var(--y1,12.5%);opacity:1}}
-.vault.play .vault-env{animation:vaultSway 3s ease-in-out infinite}
-@keyframes vaultSway{0%,100%{transform:rotate(-1.6deg) translateY(0)}50%{transform:rotate(1.6deg) translateY(-3px)}}
-/* 節點與卡片跟信同步亮起 */
-.vault.play .vault-mark{animation:vaultLit 12s ease-in-out infinite}
-.vault.play .vault-card{animation:vaultCardLit 12s ease-in-out infinite}
-.vault-point:nth-child(2) .vault-mark,.vault-point:nth-child(2) .vault-card{animation-delay:3s}
-.vault-point:nth-child(3) .vault-mark,.vault-point:nth-child(3) .vault-card{animation-delay:6s}
-.vault-point:nth-child(4) .vault-mark,.vault-point:nth-child(4) .vault-card{animation-delay:9s}
-@keyframes vaultLit{
-  0%,16%{box-shadow:0 0 0 8px color-mix(in srgb,var(--c) 22%,transparent),0 0 26px color-mix(in srgb,var(--c) 55%,transparent);transform:scale(1.1)}
-  25%,100%{box-shadow:0 6px 18px rgba(150,110,30,.22);transform:scale(1)}}
-@keyframes vaultCardLit{
-  0%,16%{border-color:var(--c);box-shadow:0 14px 32px color-mix(in srgb,var(--c) 28%,transparent)}
-  25%,100%{border-color:rgba(185,138,46,.35);box-shadow:0 10px 26px rgba(150,110,30,.12)}}
+  0.00%{transform:translate(-50%,-50%) translateY(calc(var(--y1)*1.000 + var(--y2)*0.000));opacity:1.000}
+  15.71%{transform:translate(-50%,-50%) translateY(calc(var(--y1)*1.000 + var(--y2)*0.000));opacity:1.000}
+  16.64%{transform:translate(-50%,-50%) translateY(calc(var(--y1)*0.972 + var(--y2)*0.028));opacity:1.000}
+  17.57%{transform:translate(-50%,-50%) translateY(calc(var(--y1)*0.896 + var(--y2)*0.104));opacity:1.000}
+  18.50%{transform:translate(-50%,-50%) translateY(calc(var(--y1)*0.784 + var(--y2)*0.216));opacity:1.000}
+  19.43%{transform:translate(-50%,-50%) translateY(calc(var(--y1)*0.648 + var(--y2)*0.352));opacity:1.000}
+  20.36%{transform:translate(-50%,-50%) translateY(calc(var(--y1)*0.500 + var(--y2)*0.500));opacity:1.000}
+  21.29%{transform:translate(-50%,-50%) translateY(calc(var(--y1)*0.352 + var(--y2)*0.648));opacity:1.000}
+  22.21%{transform:translate(-50%,-50%) translateY(calc(var(--y1)*0.216 + var(--y2)*0.784));opacity:1.000}
+  23.14%{transform:translate(-50%,-50%) translateY(calc(var(--y1)*0.104 + var(--y2)*0.896));opacity:1.000}
+  24.07%{transform:translate(-50%,-50%) translateY(calc(var(--y1)*0.028 + var(--y2)*0.972));opacity:1.000}
+  25.00%{transform:translate(-50%,-50%) translateY(calc(var(--y1)*0.000 + var(--y2)*1.000));opacity:1.000}
+  40.71%{transform:translate(-50%,-50%) translateY(calc(var(--y2)*1.000 + var(--y3)*0.000));opacity:1.000}
+  41.64%{transform:translate(-50%,-50%) translateY(calc(var(--y2)*0.972 + var(--y3)*0.028));opacity:1.000}
+  42.57%{transform:translate(-50%,-50%) translateY(calc(var(--y2)*0.896 + var(--y3)*0.104));opacity:1.000}
+  43.50%{transform:translate(-50%,-50%) translateY(calc(var(--y2)*0.784 + var(--y3)*0.216));opacity:1.000}
+  44.43%{transform:translate(-50%,-50%) translateY(calc(var(--y2)*0.648 + var(--y3)*0.352));opacity:1.000}
+  45.36%{transform:translate(-50%,-50%) translateY(calc(var(--y2)*0.500 + var(--y3)*0.500));opacity:1.000}
+  46.29%{transform:translate(-50%,-50%) translateY(calc(var(--y2)*0.352 + var(--y3)*0.648));opacity:1.000}
+  47.21%{transform:translate(-50%,-50%) translateY(calc(var(--y2)*0.216 + var(--y3)*0.784));opacity:1.000}
+  48.14%{transform:translate(-50%,-50%) translateY(calc(var(--y2)*0.104 + var(--y3)*0.896));opacity:1.000}
+  49.07%{transform:translate(-50%,-50%) translateY(calc(var(--y2)*0.028 + var(--y3)*0.972));opacity:1.000}
+  50.00%{transform:translate(-50%,-50%) translateY(calc(var(--y2)*0.000 + var(--y3)*1.000));opacity:1.000}
+  65.71%{transform:translate(-50%,-50%) translateY(calc(var(--y3)*1.000 + var(--y4)*0.000));opacity:1.000}
+  66.64%{transform:translate(-50%,-50%) translateY(calc(var(--y3)*0.972 + var(--y4)*0.028));opacity:1.000}
+  67.57%{transform:translate(-50%,-50%) translateY(calc(var(--y3)*0.896 + var(--y4)*0.104));opacity:1.000}
+  68.50%{transform:translate(-50%,-50%) translateY(calc(var(--y3)*0.784 + var(--y4)*0.216));opacity:1.000}
+  69.43%{transform:translate(-50%,-50%) translateY(calc(var(--y3)*0.648 + var(--y4)*0.352));opacity:1.000}
+  70.36%{transform:translate(-50%,-50%) translateY(calc(var(--y3)*0.500 + var(--y4)*0.500));opacity:1.000}
+  71.29%{transform:translate(-50%,-50%) translateY(calc(var(--y3)*0.352 + var(--y4)*0.648));opacity:1.000}
+  72.21%{transform:translate(-50%,-50%) translateY(calc(var(--y3)*0.216 + var(--y4)*0.784));opacity:1.000}
+  73.14%{transform:translate(-50%,-50%) translateY(calc(var(--y3)*0.104 + var(--y4)*0.896));opacity:1.000}
+  74.07%{transform:translate(-50%,-50%) translateY(calc(var(--y3)*0.028 + var(--y4)*0.972));opacity:1.000}
+  75.00%{transform:translate(-50%,-50%) translateY(calc(var(--y3)*0.000 + var(--y4)*1.000));opacity:1.000}
+  91.57%{transform:translate(-50%,-50%) translateY(calc(var(--y3)*0.000 + var(--y4)*1.000));opacity:0.896}
+  92.43%{transform:translate(-50%,-50%) translateY(calc(var(--y3)*0.000 + var(--y4)*1.000));opacity:0.648}
+  93.29%{transform:translate(-50%,-50%) translateY(calc(var(--y3)*0.000 + var(--y4)*1.000));opacity:0.352}
+  94.14%{transform:translate(-50%,-50%) translateY(calc(var(--y3)*0.000 + var(--y4)*1.000));opacity:0.104}
+  95.00%{transform:translate(-50%,-50%) translateY(calc(var(--y1)*1.000 + var(--y2)*0.000));opacity:0.000}
+  96.00%{transform:translate(-50%,-50%) translateY(calc(var(--y1)*1.000 + var(--y2)*0.000));opacity:0.104}
+  97.00%{transform:translate(-50%,-50%) translateY(calc(var(--y1)*1.000 + var(--y2)*0.000));opacity:0.352}
+  98.00%{transform:translate(-50%,-50%) translateY(calc(var(--y1)*1.000 + var(--y2)*0.000));opacity:0.648}
+  99.00%{transform:translate(-50%,-50%) translateY(calc(var(--y1)*1.000 + var(--y2)*0.000));opacity:0.896}
+  100.00%{transform:translate(-50%,-50%) translateY(calc(var(--y1)*1.000 + var(--y2)*0.000));opacity:1.000}}
+.vault.play .vault-env{animation:vaultSway 4.2s ease-in-out infinite}
+@keyframes vaultSway{0%,100%{transform:rotate(-1.4deg) translateY(0)}50%{transform:rotate(1.4deg) translateY(-3px)}}
+/* 節點與卡片亮起：高斯模糊光暈層 opacity 連續漸變 */
+.vault-mark::after{content:"";position:absolute;inset:-14px;border-radius:50%;z-index:-1;opacity:0;will-change:opacity;
+  background:radial-gradient(circle,color-mix(in srgb,var(--c) 55%,transparent),color-mix(in srgb,var(--c) 0%,transparent) 70%);
+  filter:blur(12px)}
+.vault-card{position:relative}
+.vault-card::before{content:"";position:absolute;inset:0;border-radius:inherit;opacity:0;pointer-events:none;will-change:opacity;
+  border:1.5px solid var(--c)}
+.vault-card::after{content:"";position:absolute;inset:-8px;border-radius:26px;z-index:-1;opacity:0;pointer-events:none;will-change:opacity;
+  background:radial-gradient(ellipse at center,color-mix(in srgb,var(--c) 38%,transparent),color-mix(in srgb,var(--c) 0%,transparent) 72%);
+  filter:blur(20px)}
+.vault.play .vault-mark{animation:vaultMarkScale 14s linear infinite}
+.vault.play .vault-mark::after{animation:vaultGlow 14s linear infinite}
+.vault.play .vault-card::before,.vault.play .vault-card::after{animation:vaultGlow 14s linear infinite}
+.vault-point:nth-child(2) .vault-mark,.vault-point:nth-child(2) .vault-mark::after,
+.vault-point:nth-child(2) .vault-card::before,.vault-point:nth-child(2) .vault-card::after{animation-delay:-10.5s}
+.vault-point:nth-child(3) .vault-mark,.vault-point:nth-child(3) .vault-mark::after,
+.vault-point:nth-child(3) .vault-card::before,.vault-point:nth-child(3) .vault-card::after{animation-delay:-7s}
+.vault-point:nth-child(4) .vault-mark,.vault-point:nth-child(4) .vault-mark::after,
+.vault-point:nth-child(4) .vault-card::before,.vault-point:nth-child(4) .vault-card::after{animation-delay:-3.5s}
+@keyframes vaultGlow{
+  0.00%{opacity:1.000}
+  15.71%{opacity:1.000}
+  16.52%{opacity:0.957}
+  17.32%{opacity:0.844}
+  18.12%{opacity:0.684}
+  18.93%{opacity:0.500}
+  19.73%{opacity:0.316}
+  20.54%{opacity:0.156}
+  21.34%{opacity:0.043}
+  22.14%{opacity:0.000}
+  87.14%{opacity:0.000}
+  88.75%{opacity:0.043}
+  90.36%{opacity:0.156}
+  91.96%{opacity:0.316}
+  93.57%{opacity:0.500}
+  95.18%{opacity:0.684}
+  96.79%{opacity:0.844}
+  98.39%{opacity:0.957}
+  100.00%{opacity:1.000}
+  100.00%{opacity:1.000}}
+@keyframes vaultMarkScale{
+  0.00%{transform:scale(1.0700)}
+  15.71%{transform:scale(1.0700)}
+  16.52%{transform:scale(1.0670)}
+  17.32%{transform:scale(1.0591)}
+  18.12%{transform:scale(1.0479)}
+  18.93%{transform:scale(1.0350)}
+  19.73%{transform:scale(1.0221)}
+  20.54%{transform:scale(1.0109)}
+  21.34%{transform:scale(1.0030)}
+  22.14%{transform:scale(1.0000)}
+  87.14%{transform:scale(1.0000)}
+  88.75%{transform:scale(1.0030)}
+  90.36%{transform:scale(1.0109)}
+  91.96%{transform:scale(1.0221)}
+  93.57%{transform:scale(1.0350)}
+  95.18%{transform:scale(1.0479)}
+  96.79%{transform:scale(1.0591)}
+  98.39%{transform:scale(1.0670)}
+  100.00%{transform:scale(1.0700)}
+  100.00%{transform:scale(1.0700)}}
 @media(min-width:821px){
  .vault{padding:72px 48px 64px}
  .vault-points{max-width:840px}
@@ -1051,7 +1140,7 @@ html[lang="en"] .vault-mark{font-size:12px;letter-spacing:.03em}
  .vault-seal{width:34px;height:34px;font-size:15px}
 }
 @media(prefers-reduced-motion:reduce){
- .vault.play .vault-travel,.vault.play .vault-env,.vault.play .vault-mark,.vault.play .vault-card{animation:none}
+ .vault.play .vault-travel,.vault.play .vault-env,.vault.play .vault-mark,.vault.play .vault-mark::after,.vault.play .vault-card::before,.vault.play .vault-card::after{animation:none}
 }
 
 </style>
