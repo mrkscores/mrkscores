@@ -109,7 +109,7 @@ async function load(){
   '<div class="order'+(current&&current.id===o.id?" on":"")+'" data-id="'+esc(o.id)+'"><b>'+
   esc(o.original_name||o.id)+'</b> <span class="status">'+esc(STATUS[o.status]||o.status)+"</span>"+
   '<div class="meta">'+esc(o.email||"")+" · "+esc(o.pages)+" 頁 · "+esc(o.points)+" 點 · "+
-  esc(o.language||"")+" · "+esc(o.format||"")+(o.highlight_role?" · 高光："+esc(o.highlight_role):"")+"<br>"+esc(o.id)+" · "+
+  esc(o.language||"")+" · "+esc(o.format||"")+(o.highlight_role?" · 高光："+esc(o.highlight_role):"")+(o.ipa?" · 紫IPA":"")+"<br>"+esc(o.id)+" · "+
   esc(o.created?new Date(o.created).toLocaleString():"")+
   " · 成品："+esc((o.fileKinds||(o.files||[]).map(f=>f.kind)).join("、")||"尚無")+"</div></div>").join("")
   ||'<p class="mut">還沒有訂單。</p>';
@@ -122,7 +122,7 @@ async function select(id){
  $("dTitle").textContent=(current.original_name||current.id)+"（"+(STATUS[current.status]||current.status)+"）";
  $("dMeta").innerHTML=esc(current.email||"")+" · 用戶餘額 "+esc(j.userPoints??current.userPoints??"?")+" 點<br>"+
   esc(current.id)+" · "+esc(current.pages)+" 頁 · 扣 "+esc(current.points)+" 點 · "+
-  esc(current.language||"")+" · "+esc(current.format||"")+(current.highlight_role?" · 角色高光：<b>"+esc(current.highlight_role)+"</b>":"")+"<br>成品："+
+  esc(current.language||"")+" · "+esc(current.format||"")+(current.highlight_role?" · 角色高光：<b>"+esc(current.highlight_role)+"</b>":"")+(current.ipa?" · <b>紫色 IPA 發音</b>":"")+"<br>成品："+
   esc((current.files||[]).map(f=>f.kind+" ("+Math.round((f.size||0)/1024)+"KB)").join("、")||"尚無");
  load();
 }

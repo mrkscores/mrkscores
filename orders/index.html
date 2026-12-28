@@ -104,7 +104,7 @@ function renderOrders(orders){
   return '<div class="order'+(o.id===focusId?" focus":"")+'" id="order-'+esc(o.id)+'"><b>'+esc(o.original_name||o.originalName||o.id)+'</b><br>'+
    '<span class="status">'+esc(t().status[o.status]||o.status)+'</span>'+
    '<div class="meta">'+esc(t().order)+" "+esc(o.id)+"<br>"+esc(t().pages)+" "+esc(o.pages)+" · "+esc(t().points)+" "+esc(o.points)+
-   " · "+esc(t().lang)+" "+esc(LANGNAME[o.language]||o.language||"")+" · "+esc(t().fmt)+" "+esc(FMTNAME[o.format]||o.format||"")+(o.highlight_role?" · "+esc(o.highlight_role):"")+
+   " · "+esc(t().lang)+" "+esc(LANGNAME[o.language]||o.language||"")+" · "+esc(t().fmt)+" "+esc(FMTNAME[o.format]||o.format||"")+(o.highlight_role?" · "+esc(o.highlight_role):"")+(o.ipa?" · "+({tc:"紫色 IPA",sc:"紫色 IPA",en:"Purple IPA"}[L]||"IPA"):"")+
    (when?"<br>"+esc(t().created)+" "+esc(when):"")+"</div>"+
    kinds.map(k=>'<button class="btn" data-dl="'+esc(k)+'" data-id="'+esc(o.id)+'">'+esc(t().dl[k]||k)+"</button>").join("")+
    '<button class="btn ghost" data-dl="original" data-id="'+esc(o.id)+'">'+esc(t().dl.original)+"</button></div>";

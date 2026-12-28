@@ -56,7 +56,7 @@ export async function onRequestGet({ request, env }) {
       const files = filesMap.get(r.id) || [];
       return {
         id: r.id, email: r.email, name: r.user_name || null, status: r.status,
-        language: r.language, format: r.format, pages: r.pages, points: r.points, highlight_role: r.highlight_role || null,
+        language: r.language, format: r.format, pages: r.pages, points: r.points, highlight_role: r.highlight_role || null, ipa: r.ipa ? 1 : 0,
         original_key: r.original_key, original_name: r.original_name,
         created: r.created, updated: r.updated,
         files, fileKinds: files.map(f => f.kind),

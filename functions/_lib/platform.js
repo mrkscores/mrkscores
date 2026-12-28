@@ -67,7 +67,7 @@ export async function ensureSchema(db) {
       kind TEXT NOT NULL, ref TEXT, created INTEGER NOT NULL)`),
     db.prepare(`CREATE TABLE IF NOT EXISTS orders(
       id TEXT PRIMARY KEY, email TEXT NOT NULL, status TEXT NOT NULL,
-      language TEXT, format TEXT, pages INTEGER, points INTEGER, highlight_role TEXT,
+      language TEXT, format TEXT, pages INTEGER, points INTEGER, highlight_role TEXT, ipa INTEGER NOT NULL DEFAULT 0,
       original_key TEXT, original_name TEXT, created INTEGER, updated INTEGER)`),
     db.prepare(`CREATE TABLE IF NOT EXISTS order_files(
       order_id TEXT NOT NULL, kind TEXT NOT NULL, r2_key TEXT,
@@ -104,7 +104,7 @@ export async function ensureSchema(db) {
     ['users', 'redeemed_invite INTEGER NOT NULL DEFAULT 0'],
     ['users', 'redeemed_code TEXT'], ['users', 'name TEXT'],
     ['users', 'created INTEGER'],
-    ['orders', 'highlight_role TEXT'],
+    ['orders', 'highlight_role TEXT'], ['orders', 'ipa INTEGER NOT NULL DEFAULT 0'],
     ['codes', 'attempts INTEGER DEFAULT 0'], ['codes', 'sent_at INTEGER'],
     ['codes', 'sent_day TEXT'], ['codes', 'sent_count INTEGER DEFAULT 0'],
   ]) {

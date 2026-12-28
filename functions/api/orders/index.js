@@ -60,6 +60,7 @@ function publicOrder(row, files = []) {
     pages: row.pages,
     points: row.points,
     highlight_role: row.highlight_role || null,
+    ipa: row.ipa ? 1 : 0,
     original_name: row.original_name,
     created: row.created,
     updated: row.updated,
@@ -106,6 +107,7 @@ async function notifyNewOrder(env, order, user) {
           `標注語言：${order.language}`,
           `交付格式：${order.format}`,
           ...(order.highlight_role ? [`角色高光：${order.highlight_role}（歌劇譜，整段聲樂行黃色高光）`] : []),
+          ...(order.ipa ? [`紫色 IPA 發音：要（逐音節嚴格學術 IPA${order.highlight_role ? '，只寫 ' + order.highlight_role : '，全角色'}；同價不加點）`] : []),
           `頁數：${order.pages}，扣點：${order.points}`,
           `原譜檔名：${order.original_name}`,
           `R2：${order.original_key}`,
@@ -160,6 +162,8 @@ export async function onRequestPost({ request, env }) {
   // 角色高光（選填）：客人填角色在譜上的正式原文名稱，空=不要高光。
   const highlightRole = String(form.get('highlight_role') ?? '')
     .replace(/[\u0000-\u001f\u007f]/g, '').trim().slice(0, 60) || null;
+  // 紫色 IPA 發音（選填加選，同價不加點）：ipa=1/true/yes/on。
+  const ipa = /^(1|true|yes|on)$/i.test(String(form.get('ipa') ?? '').trim()) ? 1 : 0;
 
   let points;
   try { points = pointsForOrder(pages, POINTS_FORMAT[format]); }
@@ -192,11 +196,11 @@ export async function onRequestPost({ request, env }) {
     results = await db.batch([
       // 1) 只有綁了手機且餘額足夠才建單；這列同時是後兩步的把關標記。
       db.prepare(
-        `INSERT INTO orders(id,email,status,language,format,pages,points,highlight_role,original_key,original_name,created,updated)
-         SELECT ?,?,?,?,?,?,?,?,?,?,?,?
+        `INSERT INTO orders(id,email,status,language,format,pages,points,highlight_role,ipa,original_key,original_name,created,updated)
+         SELECT ?,?,?,?,?,?,?,?,?,?,?,?,?
           WHERE EXISTS(SELECT 1 FROM users
                         WHERE email=? AND phone IS NOT NULL AND TRIM(phone)<>'' AND points>=?)`
-      ).bind(orderId, user.email, 'pending_confirmation', language, format, pages, points, highlightRole,
+      ).bind(orderId, user.email, 'pending_confirmation', language, format, pages, points, highlightRole, ipa,
              originalKey, originalName, now, now, user.email, points),
       // 2) 訂單建成了才扣點（batch 是交易，條件與第 1 步一致，不會競態超扣）。
       db.prepare(
@@ -242,7 +246,7 @@ export async function onRequestPost({ request, env }) {
   ]);
   const order = publicOrder(orderRow || {
     id: orderId, email: user.email, status: 'pending_confirmation', language, format,
-    pages, points, highlight_role: highlightRole, original_name: originalName, created: now, updated: now,
+    pages, points, highlight_role: highlightRole, ipa, original_name: originalName, created: now, updated: now,
   }, []);
   // 通知信失敗不推翻訂單，只在回應標 notify:false。
   const notify = await notifyNewOrder(env,

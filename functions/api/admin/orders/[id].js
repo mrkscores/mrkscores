@@ -56,7 +56,7 @@ async function loadOrder(db, id) {
   }));
   return {
     id: row.id, email: row.email, name: row.user_name || null, status: row.status,
-    language: row.language, format: row.format, pages: row.pages, points: row.points, highlight_role: row.highlight_role || null,
+    language: row.language, format: row.format, pages: row.pages, points: row.points, highlight_role: row.highlight_role || null, ipa: row.ipa ? 1 : 0,
     original_key: row.original_key, original_name: row.original_name,
     created: row.created, updated: row.updated,
     userPoints: row.user_points ?? null,
