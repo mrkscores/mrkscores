@@ -1861,7 +1861,7 @@ window.__applyLangReady=true;applyLang(currentLang);
 (function(){
   var root=document.documentElement;
   if(!root.classList.contains('reveal-js'))return;
-  var SEL=['.hero-copy>*','.kaiye-fig','.lang-demo','main section h2','main section .lede','.rail>*','.rail-nav','.who-note','.wall-note','.about>img','.about>div>*','.stats>*','.works>*','.tile','.vault','.live-card','.num-card','.kaiye-big','.big-cta','.step-card','.steps-cta','.price-note','.faq details','.final>*','footer>*'].join(',');
+  var SEL=['.hero-copy>*','.kaiye-fig','.lang-demo','main section h2','main section .lede','main section .one','.rail>*','.rail-nav','.who-note','.wall-note','.about>img','.about>div>*','.stats>*','.works>*','.tile','.vault','.live-card','.num-card','.kaiye-big','.big-cta','.step-card','.steps-cta','.price-note','.faq details','.final>*','footer>*'].join(',');
   var els=[].slice.call(document.querySelectorAll(SEL));
   els.forEach(function(el){el.classList.add('rv');});
   function show(el,instant,delay){
@@ -1888,15 +1888,9 @@ window.__applyLangReady=true;applyLang(currentLang);
         [].forEach.call(rail.children,function(c,j){io.unobserve(c);show(c,false,Math.min(j,5)*110);});
       }else show(e.target,false,Math.min(i,5)*110);});
   },{threshold:0,rootMargin:'0px 0px -12% 0px'});
-  /* 等頁面定版（i18n 套用＋字體＋load）才開始觀察：
-     否則首屏下方第一組四卡會在載入未定版、還看不見時就被觸發播完，
-     使用者滑到時只看到瞬間出現（其他深處卡片不受影響） */
-  var started=false;
-  function start(){if(started)return;started=true;
-    els.forEach(function(el){io.observe(el);});showTarget();}
-  var settle=function(){requestAnimationFrame(function(){requestAnimationFrame(start);});};
-  if(document.readyState==='complete')settle();
-  else{window.addEventListener('load',settle);setTimeout(settle,1800);}
+  /* 全站同一套 reveal：所有標題與卡片（含藍綠紫黃四卡與其上方標題）
+     走完全相同的觀察與浮現路徑，無任何特例處理 */
+  els.forEach(function(el){io.observe(el);});showTarget();
   window.addEventListener('hashchange',showTarget);
   document.querySelectorAll('a[href^="#"]').forEach(function(a){
     a.addEventListener('click',function(){
