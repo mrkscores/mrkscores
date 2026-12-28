@@ -1143,6 +1143,11 @@ html[lang="en"] .vault-mark{font-size:12px;letter-spacing:.03em}
  .vault.play .vault-travel,.vault.play .vault-env,.vault.play .vault-mark,.vault.play .vault-mark::after,.vault.play .vault-card::before,.vault.play .vault-card::after{animation:none}
 }
 /* 隱私標題句尾鎖頭（淡酒紅）：斜朝標題；鎖梁為圓柱管——粗細恆定、轉動不變扁，JS 逐幀算投影路徑 */
+[data-page="home"] #privacy-promise h2{white-space:nowrap}
+@media(max-width:640px){
+ [data-page="home"] #privacy-promise h2{font-size:8.4vw}
+ html[lang="en"] [data-page="home"] #privacy-promise h2{font-size:6vw}
+}
 .title-lock{position:relative;display:inline-block;width:1.38em;height:1.38em;margin-left:.1em;vertical-align:-.3em;transform:rotate(-18deg)}
 .title-lock svg{width:100%;height:100%;display:block;overflow:visible}
 .lock-body{transform-origin:32px 44px;animation:lockSettle 6s cubic-bezier(.65,0,.25,1) infinite}
