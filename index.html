@@ -1206,13 +1206,13 @@ html[lang="en"] .vault-mark{font-size:12px;letter-spacing:.03em}
       </div>
       <div class="compare" id="compare" role="slider" aria-label="原譜與抄好版對比：左右拖動" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0">
         <img id="cmpBefore" src="assets/score-orig.webp" alt="" draggable="false">
-        <img id="cmpAfter" class="after" src="assets/score-tc-4.webp" alt="" draggable="false">
+        <img id="cmpAfter" class="after" src="assets/score-tc-1.webp" alt="" draggable="false">
         <span class="cmp-label done" id="cmpDone">凱爺抄好了</span>
         <span class="cmp-label orig" id="cmpOrig">原譜</span>
         <div class="cmp-handle" id="cmpHandle"><span class="cmp-knob">&#8249;&#8250;</span></div>
       </div>
       <div class="demo-foot">
-        <span class="cmp-hint" id="cmpHint">左右拖動，看看抄前抄後</span><span class="cmp-pager"><button type="button" id="cmpPrev" aria-label="Previous page">&#8249;</button><span class="pg" id="cmpPage">1 / 6</span><button type="button" id="cmpNext" aria-label="Next page">&#8250;</button></span>
+        <span class="cmp-hint" id="cmpHint">左右拖動，看看抄前抄後</span><span class="cmp-pager"><button type="button" id="cmpPrev" aria-label="Previous page">&#8249;</button><span class="pg" id="cmpPage">1 / 4</span><button type="button" id="cmpNext" aria-label="Next page">&#8250;</button></span>
         <div class="legend"><span><b class="b">藍字</b> 歌詞逐句翻譯</span><span><b class="g">綠字</b> 速度／表情術語</span><span><b class="p">紫字</b> IPA 音標</span></div>
       </div>
     </div>
@@ -1681,6 +1681,7 @@ function annoHeroWord(){return annoById(annoId).hero[currentLang];}
 function annoLabel(){return annoById(annoId).label[currentLang];}
 function setAnno(id,manual){
   annoId=id; if(manual)annoManual=true;
+  try{sessionStorage.setItem('mrk-anno-lang',{'zh-Hans':'sc','zh-Hant':'tc'}[id]||id);}catch(e){}
   if(window.refreshDynamicUI)window.refreshDynamicUI();
 }
 function annoTitle(lang){
@@ -1790,10 +1791,10 @@ document.querySelectorAll('.lang-switch button').forEach(function(btn){
 // Same draw as the desk page (sessionStorage 'mrk-score-pick', same song order):
 // reloading either page redraws; navigating between pages keeps the same song.
 var CMP_SONGS=[
-  {prefix:'score',pages:6,start:4,title:{tc:'Schumann — Dichterliebe《詩人之戀》',sc:'Schumann — Dichterliebe《诗人之恋》',en:'Schumann — Dichterliebe'}},
-  {prefix:'score2',pages:5,start:4,title:{tc:'Mozart —《費加羅的婚禮》「Voi che sapete」',sc:'Mozart —《费加罗的婚礼》「Voi che sapete」',en:'Mozart — Le nozze di Figaro, “Voi che sapete”'}},
-  {prefix:'score3',pages:5,start:3,title:{tc:'Bizet —《採珠人》二重唱',sc:'Bizet —《采珠人》二重唱',en:'Bizet — Les pêcheurs de perles, duet'}},
-  {prefix:'score4',pages:4,start:2,title:{tc:'Schubert —《冬之旅》「菩提樹」',sc:'Schubert —《冬之旅》「菩提树」',en:'Schubert — Winterreise, “Der Lindenbaum”'}}
+  {prefix:'score',pages:4,start:1,title:{tc:'Schumann — Dichterliebe《詩人之戀》',sc:'Schumann — Dichterliebe《诗人之恋》',en:'Schumann — Dichterliebe'}},
+  {prefix:'score2',pages:3,start:1,title:{tc:'Mozart —《魔笛》「Ach ich fühl\'s」',sc:'Mozart —《魔笛》「Ach ich fühl\'s」',en:'Mozart — Die Zauberflöte, “Ach ich fühl\'s”'}},
+  {prefix:'score3',pages:11,start:1,title:{tc:'Verdi —《茶花女》「Libiamo」',sc:'Verdi —《茶花女》「Libiamo」',en:'Verdi — La traviata, “Libiamo”'}},
+  {prefix:'score4',pages:3,start:1,title:{tc:'Giordani —「Caro mio ben」',sc:'Giordani —「Caro mio ben」',en:'Giordani — “Caro mio ben”'}}
 ];
 var CMP_TXT={
   tc:{done:'凱爺抄好了',orig:'原譜',hint:'拖動對比抄前抄後，點按鈕翻頁',aria:'原譜與抄好版對比：左右拖動'},

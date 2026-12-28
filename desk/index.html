@@ -316,15 +316,15 @@
      重整任一頁重新隨機；頁面間跳轉保持同一首。面板文案與 3D 譜面共用同一抽選結果。
      prefix 對應 assets/{prefix}-{lang}-{頁}.webp；只預載抽中曲目的三語圖，省流量。 */
   var SCORES = [
-    { prefix:'score',  pages:6, name:{ sc:'舒曼《诗人之恋》前四首', tc:'舒曼《詩人之戀》前四首',
-        en:'the first four songs of Schumann’s Dichterliebe' } },
-    { prefix:'score2', pages:5, name:{ sc:'莫扎特《费加罗的婚礼》「Voi che sapete」', tc:'莫札特《費加羅的婚禮》「Voi che sapete」',
-        en:'“Voi che sapete” from Mozart’s Le nozze di Figaro' } },
-    { prefix:'score3', pages:5, highlight:true,
-      name:{ sc:'比才《采珠人》二重唱「Au fond du temple saint」', tc:'比才《採珠人》二重唱「Au fond du temple saint」',
-        en:'the “Au fond du temple saint” duet from Bizet’s Les pêcheurs de perles' } },
-    { prefix:'score4', pages:4, name:{ sc:'舒伯特《冬之旅》「菩提树」', tc:'舒伯特《冬之旅》「菩提樹」',
-        en:'“Der Lindenbaum” from Schubert’s Winterreise' } }
+    { prefix:'score',  pages:4, name:{ sc:'舒曼《诗人之恋》前三首', tc:'舒曼《詩人之戀》前三首',
+        en:'the first three songs of Schumann’s Dichterliebe' } },
+    { prefix:'score2', pages:3, name:{ sc:'莫扎特《魔笛》帕米娜「Ach ich fühl\'s」', tc:'莫札特《魔笛》帕米娜「Ach ich fühl\'s」',
+        en:'Pamina’s “Ach ich fühl\'s” from Mozart’s Die Zauberflöte' } },
+    { prefix:'score3', pages:11, highlight:true,
+      name:{ sc:'威尔第《茶花女》「Libiamo」', tc:'威爾第《茶花女》「Libiamo」',
+        en:'“Libiamo” from Verdi’s La traviata' } },
+    { prefix:'score4', pages:3, name:{ sc:'乔尔达尼「Caro mio ben」', tc:'喬爾達尼「Caro mio ben」',
+        en:'Giordani’s “Caro mio ben”' } }
   ];
   /* 抽選規則（2026-12-20 修）：navigation type 在 iOS/內嵌瀏覽器不可靠，改用站內跳轉旗標。
      站內跨頁連結點擊時設 'mrk-keep-score'=1；載入時有旗標才沿用既有索引（並清旗標），
@@ -352,17 +352,17 @@
   function scoreBodyText(lang){
     var name = pick.name[lang];
     if (lang === 'sc') return '桌上这份是真的乐谱成品——' + name +
-      '。蓝字歌词翻译、绿字速度与表情术语，一句一句抄在乐句上方。' +
-      (pick.highlight ? '黄色高光标的是纳迪尔（Nadir）的声部。' : '') +
-      '\n\n欢迎左右滑翻页看看凯爷的心血。💦\n桌上有放大镜，拿起来拖到谱面上，看蓝绿字抄得有多细。';
+      '。蓝字歌词翻译、绿字速度与表情术语，一句一句抄在乐句上方；紫字 IPA 音标逐音节写在歌词下方。' +
+      (pick.highlight ? '黄色高光标的是阿尔弗雷多（Alfredo）的声部。' : '') +
+      '\n\n欢迎左右滑翻页看看凯爷的心血。💦\n桌上有放大镜，拿起来拖到谱面上，看蓝、绿、紫字抄得有多细。';
     if (lang === 'tc') return '桌上這份是真的樂譜成品——' + name +
-      '。藍字歌詞翻譯、綠字速度與表情術語，一句一句抄在樂句上方。' +
-      (pick.highlight ? '黃色高光標的是納迪爾（Nadir）的聲部。' : '') +
-      '\n\n歡迎左右滑翻頁看看凱爺的心血。💦\n桌上有放大鏡，拿起來拖到譜面上，看藍綠字抄得有多細。';
+      '。藍字歌詞翻譯、綠字速度與表情術語，一句一句抄在樂句上方；紫字 IPA 音標逐音節寫在歌詞下方。' +
+      (pick.highlight ? '黃色高光標的是阿爾弗雷多（Alfredo）的聲部。' : '') +
+      '\n\n歡迎左右滑翻頁看看凱爺的心血。💦\n桌上有放大鏡，拿起來拖到譜面上，看藍、綠、紫字抄得有多細。';
     return 'This is a real finished score on the desk — ' + name +
-      '. Lyric translations in blue, tempo and expression markings in green, copied phrase by phrase above the vocal line.' +
-      (pick.highlight ? ' The yellow highlight marks Nadir’s part.' : '') +
-      '\n\nSwipe to turn the pages and take a look at Mr. K’s handiwork.💦\nThere is a magnifier on the desk — pick it up and drag it over the score to see how fine the blue and green writing is.';
+      '. Lyric translations in blue, tempo and expression markings in green, copied phrase by phrase above the vocal line; IPA in purple under every syllable.' +
+      (pick.highlight ? ' The yellow highlight marks Alfredo’s part.' : '') +
+      '\n\nSwipe to turn the pages and take a look at Mr. K’s handiwork.💦\nThere is a magnifier on the desk — pick it up and drag it over the score to see how fine the blue, green and purple writing is.';
   }
   var cur = 'sc';
   // 首次造訪自動偵測手機/瀏覽器語言：簡體→sc、繁體→tc、其他→en。
@@ -403,7 +403,7 @@
       btn.classList.toggle('on', on);
       btn.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
-    if (persist) { try { localStorage.setItem('mrk-lang', lang); } catch(e){} }
+    if (persist) { try { localStorage.setItem('mrk-lang', lang); sessionStorage.removeItem('mrk-anno-lang'); } catch(e){} }
     if (window.__deskOnLang) window.__deskOnLang(lang); // 3D 貼圖文字同步重繪
   }
   document.querySelectorAll('.lang-switch button').forEach(function(btn){
@@ -1030,11 +1030,13 @@ scoreGroup.rotation.y = -0.06;
   /* 真譜翻頁書：曲目池四首（Dichterliebe 6 頁／Voi che sapete 5 頁／採珠人二重唱 5 頁／
      Der Lindenbaum 4 頁），每次載入等機率隨機抽一首（抽選在三語 script，面板文案共用）。
      只預載抽中曲目的三語圖；奇數頁最後跨頁右邊補奶油空白紙頁。 */
-  const pick = window.__deskScorePick || { prefix: 'score', pages: 6 };
+  const pick = window.__deskScorePick || { prefix: 'score', pages: 4 };
   const PAGES = pick.pages, SPREADS = Math.ceil(PAGES / 2);
   const scoreTex = {};
   const texLoader = new THREE.TextureLoader();
-  for (const lg of ['sc', 'tc', 'en']) { scoreTex[lg] = [];
+  let annoTexLang=null; try{const a=sessionStorage.getItem('mrk-anno-lang'); if(['sc','tc','en','ja','ko','de','fr','es','it','pt','ru'].includes(a)) annoTexLang=a;}catch(e){}
+  window.__deskAnnoLang=()=>annoTexLang;
+  for (const lg of [...new Set(['sc','tc','en',annoTexLang].filter(Boolean))]) { scoreTex[lg] = [];
     for (let i = 1; i <= PAGES; i++) {
       const t = texLoader.load(`../assets/${pick.prefix}-${lg}-${i}.webp`, loaded => {
         loaded.colorSpace = THREE.SRGBColorSpace; loaded.anisotropy = MAX_ANISO;
@@ -1054,7 +1056,7 @@ scoreGroup.rotation.y = -0.06;
     g.fillStyle = vig; g.fillRect(0, 0, w, h);
   });
   if (renderer.initTexture) renderer.initTexture(blankTex);
-  const pageAt = idx => idx < PAGES ? scoreTex[curLang][idx] : blankTex;
+  const pageAt = idx => { let a=null; try{a=sessionStorage.getItem('mrk-anno-lang');}catch(e){} return idx < PAGES ? scoreTex[(a&&scoreTex[a])?a:curLang][idx] : blankTex; };
   const pageMat = () => new THREE.MeshBasicMaterial({ color: 0xd9cdb4, toneMapped: false }); // 暖灰壓暗融入夜色，不受光零閃爍
   const leftPage = mkPage(null, -1), rightPage = mkPage(null, 1);
   leftPage.material = pageMat(); rightPage.material = pageMat();
@@ -1129,7 +1131,7 @@ scoreGroup.rotation.y = -0.06;
     const target = spread + dir;
     if (target < 0 || target > SPREADS - 1) return;
     // 當前語言貼圖未載完不翻：避免葉面先空白、圖在動畫中途跳出來
-    if (!scoreTex[curLang].every(t => t.image)) return;
+    let _a=null; try{_a=sessionStorage.getItem('mrk-anno-lang');}catch(e){} if (!scoreTex[(_a&&scoreTex[_a])?_a:curLang].every(t => t.image)) return;
     /* 貼圖只在翻頁開始前一次換好（葉面＋被揭開的底頁），動畫中途絕不換圖；
        底頁被葉面完整遮住（懸空 .012＋polygonOffset），換圖不可見。 */
     if (dir > 0) { setMap(leafFront.material, pageAt(spread * 2 + 1)); setMap(leafBack.material, pageAt(target * 2));
