@@ -971,41 +971,52 @@ footer .foot-intro,footer .foot-service{display:none}
   border:1.5px solid #fbf8f1}
 #topCta{min-height:44px;display:inline-flex;align-items:center}
 
-/* ===== 隱私保險庫場景（2026-12-27 高級動畫版）===== */
-.vault{position:relative;overflow:hidden;border-radius:36px;text-align:left;color:#f3ead2;
-  background:radial-gradient(120% 90% at 50% 0%,#24513f 0%,#14342b 46%,#0b241c 100%);
-  border:1px solid rgba(217,184,119,.45);box-shadow:0 30px 70px rgba(11,36,28,.35),inset 0 1px 0 rgba(246,207,154,.35);
+/* ===== 隱私保險庫場景（2026-12-27 高級動畫版；12-28 配色調亮高對比）===== */
+.vault{position:relative;overflow:hidden;border-radius:36px;text-align:left;color:#fff7e0;
+  background:
+    radial-gradient(70% 46% at 18% 0%,rgba(64,200,160,.34),transparent 68%),
+    radial-gradient(64% 44% at 86% 8%,rgba(120,90,255,.20),transparent 70%),
+    radial-gradient(80% 52% at 50% 108%,rgba(246,190,90,.26),transparent 72%),
+    radial-gradient(125% 95% at 50% 0%,#2e7d5e 0%,#17503c 48%,#0a2e22 100%);
+  border:1.5px solid rgba(255,214,140,.75);
+  box-shadow:0 34px 80px rgba(8,40,30,.45),inset 0 1px 0 rgba(255,232,180,.65),inset 0 0 90px rgba(64,220,170,.14);
   padding:56px 28px 48px}
-.vault::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
-  background:repeating-linear-gradient(to bottom,transparent 0 46px,rgba(217,184,119,.07) 46px 47px)}
+.vault::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.85;
+  background:repeating-linear-gradient(to bottom,transparent 0 46px,rgba(255,222,150,.13) 46px 47.5px)}
 .vault::after{content:"";position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(60% 42% at 50% 46%,rgba(246,207,154,.16),transparent 70%)}
+  background:radial-gradient(62% 44% at 50% 46%,rgba(255,214,140,.30),transparent 72%)}
 .vault-door{position:absolute;left:50%;top:50%;width:min(560px,130vw);aspect-ratio:1;transform:translate(-50%,-50%);
-  opacity:.16;pointer-events:none;animation:vaultSpin 90s linear infinite}
+  opacity:.34;pointer-events:none;animation:vaultSpin 90s linear infinite;filter:drop-shadow(0 0 18px rgba(255,210,120,.35))}
 @keyframes vaultSpin{to{transform:translate(-50%,-50%) rotate(360deg)}}
-.vault-note{position:absolute;color:rgba(246,207,154,.5);pointer-events:none;animation:vaultFloat 7s ease-in-out infinite alternate}
+.vault-note{position:absolute;color:rgba(255,226,160,.92);pointer-events:none;animation:vaultFloat 7s ease-in-out infinite alternate;
+  text-shadow:0 0 16px rgba(255,205,110,.85)}
 @keyframes vaultFloat{from{transform:translateY(0) rotate(-4deg)}to{transform:translateY(-14px) rotate(5deg)}}
 .vault-track{position:relative;z-index:1;height:600px;max-width:920px;margin:0 auto}
-.vault-rail{position:absolute;left:50%;top:4%;bottom:4%;width:2px;transform:translateX(-50%);
-  background:linear-gradient(to bottom,transparent,rgba(217,184,119,.35) 12%,rgba(217,184,119,.35) 88%,transparent)}
-.vault-rail i{position:absolute;inset:0;background:linear-gradient(to bottom,#f6cf9a,#d9b877);
-  box-shadow:0 0 14px rgba(246,207,154,.8);transform-origin:top;transform:scaleY(0)}
+.vault-rail{position:absolute;left:50%;top:4%;bottom:4%;width:3px;transform:translateX(-50%);border-radius:3px;
+  background:linear-gradient(to bottom,transparent,rgba(255,222,150,.55) 12%,rgba(255,222,150,.55) 88%,transparent)}
+.vault-rail i{position:absolute;inset:0;border-radius:3px;background:linear-gradient(to bottom,#fff0c0,#f5c15e);
+  box-shadow:0 0 22px rgba(255,205,110,.95),0 0 6px rgba(255,240,200,.9);transform-origin:top;transform:scaleY(0)}
 .vault.play .vault-rail i{animation:vaultFillY 14s ease-in-out infinite}
 @keyframes vaultFillY{0%{transform:scaleY(0)}12%{transform:scaleY(.14)}30%{transform:scaleY(.38)}54%{transform:scaleY(.62)}78%,92%{transform:scaleY(.88)}100%{transform:scaleY(0)}}
 .vault-stop{position:absolute;left:0;right:0;height:25%;display:flex;align-items:center}
 .vault-stop:nth-child(2){top:0}.vault-stop:nth-child(3){top:25%}.vault-stop:nth-child(4){top:50%}.vault-stop:nth-child(5){top:75%}
 .vault-node{position:absolute;left:50%;top:50%;width:58px;height:58px;transform:translate(-50%,-50%);z-index:2;
-  border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#2c5c47,#10291f 75%);
-  border:1.5px solid rgba(217,184,119,.75);color:#f6cf9a;font-family:"Noto Serif TC","Noto Serif SC",serif;
-  font-weight:900;font-size:24px;box-shadow:0 0 0 6px rgba(217,184,119,.08),0 10px 24px rgba(0,0,0,.35)}
+  border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 28%,#3d8a68,#123c2d 78%);
+  border:2px solid #ffd98f;color:#ffe9b8;font-family:"Noto Serif TC","Noto Serif SC",serif;
+  font-weight:900;font-size:24px;text-shadow:0 0 14px rgba(255,215,140,.8);
+  box-shadow:0 0 0 7px rgba(255,214,140,.14),0 0 30px rgba(255,205,110,.45),0 12px 26px rgba(0,0,0,.4)}
+.vault-stop:nth-child(2) .vault-node{box-shadow:0 0 0 7px rgba(80,170,255,.16),0 0 34px rgba(80,170,255,.65),0 12px 26px rgba(0,0,0,.4)}
+.vault-stop:nth-child(3) .vault-node{box-shadow:0 0 0 7px rgba(60,230,150,.16),0 0 34px rgba(60,230,150,.6),0 12px 26px rgba(0,0,0,.4)}
+.vault-stop:nth-child(4) .vault-node{box-shadow:0 0 0 7px rgba(190,130,255,.18),0 0 34px rgba(190,130,255,.65),0 12px 26px rgba(0,0,0,.4)}
+.vault-stop:nth-child(5) .vault-node{box-shadow:0 0 0 7px rgba(255,205,110,.18),0 0 36px rgba(255,205,110,.75),0 12px 26px rgba(0,0,0,.4)}
 html[lang="en"] .vault-node{font-size:13px;letter-spacing:.02em}
 html[lang="en"] .vault-label h3{font-size:17.5px}
-.vault-node::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:1px solid rgba(246,207,154,.0)}
+.vault-node::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:2px solid rgba(255,222,150,0)}
 .vault.play .vault-node::after{animation:vaultPing 14s ease-out infinite}
 .vault-stop:nth-child(3) .vault-node::after{animation-delay:3.4s}
 .vault-stop:nth-child(4) .vault-node::after{animation-delay:6.8s}
 .vault-stop:nth-child(5) .vault-node::after{animation-delay:10.2s}
-@keyframes vaultPing{0%,4%{inset:-7px;border-color:rgba(246,207,154,0)}8%{border-color:rgba(246,207,154,.85)}16%,100%{inset:-26px;border-color:rgba(246,207,154,0)}}
+@keyframes vaultPing{0%,4%{inset:-7px;border-color:rgba(255,222,150,0)}8%{border-color:rgba(255,232,180,.95)}16%,100%{inset:-28px;border-color:rgba(255,222,150,0)}}
 .vault-label{width:44%;opacity:0;transform:translateY(16px)}
 .vault.play .vault-label{animation:vaultIn 1s cubic-bezier(.22,1,.36,1) forwards}
 .vault-stop:nth-child(3) .vault-label{animation-delay:.35s}
@@ -1014,29 +1025,34 @@ html[lang="en"] .vault-label h3{font-size:17.5px}
 @keyframes vaultIn{to{opacity:1;transform:none}}
 .vault-stop:nth-child(odd) .vault-label{margin-left:auto;text-align:left;padding-left:30px}
 .vault-stop:nth-child(even) .vault-label{text-align:right;padding-right:30px}
-.vault-label h3{margin:0 0 5px;font-size:20px;color:#f6cf9a;letter-spacing:.02em;text-wrap:balance}
-.vault-label p{margin:0;font-size:14px;line-height:1.65;color:rgba(243,234,210,.82);text-wrap:balance}
+.vault-label h3{margin:0 0 5px;font-size:20px;color:#ffd98f;letter-spacing:.02em;text-wrap:balance;
+  text-shadow:0 0 18px rgba(255,205,110,.55)}
+.vault-stop:nth-child(2) .vault-label h3{color:#aed8ff;text-shadow:0 0 18px rgba(90,175,255,.65)}
+.vault-stop:nth-child(3) .vault-label h3{color:#a2f2c6;text-shadow:0 0 18px rgba(70,235,155,.6)}
+.vault-stop:nth-child(4) .vault-label h3{color:#e2c6ff;text-shadow:0 0 18px rgba(195,140,255,.65)}
+.vault-label p{margin:0;font-size:14px;line-height:1.65;color:rgba(255,251,238,.97);text-wrap:balance;
+  text-shadow:0 1px 10px rgba(0,0,0,.35)}
 .vault-capsule{position:absolute;left:50%;top:12.5%;z-index:3;width:64px;height:44px;margin:-22px 0 0 -32px;
-  filter:drop-shadow(0 14px 22px rgba(0,0,0,.45))}
+  filter:drop-shadow(0 0 20px rgba(255,215,140,.65)) drop-shadow(0 14px 22px rgba(0,0,0,.45))}
 .vault.play .vault-capsule{animation:vaultTravelY 14s ease-in-out infinite}
 @keyframes vaultTravelY{
  0%,14%{top:12.5%;transform:rotate(-3deg)}26%,38%{top:37.5%;transform:rotate(3deg)}
  50%,62%{top:62.5%;transform:rotate(-3deg)}74%,90%{top:87.5%;transform:rotate(2deg)}
  100%{top:12.5%;transform:rotate(-3deg)}}
-.vault-env{position:absolute;inset:0;border-radius:9px;background:linear-gradient(160deg,#fffaf0,#f1e3c2);
-  border:1px solid rgba(176,138,62,.65);overflow:hidden}
+.vault-env{position:absolute;inset:0;border-radius:9px;background:linear-gradient(160deg,#ffffff,#ffeec4);
+  border:1.5px solid rgba(230,180,90,.95);overflow:hidden;box-shadow:inset 0 1px 0 #fff}
 .vault-env::before{content:"";position:absolute;inset:9px 10px auto;height:22px;
-  background:repeating-linear-gradient(to bottom,rgba(20,52,43,.4) 0 1.5px,transparent 1.5px 6px)}
+  background:repeating-linear-gradient(to bottom,rgba(18,64,50,.55) 0 1.5px,transparent 1.5px 6px)}
 .vault-env::after{content:"♪";position:absolute;right:5px;bottom:1px;width:21px;height:21px;border-radius:50%;
-  background:radial-gradient(circle at 35% 30%,#e8c987,#b08a3e);color:#14342b;font-size:12px;font-weight:900;
-  display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.3)}
-.vault-lock{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:1;color:rgba(246,207,154,.85);
-  font-size:13px;letter-spacing:.34em;text-indent:.34em}
+  background:radial-gradient(circle at 35% 30%,#ffe3a0,#d99a35);color:#123c2d;font-size:12px;font-weight:900;
+  display:grid;place-items:center;box-shadow:0 0 12px rgba(255,205,110,.8),0 2px 6px rgba(0,0,0,.3)}
+.vault-lock{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:1;color:#ffe3a6;
+  font-size:13px;letter-spacing:.34em;text-indent:.34em;text-shadow:0 0 14px rgba(255,210,120,.8)}
 @media(min-width:821px){
  .vault{padding:64px 40px 56px}
  .vault-track{height:430px}
- .vault-rail{left:4%;right:4%;top:50%;bottom:auto;width:auto;height:2px;transform:translateY(-50%);
-   background:linear-gradient(to right,transparent,rgba(217,184,119,.35) 10%,rgba(217,184,119,.35) 90%,transparent)}
+ .vault-rail{left:4%;right:4%;top:50%;bottom:auto;width:auto;height:3px;transform:translateY(-50%);
+   background:linear-gradient(to right,transparent,rgba(255,222,150,.55) 10%,rgba(255,222,150,.55) 90%,transparent)}
  .vault-rail i{transform-origin:left;transform:scaleX(0)}
  .vault.play .vault-rail i{animation:vaultFillX 14s ease-in-out infinite}
  .vault-stop{top:0!important;bottom:0;height:auto;width:25%}
@@ -1304,7 +1320,7 @@ html[lang="en"] .vault-label h3{font-size:17.5px}
     <h2>你的譜，只屬於你。</h2>
     <p class="one">全程加密傳輸、自動化處理，不經真人逐份翻閱——你的隱私，凱爺守好。</p>
     <div class="vault" id="vaultScene">
-      <svg class="vault-door" viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke="#d9b877">
+      <svg class="vault-door" viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke="#ffdc9e">
         <circle cx="100" cy="100" r="96" stroke-width="1"/><circle cx="100" cy="100" r="82" stroke-width=".6" stroke-dasharray="3 5"/>
         <circle cx="100" cy="100" r="64" stroke-width="1"/><circle cx="100" cy="100" r="30" stroke-width=".8"/>
         <g stroke-width="2.4" stroke-linecap="round"><path d="M100 36v28M100 136v28M36 100h28M136 100h28M55 55l20 20M125 125l20 20M145 55l-20 20M75 125l-20 20"/></g>
