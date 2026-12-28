@@ -702,6 +702,15 @@ p,li,.lede,.faq .a,.quote p,.final p,.about p,.scene p,.who-card p,
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;text-align:left}
 .tiles.four{grid-template-columns:repeat(4,1fr)}
 @media(max-width:820px){.tiles,.tiles.four{grid-template-columns:1fr 1fr}}
+/* 手機三磚 2+1：第三磚全寬橫式，大字左、文字右，視覺對稱 */
+@media(max-width:820px){
+.tiles:not(.four)>.tile:nth-child(3){grid-column:1/-1;display:grid;grid-template-columns:auto 1fr;column-gap:26px;align-items:center;min-height:0}
+.tiles:not(.four)>.tile:nth-child(3)>.glyph{grid-row:1/span 3;margin:0;align-self:center}
+.tiles:not(.four)>.tile:nth-child(3)>*:not(.glyph):not(.app-sticker){grid-column:2}
+.tiles:not(.four)>.tile:nth-child(3)>h3{margin-top:0}
+.tiles:not(.four)>.tile:nth-child(3)>.flow-demo{margin:0 0 8px}
+html[lang="en"] .tiles:not(.four)>.tile:nth-child(3)>.glyph,html[lang="en"] #ipa .tiles>.tile:nth-child(3)>.glyph{font-size:clamp(30px,7.5vw,44px)}
+}
 .tile{border-radius:28px;padding:34px 28px;min-height:230px;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:var(--shadow);position:relative;overflow:hidden}
 .tile .glyph{font-family:"Noto Serif TC","Noto Serif SC",serif;font-weight:900;font-size:84px;line-height:1;margin-bottom:auto;opacity:.92}
 .tile h3{font-size:27px;margin:18px 0 6px}
@@ -1205,7 +1214,7 @@ footer .foot-intro,footer .foot-service{display:none}
     <h2>問凱爺。</h2>
     <p class="one">五個問題，答完。</p>
     <div class="faq" style="text-align:left">
-      <details><summary>字會擋住音符嗎？</summary><div class="a"><p><b>不會。一個音符都不會被蓋住。</b></p><p>藍字翻譯就寫在你唱的那一句正上方，緊貼原句，眼睛一瞥就對得上。</p><p>綠字術語貼在原標記旁邊——意思就在記號旁邊，不用翻字典、不用猜。</p><p>音符、歌詞、力度記號、你自己的手寫筆記，每一條都繞開。樂句再擠，也絕不擋住你的譜。</p><p>交付前由凱爺本人逐頁檢查，保證你排練、演出都順暢。</p></div></details>
+      <details><summary>字會擋住音符嗎？</summary><div class="a"><p><b>不會。一個音符都不會被蓋住。</b></p><p>藍字翻譯就寫在你唱的那一句正上方，緊貼原句，眼睛一瞥就對得上。</p><p>綠字術語貼在原標記旁邊——意思就在記號旁邊，不用翻字典、不用猜。</p><p>紫字 IPA 音標寫在歌詞下方，唱到哪、念到哪，一樣繞開所有記號，絕不擋譜。</p><p>音符、歌詞、力度記號、你自己的手寫筆記，每一條都繞開。樂句再擠，也絕不擋住你的譜。</p><p>交付前，凱爺嚴謹的算法會把整份樂譜一字不漏地檢查過，絕不出紕漏——你排練、演出都順暢。</p></div></details>
       <details><summary>是逐字直譯嗎？</summary><div class="a"><p><b>不是，凱爺譯的是合理通順的語義，不是照字典硬翻。</b></p><p>每一首先查原劇本與詩文，弄清這一句在上下文裡真正說什麼，再用你選的語言，逐句寫成自然好懂的話。</p><p>詩人省略的主詞與連接詞會補齊；古字、雙關、文化典故，用小字附註。</p><p>重複的樂句每次重新標注；宣敘調裡誰對誰說話，也看得出來。</p><p>目標只有一個：你唱到那一句時，心裡想的畫面和角色一樣。</p></div></details>
       <details><summary>forScore／GoodNotes 能改字嗎？</summary><div class="a"><p><b>能。而且是真正的原生文字，不是貼上去的圖片。</b></p><p>forScore（.4sc）與 GoodNotes 版裡，每一條藍字、綠字都是獨立的文字框：點選就能改字、拖動位置、調整大小，不想要的整條刪掉也行。</p><p>你的手寫筆記、畫線、呼吸記號照常疊在上面，互不干擾。角色高光在 forScore 裡也可以擦除或改色。</p><p>PDF 版則是定版，適合列印與演出當天使用。</p><p>三種格式都在 iPad 上實測過，匯入就能用。</p></div></details>
       <details><summary>紫字 IPA 準嗎？要加錢嗎？</summary><div class="a"><p><b>不加錢。交譜時勾選就好，同價、不加點。</b></p><p>藍字翻譯和綠字術語是每一份的標配；紫字 IPA 是免費加選，逐音節寫在歌詞正下方，照著念就不會念錯。目前支援德文、義大利文、法文、俄文、英文（美式）歌詞。</p><p>每種語言都有嚴謹的文獻依據：義大利文、德文、法文依 David Adams《A Handbook of Diction for Singers》嚴格學術轉寫，並與 Oxford Song 專案交叉核對；英文依美式標準，以 Kathryn LaBouff《Singing and Communicating in English》（Oxford University Press）為主，並參考 Amanda Johnston《English and German Diction for Singers》與 Madeleine Marshall《The Singer's Manual of English Diction》；俄文依現代文學標準。是字典式 IPA，不是隨手拼讀。</p><p>選了角色高光，IPA 只寫你的角色；沒選，全角色都寫。在 forScore／GoodNotes 裡，紫字一樣是可編輯的原生文字框。</p></div></details>
