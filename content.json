@@ -466,9 +466,9 @@
   "這是專為歌手做的服務——凱爺是巴哈的抄譜員，三百年後還在抄，抄的是你唱的歌詞翻譯，抄上譜的語言由你選。他把歌詞一句一句譯好，亮藍色翻譯就寫在每一句樂句上方，速度與表情術語用綠字。全新紫字 IPA 發音可免費加選，逐音節寫在歌詞正下方。你手工查詞標注一首要一小時起，這段時間，留給唱歌。": "這是專為歌手做的服務——凱爺是巴哈的抄譜員，三百年後還在抄，抄的是你唱的歌詞翻譯，抄上譜的語言由你選。他把歌詞一句一句譯好，亮藍色翻譯就寫在每一句樂句上方，速度與表情術語用綠字。全新紫字 IPA 發音可免費加選，逐音節寫在歌詞正下方。你手工查詞標注一首要一小時起，這段時間，留給唱歌。",
   "藍字翻譯和綠字術語是每一份的標配；紫字 IPA 是免費加選，逐音節寫在歌詞正下方，照著念就不會念錯。目前支援德文、義大利文、法文、俄文、英文（美式）歌詞。": "藍字翻譯和綠字術語是每一份的標配；紫字 IPA 是免費加選，逐音節寫在歌詞正下方，照著念就不會念錯。目前支援德文、義大利文、法文、俄文、英文（美式）歌詞。",
   "每種語言的發音資料，都來自該語言 diction 的權威學術文獻。字典式 IPA，不是隨手拼讀。": "每種語言的發音資料，都來自該語言 diction 的權威學術文獻。字典式 IPA，不是隨手拼讀。",
-  "免": "免",
-  "免費加選，支援五語": "免費加選，支援五語",
-  "交譜時勾選就好，同價、不加點。支援德文、義大利文、法文、俄文、英文（美式）歌詞。": "交譜時勾選就好，同價、不加點。支援德文、義大利文、法文、俄文、英文（美式）歌詞。",
+  "驗": "驗",
+  "逐字驗算，精準定位": "逐字驗算，精準定位",
+  "每一份交件前都經過精準驗算，藍字、綠字、紫字定位優雅、精準，不擋音符。": "每一份交件前都經過精準驗算，藍字、綠字、紫字定位優雅、精準，不擋音符。",
   "每種語言都有嚴謹的文獻依據：義大利文、德文、法文依 David Adams《A Handbook of Diction for Singers》嚴格學術轉寫，並與 Oxford Song 專案交叉核對；英文依美式標準，以 Kathryn LaBouff《Singing and Communicating in English》（Oxford University Press）為主，並參考 Amanda Johnston《English and German Diction for Singers》與 Madeleine Marshall《The Singer's Manual of English Diction》；俄文依現代文學標準。是字典式 IPA，不是隨手拼讀。": "每種語言都有嚴謹的文獻依據：義大利文、德文、法文依 David Adams《A Handbook of Diction for Singers》嚴格學術轉寫，並與 Oxford Song 專案交叉核對；英文依美式標準，以 Kathryn LaBouff《Singing and Communicating in English》（Oxford University Press）為主，並參考 Amanda Johnston《English and German Diction for Singers》與 Madeleine Marshall《The Singer's Manual of English Diction》；俄文依現代文學標準。是字典式 IPA，不是隨手拼讀。"
  },
  "sc": {
@@ -936,9 +936,9 @@
   "這是專為歌手做的服務——凱爺是巴哈的抄譜員，三百年後還在抄，抄的是你唱的歌詞翻譯，抄上譜的語言由你選。他把歌詞一句一句譯好，亮藍色翻譯就寫在每一句樂句上方，速度與表情術語用綠字。全新紫字 IPA 發音可免費加選，逐音節寫在歌詞正下方。你手工查詞標注一首要一小時起，這段時間，留給唱歌。": "这是专为歌手做的服务——凯爷是巴赫的抄谱员，三百年后还在抄，抄的是你唱的歌词翻译，抄上谱的语言由你选，默认简体中文。他把歌词一句一句译好，亮蓝色翻译就写在每一句乐句上方，速度与表情术语用绿字。全新紫字 IPA 发音可免费加选，逐音节写在歌词正下方。你手工查词标注一首要一小时起，这段时间，留给唱歌。",
   "藍字翻譯和綠字術語是每一份的標配；紫字 IPA 是免費加選，逐音節寫在歌詞正下方，照著念就不會念錯。目前支援德文、義大利文、法文、俄文、英文（美式）歌詞。": "蓝字翻译和绿字术语是每一份的标配；紫字 IPA 是免费加选，逐音节写在歌词正下方，照着念就不会念错。目前支持德文、意大利文、法文、俄文、英文（美式）歌词。",
   "每種語言的發音資料，都來自該語言 diction 的權威學術文獻。字典式 IPA，不是隨手拼讀。": "每种语言的发音资料，都来自该语言 diction 的权威学术文献。字典式 IPA，不是随手拼读。",
-  "免": "免",
-  "免費加選，支援五語": "免费加选，支持五语",
-  "交譜時勾選就好，同價、不加點。支援德文、義大利文、法文、俄文、英文（美式）歌詞。": "交谱时勾选就好，同价、不加点。支持德文、意大利文、法文、俄文、英文（美式）歌词。",
+  "驗": "验",
+  "逐字驗算，精準定位": "逐字验算，精准定位",
+  "每一份交件前都經過精準驗算，藍字、綠字、紫字定位優雅、精準，不擋音符。": "每一份交件前都经过精准验算，蓝字、绿字、紫字定位优雅、精准，不挡音符。",
   "每種語言都有嚴謹的文獻依據：義大利文、德文、法文依 David Adams《A Handbook of Diction for Singers》嚴格學術轉寫，並與 Oxford Song 專案交叉核對；英文依美式標準，以 Kathryn LaBouff《Singing and Communicating in English》（Oxford University Press）為主，並參考 Amanda Johnston《English and German Diction for Singers》與 Madeleine Marshall《The Singer's Manual of English Diction》；俄文依現代文學標準。是字典式 IPA，不是隨手拼讀。": "每种语言都有严谨的文献依据：意大利文、德文、法文依 David Adams《A Handbook of Diction for Singers》严格学术转写，并与 Oxford Song 项目交叉核对；英文依美式标准，以 Kathryn LaBouff《Singing and Communicating in English》（Oxford University Press）为主，并参考 Amanda Johnston《English and German Diction for Singers》与 Madeleine Marshall《The Singer's Manual of English Diction》；俄文依现代文学标准。是字典式 IPA，不是随手拼读。"
  },
  "en": {
@@ -1407,9 +1407,9 @@
   "這是專為歌手做的服務——凱爺是巴哈的抄譜員，三百年後還在抄，抄的是你唱的歌詞翻譯，抄上譜的語言由你選。他把歌詞一句一句譯好，亮藍色翻譯就寫在每一句樂句上方，速度與表情術語用綠字。全新紫字 IPA 發音可免費加選，逐音節寫在歌詞正下方。你手工查詞標注一首要一小時起，這段時間，留給唱歌。": "Made for singers, full stop. Three hundred years ago Mr. K copied Bach by candlelight; these days he copies what singers need even more: what the words actually mean — in English by default, phrase by phrase, in bright blue right above the staff. Tempo and expression markings go in green. New: purple IPA pronunciation as a free add-on, syllable by syllable under the lyrics. Want a different language on the page? Pick one below. Either way, skip the hour with the dictionary and go practice.",
   "藍字翻譯和綠字術語是每一份的標配；紫字 IPA 是免費加選，逐音節寫在歌詞正下方，照著念就不會念錯。目前支援德文、義大利文、法文、俄文、英文（美式）歌詞。": "Blue translation and green markings come standard on every score. Purple IPA is the free add-on: written syllable by syllable right under the lyrics, so you can simply read it as you sing. Currently available for German, Italian, French, Russian and English (American) texts.",
   "每種語言的發音資料，都來自該語言 diction 的權威學術文獻。字典式 IPA，不是隨手拼讀。": "For every language, our pronunciation data comes from that language’s authoritative diction literature. Dictionary-grade IPA — never a rough guess.",
-  "免": "Free.",
-  "免費加選，支援五語": "Free add-on, five languages",
-  "交譜時勾選就好，同價、不加點。支援德文、義大利文、法文、俄文、英文（美式）歌詞。": "Just tick it when you submit — same price, no extra points. Available for German, Italian, French, Russian and English (American) texts.",
+  "驗": "Verified.",
+  "逐字驗算，精準定位": "Checked word by word, placed with precision",
+  "每一份交件前都經過精準驗算，藍字、綠字、紫字定位優雅、精準，不擋音符。": "Every score is carefully checked before delivery, so blue, green and purple sit exactly where they belong — elegant, precise, and never in the way of the notes.",
   "每種語言都有嚴謹的文獻依據：義大利文、德文、法文依 David Adams《A Handbook of Diction for Singers》嚴格學術轉寫，並與 Oxford Song 專案交叉核對；英文依美式標準，以 Kathryn LaBouff《Singing and Communicating in English》（Oxford University Press）為主，並參考 Amanda Johnston《English and German Diction for Singers》與 Madeleine Marshall《The Singer's Manual of English Diction》；俄文依現代文學標準。是字典式 IPA，不是隨手拼讀。": "Every language is grounded in its literature: Italian, German and French follow David Adams’ A Handbook of Diction for Singers, cross-checked against the Oxford Song project. English follows the American standard, led by Kathryn LaBouff’s Singing and Communicating in English (Oxford University Press), with Amanda Johnston’s English and German Diction for Singers and Madeleine Marshall’s The Singer’s Manual of English Diction as supporting references. Russian follows the modern literary standard. Dictionary-grade IPA — never a rough guess."
  }
 }

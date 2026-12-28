@@ -2495,7 +2495,7 @@ function animate(ts) {
   }
 
   // 呼吸式微動 + 視差（聚焦時幅度減半；呼吸用 breathT，翻頁期間凍結）
-  const ampTgt = focused === 'score' ? 0 : focused ? .22 : 1; // 樂譜聚焦呼吸+視差完全歸零，靜止譜面像素級穩定
+  const ampTgt = focused === 'score' ? 0 : focused ? .22 : 1; // 樂譜聚焦呼吸+視差完全歸零，靜止譜面穩定不晃
   ampCur += (ampTgt - ampCur) * (1 - Math.exp(-dt * 3)); if (Math.abs(ampCur - ampTgt) < .0008) ampCur = ampTgt; // 到位吸附歸零，杜絕漸近微爬
   const amp = ampCur;
   // 放大鏡湊近時相機隨鏡片左右巡覽（平滑阻尼）：直式譜面超出畫面兩側也看得到

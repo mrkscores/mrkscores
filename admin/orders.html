@@ -60,7 +60,7 @@ label{font-size:13px;font-weight:700;color:var(--green)}
 </section>
 
 <section class="card">
-<h2>瀏覽器生成三格式（排版校準＋像素自檢）</h2>
+<h2>瀏覽器生成三格式（排版校準＋精準驗算）</h2>
 <p class="sub">用這台裝置的算力跑：原譜 PDF ＋ 標注 JSON（助理翻譯產出）＋ 字型檔（繁體 NotoSansTC／簡體 Noto Sans SC，選錯會擋下缺字）→ 生成 PDF／forScore／GoodNotes 並顯示自檢報告，再一鍵上傳到上方選定的訂單。翻譯本身仍是助理人工＋兩閘門。</p>
 <div class="row">
 <div><label>原譜 PDF</label><input type="file" id="genPdf" accept="application/pdf"></div>
@@ -216,7 +216,7 @@ $("genBtn").addEventListener("click",async()=>{
   rep.textContent="渲染原譜墨跡遮罩（150dpi）…";
   const pdfBytes=new Uint8Array(await pdfF.arrayBuffer());
   const masks=await buildMasks(pdfBytes);
-  rep.textContent="排版校準＋像素自檢＋生成三格式…";
+  rep.textContent="排版校準＋精準驗算＋生成三格式…";
   const[{PDFLib,fontkit},{annotateAllFormats},wm,subsetFont]=await Promise.all([
    import("../assets/admin-tools/vendor.js"),
    import("../assets/admin-tools/formats-core.js"),
