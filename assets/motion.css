@@ -5,11 +5,10 @@
 @keyframes mrkVtIn{from{opacity:0;transform:scale(1.02)}}
 ::view-transition-old(mrk-hero),::view-transition-new(mrk-hero){animation-duration:.38s;animation-timing-function:cubic-bezier(.22,1,.36,1)}
 
-/* Reveal: transform/opacity only, short + early so fast scrolls never pop */
-.reveal-js .rv{opacity:0;transform:translate3d(0,var(--rv-y,26px),0) scale(.985);
-  transition:opacity .55s cubic-bezier(.22,1,.36,1) var(--rd,0ms),transform .55s cubic-bezier(.22,1,.36,1) var(--rd,0ms)}
+/* Scroll-linked reveal: JS sets opacity/transform per frame from scroll
+   position (no transition — the scroll itself is the animation) */
+.reveal-js .rv{opacity:0;transform:translate3d(0,64px,0) scale(.935)}
 .reveal-js .rv.in{opacity:1;transform:none}
-.reveal-js .rv.instant{transition:none}
 
 /* Off-screen sections: freeze their infinite decorative animations */
 .anim-paused,.anim-paused *,.anim-paused *::before,.anim-paused *::after{animation-play-state:paused!important}
