@@ -472,6 +472,21 @@
     "逐字驗算，精準定位": "逐字驗算，精準定位",
     "每一份交件前都經過精準驗算，藍字、綠字、紫字定位優雅、精準，不擋音符。": "每一份交件前都經過精準驗算，藍字、綠字、紫字定位優雅、精準，不擋音符。",
     "每種語言都有嚴謹的文獻依據：義大利文、德文、法文依 David Adams《A Handbook of Diction for Singers》嚴格學術轉寫，並與 Oxford Song 專案交叉核對；英文依美式標準，以 Kathryn LaBouff《Singing and Communicating in English》（Oxford University Press）為主，並參考 Amanda Johnston《English and German Diction for Singers》與 Madeleine Marshall《The Singer's Manual of English Diction》；俄文依現代文學標準。是字典式 IPA，不是隨手拼讀。": "每種語言都有嚴謹的文獻依據：義大利文、德文、法文依 David Adams《A Handbook of Diction for Singers》嚴格學術轉寫，並與 Oxford Song 專案交叉核對；英文依美式標準，以 Kathryn LaBouff《Singing and Communicating in English》（Oxford University Press）為主，並參考 Amanda Johnston《English and German Diction for Singers》與 Madeleine Marshall《The Singer's Manual of English Diction》；俄文依現代文學標準。是字典式 IPA，不是隨手拼讀。"
+,
+    "你的譜，只屬於你。": "你的譜，只屬於你。",
+    "全程加密傳輸、自動化處理，不經真人逐份翻閱——你的隱私，凱爺守好。": "全程加密傳輸、自動化處理，不經真人逐份翻閱——你的隱私，凱爺守好。",
+    "密": "密",
+    "全程加密": "全程加密",
+    "上傳、下載到儲存，全程加密傳輸，檔案加密保存。": "上傳、下載到儲存，全程加密傳輸，檔案加密保存。",
+    "自": "自",
+    "自動化處理": "自動化處理",
+    "不經真人逐份翻閱。你的譜，不會被別人看見。": "不經真人逐份翻閱。你的譜，不會被別人看見。",
+    "信": "信",
+    "Resend 寄信": "Resend 寄信",
+    "驗證碼與完成通知，由 Resend 提供技術服務，安全送達。": "驗證碼與完成通知，由 Resend 提供技術服務，安全送達。",
+    "付": "付",
+    "Stripe 付款": "Stripe 付款",
+    "付款由 Stripe 安全處理，本站不經手、也不儲存你的卡號。": "付款由 Stripe 安全處理，本站不經手、也不儲存你的卡號。"
   },
   "sc": {
     "流程": "流程",
@@ -944,6 +959,21 @@
     "逐字驗算，精準定位": "逐字验算，精准定位",
     "每一份交件前都經過精準驗算，藍字、綠字、紫字定位優雅、精準，不擋音符。": "每一份交件前都经过精准验算，蓝字、绿字、紫字定位优雅、精准，不挡音符。",
     "每種語言都有嚴謹的文獻依據：義大利文、德文、法文依 David Adams《A Handbook of Diction for Singers》嚴格學術轉寫，並與 Oxford Song 專案交叉核對；英文依美式標準，以 Kathryn LaBouff《Singing and Communicating in English》（Oxford University Press）為主，並參考 Amanda Johnston《English and German Diction for Singers》與 Madeleine Marshall《The Singer's Manual of English Diction》；俄文依現代文學標準。是字典式 IPA，不是隨手拼讀。": "每种语言都有严谨的文献依据：意大利文、德文、法文依 David Adams《A Handbook of Diction for Singers》严格学术转写，并与 Oxford Song 项目交叉核对；英文依美式标准，以 Kathryn LaBouff《Singing and Communicating in English》（Oxford University Press）为主，并参考 Amanda Johnston《English and German Diction for Singers》与 Madeleine Marshall《The Singer's Manual of English Diction》；俄文依现代文学标准。是字典式 IPA，不是随手拼读。"
+,
+    "你的譜，只屬於你。": "你的谱，只属于你。",
+    "全程加密傳輸、自動化處理，不經真人逐份翻閱——你的隱私，凱爺守好。": "全程加密传输、自动化处理，不经真人逐份翻阅——你的隐私，凯爷守好。",
+    "密": "密",
+    "全程加密": "全程加密",
+    "上傳、下載到儲存，全程加密傳輸，檔案加密保存。": "上传、下载到储存，全程加密传输，文件加密保存。",
+    "自": "自",
+    "自動化處理": "自动化处理",
+    "不經真人逐份翻閱。你的譜，不會被別人看見。": "不经真人逐份翻阅。你的谱，不会被别人看见。",
+    "信": "信",
+    "Resend 寄信": "Resend 寄信",
+    "驗證碼與完成通知，由 Resend 提供技術服務，安全送達。": "验证码与完成通知，由 Resend 提供技术服务，安全送达。",
+    "付": "付",
+    "Stripe 付款": "Stripe 付款",
+    "付款由 Stripe 安全處理，本站不經手、也不儲存你的卡號。": "付款由 Stripe 安全处理，本站不经手、也不储存你的卡号。"
   },
   "en": {
     "流程": "How it works",
@@ -1416,6 +1446,20 @@
     "驗": "Verified.",
     "逐字驗算，精準定位": "Checked word by word, placed with precision",
     "每一份交件前都經過精準驗算，藍字、綠字、紫字定位優雅、精準，不擋音符。": "Every score is carefully checked before delivery, so blue, green and purple sit exactly where they belong — elegant, precise, and never in the way of the notes.",
-    "每種語言都有嚴謹的文獻依據：義大利文、德文、法文依 David Adams《A Handbook of Diction for Singers》嚴格學術轉寫，並與 Oxford Song 專案交叉核對；英文依美式標準，以 Kathryn LaBouff《Singing and Communicating in English》（Oxford University Press）為主，並參考 Amanda Johnston《English and German Diction for Singers》與 Madeleine Marshall《The Singer's Manual of English Diction》；俄文依現代文學標準。是字典式 IPA，不是隨手拼讀。": "Every language is grounded in its literature: Italian, German and French follow David Adams’ A Handbook of Diction for Singers, cross-checked against the Oxford Song project. English follows the American standard, led by Kathryn LaBouff’s Singing and Communicating in English (Oxford University Press), with Amanda Johnston’s English and German Diction for Singers and Madeleine Marshall’s The Singer’s Manual of English Diction as supporting references. Russian follows the modern literary standard. Dictionary-grade IPA — never a rough guess."
+    "每種語言都有嚴謹的文獻依據：義大利文、德文、法文依 David Adams《A Handbook of Diction for Singers》嚴格學術轉寫，並與 Oxford Song 專案交叉核對；英文依美式標準，以 Kathryn LaBouff《Singing and Communicating in English》（Oxford University Press）為主，並參考 Amanda Johnston《English and German Diction for Singers》與 Madeleine Marshall《The Singer's Manual of English Diction》；俄文依現代文學標準。是字典式 IPA，不是隨手拼讀。": "Every language is grounded in its literature: Italian, German and French follow David Adams’ A Handbook of Diction for Singers, cross-checked against the Oxford Song project. English follows the American standard, led by Kathryn LaBouff’s Singing and Communicating in English (Oxford University Press), with Amanda Johnston’s English and German Diction for Singers and Madeleine Marshall’s The Singer’s Manual of English Diction as supporting references. Russian follows the modern literary standard. Dictionary-grade IPA — never a rough guess.",
+    "你的譜，只屬於你。": "Your score stays yours.",
+    "全程加密傳輸、自動化處理，不經真人逐份翻閱——你的隱私，凱爺守好。": "Encrypted end to end and processed automatically — never leafed through by human hands. Your privacy, guarded.",
+    "密": "Safe",
+    "全程加密": "Encrypted end to end",
+    "上傳、下載到儲存，全程加密傳輸，檔案加密保存。": "Upload, download and storage — encrypted in transit, encrypted at rest.",
+    "自": "Auto",
+    "自動化處理": "Fully automated",
+    "不經真人逐份翻閱。你的譜，不會被別人看見。": "Never leafed through page by page by a person. No one else sees your score.",
+    "信": "Mail",
+    "Resend 寄信": "Email by Resend",
+    "驗證碼與完成通知，由 Resend 提供技術服務，安全送達。": "Codes and delivery notices are sent through Resend, securely.",
+    "付": "Paid",
+    "Stripe 付款": "Payments by Stripe",
+    "付款由 Stripe 安全處理，本站不經手、也不儲存你的卡號。": "Stripe handles payment securely. We never touch or store your card number."
   }
 }
