@@ -1142,6 +1142,22 @@ html[lang="en"] .vault-mark{font-size:12px;letter-spacing:.03em}
 @media(prefers-reduced-motion:reduce){
  .vault.play .vault-travel,.vault.play .vault-env,.vault.play .vault-mark,.vault.play .vault-mark::after,.vault.play .vault-card::before,.vault.play .vault-card::after{animation:none}
 }
+/* 隱私標題句尾鎖頭（淡酒紅）：滾動進入鎖上＋光暈輕呼吸 */
+.title-lock{position:relative;display:inline-block;width:1em;height:1em;margin-left:.08em;vertical-align:-.14em}
+.title-lock svg{width:100%;height:100%;display:block;overflow:visible;animation:lockBreathe 3.6s ease-in-out infinite}
+.title-lock::after{content:"";position:absolute;inset:-38%;border-radius:50%;z-index:-1;pointer-events:none;
+  background:radial-gradient(circle,rgba(190,90,110,.5),rgba(190,90,110,0) 68%);filter:blur(6px);
+  animation:lockGlow 3.6s ease-in-out infinite}
+.lock-shackle{transform-origin:44px 32px}
+html.fx-js h2:not(.on) .lock-shackle{transform:translateY(-6px) rotate(-14deg)}
+html.fx-js h2.on .lock-shackle{animation:lockClose 1s cubic-bezier(.34,1.4,.4,1) .45s both}
+.lock-spark{opacity:0;transform-origin:center;transform-box:fill-box}
+html.fx-js h2.on .lock-spark{animation:lockSpark 1.1s ease-out 1.15s both}
+@keyframes lockClose{0%{transform:translateY(-6px) rotate(-14deg)}55%{transform:translateY(1.5px) rotate(2deg)}75%{transform:translateY(-.8px) rotate(-1deg)}100%{transform:translateY(0) rotate(0)}}
+@keyframes lockBreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+@keyframes lockGlow{0%,100%{opacity:.45;transform:scale(.92)}50%{opacity:.9;transform:scale(1.08)}}
+@keyframes lockSpark{0%{opacity:0;transform:scale(.3) rotate(0deg)}35%{opacity:1}100%{opacity:0;transform:scale(1.5) rotate(50deg)}}
+@media(prefers-reduced-motion:reduce){.title-lock svg,.title-lock::after,html.fx-js h2.on .lock-shackle,html.fx-js h2.on .lock-spark{animation:none}html.fx-js h2:not(.on) .lock-shackle{transform:none}}
 
 </style>
 <script>document.documentElement.classList.add('i18n-pending');setTimeout(function(){document.documentElement.classList.remove('i18n-pending')},1500);if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('fx-js');setTimeout(function(){if(!window.__fxReady)document.documentElement.classList.remove('fx-js')},4000);}</script>
@@ -1384,7 +1400,7 @@ html[lang="en"] .vault-mark{font-size:12px;letter-spacing:.03em}
 
   <!-- 精簡：隱私 -->
   <section id="privacy-promise" class="big-sec">
-    <h2>你的譜，只屬於你。</h2>
+    <h2>你的譜，只屬於你。<span class="title-lock" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><defs><linearGradient id="lockGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d98a9b"/><stop offset=".55" stop-color="#b84a63"/><stop offset="1" stop-color="#93354e"/></linearGradient></defs><path class="lock-shackle" d="M20 34V23a12 12 0 0 1 24 0v11" stroke="#a83e58" stroke-width="6.5" stroke-linecap="round"/><rect x="13" y="31" width="38" height="27" rx="8" fill="url(#lockGold)"/><rect x="13" y="31" width="38" height="27" rx="8" stroke="#7e2c42" stroke-width="1.6"/><circle cx="32" cy="42.5" r="4.2" fill="#14342b"/><path d="M32 45v6" stroke="#14342b" stroke-width="4.4" stroke-linecap="round"/><path class="lock-spark" d="M54 8l1.6 4.4L60 14l-4.4 1.6L54 20l-1.6-4.4L48 14l4.4-1.6z" fill="#c25b76"/><path class="lock-spark" d="M8 16l1.2 3.3L12.5 20.5l-3.3 1.2L8 25l-1.2-3.3L3.5 20.5l3.3-1.2z" fill="#d98a9b"/></svg></span></h2>
     <p class="one">全程加密傳輸、自動化處理，不經真人逐份翻閱——你的隱私，凱爺守好。</p>
     <div class="vault" id="vaultScene">
       <div class="vault-points">
