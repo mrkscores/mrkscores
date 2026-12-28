@@ -183,7 +183,7 @@ select:focus,input:focus,textarea:focus{outline:2px solid var(--brass2);border-c
 .pick.sel .plan-price{color:var(--green)}
 .estimate{display:flex;align-items:center;gap:14px;background:var(--paper2);border-radius:16px;padding:16px 18px;margin-top:24px;flex-wrap:wrap}
 .estimate .lab{font-size:14px;color:var(--muted)}
-.estimate .price{font-family:"Noto Serif TC",serif;font-weight:900;font-size:26px;color:var(--green);overflow-wrap:break-word}
+.estimate .price{font-family:"Noto Serif TC",serif;font-weight:900;font-size:26px;color:var(--green)}
 .estimate .est-note{font-size:12.5px;color:var(--muted);width:100%}
 .submit-row{margin-top:24px;text-align:center}
 .submit-row .btn{width:100%;justify-content:center}
@@ -970,6 +970,96 @@ footer .foot-intro,footer .foot-service{display:none}
   font-size:11.5px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;
   border:1.5px solid #fbf8f1}
 #topCta{min-height:44px;display:inline-flex;align-items:center}
+
+/* ===== 隱私保險庫場景（2026-12-27 高級動畫版）===== */
+.vault{position:relative;overflow:hidden;border-radius:36px;text-align:left;color:#f3ead2;
+  background:radial-gradient(120% 90% at 50% 0%,#24513f 0%,#14342b 46%,#0b241c 100%);
+  border:1px solid rgba(217,184,119,.45);box-shadow:0 30px 70px rgba(11,36,28,.35),inset 0 1px 0 rgba(246,207,154,.35);
+  padding:56px 28px 48px}
+.vault::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background:repeating-linear-gradient(to bottom,transparent 0 46px,rgba(217,184,119,.07) 46px 47px)}
+.vault::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(60% 42% at 50% 46%,rgba(246,207,154,.16),transparent 70%)}
+.vault-door{position:absolute;left:50%;top:50%;width:min(560px,130vw);aspect-ratio:1;transform:translate(-50%,-50%);
+  opacity:.16;pointer-events:none;animation:vaultSpin 90s linear infinite}
+@keyframes vaultSpin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.vault-note{position:absolute;color:rgba(246,207,154,.5);pointer-events:none;animation:vaultFloat 7s ease-in-out infinite alternate}
+@keyframes vaultFloat{from{transform:translateY(0) rotate(-4deg)}to{transform:translateY(-14px) rotate(5deg)}}
+.vault-track{position:relative;z-index:1;height:600px;max-width:920px;margin:0 auto}
+.vault-rail{position:absolute;left:50%;top:4%;bottom:4%;width:2px;transform:translateX(-50%);
+  background:linear-gradient(to bottom,transparent,rgba(217,184,119,.35) 12%,rgba(217,184,119,.35) 88%,transparent)}
+.vault-rail i{position:absolute;inset:0;background:linear-gradient(to bottom,#f6cf9a,#d9b877);
+  box-shadow:0 0 14px rgba(246,207,154,.8);transform-origin:top;transform:scaleY(0)}
+.vault.play .vault-rail i{animation:vaultFillY 14s ease-in-out infinite}
+@keyframes vaultFillY{0%{transform:scaleY(0)}12%{transform:scaleY(.14)}30%{transform:scaleY(.38)}54%{transform:scaleY(.62)}78%,92%{transform:scaleY(.88)}100%{transform:scaleY(0)}}
+.vault-stop{position:absolute;left:0;right:0;height:25%;display:flex;align-items:center}
+.vault-stop:nth-child(2){top:0}.vault-stop:nth-child(3){top:25%}.vault-stop:nth-child(4){top:50%}.vault-stop:nth-child(5){top:75%}
+.vault-node{position:absolute;left:50%;top:50%;width:58px;height:58px;transform:translate(-50%,-50%);z-index:2;
+  border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#2c5c47,#10291f 75%);
+  border:1.5px solid rgba(217,184,119,.75);color:#f6cf9a;font-family:"Noto Serif TC","Noto Serif SC",serif;
+  font-weight:900;font-size:24px;box-shadow:0 0 0 6px rgba(217,184,119,.08),0 10px 24px rgba(0,0,0,.35)}
+html[lang="en"] .vault-node{font-size:13px;letter-spacing:.02em}
+html[lang="en"] .vault-label h3{font-size:17.5px}
+.vault-node::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:1px solid rgba(246,207,154,.0)}
+.vault.play .vault-node::after{animation:vaultPing 14s ease-out infinite}
+.vault-stop:nth-child(3) .vault-node::after{animation-delay:3.4s}
+.vault-stop:nth-child(4) .vault-node::after{animation-delay:6.8s}
+.vault-stop:nth-child(5) .vault-node::after{animation-delay:10.2s}
+@keyframes vaultPing{0%,4%{inset:-7px;border-color:rgba(246,207,154,0)}8%{border-color:rgba(246,207,154,.85)}16%,100%{inset:-26px;border-color:rgba(246,207,154,0)}}
+.vault-label{width:44%;opacity:0;transform:translateY(16px)}
+.vault.play .vault-label{animation:vaultIn 1s cubic-bezier(.22,1,.36,1) forwards}
+.vault-stop:nth-child(3) .vault-label{animation-delay:.35s}
+.vault-stop:nth-child(4) .vault-label{animation-delay:.7s}
+.vault-stop:nth-child(5) .vault-label{animation-delay:1.05s}
+@keyframes vaultIn{to{opacity:1;transform:none}}
+.vault-stop:nth-child(odd) .vault-label{margin-left:auto;text-align:left;padding-left:30px}
+.vault-stop:nth-child(even) .vault-label{text-align:right;padding-right:30px}
+.vault-label h3{margin:0 0 5px;font-size:20px;color:#f6cf9a;letter-spacing:.02em;text-wrap:balance}
+.vault-label p{margin:0;font-size:14px;line-height:1.65;color:rgba(243,234,210,.82);text-wrap:balance}
+.vault-capsule{position:absolute;left:50%;top:12.5%;z-index:3;width:64px;height:44px;margin:-22px 0 0 -32px;
+  filter:drop-shadow(0 14px 22px rgba(0,0,0,.45))}
+.vault.play .vault-capsule{animation:vaultTravelY 14s ease-in-out infinite}
+@keyframes vaultTravelY{
+ 0%,14%{top:12.5%;transform:rotate(-3deg)}26%,38%{top:37.5%;transform:rotate(3deg)}
+ 50%,62%{top:62.5%;transform:rotate(-3deg)}74%,90%{top:87.5%;transform:rotate(2deg)}
+ 100%{top:12.5%;transform:rotate(-3deg)}}
+.vault-env{position:absolute;inset:0;border-radius:9px;background:linear-gradient(160deg,#fffaf0,#f1e3c2);
+  border:1px solid rgba(176,138,62,.65);overflow:hidden}
+.vault-env::before{content:"";position:absolute;inset:9px 10px auto;height:22px;
+  background:repeating-linear-gradient(to bottom,rgba(20,52,43,.4) 0 1.5px,transparent 1.5px 6px)}
+.vault-env::after{content:"♪";position:absolute;right:5px;bottom:1px;width:21px;height:21px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#e8c987,#b08a3e);color:#14342b;font-size:12px;font-weight:900;
+  display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.vault-lock{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:1;color:rgba(246,207,154,.85);
+  font-size:13px;letter-spacing:.34em;text-indent:.34em}
+@media(min-width:821px){
+ .vault{padding:64px 40px 56px}
+ .vault-track{height:430px}
+ .vault-rail{left:4%;right:4%;top:50%;bottom:auto;width:auto;height:2px;transform:translateY(-50%);
+   background:linear-gradient(to right,transparent,rgba(217,184,119,.35) 10%,rgba(217,184,119,.35) 90%,transparent)}
+ .vault-rail i{transform-origin:left;transform:scaleX(0)}
+ .vault.play .vault-rail i{animation:vaultFillX 14s ease-in-out infinite}
+ .vault-stop{top:0!important;bottom:0;height:auto;width:25%}
+ .vault-stop:nth-child(2){left:0}.vault-stop:nth-child(3){left:25%}.vault-stop:nth-child(4){left:50%}.vault-stop:nth-child(5){left:75%}
+ .vault-label{position:absolute;left:50%;width:196px;margin:0!important;padding:0!important;text-align:center!important;transform:translate(-50%,14px)}
+ .vault-stop:nth-child(odd) .vault-label{bottom:calc(50% + 52px)}
+ .vault-stop:nth-child(even) .vault-label{top:calc(50% + 52px)}
+ .vault.play .vault-label{animation-name:vaultInX}
+ .vault-capsule{top:50%;left:12.5%}
+ .vault.play .vault-capsule{animation:vaultTravelX 14s ease-in-out infinite}
+}
+@keyframes vaultFillX{0%{transform:scaleX(0)}12%{transform:scaleX(.14)}30%{transform:scaleX(.38)}54%{transform:scaleX(.62)}78%,92%{transform:scaleX(.88)}100%{transform:scaleX(0)}}
+@keyframes vaultInX{to{opacity:1;transform:translate(-50%,0)}}
+@keyframes vaultTravelX{
+ 0%,14%{left:12.5%;transform:rotate(-3deg)}26%,38%{left:37.5%;transform:rotate(3deg)}
+ 50%,62%{left:62.5%;transform:rotate(-3deg)}74%,90%{left:87.5%;transform:rotate(2deg)}
+ 100%{left:12.5%;transform:rotate(-3deg)}}
+@media(prefers-reduced-motion:reduce){
+ .vault-door,.vault-note,.vault.play .vault-capsule,.vault.play .vault-rail i,.vault.play .vault-node::after{animation:none}
+ .vault-label{opacity:1;transform:none}.vault.play .vault-label{animation:none}
+ @media(min-width:821px){.vault-label{transform:translate(-50%,0)}}
+}
+
 </style>
 <script>document.documentElement.classList.add('i18n-pending');setTimeout(function(){document.documentElement.classList.remove('i18n-pending')},1500);if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('reveal-js');setTimeout(function(){if(!window.__revealReady)document.documentElement.classList.remove('reveal-js')},4000);}</script>
 <noscript><style>.i18n-pending body{visibility:visible}</style></noscript>
@@ -1213,11 +1303,26 @@ footer .foot-intro,footer .foot-service{display:none}
   <section id="privacy-promise" class="big-sec">
     <h2>你的譜，只屬於你。</h2>
     <p class="one">全程加密傳輸、自動化處理，不經真人逐份翻閱——你的隱私，凱爺守好。</p>
-    <div class="tiles four">
-      <div class="tile tile-anim" style="background:linear-gradient(150deg,#dcefe2,#b7dcc4);color:#123f2c"><div class="glyph" style="color:#14532d">密</div><h3>全程加密</h3><p>上傳、下載到儲存，全程加密傳輸，檔案加密保存。</p></div>
-      <div class="tile tile-anim" style="background:linear-gradient(150deg,#e2e9f5,#c2d2ec);color:#1d3a57"><div class="glyph" style="color:#1d4e89">自</div><h3>自動化處理</h3><p>不經真人逐份翻閱。你的譜，不會被別人看見。</p></div>
-      <div class="tile tile-anim" style="background:linear-gradient(150deg,#f3ead2,#e6d5a8);color:#5c4a14"><div class="glyph" style="color:#8a6d1a">信</div><h3>Resend 寄信</h3><p>驗證碼與完成通知，由 Resend 提供技術服務，安全送達。</p></div>
-      <div class="tile tile-anim" style="background:linear-gradient(150deg,#dff2f0,#b9e0dc);color:#0a4a4a"><div class="glyph" style="color:#0a6b6b">付</div><h3>Stripe 付款</h3><p>付款由 Stripe 安全處理，本站不經手、也不儲存你的卡號。</p></div>
+    <div class="vault" id="vaultScene">
+      <svg class="vault-door" viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke="#d9b877">
+        <circle cx="100" cy="100" r="96" stroke-width="1"/><circle cx="100" cy="100" r="82" stroke-width=".6" stroke-dasharray="3 5"/>
+        <circle cx="100" cy="100" r="64" stroke-width="1"/><circle cx="100" cy="100" r="30" stroke-width=".8"/>
+        <g stroke-width="2.4" stroke-linecap="round"><path d="M100 36v28M100 136v28M36 100h28M136 100h28M55 55l20 20M125 125l20 20M145 55l-20 20M75 125l-20 20"/></g>
+        <circle cx="100" cy="100" r="7" fill="#d9b877" stroke="none"/>
+      </svg>
+      <span class="vault-note" style="left:7%;top:9%;font-size:26px" aria-hidden="true">♪</span>
+      <span class="vault-note" style="right:8%;top:14%;font-size:19px;animation-delay:1.6s" aria-hidden="true">♩</span>
+      <span class="vault-note" style="left:10%;bottom:11%;font-size:18px;animation-delay:3s" aria-hidden="true">♬</span>
+      <span class="vault-note" style="right:7%;bottom:8%;font-size:24px;animation-delay:2.2s" aria-hidden="true">♪</span>
+      <div class="vault-track">
+        <div class="vault-rail" aria-hidden="true"><i></i></div>
+        <div class="vault-stop"><div class="vault-label"><h3>全程加密</h3><p>上傳、下載到儲存，全程加密傳輸，檔案加密保存。</p></div><div class="vault-node" aria-hidden="true">密</div></div>
+        <div class="vault-stop"><div class="vault-label"><h3>自動化處理</h3><p>不經真人逐份翻閱。你的譜，不會被別人看見。</p></div><div class="vault-node" aria-hidden="true">自</div></div>
+        <div class="vault-stop"><div class="vault-label"><h3>Resend 寄信</h3><p>驗證碼與完成通知，由 Resend 提供技術服務，安全送達。</p></div><div class="vault-node" aria-hidden="true">信</div></div>
+        <div class="vault-stop"><div class="vault-label"><h3>Stripe 付款</h3><p>付款由 Stripe 安全處理，本站不經手、也不儲存你的卡號。</p></div><div class="vault-node" aria-hidden="true">付</div></div>
+        <div class="vault-capsule" aria-hidden="true"><div class="vault-env"></div></div>
+      </div>
+      <div class="vault-lock" aria-hidden="true">✦ ✦ ✦</div>
     </div>
   </section>
 
@@ -1737,7 +1842,7 @@ window.__applyLangReady=true;applyLang(currentLang);
 (function(){
   var root=document.documentElement;
   if(!root.classList.contains('reveal-js'))return;
-  var SEL=['.hero-copy>*','.kaiye-fig','.lang-demo','main section h2','main section .lede','.rail>*','.rail-nav','.who-note','.wall-note','.about>img','.about>div>*','.stats>*','.works>*','.tile','.live-card','.num-card','.kaiye-big','.big-cta','.step-card','.steps-cta','.price-note','.faq details','.final>*','footer>*'].join(',');
+  var SEL=['.hero-copy>*','.kaiye-fig','.lang-demo','main section h2','main section .lede','.rail>*','.rail-nav','.who-note','.wall-note','.about>img','.about>div>*','.stats>*','.works>*','.tile','.vault','.live-card','.num-card','.kaiye-big','.big-cta','.step-card','.steps-cta','.price-note','.faq details','.final>*','footer>*'].join(',');
   var els=[].slice.call(document.querySelectorAll(SEL));
   els.forEach(function(el){el.classList.add('rv');});
   function show(el,instant,delay){
@@ -1845,6 +1950,19 @@ window.MrkInviteConfig={
         .catch(function(){});
     }
   }catch(e){}
+})();
+</script>
+
+<script>
+// 隱私保險庫：滾動進入才啟動場景動畫
+(function(){
+  var v=document.getElementById('vaultScene');if(!v)return;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.classList.add('play');return;}
+  if(!('IntersectionObserver' in window)){v.classList.add('play');return;}
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting){v.classList.add('play');io.disconnect();}});
+  },{threshold:.3});
+  io.observe(v);
 })();
 </script>
 </body>
