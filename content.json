@@ -468,7 +468,9 @@
   "精準度有三關卡自我校正：音節錨定、交叉校正、成品逐字像素驗證，偏差不超過 0.5pt 才交件——藍字、綠字、紫字同一套標準。": "精準度有三關卡自我校正：音節錨定、交叉校正、成品逐字像素驗證，偏差不超過 0.5pt 才交件——藍字、綠字、紫字同一套標準。",
   "選了角色高光，IPA 只寫你的角色；沒選，全角色都寫。在 forScore／GoodNotes 裡，紫字一樣是可編輯的原生文字框。": "選了角色高光，IPA 只寫你的角色；沒選，全角色都寫。在 forScore／GoodNotes 裡，紫字一樣是可編輯的原生文字框。",
   "聲樂樂譜歌詞翻譯，逐句寫在樂句上方・紫字 IPA 發音免費加選・PDF 基礎版，可加 forScore／GoodNotes": "聲樂樂譜歌詞翻譯，逐句寫在樂句上方・紫字 IPA 發音免費加選・PDF 基礎版，可加 forScore／GoodNotes",
-  "這是專為歌手做的服務——凱爺是巴哈的抄譜員，三百年後還在抄，抄的是你唱的歌詞翻譯，抄上譜的語言由你選。他把歌詞一句一句譯好，亮藍色翻譯就寫在每一句樂句上方，速度與表情術語用綠字。全新紫字 IPA 發音可免費加選，逐音節寫在歌詞正下方。你手工查詞標注一首要一小時起，這段時間，留給唱歌。": "這是專為歌手做的服務——凱爺是巴哈的抄譜員，三百年後還在抄，抄的是你唱的歌詞翻譯，抄上譜的語言由你選。他把歌詞一句一句譯好，亮藍色翻譯就寫在每一句樂句上方，速度與表情術語用綠字。全新紫字 IPA 發音可免費加選，逐音節寫在歌詞正下方。你手工查詞標注一首要一小時起，這段時間，留給唱歌。"
+  "這是專為歌手做的服務——凱爺是巴哈的抄譜員，三百年後還在抄，抄的是你唱的歌詞翻譯，抄上譜的語言由你選。他把歌詞一句一句譯好，亮藍色翻譯就寫在每一句樂句上方，速度與表情術語用綠字。全新紫字 IPA 發音可免費加選，逐音節寫在歌詞正下方。你手工查詞標注一首要一小時起，這段時間，留給唱歌。": "這是專為歌手做的服務——凱爺是巴哈的抄譜員，三百年後還在抄，抄的是你唱的歌詞翻譯，抄上譜的語言由你選。他把歌詞一句一句譯好，亮藍色翻譯就寫在每一句樂句上方，速度與表情術語用綠字。全新紫字 IPA 發音可免費加選，逐音節寫在歌詞正下方。你手工查詞標注一首要一小時起，這段時間，留給唱歌。",
+  "藍字翻譯＋綠字術語是每一份的標配；紫字 IPA 交譜時免費加選，同價、不加點。目前支援德文、義大利文、法文、俄文歌詞。選了角色高光，IPA 只寫你的角色；沒選，全角色都寫。": "藍字翻譯＋綠字術語是每一份的標配；紫字 IPA 交譜時免費加選，同價、不加點。目前支援德文、義大利文、法文、俄文歌詞。選了角色高光，IPA 只寫你的角色；沒選，全角色都寫。",
+  "藍字翻譯和綠字術語是每一份的標配；紫字 IPA 是免費加選，逐音節寫在歌詞正下方，照著念就不會念錯。目前支援德文、義大利文、法文、俄文歌詞。": "藍字翻譯和綠字術語是每一份的標配；紫字 IPA 是免費加選，逐音節寫在歌詞正下方，照著念就不會念錯。目前支援德文、義大利文、法文、俄文歌詞。"
  },
  "sc": {
   "流程": "流程",
@@ -937,7 +939,9 @@
   "精準度有三關卡自我校正：音節錨定、交叉校正、成品逐字像素驗證，偏差不超過 0.5pt 才交件——藍字、綠字、紫字同一套標準。": "精准度有三关卡自我校正：音节锚定、交叉校正、成品逐字像素验证，偏差不超过 0.5pt 才交件——蓝字、绿字、紫字同一套标准。",
   "選了角色高光，IPA 只寫你的角色；沒選，全角色都寫。在 forScore／GoodNotes 裡，紫字一樣是可編輯的原生文字框。": "选了角色高光，IPA 只写你的角色；没选，全角色都写。在 forScore／GoodNotes 里，紫字一样是可编辑的原生文字框。",
   "聲樂樂譜歌詞翻譯，逐句寫在樂句上方・紫字 IPA 發音免費加選・PDF 基礎版，可加 forScore／GoodNotes": "声乐乐谱歌词翻译，逐句写在乐句上方・紫字 IPA 发音免费加选・PDF 基础版，可加 forScore／GoodNotes",
-  "這是專為歌手做的服務——凱爺是巴哈的抄譜員，三百年後還在抄，抄的是你唱的歌詞翻譯，抄上譜的語言由你選。他把歌詞一句一句譯好，亮藍色翻譯就寫在每一句樂句上方，速度與表情術語用綠字。全新紫字 IPA 發音可免費加選，逐音節寫在歌詞正下方。你手工查詞標注一首要一小時起，這段時間，留給唱歌。": "这是专为歌手做的服务——凯爷是巴赫的抄谱员，三百年后还在抄，抄的是你唱的歌词翻译，抄上谱的语言由你选，默认简体中文。他把歌词一句一句译好，亮蓝色翻译就写在每一句乐句上方，速度与表情术语用绿字。全新紫字 IPA 发音可免费加选，逐音节写在歌词正下方。你手工查词标注一首要一小时起，这段时间，留给唱歌。"
+  "這是專為歌手做的服務——凱爺是巴哈的抄譜員，三百年後還在抄，抄的是你唱的歌詞翻譯，抄上譜的語言由你選。他把歌詞一句一句譯好，亮藍色翻譯就寫在每一句樂句上方，速度與表情術語用綠字。全新紫字 IPA 發音可免費加選，逐音節寫在歌詞正下方。你手工查詞標注一首要一小時起，這段時間，留給唱歌。": "这是专为歌手做的服务——凯爷是巴赫的抄谱员，三百年后还在抄，抄的是你唱的歌词翻译，抄上谱的语言由你选，默认简体中文。他把歌词一句一句译好，亮蓝色翻译就写在每一句乐句上方，速度与表情术语用绿字。全新紫字 IPA 发音可免费加选，逐音节写在歌词正下方。你手工查词标注一首要一小时起，这段时间，留给唱歌。",
+  "藍字翻譯＋綠字術語是每一份的標配；紫字 IPA 交譜時免費加選，同價、不加點。目前支援德文、義大利文、法文、俄文歌詞。選了角色高光，IPA 只寫你的角色；沒選，全角色都寫。": "蓝字翻译＋绿字术语是每一份的标配；紫字 IPA 交谱时免费加选，同价、不加点。目前支持德文、意大利文、法文、俄文歌词。选了角色高光，IPA 只写你的角色；没选，全角色都写。",
+  "藍字翻譯和綠字術語是每一份的標配；紫字 IPA 是免費加選，逐音節寫在歌詞正下方，照著念就不會念錯。目前支援德文、義大利文、法文、俄文歌詞。": "蓝字翻译和绿字术语是每一份的标配；紫字 IPA 是免费加选，逐音节写在歌词正下方，照着念就不会念错。目前支持德文、意大利文、法文、俄文歌词。"
  },
  "en": {
   "流程": "How it works",
@@ -1407,6 +1411,8 @@
   "精準度有三關卡自我校正：音節錨定、交叉校正、成品逐字像素驗證，偏差不超過 0.5pt 才交件——藍字、綠字、紫字同一套標準。": "Placement is held to three self-checks — syllable anchoring, cross-checking, and pixel-by-pixel verification of the finished page. Nothing ships unless every mark lands within 0.5 pt, blue, green and purple alike.",
   "選了角色高光，IPA 只寫你的角色；沒選，全角色都寫。在 forScore／GoodNotes 裡，紫字一樣是可編輯的原生文字框。": "With role highlight, IPA covers your role only; without it, every role. In forScore and GoodNotes the purple is fully editable native text, just like the blue and green.",
   "聲樂樂譜歌詞翻譯，逐句寫在樂句上方・紫字 IPA 發音免費加選・PDF 基礎版，可加 forScore／GoodNotes": "Vocal scores with the translation written in, phrase by phrase · purple IPA pronunciation as a free add-on · annotated PDF base, add forScore / GoodNotes",
-  "這是專為歌手做的服務——凱爺是巴哈的抄譜員，三百年後還在抄，抄的是你唱的歌詞翻譯，抄上譜的語言由你選。他把歌詞一句一句譯好，亮藍色翻譯就寫在每一句樂句上方，速度與表情術語用綠字。全新紫字 IPA 發音可免費加選，逐音節寫在歌詞正下方。你手工查詞標注一首要一小時起，這段時間，留給唱歌。": "Made for singers, full stop. Three hundred years ago Mr. K copied Bach by candlelight; these days he copies what singers need even more: what the words actually mean — in English by default, phrase by phrase, in bright blue right above the staff. Tempo and expression markings go in green. New: purple IPA pronunciation as a free add-on, syllable by syllable under the lyrics. Want a different language on the page? Pick one below. Either way, skip the hour with the dictionary and go practice."
+  "這是專為歌手做的服務——凱爺是巴哈的抄譜員，三百年後還在抄，抄的是你唱的歌詞翻譯，抄上譜的語言由你選。他把歌詞一句一句譯好，亮藍色翻譯就寫在每一句樂句上方，速度與表情術語用綠字。全新紫字 IPA 發音可免費加選，逐音節寫在歌詞正下方。你手工查詞標注一首要一小時起，這段時間，留給唱歌。": "Made for singers, full stop. Three hundred years ago Mr. K copied Bach by candlelight; these days he copies what singers need even more: what the words actually mean — in English by default, phrase by phrase, in bright blue right above the staff. Tempo and expression markings go in green. New: purple IPA pronunciation as a free add-on, syllable by syllable under the lyrics. Want a different language on the page? Pick one below. Either way, skip the hour with the dictionary and go practice.",
+  "藍字翻譯＋綠字術語是每一份的標配；紫字 IPA 交譜時免費加選，同價、不加點。目前支援德文、義大利文、法文、俄文歌詞。選了角色高光，IPA 只寫你的角色；沒選，全角色都寫。": "Blue translation and green markings come standard on every score. Purple IPA is a free add-on when you submit — same price, no extra points. Currently available for German, Italian, French and Russian texts. With role highlight, IPA covers your role only; without it, every role.",
+  "藍字翻譯和綠字術語是每一份的標配；紫字 IPA 是免費加選，逐音節寫在歌詞正下方，照著念就不會念錯。目前支援德文、義大利文、法文、俄文歌詞。": "Blue translation and green markings come standard on every score. Purple IPA is the free add-on: written syllable by syllable right under the lyrics, so you can simply read it as you sing. Currently available for German, Italian, French and Russian texts."
  }
 }
