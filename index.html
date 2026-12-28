@@ -891,6 +891,7 @@ p,li,.lede,.faq .a,.quote p,.final p,.about p,.scene p,.who-card p,
 .hero .bubble p span:nth-child(3){animation-delay:2.2s}
 @keyframes lineGlow{0%,100%{opacity:.62}22%,58%{opacity:1}}
 html[lang="en"] .tiles .tile .glyph{font-size:clamp(42px,5.6vw,62px)}
+html[lang="en"] #ipa .tile .glyph{font-size:clamp(32px,4.2vw,48px)}
 @media (prefers-reduced-motion: reduce){.kaiye-fig>img,.kaiye-fig::before,.kaiye-fig::after,.fig-sheen,.fig-note,.kaiye-fig .bubble,.kaiye-fig .bubble img,.kaiye-fig .bubble-head::after,.hero .bubble p span{animation:none}.hero .bubble p span{opacity:1}}
 @media (prefers-reduced-motion: reduce){.kaiye-big img,.kaiye-big::before,.kaiye-big .cap .t::after,.kb-note,.final::before,.final::after,.final-ava,.fin-note,.final .btn,.final .btn::after,.fmt-anim .glyph,.app-sticker,.fmt-pages i,.edit-bars i:nth-child(2)::after,.ink-draw path{animation:none}.ink-draw path{stroke-dashoffset:0}.kaiye-big .cap .t::after{transform:scaleX(1)}}
 
@@ -1030,7 +1031,7 @@ footer .foot-intro,footer .foot-service{display:none}
       </div>
       <div class="demo-foot">
         <span class="cmp-hint" id="cmpHint">左右拖動，看看抄前抄後</span><span class="cmp-pager"><button type="button" id="cmpPrev" aria-label="Previous page">&#8249;</button><span class="pg" id="cmpPage">1 / 6</span><button type="button" id="cmpNext" aria-label="Next page">&#8250;</button></span>
-        <div class="legend"><span><b class="b">藍字</b> 歌詞逐句翻譯</span><span><b class="g">綠字</b> 速度／表情術語</span><span><b class="p">紫字</b> IPA 發音</span></div>
+        <div class="legend"><span><b class="b">藍字</b> 歌詞逐句翻譯</span><span><b class="g">綠字</b> 速度／表情術語</span><span><b class="p">紫字</b> IPA 音標</span></div>
       </div>
     </div>
     </div>
@@ -1038,26 +1039,25 @@ footer .foot-intro,footer .foot-service{display:none}
 
   <!-- 精簡：藍綠字 -->
   <section class="big-sec">
-    <h2><span class="b">藍字</span>歌詞。<br><span class="g">綠字</span>術語。<span class="p">紫字</span>發音。</h2>
+    <h2><span class="b">藍字</span>歌詞。<br><span class="g">綠字</span>術語。<br><span class="p">紫字</span>音標。</h2>
     <p class="one">藍綠抄在樂句上方，紫字緊貼歌詞下方。不擋音符。</p>
     <div class="tiles four">
       <div class="tile s3 tile-anim"><div class="glyph" style="color:var(--blue)">藍</div><div class="demo demo-blue"><span class="trans">我心中不再感到</span><span class="orig">Nel cor più non mi sento</span></div><h3>歌詞翻譯</h3><p>你唱的每一句，意思都在。</p></div>
       <div class="tile tile-anim" style="background:linear-gradient(150deg,#e2f6e6,#b9e8c6);color:#14532d"><div class="glyph" style="color:var(--mark)">綠</div><div class="demo demo-green"><span class="tempo">Andante ♩= 72</span><span class="beat"></span><span class="hair">＜ ＜ ＜</span></div><h3>術語翻譯</h3><p>速度、表情，一眼看懂。</p></div>
-      <div class="tile tile-anim" style="background:linear-gradient(150deg,#f3e6fa,#dfc2f2);color:#4a145e"><div class="glyph" style="color:#8e2fa8">紫</div><div class="demo"><span class="orig">Excusez-moi</span><span class="trans" style="color:#8e2fa8">ɛks.ky.ze.mwa</span></div><h3>IPA 發音</h3><p>逐音節，照著念。</p></div>
+      <div class="tile tile-anim" style="background:linear-gradient(150deg,#f3e6fa,#dfc2f2);color:#4a145e"><div class="glyph" style="color:#8e2fa8">紫</div><div class="demo"><span class="orig">Excusez-moi</span><span class="trans" style="color:#8e2fa8">ɛks.ky.ze.mwa</span></div><h3>IPA 國際音標</h3><p>逐音節，照著念。</p></div>
       <div class="tile tile-hl tile-anim"><div class="glyph">黃</div><div class="demo"><span class="hl-line"><span>你要唱的這一句</span></span></div><h3>角色高光</h3><p>你要唱的樂句，先標好。</p></div>
     </div>
   </section>
 
   <!-- 全新：紫字 IPA -->
   <section id="ipa" class="big-sec">
-    <h2>全新：<span class="p">紫字</span>IPA 發音。</h2>
+    <h2>全新：<span class="p">紫字</span>IPA 音標。</h2>
     <p class="one">不再猜發音。歌詞怎麼念，紫字寫給你看。</p>
     <div class="tiles">
       <div class="tile tile-anim" style="background:linear-gradient(150deg,#f3e6fa,#dfc2f2);color:#4a145e"><div class="glyph" style="color:#8e2fa8">準</div><h3>逐音節對齊</h3><p>每個 IPA 緊貼它那個音節正下方、中心對齊。唱到哪，眼睛跟到哪。</p></div>
-      <div class="tile tile-anim" style="background:linear-gradient(150deg,#efe9fb,#d8cbf4);color:#37215e"><div class="glyph" style="color:#6d3fc0">典</div><h3>文獻依據，嚴格學術</h3><p>義大利文、德文、法文依 David Adams《A Handbook of Diction for Singers》轉寫，並與 Oxford Song 專案交叉核對；俄文依現代文學標準；英文依美式標準、Kathryn LaBouff《Singing and Communicating in English》（Oxford University Press）。字典式 IPA，不是隨手拼讀。</p></div>
+      <div class="tile tile-anim" style="background:linear-gradient(150deg,#efe9fb,#d8cbf4);color:#37215e"><div class="glyph" style="color:#6d3fc0">典</div><h3>文獻依據，嚴格學術</h3><p>義／德／法依 Adams《A Handbook of Diction for Singers》，Oxford Song 交叉核對；英文依 LaBouff 美式標準；俄文依現代文學標準。字典式 IPA，不是隨手拼讀。</p></div>
       <div class="tile tile-anim" style="background:linear-gradient(150deg,#e9e2fa,#cdbcf0);color:#2e1a52"><div class="glyph" style="color:#5b2ea6">驗</div><h3>三關卡自我校正</h3><p>錨定、交叉校正、成品逐字像素驗證，偏差不超過 0.5pt 才交件。藍字、綠字、紫字，同一套精準度。</p></div>
     </div>
-    <p class="one" style="margin-top:26px">藍字翻譯＋綠字術語是每一份的標配；紫字 IPA 交譜時免費加選，同價、不加點。目前支援德文、義大利文、法文、俄文、英文（美式）歌詞。選了角色高光，IPA 只寫你的角色；沒選，全角色都寫。</p>
   </section>
 
   <!-- 精簡：誰用 -->
