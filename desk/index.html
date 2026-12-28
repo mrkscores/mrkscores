@@ -1038,7 +1038,7 @@ scoreGroup.rotation.y = -0.06;
   window.__deskAnnoLang=()=>annoTexLang;
   for (const lg of [...new Set(['sc','tc','en',annoTexLang].filter(Boolean))]) { scoreTex[lg] = [];
     for (let i = 1; i <= PAGES; i++) {
-      const t = texLoader.load(`../assets/${pick.prefix}-${lg}-${i}.webp`, loaded => {
+      const t = texLoader.load(`../assets/${pick.prefix}-${lg}-${i}.webp?v=20261228c`, loaded => {
         loaded.colorSpace = THREE.SRGBColorSpace; loaded.anisotropy = MAX_ANISO;
         // 載入完成即上傳 GPU，避免第一次翻到該頁時在動畫中途上傳大圖造成卡頓抖動
         if (renderer.initTexture) renderer.initTexture(loaded);
