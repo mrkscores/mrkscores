@@ -1,13 +1,7 @@
-// 凱爺抄譜後端核心：排版校準（collision_fix.py 移植）＋像素自檢＋PDF 生成（含水印）
 // 純 JS、零外部依賴注入：PDFLib / fontkit / 字型 bytes / 水印 bytes 由呼叫端提供，
 // 同一份程式在 Cloudflare Pages Function 與本地 Node 驗證共用，保證結果一致。
 //
 // 輸入 annotations：[{page(0起), cx, baseline, text, size(pt), color:'blue'|'green'|'note'|[r,g,b],
-//                    anchorCx?, anchorBaseline?}] 座標為 dpi 像素（預設 150），cx=原文中心、baseline=文字基線
-// 輸入 masks：[{page, width, height, data}] data=Uint8Array bitpacked（1=墨跡，row-major，MSB first）
-//   墨跡遮罩由前端 pdf.js 渲染原譜產生（Workers 無 PDF 光柵化器）；無遮罩時跳過校準、只生成。
-// 自檢報告的 ink 為「文字框內原譜墨跡像素」（與本地 collision_fix 同定義）；
-// 字形像素級壓墨需光柵化成品，前端 pdf.js 渲染後可再驗（本地 verify_annotations.py 同法）。
 
 export const BLUE = [0, 0.56, 0.96];
 export const GREEN = [0, 0.75, 0];
@@ -18,7 +12,6 @@ function resolveColor(c) {
   return COLORS[c] || BLUE;
 }
 
-// ---- 墨跡遮罩 + 積分圖（O(1) 框內墨跡查詢） ----
 export class InkMask {
   constructor(width, height, bitpacked) {
     this.w = width; this.h = height;
@@ -45,7 +38,6 @@ export class InkMask {
   }
 }
 
-// ---- 排版校準：collision_fix.py 同成本函數 ----
 // cost = ink*10 + clash*5 + |dx|*4 + |dy|*1.5 + edgePenalty（置中優先於避碰）
 export function calibrate(items, masks, measure, dpi = 150) {
   const PX = 72 / dpi;
@@ -141,7 +133,6 @@ export function calibrate(items, masks, measure, dpi = 150) {
     }
   }
 
-  // 自檢統計
   let inkAfter = 0;
   const remaining = [];
   for (let i = 0; i < items.length; i++) {
@@ -177,7 +168,6 @@ export async function bakeWatermark({ PDFLib, pdfBytes, watermarkBytes }) {
   return doc.save();
 }
 
-// ---- 主流程：校準 + 生成成品 PDF + 自檢報告 ----
 export async function annotatePdf({ PDFLib, fontkit, pdfBytes, fontBytes, watermarkBytes,
                                     annotations, masks = [], watermark = true, dpi = 150,
                                     subsetFont = null }) {
@@ -197,7 +187,6 @@ export async function annotatePdf({ PDFLib, fontkit, pdfBytes, fontBytes, waterm
 
   // 字型子集（2026-12-23 定案）：呼叫端注入 subsetFont（管理員工具 lazy-load
   // harfbuzz WASM，見 assets/admin-tools/font-subset.js）時，先切到只剩標注用字
-  // 再嵌入，成品約 6.58MB→142KB、像素差 0。@pdf-lib/fontkit subset:true 對
   // Noto Sans CJK 會掉複合字形，禁用；一律 subset:false 嵌入（子集或全字型）。
   // 防呆：切字任何失敗或子集缺字 → fallback 全字型嵌入並在報告標示，絕不掉字。
   // 未注入 subsetFont（伺服器端 Function）維持原全嵌入行為。

@@ -1,7 +1,6 @@
 // 凱爺抄譜管理員工具：瀏覽器端字型子集（harfbuzz WASM）
 // 用途：生成 PDF 前先把字型切到只剩標注用到的字，再以 pdf-lib embedFont
 // {subset:false} 嵌入，成品由約 6.58MB 降至約 142KB（2026-12-23 Franco 實測：
-// 150dpi 像素差 0、文字逐字一致、glyf TrueType）。fontkit/pdf-lib subset:true
 // 對 Noto Sans CJK 會掉複合字形，禁用，改走本模組。
 //
 // WASM：官方 harfbuzzjs 0.10.3 的 hb-subset.wasm（MIT，見 LICENSE-harfbuzz.txt），

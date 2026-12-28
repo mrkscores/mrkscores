@@ -1,5 +1,4 @@
 // 凱爺抄譜格式生成：forScore (.4sc) + GoodNotes (.goodnotes)，純 JS、零依賴注入
-// 與 annotate-core.js 共用同一批校準後 items（座標 150dpi px、cx/baseline、size pt、
 // color 'blue'|'green'|'note'|[r,g,b]），瀏覽器 / Node / Workers 同一份程式、結果一致。
 // 本地對照實作：lonely-heart/make_4sc.py、pdf_to_goodnotes.py、cosi-recit/inject_highlight.py
 // 底稿 pdfBytes 須已壓水印（商用）或原譜（自用）；文字/高光以原生可編輯物件注入。
@@ -237,8 +236,6 @@ function estimateMeasure(text, sizePt) { // 無字型量測時 fallback（同 pd
 }
 
 // ---------- forScore .4sc ----------
-// items 已校準；pageSizes [{width,height}] pt；highlights [{page,y,x1,x2,height?}] 150dpi px（y=譜表中心，height 預設 42）
-// fontSize = size pt（手標樣本校準：藍字約歌詞 70%）；顏色僅 8 色名，藍→Blue 綠→Green
 export async function buildForscore({ pdfBytes, title, fileName, items, pageSizes,
                                       highlights = [], measure = estimateMeasure, dpi = 150 }) {
   const name = fileName || (title + '.pdf');
@@ -338,7 +335,7 @@ function appleCompress(raw) { // LZ4 literal block（同 pdf_to_goodnotes.py）
   dv.setUint32(4, raw.length, true); dv.setUint32(8, blk.length, true);
   return concat([hdr, blk, enc.encode('bv4$')]);
 }
-function appleDecompress(data) { // 僅供自檢往返（literal + match 皆支援）
+function appleDecompress(data) {
   const out = []; let i = 12;
   while (i < data.length - 4) {
     const token = data[i++]; let litLen = token >> 4;
@@ -584,7 +581,6 @@ export function validateGoodnotes(members, nPages, pageUuids) {
   return true;
 }
 
-// ---------- 三格式共用入口：水印底稿壓一次、校準跑一次 ----------
 // formats: 子集 ['pdf','forscore','goodnotes']；回傳 {files:{pdf?,forscore?,goodnotes?}, items, report}
 export async function annotateAllFormats({ PDFLib, fontkit, pdfBytes, fontBytes,
     watermarkBytes, annotations, masks = [], highlights = [], title = 'score',

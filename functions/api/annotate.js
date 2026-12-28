@@ -1,10 +1,8 @@
-// Mr. K Scores 後端標注端點：排版校準＋像素自檢＋PDF 生成（含水印）
 // POST /api/annotate  header: x-proxy-token: <ANNOTATE_TOKEN 或 SPARK_PROXY_TOKEN>
 // body JSON: {
 //   pdf_base64,                       // 原譜 PDF
 //   font: 'sc' | 'tc',                // 標注語言字型（簡體 SC / 繁體 TC，選錯會缺字）
 //   annotations: [{page,cx,baseline,text,size,color}],  // 座標 150dpi px，cx=原文中心
-//   masks: [{page,width,height,data_base64}],           // 原譜墨跡遮罩 bitpacked，前端 pdf.js 產生
 //   watermark: true, dpi: 150
 // }
 // 回傳 JSON: { pdf_base64, report }  report 含 inkBefore/After、moved、remaining、dx 統計、pass

@@ -499,7 +499,7 @@ function estimateInk(ink,W,H){
       if(cur.length>=4)st.push(cur);cur=[];}
     cur.push(y);}
   if(cur.length>=4)st.push(cur);
-  /* connected components (4-connectivity union-find), staff lines masked */
+  /* Mr. K */
   const mask=new Uint8Array(ink);
   for(const y of lineY)for(let dy=-1;dy<=1;dy++){const yy=Math.round(y)+dy;
     if(yy>=0&&yy<H)mask.fill(0,yy*W,(yy+1)*W);}

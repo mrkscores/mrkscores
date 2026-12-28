@@ -60,7 +60,7 @@ label{font-size:13px;font-weight:700;color:var(--green)}
 </section>
 
 <section class="card">
-<h2>瀏覽器生成三格式（排版校準＋精準驗算）</h2>
+<h2>瀏覽器生成三格式（精準驗算）</h2>
 <p class="sub">用這台裝置的算力跑：原譜 PDF ＋ 標注 JSON（助理翻譯產出）＋ 字型檔（繁體 NotoSansTC／簡體 Noto Sans SC，選錯會擋下缺字）→ 生成 PDF／forScore／GoodNotes 並顯示自檢報告，再一鍵上傳到上方選定的訂單。翻譯本身仍是助理人工＋兩閘門。</p>
 <div class="row">
 <div><label>原譜 PDF</label><input type="file" id="genPdf" accept="application/pdf"></div>
@@ -74,7 +74,7 @@ label{font-size:13px;font-weight:700;color:var(--green)}
 <div><label>水印（商用開、自用關）</label>
 <select id="genWm"><option value="1">開（商用）</option><option value="0">關（自用）</option></select></div>
 </div>
-<button class="btn gold" id="genBtn">生成三格式＋自檢</button>
+<button class="btn gold" id="genBtn">生成三格式＋驗算</button>
 <button class="btn" id="genUploadBtn" disabled>生成結果上傳到選定訂單</button>
 <div id="genLinks"></div>
 <pre id="genReport">尚未生成。</pre>
@@ -213,10 +213,10 @@ $("genBtn").addEventListener("click",async()=>{
   const annotations=Array.isArray(parsed)?parsed:parsed.annotations;
   const highlights=Array.isArray(parsed)?[]:(parsed.highlights||[]);
   if(!Array.isArray(annotations)||!annotations.length)throw new Error("標注 JSON 沒有 annotations");
-  rep.textContent="渲染原譜墨跡遮罩（150dpi）…";
+  rep.textContent="準備原譜…";
   const pdfBytes=new Uint8Array(await pdfF.arrayBuffer());
   const masks=await buildMasks(pdfBytes);
-  rep.textContent="排版校準＋精準驗算＋生成三格式…";
+  rep.textContent="精準驗算＋生成三格式…";
   const[{PDFLib,fontkit},{annotateAllFormats},wm,subsetFont]=await Promise.all([
    import("../assets/admin-tools/vendor.js"),
    import("../assets/admin-tools/formats-core.js"),
