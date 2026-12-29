@@ -1277,6 +1277,57 @@ html[lang="en"] #privacy-promise .one .ph{display:inline}
  [data-page="home"] .fmt-steps-sec .ipa-chips span{min-width:20px;padding:5px 3px;font-size:10px}
  [data-page="home"] .fmt-steps-sec .stat-demo{height:26px;margin-top:2vw;transform:scale(.62)}
 }
+/* ===== 流體自適應層（2026-12-28 站長：不同比例螢幕系統性防溢出）=====
+   原則：卡片＝容器（container-type:inline-size），卡內字級/動畫以 cqw 隨卡寬縮放，
+   不再用 vw/固定 px 猜卡寬；grid/flex 子項 min-width:0 可收縮；媒體 max-width:100%。
+   寬度矩陣 320–1440 三語量測零溢出（audit script）。 */
+img,video,svg{max-width:100%}
+.tiles>*,.flow4>*,.nums>*,.who-grid>*,.grid2>*,.formats>*,.fx>*,.wall>*{min-width:0}
+.tile,.num-card{container-type:inline-size}
+.tile .glyph{font-size:clamp(30px,37cqw,84px)}
+.flow4 .tile .glyph{font-size:clamp(28px,30cqw,64px)}
+html[lang="en"] .tiles .tile .glyph{font-size:clamp(24px,23cqw,62px)}
+html[lang="en"] #ipa .tiles>.tile .glyph{font-size:clamp(20px,17cqw,48px)}
+.tile h3{font-size:clamp(16.5px,13cqw,27px);overflow-wrap:break-word}
+.tile p{font-size:clamp(13px,8.4cqw,16.5px)}
+.tile .demo{font-size:clamp(12px,8cqw,15.5px);max-width:100%}
+.demo-green .tempo{font-size:1.22em}
+.demo-green .hair{font-size:1.28em}
+.demo-purple{font-size:clamp(11px,8.6cqw,16px)}
+.tile.img .cap h3{font-size:clamp(18px,13cqw,27px)}
+/* 動畫元素隨卡寬收縮，永不超出卡片 */
+.piano{width:100%;max-width:186px}
+.piano i{flex:1 1 0;min-width:0;width:auto}
+.eq{max-width:100%}
+.eq i{flex:0 1 9px;min-width:0}
+.float-notes{font-size:clamp(20px,16cqw,34px);gap:.45em;max-width:100%}
+.float-notes span:nth-child(2),.float-notes span:nth-child(4){font-size:.82em}
+.fmt-pages,.ink-draw,.edit-bars,.write-lines,.demo-staff,.demo-save{max-width:100%}
+.lang-chips,.ipa-chips{max-width:100%;flex-wrap:nowrap}
+.lang-chips span,.ipa-chips span{min-width:0;flex:0 1 auto}
+.num-card .n{font-size:clamp(30px,30cqw,64px)}
+.num-card .c{font-size:clamp(12.5px,9.5cqw,16px)}
+/* iPhone：四小膠囊放大——總寬放寬至全寬、字級加大可讀（桌面維持 82%） */
+@media(max-width:640px){
+ [data-page="home"] .fmt-steps-sec .nums{max-width:100%;gap:2.4vw}
+ [data-page="home"] .fmt-steps-sec .num-card{padding:6vw 1.6vw 5vw}
+ [data-page="home"] .fmt-steps-sec .num-card .n{font-size:clamp(24px,32cqw,44px)}
+ [data-page="home"] .fmt-steps-sec .num-card .c{font-size:clamp(12px,15.5cqw,15px)}
+ [data-page="home"] .fmt-steps-sec .stat-demo{transform:scale(.72)}
+ [data-page="home"] .fmt-steps-sec .stat-demo.lang-chips,[data-page="home"] .fmt-steps-sec .stat-demo.ipa-chips{transform:scale(.6)}
+}
+.tile>*{min-width:0}
+.tiles:not(.four)>.tile:nth-child(3) .glyph{font-size:clamp(30px,19cqw,84px)}
+html[lang="en"] .tiles:not(.four)>.tile:nth-child(3) .glyph{font-size:clamp(22px,13cqw,48px)}
+.lang-chips span,.ipa-chips span{padding:.42em .5em;font-size:clamp(10.5px,8cqw,14px)}
+html[lang="en"] .num-card .n small{font-size:.3em}
+@media(max-width:360px){
+ [data-page="home"] .fmt-steps-sec .stat-demo.lang-chips,[data-page="home"] .fmt-steps-sec .stat-demo.ipa-chips{transform:scale(.5)}
+}
+.flow-demo.lang-chips{gap:5px;width:100%}
+.flow-demo.lang-chips span{flex:1 1 0;min-width:0;text-align:center;font-size:clamp(10px,7cqw,14px);padding:.4em 0}
+[data-page="home"] .fmt-steps-sec .flow-demo.lang-chips span{min-width:0;padding:.4em 0}
+@media(max-width:640px){html[lang="en"] [data-page="home"] .fmt-steps-sec .num-card .n{font-size:clamp(22px,28cqw,44px)}}
 </style>
 <script>document.documentElement.classList.add('i18n-pending');setTimeout(function(){document.documentElement.classList.remove('i18n-pending')},1500);if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('fx-js');setTimeout(function(){if(!window.__fxReady)document.documentElement.classList.remove('fx-js')},4000);}</script>
 <noscript><style>.i18n-pending body{visibility:visible}</style></noscript>
