@@ -703,6 +703,21 @@ body{overflow-anchor:none}
 .big-sec h2{font-size:clamp(36px,7vw,64px);line-height:1.2;margin:0 0 14px}
 .big-sec .one{font-size:clamp(17px,2.8vw,22px);color:var(--muted);margin:0 auto 44px;max-width:640px;line-height:1.6;text-wrap:balance}
 .big-sec h2 .b{color:var(--blue)} .big-sec h2 .g{color:var(--mark)} .big-sec h2 .p{color:#8e2fa8}
+/* 藍綠紫區：藍→綠→紫漸變背景膠囊（2026-12-28） */
+.colors-sec{margin-top:72px;padding:64px 36px 44px;border-radius:40px;
+  background:linear-gradient(135deg,#e3f0fd 0%,#e6f7ec 48%,#f3e8fb 100%);
+  border:1px solid rgba(142,47,168,.18);
+  box-shadow:0 30px 70px rgba(90,110,200,.14),inset 0 1px 0 rgba(255,255,255,.9)}
+.colors-sec .one{color:#4a5568}
+@media(max-width:640px){.colors-sec{margin-top:14vw;padding:11vw 4.5vw 7vw;border-radius:9vw}}
+/* 紫字 IPA 區：透明深邃暗紫膠囊，淡雅為主（2026-12-28） */
+.ipa-sec{margin-top:36px;padding:64px 36px 44px;border-radius:40px;
+  background:linear-gradient(150deg,rgba(74,20,94,.14) 0%,rgba(91,46,166,.20) 55%,rgba(46,26,82,.16) 100%),linear-gradient(150deg,#faf6fe,#f1e8fa);
+  border:1px solid rgba(91,46,166,.28);
+  box-shadow:0 30px 70px rgba(74,20,94,.16),inset 0 1px 0 rgba(255,255,255,.85)}
+.ipa-sec h2{color:#2e1a52}
+.ipa-sec .one{color:#5a4a72}
+@media(max-width:640px){.ipa-sec{margin-top:8vw;padding:11vw 4.5vw 7vw;border-radius:9vw}}
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;text-align:left}
 .tiles.four{grid-template-columns:repeat(4,1fr)}
 @media(max-width:820px){.tiles,.tiles.four{grid-template-columns:1fr 1fr}}
@@ -1237,7 +1252,7 @@ html[lang="en"] #privacy-promise .one .ph{display:inline}
   </div>
 
   <!-- 精簡：藍綠字 -->
-  <section class="big-sec">
+  <section class="big-sec colors-sec">
     <h2><span class="b">藍字</span>歌詞。<br><span class="g">綠字</span>術語。<br><span class="p">紫字</span>音標。</h2>
     <p class="one">藍綠抄在樂句上方，紫字緊貼歌詞下方。不擋音符。</p>
     <div class="tiles four">
@@ -1249,7 +1264,7 @@ html[lang="en"] #privacy-promise .one .ph{display:inline}
   </section>
 
   <!-- 全新：紫字 IPA -->
-  <section id="ipa" class="big-sec">
+  <section id="ipa" class="big-sec ipa-sec">
     <h2>全新：<span class="p">紫字</span>IPA 音標。</h2>
     <p class="one">不再猜發音。歌詞怎麼念，紫字寫給你看。</p>
     <div class="tiles">
