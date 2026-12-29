@@ -105,7 +105,6 @@ label{font-weight:700;font-size:15px}
 .status{font-size:22px;font-weight:900;color:var(--green);text-align:center;margin:14px 0}
 textarea{height:96px}
 .free{display:inline-block;background:#e7f4e9;color:#17663a;padding:5px 14px;border-radius:999px;font-weight:800}
-.proto{color:#8a927f;font-size:12.5px;line-height:1.6;text-align:center;margin-top:22px}
 @media(max-width:420px){.big{font-size:44px}h1{font-size:27px}.packs,.fmts{grid-template-columns:1fr 1fr}}
 .authToggle{text-align:center;margin:18px 0 2px}p.authToggle>button#authToggle{background:none!important;border:0!important;box-shadow:none!important;color:#a8842a;font:inherit;font-size:15.5px;font-weight:800;cursor:pointer;text-decoration:underline;text-underline-offset:4px;padding:6px 10px;min-height:0;width:auto}
 .phoneWrap{display:flex;gap:8px;margin:6px 0 12px}.phoneWrap select{width:118px;flex:none;margin:0;padding:14px 8px}.phoneWrap input{flex:1;min-width:0;margin:0}
@@ -269,7 +268,6 @@ textarea{height:96px}
 <button class="btn ghost" id="againBtn" data-i18n="again">再抄一份</button>
 </section>
 
-<p class="proto" data-i18n="proto">報價在你的裝置上即時估算；確認後樂譜上傳到凱爺訂單系統，成品完成後在「我的訂單」下載。</p>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -302,7 +300,7 @@ s7t:"凱爺抄譜中",s7s:"可以離開這一頁，之後在「我的訂單」�
 stages:["凱爺收到了，排隊中","抄譜中，藍字歌詞一句一句來","綠字術語＋精準驗算","抄好了！"],
 s8t:"抄好了，快打開唱！",s8s:"成品在這裡下載。",
 download:"下載成品 PDF",again:"再抄一份",
-proto:"報價在你的裝置上即時估算；確認後樂譜上傳到凱爺訂單系統，成品完成後在「我的訂單」下載。",backendDown:"後端暫時連不上，點數沒有被扣。稍後再試，或寄信到 hello@mrkscores.com。",refreshStatus:"重新整理狀態",myOrders:"我的訂單",orderNo:id=>"訂單編號 "+shortId(id),orderCreated:"訂單建立好了，凱爺收到通知了。",reselect:"檔案不在這台裝置上了，請重新選一次 PDF（點數還沒扣）。",dlKind:{pdf:"下載成品 PDF",forscore:"下載 forScore（.4sc）",goodnotes:"下載 GoodNotes（.goodnotes）",original:"下載原譜"},statusMap:{pending_confirmation:"凱爺確認接件中",in_progress:"抄譜中，藍字歌詞一句一句來",awaiting_delivery_confirmation:"抄好了，凱爺最後檢查中",completed:"抄好了！",cancelled:"訂單已取消，點數已退回"},
+backendDown:"後端暫時連不上，點數沒有被扣。稍後再試，或寄信到 hello@mrkscores.com。",refreshStatus:"重新整理狀態",myOrders:"我的訂單",orderNo:id=>"訂單編號 "+shortId(id),orderCreated:"訂單建立好了，凱爺收到通知了。",reselect:"檔案不在這台裝置上了，請重新選一次 PDF（點數還沒扣）。",dlKind:{pdf:"下載成品 PDF",forscore:"下載 forScore（.4sc）",goodnotes:"下載 GoodNotes（.goodnotes）",original:"下載原譜"},statusMap:{pending_confirmation:"凱爺確認接件中",in_progress:"抄譜中，藍字歌詞一句一句來",awaiting_delivery_confirmation:"抄好了，凱爺最後檢查中",completed:"抄好了！",cancelled:"訂單已取消，點數已退回"},
 pHello:"你好，音樂家",greet:n=>"你好，"+n,pLoginSub:"登入凱爺帳號，新帳號送 10 K點，馬上抄 10 頁。",pLogin:"登入 / 註冊",
 buyK:"買 K點",buyMore:"買更多 K點",toPointsPage:"去買 K點頁儲值",logout:"登出",pts:n=>n+" K點",
 acctInfo:(e,p,ph)=>e+" · "+p+" K點"+(ph?" · 手機已綁 "+ph:" · 還沒綁手機"),
@@ -329,7 +327,7 @@ s7t:"凯爷抄谱中",s7s:"可以离开这一页，之后在「我的订单」�
 stages:["凯爷收到了，排队中","抄谱中，蓝字歌词一句一句来","绿字术语＋精准验算","抄好了！"],
 s8t:"抄好了，快打开唱！",s8s:"成品在这里下载。",
 download:"下载成品 PDF",again:"再抄一份",
-proto:"报价在你的设备上即时估算；确认后乐谱上传到凯爷订单系统，成品完成后在「我的订单」下载。",backendDown:"后端暂时连不上，点数没有被扣。稍后再试，或寄信到 hello@mrkscores.com。",refreshStatus:"重新整理状态",myOrders:"我的订单",orderNo:id=>"订单编号 "+shortId(id),orderCreated:"订单建立好了，凯爷收到通知了。",reselect:"文件不在这台设备上了，请重新选一次 PDF（点数还没扣）。",dlKind:{pdf:"下载成品 PDF",forscore:"下载 forScore（.4sc）",goodnotes:"下载 GoodNotes（.goodnotes）",original:"下载原谱"},statusMap:{pending_confirmation:"凯爷确认接件中",in_progress:"抄谱中，蓝字歌词一句一句来",awaiting_delivery_confirmation:"抄好了，凯爷最后检查中",completed:"抄好了！",cancelled:"订单已取消，点数已退回"},
+backendDown:"后端暂时连不上，点数没有被扣。稍后再试，或寄信到 hello@mrkscores.com。",refreshStatus:"重新整理状态",myOrders:"我的订单",orderNo:id=>"订单编号 "+shortId(id),orderCreated:"订单建立好了，凯爷收到通知了。",reselect:"文件不在这台设备上了，请重新选一次 PDF（点数还没扣）。",dlKind:{pdf:"下载成品 PDF",forscore:"下载 forScore（.4sc）",goodnotes:"下载 GoodNotes（.goodnotes）",original:"下载原谱"},statusMap:{pending_confirmation:"凯爷确认接件中",in_progress:"抄谱中，蓝字歌词一句一句来",awaiting_delivery_confirmation:"抄好了，凯爷最后检查中",completed:"抄好了！",cancelled:"订单已取消，点数已退回"},
 pHello:"你好，音乐家",greet:n=>"你好，"+n,pLoginSub:"登录凯爷账号，新账号送 10 K点，马上抄 10 页。",pLogin:"登录 / 注册",
 buyK:"买 K点",buyMore:"买更多 K点",toPointsPage:"去买 K点页充值",logout:"登出",pts:n=>n+" K点",
 acctInfo:(e,p,ph)=>e+" · "+p+" K点"+(ph?" · 手机已绑 "+ph:" · 还没绑手机"),
@@ -356,7 +354,7 @@ s7t:"Mr. K is on it",s7s:"You can leave this page — track and download from My
 stages:["Received — in the queue","Writing the blue lyrics, phrase by phrase","Green markings + final check","Done!"],
 s8t:"Done — open it and sing!",s8s:"Download your finished score here.",
 download:"Download finished PDF",again:"Send another score",
-proto:"Estimates happen right on your device. Once you confirm, your score joins Mr. K’s queue; finished files download from My orders.",backendDown:"We can’t reach the order system right now — no points were deducted. Try again shortly, or email hello@mrkscores.com.",refreshStatus:"Refresh status",myOrders:"My orders",orderNo:id=>"Order "+shortId(id),orderCreated:"Order created — Mr. K has been notified.",reselect:"The file is no longer on this device. Please choose the PDF again (no points deducted yet).",dlKind:{pdf:"Download finished PDF",forscore:"Download forScore (.4sc)",goodnotes:"Download GoodNotes (.goodnotes)",original:"Download original"},statusMap:{pending_confirmation:"Mr. K is confirming your order",in_progress:"Writing the blue lyrics, phrase by phrase",awaiting_delivery_confirmation:"Finished — final check under way",completed:"Done!",cancelled:"Order cancelled — points refunded"},
+backendDown:"We can’t reach the order system right now — no points were deducted. Try again shortly, or email hello@mrkscores.com.",refreshStatus:"Refresh status",myOrders:"My orders",orderNo:id=>"Order "+shortId(id),orderCreated:"Order created — Mr. K has been notified.",reselect:"The file is no longer on this device. Please choose the PDF again (no points deducted yet).",dlKind:{pdf:"Download finished PDF",forscore:"Download forScore (.4sc)",goodnotes:"Download GoodNotes (.goodnotes)",original:"Download original"},statusMap:{pending_confirmation:"Mr. K is confirming your order",in_progress:"Writing the blue lyrics, phrase by phrase",awaiting_delivery_confirmation:"Finished — final check under way",completed:"Done!",cancelled:"Order cancelled — points refunded"},
 pHello:"Hello, musician",greet:n=>"Hello, "+n,pLoginSub:"Log in to Mr. K — new accounts get 10 free K points, enough for 10 pages.",pLogin:"Log in / Sign up",
 buyK:"Buy K points",buyMore:"Buy more K points",toPointsPage:"Go to the K points page",logout:"Log out",pts:n=>n+" K pts",
 acctInfo:(e,p,ph)=>e+" · "+p+" K points"+(ph?" · phone linked "+ph:" · phone not linked"),
