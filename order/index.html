@@ -50,7 +50,7 @@ h1,h2,p,label{text-wrap:balance}
 @keyframes fade{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 h1{font-size:32px;color:var(--green);margin:0 0 8px;line-height:1.25}
 .sub{color:#5c6a60;font-size:17px;line-height:1.65;margin:0 0 18px}
-.btn{display:block;width:100%;padding:17px;border:0;border-radius:16px;background:var(--green);color:var(--cream);font-size:18px;font-weight:800;cursor:pointer;margin-top:14px}
+.btn{display:flex;align-items:center;justify-content:center;text-align:center;width:100%;padding:17px;border:0;border-radius:16px;background:var(--green);color:var(--cream);font-size:18px;font-weight:800;cursor:pointer;margin-top:14px}
 .btn.blue{background:var(--green);color:var(--cream)}.btn.gold{background:var(--brass);color:var(--green2)}
 .btn.ghost{background:transparent;color:var(--green);border:2px solid #d8cda6}
 .btn:disabled{opacity:.4;cursor:not-allowed}
@@ -109,7 +109,7 @@ textarea{height:96px}
 .authToggle{text-align:center;margin:18px 0 2px}p.authToggle>button#authToggle{background:none!important;border:0!important;box-shadow:none!important;color:#a8842a;font:inherit;font-size:15.5px;font-weight:800;cursor:pointer;text-decoration:underline;text-underline-offset:4px;padding:6px 10px;min-height:0;width:auto}
 .phoneWrap{display:flex;gap:8px;margin:6px 0 12px}.phoneWrap select{width:118px;flex:none;margin:0;padding:14px 8px}.phoneWrap input{flex:1;min-width:0;margin:0}
 .oid{display:inline-block;font:inherit;font-weight:800;color:var(--green,#123a2b);background:#f4efe3;border:1px solid #e3d9bd;border-radius:999px;padding:1px 10px;cursor:pointer;letter-spacing:.02em}.oid:active{background:#e9dfc4}.eta{text-align:center;color:#17663a;font-weight:700;margin:6px auto 0;max-width:19em;text-wrap:balance;line-height:1.55}
-</style><link rel="stylesheet" href="../assets/design-system.css">
+</style><link rel="stylesheet" href="../assets/design-system.css?v=20261228d">
 </head><body data-page="order">
 
 <header class="topbar"><div class="topin">
@@ -715,7 +715,7 @@ async function api(action,data={},auth=false){
 function showAcct(){
   $("acctOut").style.display=acct?"none":"block";
   $("acctIn").style.display=acct?"block":"none";
-  $("pkBindBtn").style.display=(acct&&window.PublicKeyCredential&&!acct.hasPasskey)?"block":"none";
+  $("pkBindBtn").style.display=(acct&&window.PublicKeyCredential&&!acct.hasPasskey)?"flex":"none";
   $("panelOut").style.display=acct?"none":"block";
   $("panelIn").style.display=acct?"block":"none";
   $("ptsPill").style.display=acct?"inline-flex":"none";
@@ -769,7 +769,7 @@ function setAuthMode(mode,keepMsg){
   $("nameRow").style.display=reg?"block":"none";
   $("tsBox").style.display=(TS_SITEKEY.indexOf("__")!==0)?"block":"none";
   loadTurnstile();syncCodeBtn();
-  $("pkLoginBtn").style.display=(!reg&&window.PublicKeyCredential)?"block":"none";
+  $("pkLoginBtn").style.display=(!reg&&window.PublicKeyCredential)?"flex":"none";
   $("s1Title").textContent=reg?t().s1tReg:t().s1t;
   $("s1Sub").textContent=reg?t().s1sReg:t().s1s;
   $("authToggle").textContent=reg?t().toLogin:t().toRegister;
@@ -905,5 +905,5 @@ getUser:function(){return acct;},setUser:function(u){acct=u;showAcct();},
 onChange:function(){window.__mrkOrderRefresh();},
 onLogin:function(){setPanel(false);show(1);}};
 </script>
-<script src="../assets/invite.js?v=20261226c"></script>
+<script src="../assets/invite.js?v=20261228d"></script>
 </body></html>

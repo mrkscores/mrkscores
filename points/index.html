@@ -32,7 +32,7 @@ h1{font-size:32px;color:var(--green);margin:0 0 8px;line-height:1.25}
 .balCap{font-size:14px;font-weight:800;color:#6b766e;text-align:center}
 .big{font-size:64px;font-weight:900;color:var(--green);line-height:1.1;text-align:center;margin-bottom:6px}
 .big small{font-size:20px;color:#8a6d1f}
-.btn{display:block;width:100%;padding:17px;border:0;border-radius:16px;background:var(--green);color:var(--cream);font-size:18px;font-weight:800;cursor:pointer;margin-top:14px;text-align:center;transition:filter 60ms,transform 60ms}
+.btn{display:flex;align-items:center;justify-content:center;text-align:center;width:100%;padding:17px;border:0;border-radius:16px;background:var(--green);color:var(--cream);font-size:18px;font-weight:800;cursor:pointer;margin-top:14px;text-align:center;transition:filter 60ms,transform 60ms}
 .btn:hover{filter:brightness(1.08)}.btn:active{transform:translateY(1px)}
 .btn.gold{background:var(--brass);color:var(--green2)}
 .btn.ghost{background:transparent;color:var(--green);border:2px solid #d8cda6}
@@ -92,7 +92,7 @@ h1{font-size:32px;color:var(--green);margin:0 0 8px;line-height:1.25}
 @keyframes hsPop{0%{transform:scale(.5);opacity:0}100%{transform:scale(1);opacity:1}}
 @keyframes hsRise{0%{transform:translateY(26px);opacity:0}100%{transform:translateY(0);opacity:1}}
 @keyframes hsPulse{0%{transform:scale(1)}40%{transform:scale(1.22)}100%{transform:scale(1)}}
-</style><link rel="stylesheet" href="../assets/design-system.css">
+</style><link rel="stylesheet" href="../assets/design-system.css?v=20261228d">
 </head><body data-page="points">
 
 <header class="topbar"><div class="topin">
@@ -220,7 +220,7 @@ function render(){
 var _bn=document.getElementById("brandName");if(_bn)_bn.innerHTML=L==="en"?"Mr. K <span>Scores</span>":(L==="sc"?"凯爷<span>抄谱</span>":"凱爺<span>抄譜</span>");
   document.querySelectorAll("[data-i18n]").forEach(el=>{const v=t()[el.dataset.i18n];if(typeof v==="string")el.textContent=v;});
   $("balNum").textContent=acct?acct.points:"—";
-  $("loginGuide").style.display=acct?"none":"block";
+  $("loginGuide").style.display=acct?"none":"flex";
   const dot=$("acctDot");
   if(acct){dot.style.display="flex";dot.textContent=acct.points>99?"99+":acct.points;}
   else dot.style.display="none";
@@ -242,7 +242,7 @@ function showPay(){
   $("payAmt").textContent="US$"+sel.amt;
   $("payBal").textContent=t().payBal(acct.points,acct.points+sel.pts);
   $("payStripe").textContent=t().payStripe(sel.amt);$("payMsg").textContent="";
-  $("payReturnOrder").style.display=fromOrder?"block":"none";
+  $("payReturnOrder").style.display=fromOrder?"flex":"none";
   window.scrollTo({top:0,behavior:"smooth"});
 }
 $("payBack").addEventListener("click",()=>{
@@ -375,5 +375,5 @@ getUser:function(){return acct;},setUser:function(u){acct=u;render();},
 onChange:function(){window.__mrkPointsRefresh();},
 onLogin:function(){location.href="../order/";}};
 </script>
-<script src="../assets/invite.js?v=20261226c"></script>
+<script src="../assets/invite.js?v=20261228d"></script>
 </body></html>

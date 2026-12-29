@@ -58,7 +58,7 @@ section:not(.mki-sheet):not(.panel):not(.card){padding-top:var(--ds-s9);padding-
 /* ---------- 3. Visual components ---------- */
 /* Buttons: one height, one radius, one weight everywhere */
 .btn,button{font-family:var(--ds-font)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--ds-s2);
+.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;gap:var(--ds-s2);
   min-height:52px;padding:0 var(--ds-s6);border-radius:var(--ds-r-pill);
   font-size:17px;font-weight:600;line-height:1.2;text-decoration:none;cursor:pointer;
   box-shadow:var(--ds-shadow);transition:transform var(--ds-dur) var(--ds-ease),
