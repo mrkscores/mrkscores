@@ -1615,7 +1615,7 @@ html[lang="en"] .num-card .n small{font-size:.3em}
     <div class="foot-rule" aria-hidden="true"><span>♪</span></div>
     <p class="foot-intro">凱爺（Johann Peter Kellner，1705–1772）・巴哈的抄譜員，三百年後還在抄</p>
     <p class="foot-service">聲樂樂譜歌詞翻譯，逐句寫在樂句上方・紫字 IPA 發音免費加選・PDF 基礎版，可加 forScore／GoodNotes</p>
-    <div class="foot-support"><a href="support/" style="display:inline-block;margin-top:18px;padding:11px 26px;border-radius:999px;border:1.5px solid var(--brass2,#c9a227);color:var(--green);font-weight:800;text-decoration:none">客服專區</a><div style="margin-top:9px;font-size:13px">付款或訂單有任何疑慮，寫給凱爺，客服一個工作日內回覆</div></div>
+    <div class="foot-support"><a href="support/" style="display:inline-block;margin-top:18px;padding:11px 26px;border-radius:999px;border:1.5px solid var(--brass2,#c9a227);color:var(--green);font-weight:800;text-decoration:none">客服專區</a><div style="margin-top:9px;font-size:13px;text-wrap:balance"><span class="ph" style="display:block">付款或訂單有任何疑慮，</span><span class="ph" style="display:block">寫給凱爺，客服一個工作日內回覆</span></div></div>
     <div class="lang-switch foot-lang" role="group" aria-label="語言 / 语言 / Language">
       <button type="button" data-lang="sc" class="on" aria-pressed="true" title="简体中文" lang="zh-Hans">简体</button>
       <button type="button" data-lang="tc" aria-pressed="false" title="繁體中文" lang="zh-Hant">繁體</button>
@@ -1645,8 +1645,10 @@ fetch('content.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():n
   if(I18N.en['（記得附上 PDF）・把時間還給音樂']===undefined)I18N.en['（記得附上 PDF）・把時間還給音樂']='(attach the PDF) · price confirmed before he starts';
   if(I18N.sc['客服專區']===undefined)I18N.sc['客服專區']='客服专区';
   if(I18N.en['客服專區']===undefined)I18N.en['客服專區']='Support';
-  if(I18N.sc['付款或訂單有任何疑慮，寫給凱爺，客服一個工作日內回覆']===undefined)I18N.sc['付款或訂單有任何疑慮，寫給凱爺，客服一個工作日內回覆']='付款或订单有任何疑虑，写给凯爷，客服一个工作日内回复';
-  if(I18N.en['付款或訂單有任何疑慮，寫給凱爺，客服一個工作日內回覆']===undefined)I18N.en['付款或訂單有任何疑慮，寫給凱爺，客服一個工作日內回覆']='Any worry about payment or your order? Write to Mr. K — support replies within one business day';
+  if(I18N.sc['付款或訂單有任何疑慮，']===undefined)I18N.sc['付款或訂單有任何疑慮，']='付款或订单有任何疑虑，';
+  if(I18N.en['付款或訂單有任何疑慮，']===undefined)I18N.en['付款或訂單有任何疑慮，']='Any worry about payment or your order?';
+  if(I18N.sc['寫給凱爺，客服一個工作日內回覆']===undefined)I18N.sc['寫給凱爺，客服一個工作日內回覆']='写给凯爷，客服一个工作日内回复';
+  if(I18N.en['寫給凱爺，客服一個工作日內回覆']===undefined)I18N.en['寫給凱爺，客服一個工作日內回覆']='Write to Mr. K — support replies within one business day';
   [['服務條款','服务条款','Terms of Service'],['隱私政策','隐私政策','Privacy Policy'],['聯繫客服','联系客服','Contact Support'],['付款由 Stripe 安全處理，本站不儲存你的卡號','付款由 Stripe 安全处理，本站不储存你的卡号','Payments are processed securely by Stripe. We never store your card number.']].forEach(function(r){if(I18N.sc[r[0]]===undefined)I18N.sc[r[0]]=r[1];if(I18N.en[r[0]]===undefined)I18N.en[r[0]]=r[2];});
   if(window.__applyLangReady)applyLang(currentLang);
 }).catch(function(){});
