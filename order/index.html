@@ -67,6 +67,7 @@ label{font-weight:700;font-size:15px}
 [data-page="order"] label{display:block;font-size:16.5px;font-weight:800;color:var(--ink);margin:16px 0 7px;line-height:1.45}
 [data-page="order"] .secLabel{font-size:20px;font-weight:900;color:var(--green);margin:30px 0 10px;line-height:1.35;letter-spacing:.01em}
 [data-page="order"] .sub+.secLabel{margin-top:2px}
+[data-page="order"] h1+.secLabel{margin-top:20px}
 [data-page="order"] .hint{color:#5c6a60;font-size:15.5px;line-height:1.7;margin:6px 0 14px}
 [data-page="order"] .chips{margin:0 0 2px}
 .mut{color:#6b766e;font-size:14px;line-height:1.65}
@@ -194,15 +195,12 @@ textarea{height:96px}
 <!-- 3 語言格式 -->
 <section class="card wstep" data-step="3">
 <h1 data-i18n="s3t">抄什麼語言？要什麼格式？</h1>
-<p class="sub" data-i18n="s3s">歌詞翻譯抄在樂句上方，語言你選；格式決定要幾點。</p>
 <label class="secLabel" data-i18n="annoLang">標注語言</label>
 <div class="chips" id="langChips"></div>
 <label class="secLabel" data-i18n="hl">角色高光（歌劇譜用）</label>
-<p class="hint" data-i18n="hlHint">交的是歌劇譜、只想盯自己的角色？選「要高光」並填角色在譜上的正式原文名稱，凱爺把這個角色的聲樂行整段黃色高光。藝術歌曲不用選。</p>
 <div class="chips" id="hlChips" style="grid-template-columns:1fr 1fr"></div>
 <div id="hlBox" style="display:none"><input id="hlRole" maxlength="60" autocomplete="off" data-i18n-ph="hlPh" placeholder="角色正式原文名稱，例：Guglielmo"><p class="hint" id="hlMsg" style="margin:8px 0 0;color:#b3261e"></p></div>
 <label class="secLabel" data-i18n="ipa" style="color:#7b2d8b">紫色 IPA 音標（免費加選）</label>
-<p class="hint" data-i18n="ipaHint">藍字翻譯、綠字術語本來就有；紫字是加選的音標——嚴格學術 IPA 逐音節寫在歌詞正下方，照著念就不會念錯。同價、不加點。目前支援德文、義大利文、法文、俄文、英文（美式）歌詞。選了角色高光，IPA 只寫你的角色；沒選，全角色都寫。</p>
 <div class="chips" id="ipaChips" style="grid-template-columns:1fr 1fr"></div>
 <label class="secLabel" data-i18n="fmt">交付格式</label>
 <div class="fmts" id="fmtCards"></div>
