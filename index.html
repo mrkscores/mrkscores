@@ -1192,6 +1192,10 @@ html[lang="en"] .vault-mark{font-size:12px;letter-spacing:.03em}
 @media(max-width:640px){#privacy-promise .vault .one{margin-bottom:9vw;font-size:4.05vw}}
 /* 隱私副標語意斷行：片段不可中途斷（防「不經真／人」），英文自然換行 */
 #privacy-promise .one .ph{display:inline-block}
+.colors-sec .tile p .ph{display:inline-block}
+.tile h3{word-break:keep-all}
+html[lang="en"] .colors-sec .tile h3{font-size:clamp(18px,2.05vw,27px)}
+html[lang="en"] .colors-sec .tile p .ph{display:inline}
 html[lang="en"] #privacy-promise .one .ph{display:inline}
 @media(max-width:360px){#privacy-promise .one{font-size:3.9vw}}
 @media(max-width:640px){
@@ -1338,10 +1342,10 @@ html[lang="en"] #privacy-promise .one .ph{display:inline}
     <h2><span class="b">藍字</span>歌詞。<br><span class="g">綠字</span>術語。<br><span class="p">紫字</span>音標。</h2>
     <p class="one">藍綠抄在樂句上方，紫字緊貼歌詞下方。不擋音符。</p>
     <div class="tiles four">
-      <div class="tile s3 tile-anim"><div class="glyph" style="color:var(--blue)">藍</div><div class="demo demo-blue"><span class="trans">我心中不再感到</span><span class="orig">Nel cor più non mi sento</span></div><h3>歌詞翻譯</h3><p>你唱的每一句，意思都在。</p></div>
-      <div class="tile tile-anim" style="background:linear-gradient(150deg,#e2f6e6,#b9e8c6);color:#14532d"><div class="glyph" style="color:var(--mark)">綠</div><div class="demo demo-green"><span class="tempo">Andante ♩= 72</span><span class="beat"></span><span class="hair">＜ ＜ ＜</span></div><h3>術語翻譯</h3><p>速度、表情，一眼看懂。</p></div>
-      <div class="tile tile-anim" style="background:linear-gradient(150deg,#f3e6fa,#dfc2f2);color:#4a145e"><div class="glyph" style="color:#8e2fa8">紫</div><div class="demo demo-purple"><span class="orig">Excusez-moi</span><span class="ipa" aria-label="ɛk.sky.ze.mwa"><i>ɛ</i><i>k</i><i>.</i><i>s</i><i>k</i><i>y</i><i>.</i><i>z</i><i>e</i><i>.</i><i>m</i><i>w</i><i>a</i><span class="caret"></span></span></div><h3>IPA 國際音標</h3><p>逐音節，照著念。</p></div>
-      <div class="tile tile-hl tile-anim"><div class="glyph">黃</div><div class="demo"><span class="hl-line"><span>你要唱的這一句</span></span></div><h3>角色高光</h3><p>你要唱的樂句，先標好。</p></div>
+      <div class="tile s3 tile-anim"><div class="glyph" style="color:var(--blue)">藍</div><div class="demo demo-blue"><span class="trans">我心中不再感到</span><span class="orig">Nel cor più non mi sento</span></div><h3>歌詞翻譯</h3><p><span class="ph">你唱的每一句，</span><span class="ph">意思都在。</span></p></div>
+      <div class="tile tile-anim" style="background:linear-gradient(150deg,#e2f6e6,#b9e8c6);color:#14532d"><div class="glyph" style="color:var(--mark)">綠</div><div class="demo demo-green"><span class="tempo">Andante ♩= 72</span><span class="beat"></span><span class="hair">＜ ＜ ＜</span></div><h3>術語翻譯</h3><p><span class="ph">速度、表情，</span><span class="ph">一眼看懂。</span></p></div>
+      <div class="tile tile-anim" style="background:linear-gradient(150deg,#f3e6fa,#dfc2f2);color:#4a145e"><div class="glyph" style="color:#8e2fa8">紫</div><div class="demo demo-purple"><span class="orig">Excusez-moi</span><span class="ipa" aria-label="ɛk.sky.ze.mwa"><i>ɛ</i><i>k</i><i>.</i><i>s</i><i>k</i><i>y</i><i>.</i><i>z</i><i>e</i><i>.</i><i>m</i><i>w</i><i>a</i><span class="caret"></span></span></div><h3>IPA 國際音標</h3><p><span class="ph">逐音節，</span><span class="ph">照著念。</span></p></div>
+      <div class="tile tile-hl tile-anim"><div class="glyph">黃</div><div class="demo"><span class="hl-line"><span>你要唱的這一句</span></span></div><h3>角色高光</h3><p><span class="ph">你要唱的樂句，</span><span class="ph">先標好。</span></p></div>
     </div>
   </section>
 
@@ -2022,7 +2026,29 @@ function refreshAnnoUI(){
   });
   if(window.refreshCompare)window.refreshCompare();
 }
-window.refreshDynamicUI=function(){refreshAnnoUI();};
+/* 同排卡片小標題對齊：每排 h3 與小字等高，標題落在同一水平線（準典驗／唱教奏／藍綠紫黃／格式／四步／數字卡） */
+function alignCardTitles(){
+  document.querySelectorAll('.tiles,.flow4,.nums').forEach(function(box){
+    var cards=[].slice.call(box.children).filter(function(el){return el.classList.contains('tile')||el.classList.contains('num-card');});
+    var parts=cards.map(function(card){return [card.querySelector('h3')||card.querySelector('.n'),card.querySelector('p')||card.querySelector('.c')];});
+    parts.forEach(function(pr){pr.forEach(function(el){if(el)el.style.minHeight='';});});
+    var rows={};
+    cards.forEach(function(card,i){var k=Math.round(card.offsetTop/4);(rows[k]=rows[k]||[]).push(i);});
+    Object.keys(rows).forEach(function(k){
+      var idx=rows[k]; if(idx.length<2)return;
+      [0,1].forEach(function(j){
+        var max=0;
+        idx.forEach(function(i){var el=parts[i][j];if(el)max=Math.max(max,el.offsetHeight);});
+        idx.forEach(function(i){var el=parts[i][j];if(el&&max)el.style.minHeight=max+'px';});
+      });
+    });
+  });
+}
+window.refreshDynamicUI=function(){refreshAnnoUI();alignCardTitles();};
+window.addEventListener('resize',alignCardTitles);
+window.addEventListener('load',alignCardTitles);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(alignCardTitles);
+setTimeout(alignCardTitles,600);setTimeout(alignCardTitles,1800);
 
 window.__applyLangReady=true;applyLang(currentLang);
 </script>
