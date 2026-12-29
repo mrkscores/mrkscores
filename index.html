@@ -1228,6 +1228,23 @@ html[lang="en"] #privacy-promise .one .ph{display:inline}
 [data-page="home"] .vault{padding:14vw 5vw 12vw}
  #privacy-promise .vault .one{margin-bottom:11vw}
 }
+/* 數字膠囊縮小移入淡藍膠囊：格式卡與四步標題之間一排四個（2026-12-28） */
+[data-page="home"] .fmt-steps-sec .nums{grid-template-columns:repeat(4,1fr);gap:18px;margin-top:56px}
+[data-page="home"] .fmt-steps-sec .num-card{border-radius:22px;padding:26px 12px 22px}
+[data-page="home"] .fmt-steps-sec .num-card .n{font-size:clamp(30px,4vw,44px)}
+[data-page="home"] .fmt-steps-sec .num-card .c{font-size:14px;margin-top:6px}
+[data-page="home"] .fmt-steps-sec .stat-demo{height:32px;margin-top:12px;transform:scale(.8)}
+@media(max-width:900px){
+ [data-page="home"] .fmt-steps-sec .nums{gap:14px;margin-top:48px}
+ [data-page="home"] .fmt-steps-sec .num-card{padding:22px 8px 18px;border-radius:18px}
+}
+@media(max-width:640px){
+ [data-page="home"] .fmt-steps-sec .nums{gap:2.4vw;margin-top:10vw}
+ [data-page="home"] .fmt-steps-sec .num-card{padding:5vw 1vw 4.5vw;border-radius:4.5vw}
+ [data-page="home"] .fmt-steps-sec .num-card .n{font-size:7vw}
+ [data-page="home"] .fmt-steps-sec .num-card .c{font-size:2.9vw}
+ [data-page="home"] .fmt-steps-sec .stat-demo{height:26px;margin-top:2vw;transform:scale(.62)}
+}
 </style>
 <script>document.documentElement.classList.add('i18n-pending');setTimeout(function(){document.documentElement.classList.remove('i18n-pending')},1500);if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('fx-js');setTimeout(function(){if(!window.__fxReady)document.documentElement.classList.remove('fx-js')},4000);}</script>
 <noscript><style>.i18n-pending body{visibility:visible}</style></noscript>
@@ -1376,12 +1393,6 @@ html[lang="en"] #privacy-promise .one .ph{display:inline}
       </div>
     </div>
 
-    <div class="nums">
-      <div class="num-card" style="background:linear-gradient(150deg,#e4f3e9,#bfe6cf);color:#123a2b"><div class="n">0<small> 遮擋</small></div><div class="c">翻譯不遮音符歌詞</div><div class="stat-demo" aria-hidden="true"><span class="demo-staff"><i></i></span></div></div>
-      <div class="num-card" style="background:linear-gradient(150deg,#f2ecdc,#e4dccb);color:var(--green)"><div class="n">11<small> 種</small></div><div class="c">抄上譜的語言</div><div class="stat-demo lang-chips" aria-hidden="true"><span>中</span><span>EN</span><span>日</span><span>한</span></div></div>
-      <div class="num-card" style="background:linear-gradient(150deg,#e3eef8,#bfd6ec);color:#1d3a57"><div class="n">15<small> 分鐘之內</small></div><div class="c">一般歌曲交件</div><div class="stat-demo" aria-hidden="true"><span class="demo-clock"></span></div></div>
-      <div class="num-card" style="background:linear-gradient(150deg,#f6e3d3,#ecc9ae);color:#5c3418"><div class="n">60<small> 分鐘以上</small></div><div class="c">每首可省下的查詢時間</div><div class="stat-demo" aria-hidden="true"><span class="demo-save"><i></i></span></div></div>
-    </div>
   </section>
 
   <!-- 精簡：凱爺 -->
@@ -1454,6 +1465,13 @@ html[lang="en"] #privacy-promise .one .ph{display:inline}
       <div class="tile sticker fmt-anim" style="background:linear-gradient(150deg,#e6f5f7,#bfe6ec);color:#0a5568"><img class="app-sticker" src="assets/goodnotes-icon.png" alt="GoodNotes" loading="lazy"><div class="glyph">GN</div><div class="flow-demo" aria-hidden="true"><svg class="ink-draw" viewBox="0 0 120 44"><path d="M4 32 C22 6 34 42 50 20 S82 4 94 24 S112 34 117 16"/></svg></div><h3>GoodNotes 可編輯</h3><p>點選、拖動、改字。</p></div>
     </div>
   </section>
+
+    <div class="nums">
+      <div class="num-card" style="background:linear-gradient(150deg,#e4f3e9,#bfe6cf);color:#123a2b"><div class="n">0<small> 遮擋</small></div><div class="c">翻譯不遮音符歌詞</div><div class="stat-demo" aria-hidden="true"><span class="demo-staff"><i></i></span></div></div>
+      <div class="num-card" style="background:linear-gradient(150deg,#f2ecdc,#e4dccb);color:var(--green)"><div class="n">11<small> 種</small></div><div class="c">抄上譜的語言</div><div class="stat-demo lang-chips" aria-hidden="true"><span>中</span><span>EN</span><span>日</span><span>한</span></div></div>
+      <div class="num-card" style="background:linear-gradient(150deg,#e3eef8,#bfd6ec);color:#1d3a57"><div class="n">15<small> 分鐘之內</small></div><div class="c">一般歌曲交件</div><div class="stat-demo" aria-hidden="true"><span class="demo-clock"></span></div></div>
+      <div class="num-card" style="background:linear-gradient(150deg,#f6e3d3,#ecc9ae);color:#5c3418"><div class="n">60<small> 分鐘以上</small></div><div class="c">每首可省下的查詢時間</div><div class="stat-demo" aria-hidden="true"><span class="demo-save"><i></i></span></div></div>
+    </div>
 
   <!-- 精簡：流程 -->
   <section id="pricing" class="big-sec">
