@@ -827,6 +827,14 @@ html[lang="en"] .tiles:not(.four)>.tile:nth-child(3)>.glyph,html[lang="en"] #ipa
 .lang-chips span:nth-child(3){animation-delay:2.4s}
 .lang-chips span:nth-child(4){animation-delay:3.6s}
 @keyframes chipCycle{0%,18%{background:#123a2b;color:#fff;transform:translateY(-3px) scale(1.07)}30%,100%{background:rgba(255,255,255,.6);color:inherit;transform:none}}
+/* IPA 五語言標籤輪播（2026-12-28） */
+.ipa-chips{gap:6px}
+.ipa-chips span{min-width:32px;padding:6px 7px;border-radius:999px;background:rgba(255,255,255,.55);color:#5b3a9e;font-size:14px;font-weight:900;text-align:center;animation:ipaChipCycle 7.5s ease-in-out infinite}
+.ipa-chips span:nth-child(2){animation-delay:1.5s}
+.ipa-chips span:nth-child(3){animation-delay:3s}
+.ipa-chips span:nth-child(4){animation-delay:4.5s}
+.ipa-chips span:nth-child(5){animation-delay:6s}
+@keyframes ipaChipCycle{0%,13%{background:#6d3fc0;color:#fff;transform:translateY(-4px) scale(1.1);box-shadow:0 6px 14px rgba(109,63,192,.45)}20%,100%{background:rgba(255,255,255,.55);color:#5b3a9e;transform:none;box-shadow:none}}
 .demo-clock{width:40px;height:40px;border:3px solid #1d3a57;border-radius:50%;position:relative;background:rgba(255,255,255,.6);box-shadow:inset 0 0 0 3px rgba(255,255,255,.5)}
 .demo-clock::before,.demo-clock::after{content:"";position:absolute;left:calc(50% - 1.5px);bottom:50%;width:3px;border-radius:99px;background:#1d3a57;transform-origin:50% 100%}
 .demo-clock::before{height:15px;animation:clockSpin 10s linear infinite}
@@ -869,7 +877,7 @@ html[lang="en"] .tiles:not(.four)>.tile:nth-child(3)>.glyph,html[lang="en"] #ipa
 .float-notes span:nth-child(4){animation-delay:1.65s;color:#c96f2e;font-size:28px}
 @keyframes noteFloat{0%,100%{transform:translateY(5px) rotate(-5deg);opacity:.65}50%{transform:translateY(-7px) rotate(6deg);opacity:1}}
 @media (prefers-reduced-motion: reduce){.eq i,.piano i,.float-notes span{animation:none}}
-@media (prefers-reduced-motion: reduce){.num-card::after,.num-card .n,.demo-staff i,.lang-chips span,.demo-clock::before,.demo-save i,.up-doc,.up-arrow,.write-lines i,.done-check,.done-spark{animation:none}.demo-save i,.write-lines i{transform:scaleX(1);opacity:1}.demo-staff i{left:46%;opacity:1}}
+@media (prefers-reduced-motion: reduce){.num-card::after,.num-card .n,.demo-staff i,.lang-chips span,.ipa-chips span,.demo-clock::before,.demo-save i,.up-doc,.up-arrow,.write-lines i,.done-check,.done-spark{animation:none}.demo-save i,.write-lines i{transform:scaleX(1);opacity:1}.demo-staff i{left:46%;opacity:1}}
 
 .big-cta{display:inline-flex;margin-top:44px;background:var(--green);color:#f7efdb;border-radius:999px;padding:20px 52px;font-size:21px;font-weight:800;text-decoration:none;box-shadow:0 6px 0 #0b211a}
 .big-cta:active{transform:translateY(3px);box-shadow:0 3px 0 #0b211a}
@@ -1245,10 +1253,11 @@ html[lang="en"] #privacy-promise .one .ph{display:inline}
  #privacy-promise .vault .one{margin-bottom:11vw}
 }
 /* 數字膠囊縮小移入淡藍膠囊：格式卡與四步標題之間一排四個（2026-12-28） */
-[data-page="home"] .fmt-steps-sec .nums{grid-template-columns:repeat(4,1fr);gap:18px;margin-top:56px}
+[data-page="home"] .fmt-steps-sec .nums{grid-template-columns:repeat(4,1fr);gap:18px;margin-top:56px;max-width:92%;margin-inline:auto}
 [data-page="home"] .fmt-steps-sec .num-card{border-radius:22px;padding:26px 12px 22px}
 [data-page="home"] .fmt-steps-sec .num-card .n{font-size:clamp(30px,4vw,44px)}
 [data-page="home"] .fmt-steps-sec .num-card .c{font-size:14px;margin-top:6px}
+[data-page="home"] .fmt-steps-sec .num-card .c{min-height:2.5em;line-height:1.25;display:flex;align-items:flex-start;justify-content:center}
 [data-page="home"] .fmt-steps-sec .stat-demo{height:32px;margin-top:12px;transform:scale(.8)}
 @media(max-width:900px){
  [data-page="home"] .fmt-steps-sec .nums{gap:14px;margin-top:48px}
@@ -1257,8 +1266,15 @@ html[lang="en"] #privacy-promise .one .ph{display:inline}
 @media(max-width:640px){
  [data-page="home"] .fmt-steps-sec .nums{gap:2.4vw;margin-top:10vw}
  [data-page="home"] .fmt-steps-sec .num-card{padding:5vw 1vw 4.5vw;border-radius:4.5vw}
- [data-page="home"] .fmt-steps-sec .num-card .n{font-size:7vw}
+ [data-page="home"] .fmt-steps-sec .num-card .n{font-size:5.8vw}
+ [data-page="home"] .fmt-steps-sec .num-card .n small{font-size:.3em}
  [data-page="home"] .fmt-steps-sec .num-card .c{font-size:2.9vw}
+ [data-page="home"] .fmt-steps-sec .num-card .c{min-height:3.75em}
+ [data-page="home"] .fmt-steps-sec .ipa-chips{gap:4px}
+ [data-page="home"] .fmt-steps-sec .ipa-chips span{min-width:25px;padding:5px 4px;font-size:12px}
+ [data-page="home"] .fmt-steps-sec .stat-demo.lang-chips,[data-page="home"] .fmt-steps-sec .stat-demo.ipa-chips{transform:scale(.47);gap:4px}
+ [data-page="home"] .fmt-steps-sec .lang-chips span{min-width:26px;padding:5px 4px;font-size:11px}
+ [data-page="home"] .fmt-steps-sec .ipa-chips span{min-width:20px;padding:5px 3px;font-size:10px}
  [data-page="home"] .fmt-steps-sec .stat-demo{height:26px;margin-top:2vw;transform:scale(.62)}
 }
 </style>
@@ -1483,8 +1499,8 @@ html[lang="en"] #privacy-promise .one .ph{display:inline}
   </section>
 
     <div class="nums">
-      <div class="num-card" style="background:linear-gradient(150deg,#e4f3e9,#bfe6cf);color:#123a2b"><div class="n">0<small> 遮擋</small></div><div class="c">翻譯不遮音符歌詞</div><div class="stat-demo" aria-hidden="true"><span class="demo-staff"><i></i></span></div></div>
-      <div class="num-card" style="background:linear-gradient(150deg,#f2ecdc,#e4dccb);color:var(--green)"><div class="n">11<small> 種</small></div><div class="c">抄上譜的語言</div><div class="stat-demo lang-chips" aria-hidden="true"><span>中</span><span>EN</span><span>日</span><span>한</span></div></div>
+      <div class="num-card" style="background:linear-gradient(150deg,#f2ecdc,#e4dccb);color:var(--green)"><div class="n">11<small> 種</small></div><div class="c">支援翻譯語言</div><div class="stat-demo lang-chips" aria-hidden="true"><span>中</span><span>EN</span><span>日</span><span>한</span></div></div>
+      <div class="num-card" style="background:linear-gradient(150deg,#efe9fb,#d8cbf4);color:#37215e"><div class="n">5<small> 種語言</small></div><div class="c">支援 IPA 國際音標</div><div class="stat-demo ipa-chips" aria-hidden="true"><span>德</span><span>義</span><span>法</span><span>俄</span><span>英</span></div></div>
       <div class="num-card" style="background:linear-gradient(150deg,#e3eef8,#bfd6ec);color:#1d3a57"><div class="n">15<small> 分鐘之內</small></div><div class="c">一般歌曲交件</div><div class="stat-demo" aria-hidden="true"><span class="demo-clock"></span></div></div>
       <div class="num-card" style="background:linear-gradient(150deg,#f6e3d3,#ecc9ae);color:#5c3418"><div class="n">60<small> 分鐘以上</small></div><div class="c">每首可省下的查詢時間</div><div class="stat-demo" aria-hidden="true"><span class="demo-save"><i></i></span></div></div>
     </div>
