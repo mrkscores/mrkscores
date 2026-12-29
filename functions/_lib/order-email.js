@@ -7,14 +7,14 @@ const T = {
   tc: { subject: n => `凱爺抄譜｜《${n}》抄好了，快打開唱！`,
     hello: name => name ? `${name}，你好：` : '你好：',
     body: n => `你的《${n}》已經抄好了，歌詞翻譯和術語都寫在樂句上方。點下面按鈕到「我的訂單」，登入同一個帳號就能一鍵下載成品。`,
-    ipa: '紫色 IPA 發音也抄好了，逐音節緊貼在歌詞正下方。',
+    ipa: '紫色 IPA 音標也抄好了，逐音節緊貼在歌詞正下方。',
     btn: '到我的訂單下載成品',
     note: '如果按鈕打不開，複製這個連結到瀏覽器：',
     sign: '凱爺抄譜 Mr. K Scores' },
   sc: { subject: n => `凯爷抄谱｜《${n}》抄好了，快打开唱！`,
     hello: name => name ? `${name}，你好：` : '你好：',
     body: n => `你的《${n}》已经抄好了，歌词翻译和术语都写在乐句上方。点下面按钮到「我的订单」，登录同一个账号就能一键下载成品。`,
-    ipa: '紫色 IPA 发音也抄好了，逐音节紧贴在歌词正下方。',
+    ipa: '紫色 IPA 音标也抄好了，逐音节紧贴在歌词正下方。',
     btn: '到我的订单下载成品',
     note: '如果按钮打不开，复制这个链接到浏览器：',
     sign: '凯爷抄谱 Mr. K Scores' },
@@ -107,7 +107,8 @@ export function completionEmail(order, origin) {
   const title = String(order.original_name || 'score').replace(/\.pdf$/i, '');
   const url = `${String(origin).replace(/\/$/, '')}/orders/?order=${encodeURIComponent(order.id)}`;
   const subject = t.subject(title);
-  const paras = [t.hello(order.name), t.body(title)];
+  const short = '#MRK-' + String(order.id || '').replace(/-/g, '').slice(0, 4).toUpperCase();
+  const paras = [t.hello(order.name), t.body(title), short];
   if (order.ipa && t.ipa) paras.push(t.ipa);
   const text = `${paras.join('\n\n')}\n\n${t.btn}：${url}\n\n${t.sign}`;
   const html = cardEmail({

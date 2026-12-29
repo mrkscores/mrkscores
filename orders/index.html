@@ -19,6 +19,7 @@ h1{font-size:30px;color:var(--green);margin:0 0 8px}.sub,.mut{color:#5c6a60;line
 .meta{color:#5c6a60;font-size:14px;line-height:1.7;word-break:break-all}
 .ledger{width:100%;border-collapse:collapse;font-size:14px}.ledger td,.ledger th{padding:8px 4px;border-bottom:1px solid #eee3c2;text-align:left}
 .ledger td:last-child,.ledger th:last-child{text-align:right}.plus{color:#17663a;font-weight:800}.minus{color:#a33;font-weight:800}
+.oid{display:inline-block;font:inherit;font-weight:800;color:var(--green);background:#f4efe3;border:1px solid #e3d9bd;border-radius:999px;padding:0 9px;cursor:pointer}.oid:active{background:#e9dfc4}
 </style><link rel="stylesheet" href="../assets/design-system.css"></head>
 <body data-page="orders">
 <header class="topbar"><div class="topin">
@@ -52,7 +53,7 @@ status:{pending_confirmation:"凱爺確認接件中",in_progress:"抄譜中",awa
 del:"刪除這筆訂單的樂譜",delC1:"確定要刪除這筆訂單嗎？原譜與成品會一併移除，刪後不可復原，點數不退回。",delC2:"最後確認：真的要刪？刪了就找不回來了。",delFail:"刪除失敗，稍後再試。",
 dl:{pdf:"下載成品 PDF",forscore:"下載 forScore（.4sc）",goodnotes:"下載 GoodNotes",original:"下載原譜"},
 kind:{signup:"新帳號贈點",invite_redeem:"兌換邀請碼",invite_reward:"邀請朋友獎勵",stripe_purchase:"買 K點",order_debit:"交譜扣點",order_refund:"訂單取消退點",spend:"使用點數"},
-colWhen:"時間",colKind:"項目",colDelta:"異動",colBal:"餘額",noLedger:"還沒有流水。"},
+copied:"已複製完整編號 ✓",copyHint:"點編號可複製完整 ID",colWhen:"時間",colKind:"項目",colDelta:"異動",colBal:"餘額",noLedger:"還沒有流水。"},
 sc:{home:"回主页",newOrder:"交新谱",title:"我的订单",loading:"载入中…",refresh:"重新整理",ledgerTitle:"点数流水",
 login:"先登录，才能看你的订单。",loginBtn:"去登录",empty:"还没有订单。交一份谱，凯爷马上开抄。",fail:"订单载入失败，稍后再试。",
 balance:(n,e)=>"目前余额 "+n+" K点 · "+e,order:"订单",points:"扣点",pages:"页",lang:"标注语言",fmt:"格式",created:"建立",
@@ -60,7 +61,7 @@ status:{pending_confirmation:"凯爷确认接件中",in_progress:"抄谱中",awa
 del:"删除这笔订单的乐谱",delC1:"确定要删除这笔订单吗？原谱与成品会一并移除，删后不可复原，点数不退回。",delC2:"最后确认：真的要删？删了就找不回来了。",delFail:"删除失败，稍后再试。",
 dl:{pdf:"下载成品 PDF",forscore:"下载 forScore（.4sc）",goodnotes:"下载 GoodNotes",original:"下载原谱"},
 kind:{signup:"新账号赠点",invite_redeem:"兑换邀请码",invite_reward:"邀请朋友奖励",stripe_purchase:"买 K点",order_debit:"交谱扣点",order_refund:"订单取消退点",spend:"使用点数"},
-colWhen:"时间",colKind:"项目",colDelta:"异动",colBal:"余额",noLedger:"还没有流水。"},
+copied:"已复制完整编号 ✓",copyHint:"点编号可复制完整 ID",colWhen:"时间",colKind:"项目",colDelta:"异动",colBal:"余额",noLedger:"还没有流水。"},
 en:{home:"Home",newOrder:"New score",title:"My orders",loading:"Loading…",refresh:"Refresh",ledgerTitle:"Points history",
 login:"Log in to see your orders.",loginBtn:"Log in",empty:"No orders yet. Send a score and Mr. K gets to work.",fail:"Could not load orders. Try again shortly.",
 balance:(n,e)=>"Balance "+n+" K points · "+e,order:"Order",points:"Points",pages:"Pages",lang:"Language",fmt:"Format",created:"Created",
@@ -68,7 +69,7 @@ status:{pending_confirmation:"Confirming your order",in_progress:"Mr. K is on it
 del:"Delete this order's files",delC1:"Delete this order? The original score and finished files will be removed for good. This cannot be undone, and points are not refunded.",delC2:"Final check: really delete? There is no way back.",delFail:"Delete failed. Try again shortly.",
 dl:{pdf:"Download finished PDF",forscore:"Download forScore (.4sc)",goodnotes:"Download GoodNotes",original:"Download original"},
 kind:{signup:"Signup bonus",invite_redeem:"Invite redeemed",invite_reward:"Invite reward",stripe_purchase:"K points purchase",order_debit:"Score order",order_refund:"Order refund",spend:"Points used"},
-colWhen:"When",colKind:"Item",colDelta:"Change",colBal:"Balance",noLedger:"No history yet."}};
+copied:"Full order ID copied ✓",copyHint:"Tap the number to copy the full ID",colWhen:"When",colKind:"Item",colDelta:"Change",colBal:"Balance",noLedger:"No history yet."}};
 const t=()=>T[L];
 document.documentElement.lang={tc:"zh-Hant",sc:"zh-Hans",en:"en"}[L];
 var _bn=document.getElementById("brandName");if(_bn)_bn.innerHTML=L==="en"?"Mr. K <span>Scores</span>":(L==="sc"?"凯爷<span>抄谱</span>":"凱爺<span>抄譜</span>");
@@ -92,6 +93,11 @@ async function download(id,kind,btn){
  }catch(e){btn.textContent=t().fail;setTimeout(()=>btn.textContent=old,2400);btn.disabled=false;return;}
  btn.textContent=old;btn.disabled=false;
 }
+function shortId(id){return "#MRK-"+String(id||"").replace(/-/g,"").slice(0,4).toUpperCase();}
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-copy-id]");if(!b)return;
+ const full=b.dataset.copyId,old=b.textContent;
+ try{await navigator.clipboard.writeText(full);}catch(err){const ta=document.createElement("textarea");ta.value=full;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");}catch(_){}ta.remove();}
+ b.textContent=(t().copied||"Copied ✓");setTimeout(()=>{b.textContent=old;},1600);});
 function renderOrders(orders){
  const box=$("list");
  if(!orders.length){box.innerHTML='<p class="mut">'+esc(t().empty)+'</p><a class="btn gold" href="../order/">'+esc(t().newOrder)+"</a>";return;}
@@ -106,7 +112,7 @@ function renderOrders(orders){
   const when=o.created?new Date(o.created).toLocaleString(LOC):"";
   return '<div class="order'+(o.id===focusId?" focus":"")+'" id="order-'+esc(o.id)+'"><b>'+esc(o.original_name||o.originalName||o.id)+'</b><br>'+
    '<span class="status">'+esc(t().status[o.status]||o.status)+'</span>'+
-   '<div class="meta">'+esc(t().order)+" "+esc(o.id)+"<br>"+esc(t().pages)+" "+esc(o.pages)+" · "+esc(t().points)+" "+esc(o.points)+
+   '<div class="meta">'+esc(t().order)+' <button type="button" class="oid" data-copy-id="'+esc(o.id)+'" title="'+esc(t().copyHint||"")+'">'+shortId(o.id)+'</button><br>'+esc(t().pages)+" "+esc(o.pages)+" · "+esc(t().points)+" "+esc(o.points)+
    " · "+esc(t().lang)+" "+esc(LANGNAME[o.language]||o.language||"")+" · "+esc(t().fmt)+" "+esc(FMTNAME[o.format]||o.format||"")+(o.highlight_role?" · "+esc(o.highlight_role):"")+(o.ipa?" · "+({tc:"紫色 IPA",sc:"紫色 IPA",en:"Purple IPA"}[L]||"IPA"):"")+
    (when?"<br>"+esc(t().created)+" "+esc(when):"")+"</div>"+
    kinds.map(k=>'<button class="btn" data-dl="'+esc(k)+'" data-id="'+esc(o.id)+'">'+esc(t().dl[k]||k)+"</button>").join("")+

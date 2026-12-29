@@ -99,6 +99,7 @@ textarea{height:96px}
 @media(max-width:420px){.big{font-size:44px}h1{font-size:27px}.packs,.fmts{grid-template-columns:1fr 1fr}}
 .authToggle{text-align:center;margin:18px 0 2px}p.authToggle>button#authToggle{background:none!important;border:0!important;box-shadow:none!important;color:#a8842a;font:inherit;font-size:15.5px;font-weight:800;cursor:pointer;text-decoration:underline;text-underline-offset:4px;padding:6px 10px;min-height:0;width:auto}
 .phoneWrap{display:flex;gap:8px;margin:6px 0 12px}.phoneWrap select{width:118px;flex:none;margin:0;padding:14px 8px}.phoneWrap input{flex:1;min-width:0;margin:0}
+.oid{display:inline-block;font:inherit;font-weight:800;color:var(--green,#123a2b);background:#f4efe3;border:1px solid #e3d9bd;border-radius:999px;padding:1px 10px;cursor:pointer;letter-spacing:.02em}.oid:active{background:#e9dfc4}.eta{text-align:center;color:#17663a;font-weight:700;margin:6px auto 0;max-width:19em;text-wrap:balance;line-height:1.55}
 </style><link rel="stylesheet" href="../assets/design-system.css">
 </head><body data-page="order">
 
@@ -245,6 +246,7 @@ textarea{height:96px}
 <section class="card wstep" data-step="7">
 <h1 data-i18n="s7t">凱爺抄譜中</h1>
 <p class="sub" data-i18n="s7s">不用離開這一頁，抄好直接在這裡下載。</p>
+<p class="eta" data-i18n="eta">一般歌曲 15 分鐘之內完成，完成後寄信通知你。</p>
 <div class="status" id="statusTxt"></div>
 <div class="bar" style="height:14px"><i id="barFill"></i></div>
 <p class="mut" id="orderMeta" style="text-align:center"></p>
@@ -292,11 +294,11 @@ s5t:"補一點 K點",s5sub:n=>"還差 "+n+" 點。點一包去付款，補上馬
 s6t:"確認，凱爺開抄",s6s:"看一眼，沒問題就扣點開抄。",
 sumScore:"樂譜",sumLang:"標注語言",sumFmt:"交付格式",sumCost:"扣點",sumAfter:"扣完剩",
 go:n=>"扣 "+n+" 點，開始抄",
-s7t:"凱爺抄譜中",s7s:"可以離開這一頁，之後在「我的訂單」看狀態與下載。",
+s7t:"凱爺抄譜中",s7s:"可以離開這一頁，之後在「我的訂單」看狀態與下載。",eta:"一般歌曲 15 分鐘之內完成，完成後寄信通知你。",copied:"已複製完整編號 ✓",copyHint:"點編號可複製完整 ID",
 stages:["凱爺收到了，排隊中","抄譜中，藍字歌詞一句一句來","綠字術語＋精準驗算","抄好了！"],
 s8t:"抄好了，快打開唱！",s8s:"成品在這裡下載。",
 download:"下載成品 PDF",again:"再抄一份",
-proto:"報價在你的裝置上即時估算；確認後樂譜上傳到凱爺訂單系統，成品完成後在「我的訂單」下載。",backendDown:"後端暫時連不上，點數沒有被扣。稍後再試，或寄信到 hello@mrkscores.com。",refreshStatus:"重新整理狀態",myOrders:"我的訂單",orderNo:id=>"訂單編號 "+id,orderCreated:"訂單建立好了，凱爺收到通知了。",reselect:"檔案不在這台裝置上了，請重新選一次 PDF（點數還沒扣）。",dlKind:{pdf:"下載成品 PDF",forscore:"下載 forScore（.4sc）",goodnotes:"下載 GoodNotes（.goodnotes）",original:"下載原譜"},statusMap:{pending_confirmation:"凱爺確認接件中",in_progress:"抄譜中，藍字歌詞一句一句來",awaiting_delivery_confirmation:"抄好了，凱爺最後檢查中",completed:"抄好了！",cancelled:"訂單已取消，點數已退回"},
+proto:"報價在你的裝置上即時估算；確認後樂譜上傳到凱爺訂單系統，成品完成後在「我的訂單」下載。",backendDown:"後端暫時連不上，點數沒有被扣。稍後再試，或寄信到 hello@mrkscores.com。",refreshStatus:"重新整理狀態",myOrders:"我的訂單",orderNo:id=>"訂單編號 "+shortId(id),orderCreated:"訂單建立好了，凱爺收到通知了。",reselect:"檔案不在這台裝置上了，請重新選一次 PDF（點數還沒扣）。",dlKind:{pdf:"下載成品 PDF",forscore:"下載 forScore（.4sc）",goodnotes:"下載 GoodNotes（.goodnotes）",original:"下載原譜"},statusMap:{pending_confirmation:"凱爺確認接件中",in_progress:"抄譜中，藍字歌詞一句一句來",awaiting_delivery_confirmation:"抄好了，凱爺最後檢查中",completed:"抄好了！",cancelled:"訂單已取消，點數已退回"},
 pHello:"你好，音樂家",greet:n=>"你好，"+n,pLoginSub:"登入凱爺帳號，新帳號送 10 K點，馬上抄 10 頁。",pLogin:"登入 / 註冊",
 buyK:"買 K點",buyMore:"買更多 K點",toPointsPage:"去買 K點頁儲值",logout:"登出",pts:n=>n+" K點",
 acctInfo:(e,p,ph)=>e+" · "+p+" K點"+(ph?" · 手機已綁 "+ph:" · 還沒綁手機"),
@@ -320,11 +322,11 @@ s5t:"补一点 K点",s5sub:n=>"还差 "+n+" 点。点一包去付款，补上马
 s6t:"确认，凯爷开抄",s6s:"看一眼，没问题就扣点开抄。",
 sumScore:"乐谱",sumLang:"标注语言",sumFmt:"交付格式",sumCost:"扣点",sumAfter:"扣完剩",
 go:n=>"扣 "+n+" 点，开始抄",
-s7t:"凯爷抄谱中",s7s:"可以离开这一页，之后在「我的订单」看状态与下载。",
+s7t:"凯爷抄谱中",s7s:"可以离开这一页，之后在「我的订单」看状态与下载。",eta:"一般歌曲 15 分钟之内完成，完成后寄信通知你。",copied:"已复制完整编号 ✓",copyHint:"点编号可复制完整 ID",
 stages:["凯爷收到了，排队中","抄谱中，蓝字歌词一句一句来","绿字术语＋精准验算","抄好了！"],
 s8t:"抄好了，快打开唱！",s8s:"成品在这里下载。",
 download:"下载成品 PDF",again:"再抄一份",
-proto:"报价在你的设备上即时估算；确认后乐谱上传到凯爷订单系统，成品完成后在「我的订单」下载。",backendDown:"后端暂时连不上，点数没有被扣。稍后再试，或寄信到 hello@mrkscores.com。",refreshStatus:"重新整理状态",myOrders:"我的订单",orderNo:id=>"订单编号 "+id,orderCreated:"订单建立好了，凯爷收到通知了。",reselect:"文件不在这台设备上了，请重新选一次 PDF（点数还没扣）。",dlKind:{pdf:"下载成品 PDF",forscore:"下载 forScore（.4sc）",goodnotes:"下载 GoodNotes（.goodnotes）",original:"下载原谱"},statusMap:{pending_confirmation:"凯爷确认接件中",in_progress:"抄谱中，蓝字歌词一句一句来",awaiting_delivery_confirmation:"抄好了，凯爷最后检查中",completed:"抄好了！",cancelled:"订单已取消，点数已退回"},
+proto:"报价在你的设备上即时估算；确认后乐谱上传到凯爷订单系统，成品完成后在「我的订单」下载。",backendDown:"后端暂时连不上，点数没有被扣。稍后再试，或寄信到 hello@mrkscores.com。",refreshStatus:"重新整理状态",myOrders:"我的订单",orderNo:id=>"订单编号 "+shortId(id),orderCreated:"订单建立好了，凯爷收到通知了。",reselect:"文件不在这台设备上了，请重新选一次 PDF（点数还没扣）。",dlKind:{pdf:"下载成品 PDF",forscore:"下载 forScore（.4sc）",goodnotes:"下载 GoodNotes（.goodnotes）",original:"下载原谱"},statusMap:{pending_confirmation:"凯爷确认接件中",in_progress:"抄谱中，蓝字歌词一句一句来",awaiting_delivery_confirmation:"抄好了，凯爷最后检查中",completed:"抄好了！",cancelled:"订单已取消，点数已退回"},
 pHello:"你好，音乐家",greet:n=>"你好，"+n,pLoginSub:"登录凯爷账号，新账号送 10 K点，马上抄 10 页。",pLogin:"登录 / 注册",
 buyK:"买 K点",buyMore:"买更多 K点",toPointsPage:"去买 K点页充值",logout:"登出",pts:n=>n+" K点",
 acctInfo:(e,p,ph)=>e+" · "+p+" K点"+(ph?" · 手机已绑 "+ph:" · 还没绑手机"),
@@ -348,11 +350,11 @@ s5t:"Top up K points",s5sub:n=>n+" points short. Tap a pack to pay; points never
 s6t:"Confirm and start",s6s:"One quick look, then points are deducted and copying begins.",
 sumScore:"Score",sumLang:"Language",sumFmt:"Format",sumCost:"Points",sumAfter:"Left after",
 go:n=>"Use "+n+" points — let’s start",
-s7t:"Mr. K is on it",s7s:"You can leave this page — track and download from My orders.",
+s7t:"Mr. K is on it",s7s:"You can leave this page — track and download from My orders.",eta:"Usually ready within 15 minutes — we’ll email you.",copied:"Full order ID copied ✓",copyHint:"Tap the number to copy the full ID",
 stages:["Received — in the queue","Writing the blue lyrics, phrase by phrase","Green markings + final check","Done!"],
 s8t:"Done — open it and sing!",s8s:"Download your finished score here.",
 download:"Download finished PDF",again:"Send another score",
-proto:"Estimates happen right on your device. Once you confirm, your score joins Mr. K’s queue; finished files download from My orders.",backendDown:"We can’t reach the order system right now — no points were deducted. Try again shortly, or email hello@mrkscores.com.",refreshStatus:"Refresh status",myOrders:"My orders",orderNo:id=>"Order "+id,orderCreated:"Order created — Mr. K has been notified.",reselect:"The file is no longer on this device. Please choose the PDF again (no points deducted yet).",dlKind:{pdf:"Download finished PDF",forscore:"Download forScore (.4sc)",goodnotes:"Download GoodNotes (.goodnotes)",original:"Download original"},statusMap:{pending_confirmation:"Mr. K is confirming your order",in_progress:"Writing the blue lyrics, phrase by phrase",awaiting_delivery_confirmation:"Finished — final check under way",completed:"Done!",cancelled:"Order cancelled — points refunded"},
+proto:"Estimates happen right on your device. Once you confirm, your score joins Mr. K’s queue; finished files download from My orders.",backendDown:"We can’t reach the order system right now — no points were deducted. Try again shortly, or email hello@mrkscores.com.",refreshStatus:"Refresh status",myOrders:"My orders",orderNo:id=>"Order "+shortId(id),orderCreated:"Order created — Mr. K has been notified.",reselect:"The file is no longer on this device. Please choose the PDF again (no points deducted yet).",dlKind:{pdf:"Download finished PDF",forscore:"Download forScore (.4sc)",goodnotes:"Download GoodNotes (.goodnotes)",original:"Download original"},statusMap:{pending_confirmation:"Mr. K is confirming your order",in_progress:"Writing the blue lyrics, phrase by phrase",awaiting_delivery_confirmation:"Finished — final check under way",completed:"Done!",cancelled:"Order cancelled — points refunded"},
 pHello:"Hello, musician",greet:n=>"Hello, "+n,pLoginSub:"Log in to Mr. K — new accounts get 10 free K points, enough for 10 pages.",pLogin:"Log in / Sign up",
 buyK:"Buy K points",buyMore:"Buy more K points",toPointsPage:"Go to the K points page",logout:"Log out",pts:n=>n+" K pts",
 acctInfo:(e,p,ph)=>e+" · "+p+" K points"+(ph?" · phone linked "+ph:" · phone not linked"),
@@ -633,12 +635,18 @@ async function createOrder(){
   }catch(e){return{ok:false,message:t().backendDown};}
 }
 function orderFiles(o){return (o&&o.files||[]).map(f=>typeof f==="string"?f:f.kind).filter(Boolean);}
+function shortId(id){return "#MRK-"+String(id||"").replace(/-/g,"").slice(0,4).toUpperCase();}
+function oidHtml(id){return '<button type="button" class="oid" data-copy-id="'+id+'" title="'+(t().copyHint||"")+'">'+shortId(id)+'</button>';}
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-copy-id]");if(!b)return;
+ const full=b.dataset.copyId,old=b.textContent;
+ try{await navigator.clipboard.writeText(full);}catch(err){const ta=document.createElement("textarea");ta.value=full;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");}catch(_){}ta.remove();}
+ b.textContent=(t().copied||"Copied ✓");setTimeout(()=>{b.textContent=old;},1600);});
 function renderOrder(o){
   if(!o)return;currentOrder=o;
   const st=o.status||"pending_confirmation";
   $("statusTxt").textContent=(t().statusMap&&t().statusMap[st])||st;
   $("barFill").style.width=({pending_confirmation:18,in_progress:55,awaiting_delivery_confirmation:82,completed:100,cancelled:100}[st]||18)+"%";
-  $("orderMeta").textContent=t().orderNo(o.id)+" · "+t().pts(o.points??needPoints());
+  $("orderMeta").innerHTML=t().orderNo("").replace(/#MRK-\s*$/,"")+oidHtml(o.id)+" · "+t().pts(o.points??needPoints());
   if(st==="completed"){renderDownloads(o);if(cur===7)show(8);}
 }
 function renderDownloads(o){
@@ -646,7 +654,7 @@ function renderDownloads(o){
   const list=kinds.length?kinds:["pdf"];
   $("dlList").innerHTML=list.map(k=>'<button class="btn" data-dl="'+k+'">'+((t().dlKind&&t().dlKind[k])||k)+"</button>").join("");
   $("dlList").querySelectorAll("[data-dl]").forEach(b=>b.addEventListener("click",()=>downloadKind(o.id,b.dataset.dl)));
-  $("dlMsg").textContent=t().orderNo(o.id);
+  $("dlMsg").innerHTML=t().orderNo("").replace(/#MRK-\s*$/,"")+oidHtml(o.id);
 }
 async function downloadKind(id,kind){
   $("dlMsg").textContent="…";
@@ -683,7 +691,7 @@ $("goBtn").addEventListener("click",async()=>{
   spent=true;currentOrder=r.order;
   if(r.user)acct=r.user;else if(typeof r.points==="number"&&acct)acct.points=r.points;
   saveWizard();showAcct();show(7);renderOrder(currentOrder);
-  $("orderMeta").textContent=t().orderCreated+" "+t().orderNo(currentOrder.id);
+  $("orderMeta").innerHTML=t().orderCreated+" "+t().orderNo("").replace(/#MRK-\s*$/,"")+oidHtml(currentOrder.id);
   pollOrder();
 });
 $("againBtn").addEventListener("click",()=>{
