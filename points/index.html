@@ -30,9 +30,8 @@ h1,p,label{text-wrap:balance}a{color:inherit;text-decoration:none}
 h1{font-size:32px;color:var(--green);margin:0 0 8px;line-height:1.25}
 .sub{color:#5c6a60;font-size:17px;line-height:1.65;margin:0 0 18px}
 .balCap{font-size:14px;font-weight:800;color:#6b766e;text-align:center}
-.big{font-size:64px;font-weight:900;color:var(--green);line-height:1.1;text-align:center}
+.big{font-size:64px;font-weight:900;color:var(--green);line-height:1.1;text-align:center;margin-bottom:6px}
 .big small{font-size:20px;color:#8a6d1f}
-.balWho{text-align:center;color:#6b766e;font-size:14px;word-break:break-all;margin-top:4px}
 .btn{display:block;width:100%;padding:17px;border:0;border-radius:16px;background:var(--green);color:var(--cream);font-size:18px;font-weight:800;cursor:pointer;margin-top:14px;text-align:center;transition:filter 60ms,transform 60ms}
 .btn:hover{filter:brightness(1.08)}.btn:active{transform:translateY(1px)}
 .btn.gold{background:var(--brass);color:var(--green2)}
@@ -48,7 +47,7 @@ h1{font-size:32px;color:var(--green);margin:0 0 8px;line-height:1.25}
 .okbox{background:#e7f4e9;color:#17663a;border-radius:14px;padding:14px;font-weight:800;text-align:center;font-size:17px;margin-top:14px;display:none}
 .proto{color:#8a927f;font-size:12.5px;line-height:1.6;text-align:center;margin-top:22px}
 .nav{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}.nav .btn{margin-top:0}
-.payPack{text-align:center;background:#fdf6dd;border:2px solid var(--brass);border-radius:18px;padding:22px}
+.payPack{margin-top:18px;text-align:center;background:#fdf6dd;border:2px solid var(--brass);border-radius:18px;padding:22px}
 .payPack .off{background:#e7f4e9;color:#17663a;border-radius:999px;padding:2px 10px;font-weight:800;font-size:13px}
 .payBig{font-size:52px;font-weight:900;color:var(--green);line-height:1.15;margin-top:8px}
 .payAmt{font-size:26px;font-weight:900}
@@ -110,7 +109,6 @@ h1{font-size:32px;color:var(--green);margin:0 0 8px;line-height:1.25}
 <p class="sub" data-i18n="sub">1 點 = US$1 = 抄 1 頁 PDF。買越多，每點越便宜。</p>
 <div class="balCap" data-i18n="balCap">目前餘額</div>
 <div class="big"><span id="balNum">—</span><small> <span data-i18n="kUnit">K點</span></small></div>
-<div class="balWho" id="balWho"></div>
 <div class="okbox" id="payResult"></div>
 <a class="btn gold" id="loginGuide" href="../order/" style="display:none" data-i18n="loginGuide">先登入凱爺帳號（新帳號送 10 點）</a>
 </section>
@@ -125,7 +123,6 @@ h1{font-size:32px;color:var(--green);margin:0 0 8px;line-height:1.25}
 
 <section class="card" id="payCard" style="display:none">
 <h1 data-i18n="payTitle">付款</h1>
-<p class="sub" id="paySub"></p>
 <div class="payPack"><span class="off" id="payOff"></span>
 <div class="payBig" id="payBig"></div>
 <div class="payAmt" id="payAmt"></div></div>
@@ -170,24 +167,24 @@ try{const s=localStorage.getItem("mrk-lang");if(s==="sc"||s==="tc"||s==="en")L=s
 const T={
 tc:{backHome:"回主頁",kUnit:"K點",backHome2:"回主頁",backOrder:"返回交譜",
 title:"買 K點",sub:"1 點 = US$1 = 抄 1 頁 PDF。買越多，每點越便宜。",balCap:"目前餘額",
-loginGuide:"先登入凱爺帳號（新帳號送 10 點）",greet:n=>"你好，"+n,rec:"推薦",off:d=>d+" 折",perPt:a=>"每點 US$"+a,
-payTitle:"付款",paySub:amt=>"用 Stripe 付款 US$"+amt+"，付完自動入帳。",
+loginGuide:"先登入凱爺帳號（新帳號送 10 點）",rec:"推薦",off:d=>d+" 折",perPt:a=>"每點 US$"+a,
+payTitle:"付款",
 payBal:(bal,after)=>"目前餘額 "+bal+" 點 → 付完 "+after+" 點",
 payStripe:amt=>"用 Stripe 付 US$"+amt,paidWait:"付款完成，正在確認入帳…",paidOk:bal=>"入帳成功！現在有 "+bal+" K點。",paidSlow:"還在確認入帳，稍等幾秒或重新整理；若一直沒到，寄信到 hello@mrkscores.com。",cancelled:"付款已取消，沒有扣款。",checkoutFail:"付款頁開不起來，稍後再試。",
 payBack:"返回改選檔位",
 note:"付款在 Stripe 安全頁完成；付款成功後點數自動入帳，通常幾秒內到。",deal:"成交",hsSub:"凱爺親自走出來跟你握手成交",hsStart:"開始交譜",hsTap:"點一下，凱爺走出來跟你握手"},
 sc:{backHome:"回主页",kUnit:"K点",backHome2:"回主页",backOrder:"返回交谱",
 title:"买 K点",sub:"1 点 = US$1 = 抄 1 页 PDF。买越多，每点越便宜。",balCap:"目前余额",
-loginGuide:"先登录凯爷账号（新账号送 10 点）",greet:n=>"你好，"+n,rec:"推荐",off:d=>d+" 折",perPt:a=>"每点 US$"+a,
-payTitle:"付款",paySub:amt=>"用 Stripe 付款 US$"+amt+"，付完自动入账。",
+loginGuide:"先登录凯爷账号（新账号送 10 点）",rec:"推荐",off:d=>d+" 折",perPt:a=>"每点 US$"+a,
+payTitle:"付款",
 payBal:(bal,after)=>"目前余额 "+bal+" 点 → 付完 "+after+" 点",
 payStripe:amt=>"用 Stripe 付 US$"+amt,paidWait:"付款完成，正在确认入账…",paidOk:bal=>"入账成功！现在有 "+bal+" K点。",paidSlow:"还在确认入账，稍等几秒或重新整理；若一直没到，寄信到 hello@mrkscores.com。",cancelled:"付款已取消，没有扣款。",checkoutFail:"付款页开不起来，稍后再试。",
 payBack:"返回改选档位",
 note:"付款在 Stripe 安全页完成；付款成功后点数自动入账，通常几秒内到。",deal:"成交",hsSub:"凯爷亲自走出来跟你握手成交",hsStart:"开始交谱",hsTap:"点一下，凯爷走出来跟你握手"},
 en:{backHome:"Home",kUnit:"K pts",backHome2:"Home",backOrder:"Back to your score",
 title:"Buy K points",sub:"1 point = US$1 = 1 PDF page. Bigger packs, cheaper per point.",balCap:"Your balance",
-loginGuide:"Log in to Mr. K first (new accounts get 10 free points)",greet:n=>"Hello, "+n,rec:"Recommended",off:d=>d+"% off",perPt:a=>"US$"+a+" / point",
-payTitle:"Payment",paySub:amt=>"Pay US$"+amt+" with Stripe — points land in your account automatically.",
+loginGuide:"Log in to Mr. K first (new accounts get 10 free points)",rec:"Recommended",off:d=>d+"% off",perPt:a=>"US$"+a+" / point",
+payTitle:"Payment",
 payBal:(bal,after)=>"Balance now "+bal+" points → after paying "+after+" points",
 payStripe:amt=>"Pay US$"+amt+" with Stripe",paidWait:"Payment done — confirming your points…",paidOk:bal=>"You’re topped up — balance: "+bal+" K points.",paidSlow:"Still confirming — wait a few seconds or refresh. If they never arrive, email hello@mrkscores.com.",cancelled:"Payment cancelled — you were not charged.",checkoutFail:"Could not open the payment page. Try again shortly.",
 payBack:"Back — choose another pack",
@@ -223,7 +220,6 @@ function render(){
 var _bn=document.getElementById("brandName");if(_bn)_bn.innerHTML=L==="en"?"Mr. K <span>Scores</span>":(L==="sc"?"凯爷<span>抄谱</span>":"凱爺<span>抄譜</span>");
   document.querySelectorAll("[data-i18n]").forEach(el=>{const v=t()[el.dataset.i18n];if(typeof v==="string")el.textContent=v;});
   $("balNum").textContent=acct?acct.points:"—";
-  $("balWho").textContent=acct?(acct.name?t().greet(acct.name)+" · "+acct.email:acct.email):"";
   $("loginGuide").style.display=acct?"none":"block";
   const dot=$("acctDot");
   if(acct){dot.style.display="flex";dot.textContent=acct.points>99?"99+":acct.points;}
@@ -241,7 +237,6 @@ function showPay(){
   if(!sel||!acct)return;
   payOpen=true;
   $("packsCard").style.display="none";$("payCard").style.display="block";
-  $("paySub").textContent=t().paySub(sel.amt);
   $("payOff").textContent=t().off(sel.off[L])+(sel.rec?" · "+t().rec:"");
    $("payBig").textContent=sel.pts+" "+t().kUnit;
   $("payAmt").textContent="US$"+sel.amt;
