@@ -500,7 +500,17 @@
   "支援 IPA 國際音標": "支援 IPA 國際音標",
   "俄": "俄",
   "付款或訂單有任何疑慮，": "付款或訂單有任何疑慮，",
-  "寫給凱爺，客服一個工作日內回覆": "寫給凱爺，客服一個工作日內回覆"
+  "寫給凱爺，客服一個工作日內回覆": "寫給凱爺，客服一個工作日內回覆",
+  "藍字歌詞": "藍字歌詞",
+  "綠字術語": "綠字術語",
+  "紫字 IPA 音標": "紫字 IPA 音標",
+  "黃字角色高光": "黃字角色高光",
+  "翻譯、紫字 IPA、": "翻譯、紫字 IPA、",
+  "黃字角色高光，一次抄好。": "黃字角色高光，一次抄好。",
+  "藍字逐句譯歌詞，綠字標術語，紫字 IPA 音標逐音節寫在歌詞正下方——查字典容易，唱準才難，凱爺替你抄好。唱歌劇再加黃字角色高光，你的樂句整段亮起，分場排練一眼找到。": "藍字逐句譯歌詞，綠字標術語，紫字 IPA 音標逐音節寫在歌詞正下方——查字典容易，唱準才難，凱爺替你抄好。唱歌劇再加黃字角色高光，你的樂句整段亮起，分場排練一眼找到。",
+  "黃字": "黃字",
+  "黃字角色高光，": "黃字角色高光，",
+  "一次抄好。": "一次抄好。"
  },
  "sc": {
   "流程": "流程",
@@ -1001,7 +1011,17 @@
   "支援 IPA 國際音標": "支持 IPA 国际音标",
   "俄": "俄",
   "付款或訂單有任何疑慮，": "付款或订单有任何疑虑，",
-  "寫給凱爺，客服一個工作日內回覆": "写给凯爷，客服一个工作日内回复"
+  "寫給凱爺，客服一個工作日內回覆": "写给凯爷，客服一个工作日内回复",
+  "藍字歌詞": "蓝字歌词",
+  "綠字術語": "绿字术语",
+  "紫字 IPA 音標": "紫字 IPA 音标",
+  "黃字角色高光": "黄字角色高光",
+  "翻譯、紫字 IPA、": "翻译、紫字 IPA、",
+  "黃字角色高光，一次抄好。": "黄字角色高光，一次抄好。",
+  "藍字逐句譯歌詞，綠字標術語，紫字 IPA 音標逐音節寫在歌詞正下方——查字典容易，唱準才難，凱爺替你抄好。唱歌劇再加黃字角色高光，你的樂句整段亮起，分場排練一眼找到。": "蓝字逐句译歌词，绿字标术语，紫字 IPA 音标逐音节写在歌词正下方——查字典容易，唱准才难，凯爷替你抄好。唱歌剧再加黄字角色高光，你的乐句整段亮起，分场排练一眼找到。",
+  "黃字": "黄字",
+  "黃字角色高光，": "黄字角色高光，",
+  "一次抄好。": "一次抄好。"
  },
  "en": {
   "流程": "How it works",
@@ -1303,7 +1323,7 @@
   "術語翻譯": "Musical markings",
   "速度、表情，一眼看懂。": "Tempo and expression, at a glance.",
   "黃": "Yellow",
-  "角色高光": "Your part, highlighted",
+  "角色高光": "your role, highlighted",
   "你要唱的樂句，先標好。": "Your phrases, marked for you.",
   "為歌手而抄。": "Made for singers.",
   "有歌詞的譜，就是凱爺的主場。": "If it has words to sing, it's his home turf.",
@@ -1503,6 +1523,16 @@
   "支援 IPA 國際音標": "with IPA",
   "俄": "RU",
   "付款或訂單有任何疑慮，": "Any worry about payment or your order?",
-  "寫給凱爺，客服一個工作日內回覆": "Write to Mr. K — support replies within one business day"
+  "寫給凱爺，客服一個工作日內回覆": "Write to Mr. K — support replies within one business day",
+  "藍字歌詞": "blue lyrics",
+  "綠字術語": "green markings",
+  "紫字 IPA 音標": "purple IPA",
+  "黃字角色高光": "yellow role highlight",
+  "翻譯、紫字 IPA、": " translation, purple IPA,",
+  "黃字角色高光，一次抄好。": "your role in yellow — all written in.",
+  "藍字逐句譯歌詞，綠字標術語，紫字 IPA 音標逐音節寫在歌詞正下方——查字典容易，唱準才難，凱爺替你抄好。唱歌劇再加黃字角色高光，你的樂句整段亮起，分場排練一眼找到。": "Blue gives you the words phrase by phrase, green the markings, and purple IPA under every syllable — a dictionary is easy; singing it right is the hard part. Add yellow role highlighting and your lines light up across the page, ready for staging rehearsals.",
+  "黃字": "Yellow ",
+  "黃字角色高光，": "your role in yellow —",
+  "一次抄好。": "all written in."
  }
 }

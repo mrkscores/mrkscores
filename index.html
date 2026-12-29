@@ -5,19 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:,">
-<title>Mr. K Scores — Lyric Translations Written Right Into Your Score</title>
-<meta name="description" content="Upload a vocal score and get it back with lyric translations written phrase by phrase above the staff, in your own language. PDF, forScore, and GoodNotes">
+<title>Mr. K Scores — Translation, Purple IPA and Your Role in Yellow, Written Into Your Score</title>
+<meta name="description" content="Upload a vocal score and get it back with phrase-by-phrase translation in blue, markings in green, IPA under every syllable in purple, and your role highlighted in yellow. PDF, forScore, and GoodNotes">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mr. K Scores">
-<meta property="og:title" content="Mr. K Scores — Lyric Translations Written Right Into Your Score">
-<meta property="og:description" content="Upload a vocal score and get it back with lyric translations written phrase by phrase above the staff, in your own language. PDF, forScore, and GoodNotes">
+<meta property="og:title" content="Mr. K Scores — Translation, Purple IPA and Your Role in Yellow, Written Into Your Score">
+<meta property="og:description" content="Upload a vocal score and get it back with phrase-by-phrase translation in blue, markings in green, IPA under every syllable in purple, and your role highlighted in yellow. PDF, forScore, and GoodNotes">
 <meta property="og:url" content="https://mrkscores.com/">
 <meta property="og:image" content="https://mrkscores.com/assets/og-cover.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Mr. K Scores — Lyric Translations Written Right Into Your Score">
-<meta name="twitter:description" content="Upload a vocal score and get it back with lyric translations written phrase by phrase above the staff, in your own language. PDF, forScore, and GoodNotes">
+<meta name="twitter:title" content="Mr. K Scores — Translation, Purple IPA and Your Role in Yellow, Written Into Your Score">
+<meta name="twitter:description" content="Upload a vocal score and get it back with phrase-by-phrase translation in blue, markings in green, IPA under every syllable in purple, and your role highlighted in yellow. PDF, forScore, and GoodNotes">
 <meta name="twitter:image" content="https://mrkscores.com/assets/og-cover.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -695,7 +695,12 @@ html.lang-switching{scroll-behavior:auto}
 html.lang-switching .fxr{transition:none!important}
 body{overflow-anchor:none}
 /* ===== 2026-12-22 精簡大改：大標題＋一句話＋大圖 ===== */
-.hero-copy>p,.hero-note{display:none}
+.hero-note{display:none}
+.hero-copy>p{display:block}
+.audience-badge .cb{color:#7cc4ff}.audience-badge .cg{color:#7fe3a8}.audience-badge .cp{color:#e3b3ff}.audience-badge .cy{color:#ffe27a}
+.audience-badge{flex-wrap:wrap;justify-content:center;line-height:1.5}
+.legend .y{color:#b8860b}
+@media(max-width:600px){.hero-copy h1{font-size:6.05vw}}
 .hero .btn{padding:20px 52px;font-size:21px;border-radius:999px}
 .anno-picker-head span{display:none}
 .anno-picker-head b{font-size:clamp(24px,4.5vw,34px);font-family:"Noto Serif TC","Noto Serif SC",serif}
@@ -1360,9 +1365,9 @@ html[lang="en"] .num-card .n small{font-size:.3em}
           <span class="l1">德</span><span class="l2">義</span><span class="l3">法</span><span class="l4">英</span>
           <span class="arrow">→</span><span class="zh" id="annoCircle">中</span>
         </div>
-        <div><span class="audience-badge"><span class="note-ic">♪</span>專為歌手而抄，聲樂樂譜的歌詞以及音樂術語翻譯。</span></div>
-        <h1>把樂譜交給凱爺，<br>他幫你把<em id="annoHeroWord">中文</em>翻譯抄上去。</h1>
-        <p>這是專為歌手做的服務——凱爺是巴哈的抄譜員，三百年後還在抄，抄的是你唱的歌詞翻譯，抄上譜的語言由你選。他把歌詞一句一句譯好，亮藍色翻譯就寫在每一句樂句上方，速度與表情術語用綠字。全新紫字 IPA 發音可免費加選，逐音節寫在歌詞正下方。你手工查詞標注一首要一小時起，這段時間，留給唱歌。</p>
+        <div><span class="audience-badge"><span class="note-ic">♪</span><span class="cb">藍字歌詞</span>・<span class="cg">綠字術語</span>・<span class="cp">紫字 IPA 音標</span>・<span class="cy">黃字角色高光</span></span></div>
+        <h1>把樂譜交給凱爺，<br><em id="annoHeroWord">中文</em>翻譯、紫字 IPA、<br>黃字角色高光，<br>一次抄好。</h1>
+        <p>藍字逐句譯歌詞，綠字標術語，紫字 IPA 音標逐音節寫在歌詞正下方——查字典容易，唱準才難，凱爺替你抄好。唱歌劇再加黃字角色高光，你的樂句整段亮起，分場排練一眼找到。</p>
         <a class="btn" href="order/">交譜給凱爺 →</a>
         <div class="hero-note"><b>試營運・正在收譜</b>：點「交譜給凱爺」，把譜交給他。查字典的時間，留給唱歌。</div>
       </div>
@@ -1398,7 +1403,7 @@ html[lang="en"] .num-card .n small{font-size:.3em}
       </div>
       <div class="demo-foot">
         <span class="cmp-hint" id="cmpHint">左右拖動，看看抄前抄後</span><span class="cmp-pager"><button type="button" id="cmpPrev" aria-label="Previous page">&#8249;</button><span class="pg" id="cmpPage">1 / 4</span><button type="button" id="cmpNext" aria-label="Next page">&#8250;</button></span>
-        <div class="legend"><span><b class="b">藍字</b> 歌詞逐句翻譯</span><span><b class="g">綠字</b> 速度／表情術語</span><span><b class="p">紫字</b> IPA 音標</span></div>
+        <div class="legend"><span><b class="b">藍字</b> 歌詞逐句翻譯</span><span><b class="g">綠字</b> 速度／表情術語</span><span><b class="p">紫字</b> IPA 音標</span><span><b class="y">黃字</b> 角色高光</span></div>
       </div>
     </div>
     </div>
@@ -1653,14 +1658,14 @@ fetch('content.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():n
   if(window.__applyLangReady)applyLang(currentLang);
 }).catch(function(){});
 var TITLES = {
-  tc:'凱爺抄譜 — 專為歌手把歌詞翻譯抄上樂譜',
-  sc:'凯爷抄谱 — 专为歌手把歌词翻译抄上乐谱',
-  en:'Mr. K Scores — Lyric translation for singers, written above the notes'
+  tc:'凱爺抄譜 — 歌詞翻譯、紫字 IPA 音標、黃字角色高光，一次抄好',
+  sc:'凯爷抄谱 — 歌词翻译、紫字 IPA 音标、黄字角色高光，一次抄好',
+  en:'Mr. K Scores — Translation, purple IPA and your role in yellow, written into your score'
 };
 var DESCS = {
-  tc:'專為歌手做的樂譜歌詞翻譯：凱爺（Johann Peter Kellner，巴哈的抄譜員）三百年後還在抄，把歌詞翻譯一句一句抄到樂句上方，綠字譯好速度與表情術語，紫字 IPA 發音免費加選，PDF 基礎版，可加 forScore／GoodNotes 可編輯版。',
-  sc:'专为歌手做的乐谱歌词翻译：凯爷（Johann Peter Kellner，巴赫的抄谱员）三百年后还在抄，把歌词翻译一句一句抄到乐句上方，绿字译好速度与表情术语，紫字 IPA 发音免费加选，标注语言可自选，PDF 基础版，可加 forScore／GoodNotes 可编辑版。',
-  en:'Lyric translation made for singers: Mr. K, Bach’s copyist, writes what the words mean (English) above every phrase of your vocal score — blue for the lyrics, green for tempo and expression markings, purple IPA pronunciation as a free add-on. Annotated PDF base — add native forScore or editable GoodNotes.'
+  tc:'專為歌手而抄：藍字逐句譯歌詞，綠字標速度與表情術語，紫字 IPA 音標逐音節寫在歌詞正下方，黃字角色高光讓你的樂句整段亮起。PDF、forScore、GoodNotes 三種格式。',
+  sc:'专为歌手而抄：蓝字逐句译歌词，绿字标速度与表情术语，紫字 IPA 音标逐音节写在歌词正下方，黄字角色高光让你的乐句整段亮起。PDF、forScore、GoodNotes 三种格式。',
+  en:'Made for singers: blue translates the words phrase by phrase, green covers tempo and expression markings, purple IPA sits under every syllable, and yellow role highlighting lights up your lines. PDF, forScore, and GoodNotes.'
 };
 var DYN = {
   tc:{
@@ -1878,15 +1883,15 @@ function setAnno(id,manual){
 }
 function annoTitle(lang){
   var hero=annoById(annoId).hero[lang];
-  if(lang==='sc')return '凯爷抄谱 — 把乐谱交给凯爷，他帮你把'+hero+'翻译抄上去';
-  if(lang==='tc')return '凱爺抄譜 — 把樂譜交給凱爺，他幫你把'+hero+'翻譯抄上去';
-  return 'Mr. K Scores — Send your score, get the '+hero+' translation written above the notes';
+  if(lang==='sc')return '凯爷抄谱 — '+hero+'翻译、紫字 IPA 音标、黄字角色高光，一次抄好';
+  if(lang==='tc')return '凱爺抄譜 — '+hero+'翻譯、紫字 IPA 音標、黃字角色高光，一次抄好';
+  return 'Mr. K Scores — '+hero+' translation, purple IPA and your role in yellow, written into your score';
 }
 function annoDesc(lang){
   var word=annoById(annoId).word[lang];
-  if(lang==='sc')return '专为歌手做的乐谱歌词翻译：凯爷（Johann Peter Kellner，巴赫的抄谱员）三百年后还在抄，把歌词翻译（'+word+'）一句一句抄到乐句上方，绿字译好速度与表情术语，紫字 IPA 发音免费加选，标注语言可自选，PDF 基础版，可加 forScore／GoodNotes 可编辑版。';
-  if(lang==='tc')return '專為歌手做的樂譜歌詞翻譯：凱爺（Johann Peter Kellner，巴哈的抄譜員）三百年後還在抄，把歌詞翻譯（'+word+'）一句一句抄到樂句上方，綠字譯好速度與表情術語，標注語言可自選，PDF 基礎版，可加 forScore／GoodNotes 可編輯版。';
-  return 'Mr. K, Bach’s copyist, now writes what the words mean ('+word+') above every phrase of your vocal score — blue for the lyrics, green for tempo and expression markings, purple IPA pronunciation as a free add-on. Annotated PDF base — add native forScore or editable GoodNotes.';
+  if(lang==='sc')return '专为歌手而抄：蓝字逐句译歌词（'+word+'），绿字标术语，紫字 IPA 音标逐音节写在歌词正下方，黄字角色高光让你的乐句整段亮起。PDF、forScore、GoodNotes 三种格式。';
+  if(lang==='tc')return '專為歌手而抄：藍字逐句譯歌詞（'+word+'），綠字標術語，紫字 IPA 音標逐音節寫在歌詞正下方，黃字角色高光讓你的樂句整段亮起。PDF、forScore、GoodNotes 三種格式。';
+  return 'Made for singers: blue translates the words ('+word+') phrase by phrase, green covers the markings, purple IPA sits under every syllable, and yellow role highlighting lights up your lines. PDF, forScore, and GoodNotes.';
 }
 var ANNO_UI={
   tc:{pickerTitle:'抄上譜的語言，你選',
@@ -2006,7 +2011,7 @@ var cmpSong=CMP_SONGS[(function(){
   }catch(e){}
   var idx=stored===null?NaN:parseInt(stored,10);
   if(!keep||!(idx>=0&&idx<CMP_SONGS.length)){
-    idx=Math.floor(Math.random()*CMP_SONGS.length);
+    idx=[0,1,2,2,3][Math.floor(Math.random()*5)];
     try{sessionStorage.setItem('mrk-score-pick',String(idx));}catch(e){}
   }
   return idx;
