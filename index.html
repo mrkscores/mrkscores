@@ -768,6 +768,18 @@ html[lang="en"] .tiles:not(.four)>.tile:nth-child(3)>.glyph,html[lang="en"] #ipa
 @keyframes beatPulse{0%,100%{transform:scale(1);opacity:.55}18%{transform:scale(1.45);opacity:1}}
 .demo-green .hair{display:block;color:#009444;font-weight:900;font-size:20px;letter-spacing:2px;transform-origin:left center;animation:hairGrow 4.8s ease-in-out infinite}
 @keyframes hairGrow{0%,12%{transform:scaleX(.25);opacity:.35}55%,85%{transform:scaleX(1);opacity:1}100%{transform:scaleX(.25);opacity:.35}}
+/* 紫卡：原文整行＋紫字 IPA 逐字打出→停留→消失循環（2026-12-28 重做） */
+.demo-purple{font-size:min(16px,3.5vw);padding:7px 10px}
+.demo-purple .orig{display:block;white-space:nowrap;color:rgba(74,20,94,.62);font-style:italic;font-family:Georgia,"Times New Roman",serif;font-size:1em;line-height:1.35}
+.demo-purple .ipa{display:block;white-space:nowrap;color:#8e2fa8;font-weight:800;line-height:1.45;min-height:1.45em;transition:opacity .45s ease}
+.demo-purple .ipa i{font-style:normal}
+.demo-purple.anim .ipa i{display:none}
+.demo-purple.anim .ipa i.on{display:inline}
+.demo-purple .ipa.gone{opacity:0}
+.demo-purple .caret{display:inline-block;width:2px;height:.95em;margin-left:2px;vertical-align:-.12em;background:#8e2fa8;border-radius:2px;opacity:0}
+.demo-purple.typing .caret{opacity:1;animation:ipaCaret .8s steps(1) infinite}
+@keyframes ipaCaret{0%,55%{opacity:1}56%,100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.demo-purple.anim .ipa i{display:inline}.demo-purple .caret{display:none}}
 .tile-hl{background:linear-gradient(150deg,#fffde7,#fff59d 52%,#ffee58);color:#4a3f00}
 .tile-hl .glyph{color:#e8a800;text-shadow:0 0 22px rgba(255,234,0,.95),0 2px 0 rgba(255,255,255,.7)}
 .hl-line{position:relative;display:inline-block;padding:3px 8px;font-weight:800;color:#3d3400}
@@ -1328,7 +1340,7 @@ html[lang="en"] #privacy-promise .one .ph{display:inline}
     <div class="tiles four">
       <div class="tile s3 tile-anim"><div class="glyph" style="color:var(--blue)">藍</div><div class="demo demo-blue"><span class="trans">我心中不再感到</span><span class="orig">Nel cor più non mi sento</span></div><h3>歌詞翻譯</h3><p>你唱的每一句，意思都在。</p></div>
       <div class="tile tile-anim" style="background:linear-gradient(150deg,#e2f6e6,#b9e8c6);color:#14532d"><div class="glyph" style="color:var(--mark)">綠</div><div class="demo demo-green"><span class="tempo">Andante ♩= 72</span><span class="beat"></span><span class="hair">＜ ＜ ＜</span></div><h3>術語翻譯</h3><p>速度、表情，一眼看懂。</p></div>
-      <div class="tile tile-anim" style="background:linear-gradient(150deg,#f3e6fa,#dfc2f2);color:#4a145e"><div class="glyph" style="color:#8e2fa8">紫</div><div class="demo"><span class="orig">Excusez-moi</span><span class="trans" style="color:#8e2fa8">ɛks.ky.ze.mwa</span></div><h3>IPA 國際音標</h3><p>逐音節，照著念。</p></div>
+      <div class="tile tile-anim" style="background:linear-gradient(150deg,#f3e6fa,#dfc2f2);color:#4a145e"><div class="glyph" style="color:#8e2fa8">紫</div><div class="demo demo-purple"><span class="orig">Excusez-moi</span><span class="ipa" aria-label="ɛk.sky.ze.mwa"><i>ɛ</i><i>k</i><i>.</i><i>s</i><i>k</i><i>y</i><i>.</i><i>z</i><i>e</i><i>.</i><i>m</i><i>w</i><i>a</i><span class="caret"></span></span></div><h3>IPA 國際音標</h3><p>逐音節，照著念。</p></div>
       <div class="tile tile-hl tile-anim"><div class="glyph">黃</div><div class="demo"><span class="hl-line"><span>你要唱的這一句</span></span></div><h3>角色高光</h3><p>你要唱的樂句，先標好。</p></div>
     </div>
   </section>
@@ -2191,6 +2203,31 @@ window.MrkInviteConfig={
     requestAnimationFrame(frame);
   }
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches)requestAnimationFrame(frame);
+})();
+</script>
+<script>
+// 紫卡 IPA 打字動畫：逐字打出→停留→消失→再打，循環
+(function(){
+  var box=document.querySelector('.demo-purple');if(!box)return;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var ipa=box.querySelector('.ipa'),chars=ipa.querySelectorAll('i'),timer=null,running=false;
+  box.classList.add('anim');
+  function later(fn,ms){timer=setTimeout(fn,ms);}
+  function type(i){
+    if(i<chars.length){chars[i].classList.add('on');later(function(){type(i+1);},150);}
+    else later(function(){box.classList.remove('typing');ipa.classList.add('gone');
+      later(function(){chars.forEach(function(c){c.classList.remove('on');});
+        ipa.classList.remove('gone');later(start,650);},480);},1900);
+  }
+  function start(){box.classList.add('typing');type(0);}
+  function stop(){clearTimeout(timer);running=false;box.classList.remove('typing');
+    chars.forEach(function(c){c.classList.remove('on');});ipa.classList.remove('gone');}
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.isIntersecting&&!running){running=true;later(start,350);}
+      else if(!e.isIntersecting&&running)stop();
+    });},{threshold:.35}).observe(box);
+  }else{running=true;later(start,350);}
 })();
 </script>
 </body>
