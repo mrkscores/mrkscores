@@ -108,7 +108,7 @@
     },
     "hero.h1": {
       "section": "hero",
-      "label": "首屏主標題",
+      "label": "開場主標題",
       "rich": true,
       "tc": "{ph}把樂譜交給凱爺，{/ph}{br}{ph}四色標注{/ph}{ph}一次抄好。{/ph}",
       "sc": "{ph}把乐谱交给凯爷，{/ph}{br}{ph}四色标注{/ph}{ph}一次抄好。{/ph}",
@@ -116,95 +116,45 @@
     },
     "hero.sub": {
       "section": "hero",
-      "label": "首屏副標題",
-      "tc": "藍字譯歌詞、綠字譯術語、紫字 IPA 免費加選、黃字角色高光——支援 PDF、forScore、GoodNotes。",
-      "sc": "蓝字译歌词、绿字译术语、紫字 IPA 免费加选、黄字角色高光——支持 PDF、forScore、GoodNotes。",
-      "en": "Phrase-by-phrase lyrics in blue, markings in green, free purple IPA under every syllable, and yellow role highlights — for PDF, forScore, and GoodNotes."
+      "label": "開場副標題",
+      "tc": "向下滑動，看四色能量飛入真譜，為你標好每一句。",
+      "sc": "向下滑动，看四色能量飞入真谱，为你标好每一句。",
+      "en": "Scroll to watch all four colors enter a real vocal score."
     },
-    "hero.pillBlue": {
+    "hero.scrollHint": {
       "section": "hero",
-      "label": "首屏四色標籤：藍",
-      "tc": "藍字歌詞",
-      "sc": "蓝字歌词",
-      "en": "Blue · Lyrics"
+      "label": "向下滑動提示",
+      "tc": "向下滑動探索",
+      "sc": "向下滑动探索",
+      "en": "Scroll to explore"
     },
-    "hero.pillGreen": {
+    "hero.skip": {
       "section": "hero",
-      "label": "首屏四色標籤：綠",
-      "tc": "綠字術語",
-      "sc": "绿字术语",
-      "en": "Green · Markings"
-    },
-    "hero.pillPurple": {
-      "section": "hero",
-      "label": "首屏四色標籤：紫",
-      "tc": "紫字 IPA",
-      "sc": "紫字 IPA",
-      "en": "Purple · IPA"
-    },
-    "hero.pillYellow": {
-      "section": "hero",
-      "label": "首屏四色標籤：黃",
-      "tc": "黃字角色",
-      "sc": "黄字角色",
-      "en": "Yellow · Role"
+      "label": "跳過動畫按鈕",
+      "tc": "跳過動畫 ↓",
+      "sc": "跳过动画 ↓",
+      "en": "Skip ↓"
     },
     "hero.cta": {
       "section": "hero",
-      "label": "首屏主按鈕",
+      "label": "常駐交譜按鈕",
       "tc": "交譜給凱爺 →",
       "sc": "交谱给凯爷 →",
       "en": "Send your score →"
     },
-    "hero.secondaryCta": {
-      "section": "hero",
-      "label": "首屏次按鈕",
-      "tc": "看實譜對比",
-      "sc": "看实谱对比",
-      "en": "Compare real scores"
-    },
-    "hero.trust": {
-      "section": "hero",
-      "label": "首屏信任小字",
-      "rich": true,
-      "tc": "{ph}註冊送 10 點{/ph} · {ph}點數不過期{/ph} · {ph}一般歌曲 15 分鐘內交件{/ph}",
-      "sc": "{ph}注册送 10 点{/ph} · {ph}点数不过期{/ph} · {ph}一般歌曲 15 分钟内交件{/ph}",
-      "en": "10 free points on sign-up · Points never expire · Most songs back in 15 min"
-    },
     "hero.scoreTitle": {
       "section": "hero",
-      "label": "首屏真譜曲名",
+      "label": "真譜曲名標示",
       "tc": "Verdi —《茶花女》「Libiamo」",
       "sc": "Verdi —《茶花女》「Libiamo」",
       "en": "Verdi — La traviata, “Libiamo”"
     },
-    "hero.scoreHint": {
-      "section": "hero",
-      "label": "首屏互動提示",
-      "tc": "點擊四色標籤，開關真譜上的每一層標注",
-      "sc": "点击四色标签，开关真谱上的每一层标注",
-      "en": "Tap any color above to toggle that layer on the real score"
-    },
     "hero.scoreAlt": {
       "section": "hero",
-      "label": "首屏真譜替代文字",
+      "label": "真譜替代文字",
       "tc": "Verdi《茶花女》Libiamo 真譜標注示範",
       "sc": "Verdi《茶花女》Libiamo 真谱标注示范",
       "en": "Genuine vocal score excerpt from Verdi’s La traviata (“Libiamo”)"
-    },
-    "hero.kaiyeName": {
-      "section": "hero",
-      "label": "凱爺稱呼",
-      "tc": "凱爺",
-      "sc": "凯爷",
-      "en": "Mr. K"
-    },
-    "hero.kaiyeQuote": {
-      "section": "hero",
-      "label": "首屏凱爺一句話",
-      "tc": "「譜放這兒吧。唱之前，先看懂自己在唱什麼。」",
-      "sc": "「谱放这儿吧。唱之前，先看懂自己在唱什么。」",
-      "en": "“Leave it with me. Know every word before you sing a note.”"
     },
     "hero.kaiyeAlt": {
       "section": "hero",
@@ -212,6 +162,109 @@
       "tc": "凱爺：圓眼鏡、假髮綁綠緞帶、燭光下伏案抄譜的老抄譜員",
       "sc": "凯爷：圆眼镜、假发绑绿缎带、烛光下伏案抄谱的老抄谱员",
       "en": "Mr. K, a Bach-era copyist in round spectacles working by candlelight"
+    },
+    "hero.beatBlue.tag": {
+      "section": "hero",
+      "label": "鏡頭解說：藍字標籤",
+      "tc": "藍字・歌詞翻譯",
+      "sc": "蓝字・歌词翻译",
+      "en": "Blue · Lyric translation"
+    },
+    "hero.beatBlue.title": {
+      "section": "hero",
+      "label": "鏡頭解說：藍字標題",
+      "rich": true,
+      "tc": "{ph}唱到哪一句，{/ph}{ph}意思就在正上方。{/ph}",
+      "sc": "{ph}唱到哪一句，{/ph}{ph}意思就在正上方。{/ph}",
+      "en": "Every phrase translated right above the staff."
+    },
+    "hero.beatBlue.desc": {
+      "section": "hero",
+      "label": "鏡頭解說：藍字說明",
+      "tc": "逐句譯成自然通順的母語，緊貼原樂句上方，再也不用邊練唱邊翻字典。",
+      "sc": "逐句译成自然通顺的母语，紧贴原乐句上方，再也不用边练唱边翻字典。",
+      "en": "Natural, contextual translations placed phrase by phrase above your vocal line — no more flipping through dictionaries."
+    },
+    "hero.beatGreen.tag": {
+      "section": "hero",
+      "label": "鏡頭解說：綠字標籤",
+      "tc": "綠字・術語翻譯",
+      "sc": "绿字・术语翻译",
+      "en": "Green · Musical markings"
+    },
+    "hero.beatGreen.title": {
+      "section": "hero",
+      "label": "鏡頭解說：綠字標題",
+      "rich": true,
+      "tc": "{ph}速度與表情，{/ph}{ph}記號旁一眼看懂。{/ph}",
+      "sc": "{ph}速度与表情，{/ph}{ph}记号旁一眼看懂。{/ph}",
+      "en": "Tempo and expression, right beside every cue."
+    },
+    "hero.beatGreen.desc": {
+      "section": "hero",
+      "label": "鏡頭解說：綠字說明",
+      "tc": "義大利文、德文、法文音樂術語直接譯在原標記旁邊，詮釋細節不再靠猜。",
+      "sc": "意大利文、德文、法文音乐术语直接译在原标记旁边，诠释细节不再靠猜。",
+      "en": "Italian, German, and French score markings translated cleanly next to the original symbols so you never guess an inflection."
+    },
+    "hero.beatPurple.tag": {
+      "section": "hero",
+      "label": "鏡頭解說：紫字標籤",
+      "tc": "紫字・IPA 音標",
+      "sc": "紫字・IPA 音标",
+      "en": "Purple · IPA diction"
+    },
+    "hero.beatPurple.title": {
+      "section": "hero",
+      "label": "鏡頭解說：紫字標題",
+      "rich": true,
+      "tc": "{ph}逐音節精準驗算，{/ph}{ph}五語免費加選。{/ph}",
+      "sc": "{ph}逐音节精准验算，{/ph}{ph}五语免费加选。{/ph}",
+      "en": "Syllable-aligned IPA — free in five languages."
+    },
+    "hero.beatPurple.desc": {
+      "section": "hero",
+      "label": "鏡頭解說：紫字說明",
+      "tc": "依古典聲樂發音文獻精準驗算，緊貼歌詞正下方；支援德、義、法、俄、英五語免費加選。",
+      "sc": "依古典声乐发音文献精准验算，紧贴歌词正下方；支持德、意、法、俄、英五语免费加选。",
+      "en": "Grounded in classical vocal diction literature and precision-verified under every syllable — free for German, Italian, French, Russian, and English."
+    },
+    "hero.beatYellow.tag": {
+      "section": "hero",
+      "label": "鏡頭解說：黃字標籤",
+      "tc": "黃字・角色高光",
+      "sc": "黄字・角色高光",
+      "en": "Yellow · Role highlight"
+    },
+    "hero.beatYellow.title": {
+      "section": "hero",
+      "label": "鏡頭解說：黃字標題",
+      "rich": true,
+      "tc": "{ph}你的樂句整段亮起，{/ph}{ph}排練一眼找到。{/ph}",
+      "sc": "{ph}你的乐句整段亮起，{/ph}{ph}排练一眼找到。{/ph}",
+      "en": "Your lines lit end to end for every entrance."
+    },
+    "hero.beatYellow.desc": {
+      "section": "hero",
+      "label": "鏡頭解說：黃字說明",
+      "tc": "歌劇與重唱直接標亮你的聲部，分場排練翻頁瞬間鎖定進場點，全團不用等你。",
+      "sc": "歌剧与重唱直接标亮你的声部，分场排练翻页瞬间锁定进场点，全团不用等你。",
+      "en": "Your vocal part glows across dense ensemble pages so you spot every entrance the moment you turn."
+    },
+    "hero.outroTitle": {
+      "section": "hero",
+      "label": "結尾重組標語",
+      "tc": "你負責唱。剩下的，交給凱爺。",
+      "sc": "你负责唱。剩下的，交给凯爷。",
+      "en": "You sing. Mr. K handles the rest."
+    },
+    "hero.outroSub": {
+      "section": "hero",
+      "label": "結尾重組副標",
+      "rich": true,
+      "tc": "{ph}註冊送 10 點{/ph} · {ph}點數不過期{/ph} · {ph}一般歌曲 15 分鐘內交件{/ph}",
+      "sc": "{ph}注册送 10 点{/ph} · {ph}点数不过期{/ph} · {ph}一般歌曲 15 分钟内交件{/ph}",
+      "en": "10 free points on sign-up · Points never expire · Most songs back in 15 min"
     },
 
     "demo.legendBlue": {
