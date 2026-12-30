@@ -3,9 +3,9 @@
   "sections": [
     { "id": "meta", "label": "頁面標題與 SEO" },
     { "id": "nav", "label": "頂部導覽列" },
-    { "id": "hero", "label": "首屏主視覺" },
+    { "id": "hero", "label": "第一幕：品牌登場" },
     { "id": "demo", "label": "實譜對比示範" },
-    { "id": "pain", "label": "01 歌手痛點與解法" },
+    { "id": "pain", "label": "第二幕：歌者的痛點" },
     { "id": "colors", "label": "02 四色解法" },
     { "id": "ipa", "label": "03 紫字 IPA" },
     { "id": "who", "label": "04 為誰而抄與曲目" },
@@ -117,9 +117,10 @@
     "hero.sub": {
       "section": "hero",
       "label": "開場副標題",
-      "tc": "向下滑動，看四色能量飛入真譜，為你標好每一句。",
-      "sc": "向下滑动，看四色能量飞入真谱，为你标好每一句。",
-      "en": "Scroll to watch all four colors enter a real vocal score."
+      "rich": true,
+      "tc": "{ph}歌詞翻譯、音樂術語、IPA 音標與角色高光，{/ph}{ph}一次完成。{/ph}",
+      "sc": "{ph}歌词翻译、音乐术语、IPA 音标与角色高光，{/ph}{ph}一次完成。{/ph}",
+      "en": "Lyric translations, musical markings, IPA diction, and role highlights — all in one score."
     },
     "hero.scrollHint": {
       "section": "hero",
@@ -138,8 +139,8 @@
     "hero.cta": {
       "section": "hero",
       "label": "常駐交譜按鈕",
-      "tc": "交譜給凱爺 →",
-      "sc": "交谱给凯爷 →",
+      "tc": "立即交譜 →",
+      "sc": "立即交谱 →",
       "en": "Send your score →"
     },
     "hero.scoreTitle": {
@@ -300,236 +301,136 @@
       "en": "{y}Yellow{/y} Role"
     },
 
-    "pain.eyebrow": {
+    "act2.kicker": {
       "section": "pain",
-      "label": "痛點區眉標",
-      "tc": "凱爺先唸你兩句・歌手最常卡住的地方",
-      "sc": "凯爷先念你两句・歌手最常卡住的地方",
-      "en": "Before you sing · What slows singers down"
+      "label": "第二幕眉標",
+      "tc": "歌者的日常",
+      "sc": "歌者的日常",
+      "en": "Every singer’s routine"
     },
-    "pain.h2": {
+    "act2.theme": {
       "section": "pain",
-      "label": "痛點區大標題",
-      "rich": true,
-      "tc": "{ph}唱之前，卡住你的{/ph}{br}{ph}不是音樂。{/ph}",
-      "sc": "{ph}唱之前，卡住你的{/ph}{br}{ph}不是音乐。{/ph}",
-      "en": "What slows you down{br}isn’t the music."
+      "label": "第二幕主題句",
+      "tc": "你是不是也曾經這樣？",
+      "sc": "你是不是也曾经这样？",
+      "en": "Does this feel familiar?"
     },
-    "pain.sub": {
+    "act2.s1.clockNote": {
       "section": "pain",
-      "label": "痛點區副標",
-      "tc": "是查不完的字典、唸不準的音，還有找不到自己的那一句。",
-      "sc": "是查不完的字典、念不准的音，还有找不到自己的那一句。",
-      "en": "It’s endless dictionary lookups, second-guessing diction, and losing your entrance in rehearsal."
+      "label": "場景 1 時鐘註記",
+      "tc": "歌還沒練，字典翻了一整晚",
+      "sc": "歌还没练，字典翻了一整晚",
+      "en": "Hours of lookups, not a note sung yet"
     },
-    "pain.c1.fragNote": {
+    "act2.s1.cue": {
       "section": "pain",
-      "label": "痛點 01 圖示小字",
-      "tc": "還在查第 14 個單字",
-      "sc": "还在查第 14 个单词",
-      "en": "Still looking up word #14"
+      "label": "藍字功能提示",
+      "tc": "藍字・歌詞翻譯",
+      "sc": "蓝字・歌词翻译",
+      "en": "Blue · Lyric translation"
     },
-    "pain.c1.h3": {
+    "act2.s1.title": {
       "section": "pain",
-      "label": "痛點 01 標題",
-      "tc": "查字典查到半夜",
-      "sc": "查字典查到半夜",
-      "en": "Up past midnight with a dictionary"
+      "label": "場景 1 標題",
+      "tc": "一首歌，查字典查到半夜。",
+      "sc": "一首歌，查字典查到半夜。",
+      "en": "Up past midnight with a dictionary."
     },
-    "pain.c1.p": {
+    "act2.s1.sub": {
       "section": "pain",
-      "label": "痛點 01 說明",
-      "tc": "一首歌查一小時，歌還沒開始練。",
-      "sc": "一首歌查一小时，歌还没开始练。",
-      "en": "An hour spent translating, and you still haven’t sung a note."
+      "label": "場景 1 說明",
+      "tc": "桌上堆滿樂譜、字典與筆記，翻了半天還沒唱出第一個音。",
+      "sc": "桌上堆满乐谱、字典与笔记，翻了半天还没唱出第一个音。",
+      "en": "A desk buried in scores and lexicons before you even warm up."
     },
-    "pain.c1.sol": {
+    "act2.s2.redNote": {
       "section": "pain",
-      "label": "痛點 01 解法標籤",
-      "tc": "藍字歌詞・逐句譯好",
-      "sc": "蓝字歌词・逐句译好",
-      "en": "Blue lyrics · Phrase by phrase"
+      "label": "場景 2 老師紅字批註",
+      "tc": "這裡唱錯了",
+      "sc": "这里唱错了",
+      "en": "Wrong vowel here"
     },
-    "pain.c2.teacher": {
+    "act2.s2.cuePurple": {
       "section": "pain",
-      "label": "痛點 02 角色：老師",
-      "tc": "老師",
-      "sc": "老师",
-      "en": "Coach"
+      "label": "紫字功能提示",
+      "tc": "紫字・IPA 音標",
+      "sc": "紫字・IPA 音标",
+      "en": "Purple · IPA diction"
     },
-    "pain.c2.teacherSay": {
+    "act2.s2.cueGreen": {
       "section": "pain",
-      "label": "痛點 02 老師台詞",
-      "tc": "這個音，再唸一次？",
-      "sc": "这个音，再念一次？",
-      "en": "Say that vowel again?"
+      "label": "綠字功能提示",
+      "tc": "綠字・音樂術語",
+      "sc": "绿字・音乐术语",
+      "en": "Green · Musical markings"
     },
-    "pain.c2.me": {
+    "act2.s2.title": {
       "section": "pain",
-      "label": "痛點 02 角色：你",
-      "tc": "你",
-      "sc": "你",
-      "en": "You"
+      "label": "場景 2 標題",
+      "tc": "發音、術語，每一個細節都不能忽略。",
+      "sc": "发音、术语，每一个细节都不能忽略。",
+      "en": "Diction and markings — every detail counts."
     },
-    "pain.c2.fragNote": {
+    "act2.s2.sub": {
       "section": "pain",
-      "label": "痛點 02 圖示小字",
-      "tc": "唸成英文了",
-      "sc": "念成英文了",
-      "en": "Sounded English"
+      "label": "場景 2 說明",
+      "tc": "課堂上老師一筆紅字圈出來，又得回頭重查母音、術語與詞意。",
+      "sc": "课堂上老师一笔红字圈出来，又得回头重查元音、术语与词意。",
+      "en": "One red circle in your coaching session sends you back to re-check every cue."
     },
-    "pain.c2.h3": {
+    "act2.s3.standTitle": {
       "section": "pain",
-      "label": "痛點 02 標題",
-      "tc": "IPA 唸錯，被老師當場糾正",
-      "sc": "IPA 念错，被老师当场纠正",
-      "en": "Stopped mid-phrase for diction"
+      "label": "場景 3 排練卡片標題",
+      "tc": "全團已就定位",
+      "sc": "全团已就定位",
+      "en": "Ensemble ready on bar 42"
     },
-    "pain.c2.p": {
+    "act2.s3.standSub": {
       "section": "pain",
-      "label": "痛點 02 說明",
-      "tc": "意思懂了，音唸錯，整句就垮了。",
-      "sc": "意思懂了，音念错，整句就垮了。",
-      "en": "Even when you know the text, one wrong vowel breaks the line."
+      "label": "場景 3 排練卡片說明",
+      "tc": "指揮已舉手起拍，你還在翻頁找進場點。",
+      "sc": "指挥已举手起拍，你还在翻页找进场点。",
+      "en": "The baton is up while you’re still hunting for your entrance."
     },
-    "pain.c2.sol": {
+    "act2.s3.cue": {
       "section": "pain",
-      "label": "痛點 02 解法標籤",
-      "tc": "紫字 IPA・逐音節對齊",
-      "sc": "紫字 IPA・逐音节对齐",
-      "en": "Purple IPA · Under every syllable"
+      "label": "黃字功能提示",
+      "tc": "黃字・角色高光",
+      "sc": "黄字・角色高光",
+      "en": "Yellow · Role highlight"
     },
-    "pain.c3.fragNote": {
+    "act2.s3.title": {
       "section": "pain",
-      "label": "痛點 03 圖示小字",
-      "tc": "你的樂句在哪一頁？",
-      "sc": "你的乐句在哪一页？",
-      "en": "Where’s your entrance?"
+      "label": "場景 3 標題",
+      "tc": "排練時，大家都在等你找譜。",
+      "sc": "排练时，大家都在等你找谱。",
+      "en": "The whole room waits while you find your page."
     },
-    "pain.c3.h3": {
+    "act2.s3.sub": {
       "section": "pain",
-      "label": "痛點 03 標題",
-      "tc": "排練翻譜，找不到自己的樂句",
-      "sc": "排练翻谱，找不到自己的乐句",
-      "en": "Hunting for your line in rehearsal"
+      "label": "場景 3 說明",
+      "tc": "整部歌劇幾百頁，分場排練一喊起拍，找不到自己那一行。",
+      "sc": "整部歌剧几百页，分场排练一喊起拍，找不到自己那一行。",
+      "en": "Hundreds of opera pages — and seconds to spot your line on the stand."
     },
-    "pain.c3.p": {
+    "act2.s4.title": {
       "section": "pain",
-      "label": "痛點 03 說明",
-      "tc": "全團都在等你，你還在翻頁。",
-      "sc": "全团都在等你，你还在翻页。",
-      "en": "The whole room waits while you flip through the ensemble."
+      "label": "場景 4 總結標題",
+      "tc": "這些，凱爺一次抄好。",
+      "sc": "这些，凯爷一次抄好。",
+      "en": "Mr. K marks it all — in one pass."
     },
-    "pain.c3.sol": {
+    "act2.s4.sub": {
       "section": "pain",
-      "label": "痛點 03 解法標籤",
-      "tc": "黃字角色高光・整段亮起",
-      "sc": "黄字角色高光・整段亮起",
-      "en": "Yellow role highlight · Lit end to end"
+      "label": "場景 4 總結說明",
+      "tc": "把繁瑣的樂譜研究交給凱爺，把更多時間留給音樂。",
+      "sc": "把繁琐的乐谱研究交给凯爷，把更多时间留给音乐。",
+      "en": "Leave the prep work to Mr. K, and save your time for the music."
     },
-    "pain.c4.fragNote": {
-      "section": "pain",
-      "label": "痛點 04 圖示小字",
-      "tc": "速度、表情，全靠猜",
-      "sc": "速度、表情，全靠猜",
-      "en": "Tempo and expression by guesswork"
-    },
-    "pain.c4.h3": {
-      "section": "pain",
-      "label": "痛點 04 標題",
-      "tc": "術語看不懂，只能用猜的",
-      "sc": "术语看不懂，只能用猜的",
-      "en": "Guessing foreign score markings"
-    },
-    "pain.c4.p": {
-      "section": "pain",
-      "label": "痛點 04 說明",
-      "tc": "速度、表情猜錯，詮釋就偏了。",
-      "sc": "速度、表情猜错，诠释就偏了。",
-      "en": "Misread one tempo or expression cue, and the phrasing shifts."
-    },
-    "pain.c4.sol": {
-      "section": "pain",
-      "label": "痛點 04 解法標籤",
-      "tc": "綠字術語・貼在記號旁",
-      "sc": "绿字术语・贴在记号旁",
-      "en": "Green markings · Right beside the cues"
-    },
-    "pain.c5.tag": {
-      "section": "pain",
-      "label": "痛點 05 頁數標籤",
-      "tc": "整部歌劇・頁",
-      "sc": "整部歌剧・页",
-      "en": "Full opera · pages"
-    },
-    "pain.c5.fragNote": {
-      "section": "pain",
-      "label": "痛點 05 圖示小字",
-      "tc": "自己標了一晚，才 12 頁",
-      "sc": "自己标了一晚，才 12 页",
-      "en": "One whole night, only 12 pages done"
-    },
-    "pain.c5.h3": {
-      "section": "pain",
-      "label": "痛點 05 標題",
-      "tc": "整部歌劇，幾百頁自己標",
-      "sc": "整部歌剧，几百页自己标",
-      "en": "Marking a 400-page opera by hand"
-    },
-    "pain.c5.p": {
-      "section": "pain",
-      "label": "痛點 05 說明",
-      "tc": "還沒進排練，光標譜先耗掉一週。",
-      "sc": "还没进排练，光标谱先耗掉一周。",
-      "en": "A full week gone to prep before you even open your mouth."
-    },
-    "pain.c5.sol": {
-      "section": "pain",
-      "label": "痛點 05 解法標籤",
-      "tc": "一般歌曲 15 分鐘交件",
-      "sc": "一般歌曲 15 分钟交件",
-      "en": "Most songs back in 15 min"
-    },
-    "pain.c6.fragNote": {
-      "section": "pain",
-      "label": "痛點 06 圖示小字",
-      "tc": "字寫到自己都看不懂",
-      "sc": "字写到自己都看不懂",
-      "en": "Can’t even read your own notes"
-    },
-    "pain.c6.h3": {
-      "section": "pain",
-      "label": "痛點 06 標題",
-      "tc": "手寫標注，潦草到看不懂",
-      "sc": "手写标注，潦草到看不懂",
-      "en": "Cramped handwriting on your iPad"
-    },
-    "pain.c6.p": {
-      "section": "pain",
-      "label": "痛點 06 說明",
-      "tc": "排練當下看不懂，寫了等於沒寫。",
-      "sc": "排练当下看不懂，写了等于没写。",
-      "en": "If you can’t read it at sight under stage lights, it doesn’t help."
-    },
-    "pain.c6.sol": {
-      "section": "pain",
-      "label": "痛點 06 解法標籤",
-      "tc": "可編輯格式・原生文字框",
-      "sc": "可编辑格式・原生文本框",
-      "en": "Editable native text boxes"
-    },
-    "pain.s1.b": { "section": "pain", "label": "總結條 01 標題", "tc": "藍字歌詞", "sc": "蓝字歌词", "en": "Blue lyrics" },
-    "pain.s1.s": { "section": "pain", "label": "總結條 01 說明", "tc": "逐句譯好，寫在樂句上方", "sc": "逐句译好，写在乐句上方", "en": "Translated above each phrase" },
-    "pain.s2.b": { "section": "pain", "label": "總結條 02 標題", "tc": "紫字 IPA", "sc": "紫字 IPA", "en": "Purple IPA" },
-    "pain.s2.s": { "section": "pain", "label": "總結條 02 說明", "tc": "逐音節對齊，照著念", "sc": "逐音节对齐，照着念", "en": "Under every syllable, free" },
-    "pain.s3.b": { "section": "pain", "label": "總結條 03 標題", "tc": "黃字角色高光", "sc": "黄字角色高光", "en": "Yellow role" },
-    "pain.s3.s": { "section": "pain", "label": "總結條 03 說明", "tc": "你的樂句整段亮起", "sc": "你的乐句整段亮起", "en": "Your part lit end to end" },
-    "pain.s4.b": { "section": "pain", "label": "總結條 04 標題", "tc": "綠字術語", "sc": "绿字术语", "en": "Green markings" },
-    "pain.s4.s": { "section": "pain", "label": "總結條 04 說明", "tc": "速度、表情一眼看懂", "sc": "速度、表情一眼看懂", "en": "Tempo & expression at a glance" },
-    "pain.s5.b": { "section": "pain", "label": "總結條 05 標題", "tc": "15 分鐘交件", "sc": "15 分钟交件", "en": "15-min delivery" },
-    "pain.s5.s": { "section": "pain", "label": "總結條 05 說明", "tc": "一般歌曲；大譜另計", "sc": "一般歌曲；大谱另计", "en": "Most songs; operas by length" },
-    "pain.s6.b": { "section": "pain", "label": "總結條 06 標題", "tc": "可編輯格式", "sc": "可编辑格式", "en": "Editable files" },
-    "pain.s6.s": { "section": "pain", "label": "總結條 06 說明", "tc": "PDF、forScore、GoodNotes", "sc": "PDF、forScore、GoodNotes", "en": "PDF, forScore & GoodNotes" },
+    "act2.step1": { "section": "pain", "label": "第二幕進度鈕 1", "tc": "02:47", "sc": "02:47", "en": "02:47" },
+    "act2.step2": { "section": "pain", "label": "第二幕進度鈕 2", "tc": "紅字", "sc": "红字", "en": "Red marks" },
+    "act2.step3": { "section": "pain", "label": "第二幕進度鈕 3", "tc": "排練", "sc": "排练", "en": "Rehearsal" },
+    "act2.step4": { "section": "pain", "label": "第二幕進度鈕 4", "tc": "抄好", "sc": "抄好", "en": "All marked" },
 
     "colors.eyebrow": {
       "section": "colors",

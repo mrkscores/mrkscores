@@ -371,48 +371,232 @@ section.cine-track{position:relative;height:620svh;padding:0!important;margin:0;
   .legend{margin-left:0;width:100%}
 }
 
-/* ===== 01 Pain Cards ===== */
-.pain-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--ds-s4);text-align:left}
-.pain-card{background:#FFFFFF;border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
-.frag{background:var(--surface);border-bottom:1px solid var(--line);min-height:144px;padding:var(--ds-s4);display:flex;flex-direction:column;justify-content:center;gap:8px;font-size:var(--ds-small);line-height:1.45;color:var(--ink)}
-.frag .clock{font-family:var(--mono);font-size:24px;font-weight:600;color:var(--brand-ink);line-height:1.2}
-.frag .dict{display:flex;justify-content:space-between;gap:8px;background:#FFFFFF;border:1px solid var(--line);border-radius:8px;padding:8px 12px}
-.frag .dict b{font-weight:500;color:var(--ink)}
-.frag .dict span{color:var(--brand-yellow-text);font-weight:600}
-.frag .bubble-ui{background:#FFFFFF;border:1px solid var(--line);border-radius:12px 12px 12px 4px;padding:8px 12px;max-width:92%;font-size:var(--ds-small);line-height:1.45}
-.frag .bubble-ui.me{align-self:flex-end;border-radius:12px 12px 4px 12px;background:var(--brand-ink);color:#FFFFFF;border-color:var(--brand-ink)}
-.frag .bubble-ui small{display:block;font-size:var(--ds-caption);line-height:1.3;color:var(--brand-yellow-text);font-weight:600;margin-bottom:4px}
-.frag .bubble-ui.me small{color:var(--brand-yellow)}
-.frag .staff{display:grid;gap:8px}
-.frag .staff i{display:block;height:2px;background:#CCCCCC;border-radius:2px}
-.frag .staff i.hl{background:var(--brand-yellow);height:8px;border-radius:999px;width:48%}
-.frag .frag-row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-.frag .pg-tag{font-family:var(--mono);font-size:var(--ds-caption);line-height:1.3;background:#FFFFFF;border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--muted);white-space:nowrap}
-.frag .term-row{display:flex;flex-wrap:wrap;gap:8px}
-.frag .term{display:inline-block;background:#FFFFFF;border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-style:italic;color:var(--ink);font-size:var(--ds-small);line-height:1.4}
-.frag .term b{color:var(--brand-green-text);font-style:normal;font-weight:600}
-.frag .big-num{font-size:var(--ds-h2);font-weight:600;color:var(--brand-ink);line-height:1.15}
-.frag .bar{height:8px;background:#E5E5E5;border-radius:999px;overflow:hidden}
-.frag .bar i{display:block;height:100%;width:9%;background:var(--brand-yellow);border-radius:999px}
-.frag .scribble{display:grid;gap:8px}
-.frag .scribble i{display:block;height:8px;border-radius:999px;background:repeating-linear-gradient(90deg,#B3B3B3 0 14px,transparent 14px 20px)}
-.frag .scribble i:nth-child(2){width:82%}.frag .scribble i:nth-child(3){width:64%}
-.frag .frag-note{font-size:var(--ds-small);line-height:1.45;color:var(--muted)}
-.pain-body{padding:var(--ds-s5);display:flex;flex-direction:column;gap:8px;flex:1}
-.pain-no{font-family:var(--mono);font-size:var(--ds-caption);font-weight:600;line-height:1.3;color:var(--brand-yellow-text)}
-.pain-body h3{font-size:var(--ds-h4);font-weight:600;margin:0;color:var(--ink);line-height:1.3}
-.pain-body p{margin:0;color:var(--muted);font-size:var(--ds-body);font-weight:400;line-height:1.6}
-.sol-chip{margin-top:auto;padding-top:12px}
-.sol-chip>span{display:inline-flex;align-items:center;gap:8px;max-width:100%;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 12px 4px 8px;font-size:var(--ds-small);font-weight:500;line-height:1.4;color:var(--ink)}
-.sol-chip .no{background:var(--brand-ink);color:#FFFFFF;border-radius:999px;padding:2px 8px;font-family:var(--mono);font-size:var(--ds-caption);font-weight:600;line-height:1.3;flex:none}
-.sol-chip .dotc{width:8px;height:8px;border-radius:50%;flex:none}
-.sol-strip{margin-top:var(--ds-s5);background:var(--brand-ink);border-radius:20px;padding:var(--ds-s5);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--ds-s5);text-align:left}
-.sol-strip div{color:#FFFFFF;font-size:var(--ds-small);line-height:1.5;min-width:0}
-.sol-strip .no{display:block;font-family:var(--mono);font-size:var(--ds-caption);font-weight:600;color:var(--brand-yellow);margin-bottom:4px}
-.sol-strip b{display:block;font-size:var(--ds-body);font-weight:600;line-height:1.4;margin-bottom:4px}
-.sol-strip span{color:var(--on-dark-muted);font-size:var(--ds-small);line-height:1.5;display:block}
-@media(max-width:980px){.pain-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sol-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:620px){.pain-grid{grid-template-columns:1fr}.sol-strip{grid-template-columns:1fr;gap:var(--ds-s4)}}
+/* ===== Act 2: Cinematic Singer Pain Showcase (Scroll-Driven, 3 Scenes + Convergence) ===== */
+section.act2-track{
+  position:relative;height:360svh;padding:0!important;margin:0;
+  background:var(--brand-ink);color:var(--on-dark);
+}
+@media(max-width:768px){section.act2-track{height:290svh}}
+.act2-stage{
+  position:sticky;top:0;height:100svh;min-height:580px;width:100%;overflow:hidden;
+  background:var(--brand-ink);isolation:isolate;
+  display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+  padding:72px var(--ds-s5) max(24px,env(safe-area-inset-bottom,24px));
+}
+.act2-glow{
+  position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;
+  will-change:opacity;transition:opacity 180ms linear;
+}
+.act2-glow-blue{background:radial-gradient(ellipse 72% 58% at 50% 42%,rgba(59,130,246,.22),transparent 66%),linear-gradient(90deg,rgba(59,130,246,.16) 0%,transparent 22%,transparent 78%,rgba(59,130,246,.16) 100%)}
+.act2-glow-pg{background:radial-gradient(ellipse 56% 52% at 24% 44%,rgba(139,92,246,.22),transparent 62%),radial-gradient(ellipse 56% 52% at 76% 44%,rgba(16,185,129,.20),transparent 62%)}
+.act2-glow-yellow{background:radial-gradient(ellipse 70% 56% at 50% 44%,rgba(245,196,81,.20),transparent 66%),linear-gradient(90deg,rgba(245,196,81,.14) 0%,transparent 20%,transparent 80%,rgba(245,196,81,.14) 100%)}
+.act2-glow-all{background:radial-gradient(ellipse 46% 46% at 22% 36%,rgba(59,130,246,.20),transparent 62%),radial-gradient(ellipse 46% 46% at 78% 36%,rgba(16,185,129,.18),transparent 62%),radial-gradient(ellipse 46% 46% at 26% 68%,rgba(139,92,246,.18),transparent 62%),radial-gradient(ellipse 46% 46% at 74% 68%,rgba(245,196,81,.18),transparent 62%)}
+
+.act2-head{
+  position:relative;z-index:4;width:min(760px,100%);text-align:center;
+  display:flex;flex-direction:column;align-items:center;gap:8px;flex:none;
+}
+.act2-kicker{
+  display:inline-flex;align-items:center;gap:8px;padding:4px 14px 4px 6px;border-radius:999px;
+  background:var(--brand-ink-2);border:1px solid rgba(245,196,81,.44);
+  color:var(--brand-yellow);font-size:var(--ds-small);font-weight:500;line-height:1.4;
+}
+.act2-kicker .no{
+  background:var(--brand-yellow);color:var(--brand-ink);border-radius:999px;
+  padding:2px 8px;font-family:var(--mono);font-size:var(--ds-caption);font-weight:600;line-height:1.3;
+}
+.act2-lead{
+  margin:0;color:#FFFFFF;font-size:var(--ds-h3);font-weight:600;line-height:1.3;
+}
+
+.act2-viewport{
+  position:relative;z-index:3;width:min(820px,100%);flex:1 1 auto;min-height:0;
+  display:grid;place-items:center;margin:12px 0;
+}
+.act2-scene{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
+  opacity:0;transform:translate3d(0,24px,0) scale(.97);pointer-events:none;
+  will-change:transform,opacity;
+}
+.act2-scene.on{pointer-events:auto}
+
+/* Scene Visual Frame (consistent Apple-grade dark card with color-reactive edge beam) */
+.act2-frame{
+  position:relative;width:min(680px,100%);border-radius:20px;overflow:hidden;
+  background:#0A2219;border:1px solid rgba(255,255,255,.16);
+  box-shadow:0 24px 60px rgba(0,0,0,.48);
+  padding:24px;display:flex;flex-direction:column;gap:16px;
+}
+.act2-frame::after{
+  content:"";position:absolute;inset:0;border-radius:20px;pointer-events:none;
+  border:2px solid var(--edge-c,transparent);opacity:var(--edge-o,0);
+  transition:opacity 180ms linear;
+}
+.act2-frame.edge-dual::after{
+  border-color:transparent;
+  background:linear-gradient(120deg,rgba(139,92,246,.92),rgba(16,185,129,.92)) border-box;
+  -webkit-mask:linear-gradient(#fff 0 0) padding-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+}
+.act2-frame.edge-four::after{
+  border-color:transparent;
+  background:linear-gradient(120deg,#3B82F6 0%,#10B981 34%,#8B5CF6 68%,#F5C451 100%) border-box;
+  -webkit-mask:linear-gradient(#fff 0 0) padding-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+}
+
+/* Scene 1: Midnight 02:47 Desk */
+.s1-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:20px;align-items:center}
+.s1-clock-box{
+  background:#061A13;border:1px solid rgba(59,130,246,.32);border-radius:16px;
+  padding:20px 16px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;
+}
+.s1-clock-tag{
+  display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:999px;white-space:nowrap;
+  background:rgba(59,130,246,.18);color:#93C5FD;font-family:var(--mono);font-size:var(--ds-caption);font-weight:600;
+}
+.s1-clock{
+  font-family:var(--mono);font-size:clamp(40px,6vw,56px);font-weight:600;line-height:1.05;
+  color:#FFFFFF;font-variant-numeric:tabular-nums;
+}
+.s1-clock-sub{font-size:var(--ds-small);color:var(--on-dark-muted);line-height:1.4}
+.s1-desk{display:flex;flex-direction:column;gap:10px;min-width:0}
+.s1-score-peek{
+  position:relative;height:84px;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.16);background:#FFFFFF;
+}
+.s1-score-peek img{width:100%;height:100%;object-fit:cover;object-position:50% 24%;display:block;opacity:.92}
+.s1-dict-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.s1-dict{
+  background:#061A13;border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:10px 12px;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+}
+.s1-dict b{color:#FFFFFF;font-size:var(--ds-small);font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.s1-dict span{color:var(--brand-yellow);font-size:var(--ds-small);font-weight:600;flex:none}
+
+/* Scene 2: Teacher's Red Markings on Real Score */
+.s2-score{
+  position:relative;width:100%;aspect-ratio:1600/740;border-radius:12px;overflow:hidden;
+  background:#FFFFFF;border:1px solid rgba(255,255,255,.18);
+}
+.s2-score img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block}
+.s2-red-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.s2-red-note{
+  position:absolute;right:12px;top:12px;display:inline-flex;align-items:center;gap:6px;
+  background:#FEF2F2;color:#B91C1C;border:1.5px solid #DC2626;border-radius:999px;
+  padding:4px 12px;font-size:var(--ds-small);font-weight:600;line-height:1.35;
+  box-shadow:0 8px 20px rgba(0,0,0,.28);
+}
+.s2-red-note i{width:8px;height:8px;border-radius:50%;background:#DC2626;flex:none}
+
+/* Scene 3: Rehearsal Stand & Page Turning */
+.s3-stage{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:center}
+.s3-pages{position:relative;height:196px;display:grid;place-items:center}
+.s3-sheet{
+  position:absolute;width:82%;height:176px;border-radius:12px;overflow:hidden;
+  background:#FFFFFF;border:1px solid rgba(255,255,255,.2);box-shadow:0 12px 28px rgba(0,0,0,.38);
+}
+.s3-sheet.back-2{transform:translate3d(-14px,-8px,0) rotate(-4deg);opacity:.48}
+.s3-sheet.back-1{transform:translate3d(12px,-4px,0) rotate(3deg);opacity:.72}
+.s3-sheet.front{transform:translate3d(0,4px,0);z-index:2}
+.s3-sheet img{width:100%;height:100%;object-fit:cover;object-position:50% 34%;display:block}
+.s3-hl-bar{
+  position:absolute;left:10%;right:10%;top:54%;height:20px;border-radius:6px;
+  background:rgba(245,196,81,.52);border:1.5px solid #F5C451;
+  opacity:var(--hl-o,0);transform:scaleX(var(--hl-s,0.35));transform-origin:left center;
+  transition:opacity 180ms linear,transform 220ms var(--ds-ease);
+}
+.s3-meta{display:flex;flex-direction:column;gap:12px;text-align:left}
+.s3-pg{
+  display:inline-flex;align-items:center;gap:8px;align-self:flex-start;
+  background:#061A13;border:1px solid rgba(245,196,81,.44);border-radius:999px;
+  padding:4px 12px;font-family:var(--mono);font-size:var(--ds-small);font-weight:600;color:var(--brand-yellow);
+}
+.s3-cue-box{
+  background:#061A13;border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 14px;
+  display:flex;flex-direction:column;gap:6px;
+}
+.s3-cue-box b{color:#FFFFFF;font-size:var(--ds-body);font-weight:600;line-height:1.35}
+.s3-cue-box span{color:var(--on-dark-muted);font-size:var(--ds-small);line-height:1.45}
+
+/* Scene 4: Four-Color Convergence on Real Annotated Score */
+.s4-score{
+  position:relative;width:100%;aspect-ratio:1600/860;border-radius:12px;overflow:hidden;
+  background:#FFFFFF;border:1px solid rgba(245,196,81,.36);
+}
+.s4-score img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.s4-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+
+/* Color cue pill bar inside each scene frame */
+.act2-cues{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.act2-cue-pill{
+  display:inline-flex;align-items:center;gap:8px;padding:4px 12px;border-radius:999px;
+  background:#061A13;border:1.5px solid var(--cc);color:#FFFFFF;
+  font-size:var(--ds-small);font-weight:500;line-height:1.35;
+}
+.act2-cue-pill i{width:8px;height:8px;border-radius:50%;background:var(--cc);flex:none}
+
+/* Scene Caption (Apple clean: 1 headline + 1 concise subline) */
+.act2-copy{text-align:center;width:min(640px,100%)}
+.act2-copy h2{margin:0 0 8px;color:#FFFFFF;font-size:var(--ds-h2);font-weight:600;line-height:1.25}
+.act2-copy p{margin:0 auto;max-width:520px;color:var(--on-dark-muted);font-size:var(--ds-body);line-height:1.6}
+
+/* Bottom Scene Step Nav */
+.act2-steps{
+  position:relative;z-index:4;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;
+}
+.act2-step-btn{
+  border:1px solid rgba(255,255,255,.22);background:var(--brand-ink-2);color:var(--on-dark-muted);
+  border-radius:999px;padding:6px 14px;min-height:36px;font-size:var(--ds-small);font-weight:500;line-height:1.3;
+  display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
+  transition:background var(--ds-dur) var(--ds-ease),border-color var(--ds-dur) var(--ds-ease),color var(--ds-dur) var(--ds-ease);
+}
+.act2-step-btn i{width:8px;height:8px;border-radius:50%;background:var(--sc,var(--brand-yellow));flex:none}
+.act2-step-btn.on{background:#12382B;border-color:var(--sc,var(--brand-yellow));color:#FFFFFF}
+
+@media(max-width:768px){
+  .act2-stage{padding:64px var(--ds-s4) max(16px,env(safe-area-inset-bottom,16px))}
+  .act2-frame{padding:16px;gap:12px;border-radius:16px}
+  .s1-grid,.s3-stage{grid-template-columns:1fr;gap:12px}
+  .s1-clock-box{padding:12px 14px;gap:4px}
+  .s1-clock{font-size:34px}
+  .s1-score-peek{height:64px}
+  .s3-pages{height:140px}
+  .s3-sheet{height:126px}
+  .act2-copy h2{font-size:var(--ds-h3)}
+  .act2-step-btn{padding:4px 10px;min-height:32px;font-size:var(--ds-small)}
+}
+@media(max-width:359px),(max-height:670px){
+  .act2-head{gap:4px}
+  .act2-lead{font-size:var(--ds-h4)}
+  .act2-frame{padding:12px;gap:10px}
+  .s1-dict-row{grid-template-columns:1fr}
+  .s3-pages{height:112px}
+  .s3-sheet{height:100px}
+}
+/* Reduced-motion static fallback for Act 2 */
+@media(prefers-reduced-motion:reduce){
+  section.act2-track{height:auto}
+  .act2-stage{position:relative;height:auto;min-height:0;gap:24px;padding:48px var(--ds-s4)}
+  .act2-viewport{display:flex;flex-direction:column;gap:24px;margin:0}
+  .act2-scene{position:static;opacity:1!important;transform:none!important;pointer-events:auto!important;width:100%}
+  .act2-frame::after{opacity:.85!important}
+  .s3-hl-bar{opacity:1!important;transform:scaleX(1)!important}
+  .act2-steps,.act2-glow{display:none}
+}
+
+/* ===== Persistent Floating Desktop CTA (never obstructs mobile viewports) ===== */
+.float-cta{
+  position:fixed;right:24px;bottom:24px;z-index:55;
+  display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:999px;
+  background:var(--brand-yellow);color:var(--brand-ink);text-decoration:none;
+  font-size:var(--ds-body);font-weight:600;line-height:1.25;
+  box-shadow:0 12px 32px rgba(6,26,19,.28),0 0 0 1px rgba(6,26,19,.12);
+  opacity:0;transform:translate3d(0,16px,0);pointer-events:none;
+  transition:opacity var(--ds-dur) var(--ds-ease),transform var(--ds-dur) var(--ds-ease),filter var(--ds-dur) var(--ds-ease);
+}
+.float-cta.show{opacity:1;transform:translate3d(0,0,0);pointer-events:auto}
+.float-cta:hover{filter:brightness(1.05);transform:translate3d(0,-2px,0)}
+@media(max-width:768px){.float-cta{display:none}}
 
 /* ===== 02 Four-Color Solution ===== */
 .stone-band{margin-top:var(--ds-s8);background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:var(--ds-s7) var(--ds-s5)}
@@ -722,8 +906,8 @@ html.lang-switching .fxr{transition:none!important}
 </header>
 
 <main id="top">
-  <!-- ===== FULL-VIEWPORT META-STYLE SCROLL SHOWCASE ===== -->
-  <section class="cine-track" id="cineTrack" aria-label="Mr. K Scores">
+  <!-- ===== ACT 1: Brand Opening (Full-Viewport Scroll Showcase — Preserved Core Animation) ===== -->
+  <section class="cine-track" id="cineTrack" data-dark-act="1" aria-label="Mr. K Scores">
     <div class="cine-stage" id="cineStage">
       <div class="cine-ambient" aria-hidden="true"></div>
       <div class="cine-tint" id="cineTint" aria-hidden="true"></div>
@@ -757,7 +941,7 @@ html.lang-switching .fxr{transition:none!important}
       <div class="cine-intro" id="cineIntro">
         <div class="cine-slogan-pill" data-i18n="hero.slogan">你負責唱。剩下的，交給凱爺。</div>
         <h1 data-i18n-rich="hero.h1"><span class="ph">把樂譜交給凱爺，</span><br><span class="ph">四色標注</span><span class="ph">一次抄好。</span></h1>
-        <p data-i18n="hero.sub">向下滑動，看四色能量飛入真譜，為你標好每一句。</p>
+        <p data-i18n-rich="hero.sub"><span class="ph">歌詞翻譯、音樂術語、IPA 音標與角色高光，</span><span class="ph">一次完成。</span></p>
       </div>
 
       <!-- Beats 2–5: Four Feature Captions -->
@@ -803,8 +987,134 @@ html.lang-switching .fxr{transition:none!important}
           <button type="button" data-jump="0.97" style="--dc:#faf8f4" aria-label="Finale"></button>
         </div>
         <div class="cine-cta-row">
-          <a class="hero-cta" href="order/" data-i18n="hero.cta">交譜給凱爺 →</a>
+          <a class="hero-cta" href="order/" data-i18n="hero.cta">立即交譜 →</a>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ACT 2: Singer's Everyday Pain (Cinematic Scroll-Driven 3 Scenes + 4-Color Convergence) ===== -->
+  <section class="act2-track" id="pain" data-dark-act="2" aria-label="歌者的痛點">
+    <div class="act2-stage" id="act2Stage">
+      <div class="act2-glow act2-glow-blue" id="act2GlowBlue" aria-hidden="true"></div>
+      <div class="act2-glow act2-glow-pg" id="act2GlowPg" aria-hidden="true"></div>
+      <div class="act2-glow act2-glow-yellow" id="act2GlowYellow" aria-hidden="true"></div>
+      <div class="act2-glow act2-glow-all" id="act2GlowAll" aria-hidden="true"></div>
+
+      <div class="act2-head">
+        <div class="act2-kicker"><span class="no">02</span><span data-i18n="act2.kicker">歌者的日常</span></div>
+        <div class="act2-lead" data-i18n="act2.theme">你是不是也曾經這樣？</div>
+      </div>
+
+      <div class="act2-viewport">
+        <!-- Scene 1: Midnight 02:47 -> Blue edge light -->
+        <article class="act2-scene" data-scene="0">
+          <div class="act2-frame" id="act2Frame0" style="--edge-c:#3B82F6">
+            <div class="s1-grid">
+              <div class="s1-clock-box">
+                <span class="s1-clock-tag">AM · LATE NIGHT</span>
+                <div class="s1-clock" aria-label="02:47">02:47</div>
+                <span class="s1-clock-sub" data-i18n="act2.s1.clockNote">歌還沒練，字典翻了一整晚</span>
+              </div>
+              <div class="s1-desk">
+                <div class="s1-score-peek"><img src="assets/score-orig-1.webp?v=20261228c" alt="" loading="lazy"></div>
+                <div class="s1-dict-row">
+                  <div class="s1-dict"><b>Sehnsucht</b><span>?</span></div>
+                  <div class="s1-dict"><b>Verklärung</b><span>?</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="act2-cues">
+              <span class="act2-cue-pill" style="--cc:#3B82F6"><i></i><span data-i18n="act2.s1.cue">藍字・歌詞翻譯</span></span>
+            </div>
+          </div>
+          <div class="act2-copy">
+            <h2 data-i18n="act2.s1.title">一首歌，查字典查到半夜。</h2>
+            <p data-i18n="act2.s1.sub">桌上堆滿樂譜、字典與筆記，翻了半天還沒唱出第一個音。</p>
+          </div>
+        </article>
+
+        <!-- Scene 2: Teacher's Red Marks -> Purple + Green dual edge light -->
+        <article class="act2-scene" data-scene="1">
+          <div class="act2-frame edge-dual" id="act2Frame1">
+            <div class="s2-score">
+              <img src="assets/trav-scroll-orig.webp?v=20261229b" alt="" loading="lazy">
+              <svg class="s2-red-svg" viewBox="0 0 800 370" preserveAspectRatio="none" aria-hidden="true">
+                <ellipse cx="366" cy="70" rx="126" ry="30" fill="none" stroke="#DC2626" stroke-width="4" stroke-dasharray="10 6" opacity=".88"/>
+                <path d="M210 264 Q 340 252 490 266" fill="none" stroke="#DC2626" stroke-width="4" stroke-linecap="round" opacity=".86"/>
+              </svg>
+              <span class="s2-red-note"><i></i><span data-i18n="act2.s2.redNote">這裡唱錯了</span></span>
+            </div>
+            <div class="act2-cues">
+              <span class="act2-cue-pill" style="--cc:#8B5CF6"><i></i><span data-i18n="act2.s2.cuePurple">紫字・IPA 音標</span></span>
+              <span class="act2-cue-pill" style="--cc:#10B981"><i></i><span data-i18n="act2.s2.cueGreen">綠字・音樂術語</span></span>
+            </div>
+          </div>
+          <div class="act2-copy">
+            <h2 data-i18n="act2.s2.title">發音、術語，每一個細節都不能忽略。</h2>
+            <p data-i18n="act2.s2.sub">課堂上老師一筆紅字圈出來，又得回頭重查母音、術語與詞意。</p>
+          </div>
+        </article>
+
+        <!-- Scene 3: Rehearsal Stand -> Yellow edge light -->
+        <article class="act2-scene" data-scene="2">
+          <div class="act2-frame" id="act2Frame2" style="--edge-c:#F5C451">
+            <div class="s3-stage">
+              <div class="s3-pages" aria-hidden="true">
+                <div class="s3-sheet back-2"><img src="assets/score3-orig-1.webp?v=20261228c" alt="" loading="lazy"></div>
+                <div class="s3-sheet back-1"><img src="assets/score3-orig-1.webp?v=20261228c" alt="" loading="lazy"></div>
+                <div class="s3-sheet front">
+                  <img src="assets/score3-orig-1.webp?v=20261228c" alt="" loading="lazy">
+                  <div class="s3-hl-bar" id="act2HlBar"></div>
+                </div>
+              </div>
+              <div class="s3-meta">
+                <span class="s3-pg">p. 187 / 453</span>
+                <div class="s3-cue-box">
+                  <b data-i18n="act2.s3.standTitle">全團已就定位</b>
+                  <span data-i18n="act2.s3.standSub">指揮已舉手起拍，你還在翻頁找進場點。</span>
+                </div>
+              </div>
+            </div>
+            <div class="act2-cues">
+              <span class="act2-cue-pill" style="--cc:#F5C451"><i></i><span data-i18n="act2.s3.cue">黃字・角色高光</span></span>
+            </div>
+          </div>
+          <div class="act2-copy">
+            <h2 data-i18n="act2.s3.title">排練時，大家都在等你找譜。</h2>
+            <p data-i18n="act2.s3.sub">整部歌劇幾百頁，分場排練一喊起拍，找不到自己那一行。</p>
+          </div>
+        </article>
+
+        <!-- Scene 4: Four Colors Converge on Real Score -->
+        <article class="act2-scene" data-scene="3">
+          <div class="act2-frame edge-four" id="act2Frame3">
+            <div class="s4-score">
+              <img src="assets/trav-scroll-orig.webp?v=20261229b" alt="" loading="lazy">
+              <img data-hs-layer="yellow" src="assets/trav-scroll-tc-yellow.webp?v=20261229b" alt="" loading="lazy">
+              <img data-hs-layer="blue" src="assets/trav-scroll-tc-blue.webp?v=20261229b" alt="" loading="lazy">
+              <img data-hs-layer="green" src="assets/trav-scroll-tc-green.webp?v=20261229b" alt="" loading="lazy">
+              <img data-hs-layer="purple" src="assets/trav-scroll-tc-purple.webp?v=20261229b" alt="" loading="lazy">
+            </div>
+            <div class="s4-chips">
+              <span class="act2-cue-pill" style="--cc:#3B82F6"><i></i><span data-i18n="act2.s1.cue">藍字・歌詞翻譯</span></span>
+              <span class="act2-cue-pill" style="--cc:#10B981"><i></i><span data-i18n="act2.s2.cueGreen">綠字・音樂術語</span></span>
+              <span class="act2-cue-pill" style="--cc:#8B5CF6"><i></i><span data-i18n="act2.s2.cuePurple">紫字・IPA 音標</span></span>
+              <span class="act2-cue-pill" style="--cc:#F5C451"><i></i><span data-i18n="act2.s3.cue">黃字・角色高光</span></span>
+            </div>
+          </div>
+          <div class="act2-copy">
+            <h2 data-i18n="act2.s4.title">這些，凱爺一次抄好。</h2>
+            <p data-i18n="act2.s4.sub">把繁瑣的樂譜研究交給凱爺，把更多時間留給音樂。</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="act2-steps" id="act2Steps" role="group" aria-label="Act 2 scenes">
+        <button type="button" class="act2-step-btn on" data-act2-jump="0.08" style="--sc:#3B82F6"><i></i><span data-i18n="act2.step1">02:47</span></button>
+        <button type="button" class="act2-step-btn" data-act2-jump="0.40" style="--sc:#8B5CF6"><i></i><span data-i18n="act2.step2">紅字</span></button>
+        <button type="button" class="act2-step-btn" data-act2-jump="0.68" style="--sc:#F5C451"><i></i><span data-i18n="act2.step3">排練</span></button>
+        <button type="button" class="act2-step-btn" data-act2-jump="0.92" style="--sc:#10B981"><i></i><span data-i18n="act2.step4">抄好</span></button>
       </div>
     </div>
   </section>
@@ -848,53 +1158,6 @@ html.lang-switching .fxr{transition:none!important}
         </div>
       </div>
     </div>
-
-    <!-- ===== 01 Pain Cards ===== -->
-    <section id="pain" class="big-sec">
-      <div class="eyebrow-row"><p class="mrk-eyebrow"><span class="no">01</span><img src="assets/img-4c460909.webp" alt="" aria-hidden="true"><span data-i18n="pain.eyebrow">凱爺先唸你兩句・歌手最常卡住的地方</span></p></div>
-      <h2 data-i18n-rich="pain.h2"><span class="ph">唱之前，卡住你的</span><br><span class="ph">不是音樂。</span></h2>
-      <p class="one" data-i18n="pain.sub">是查不完的字典、唸不準的音，還有找不到自己的那一句。</p>
-      <div class="pain-grid">
-        <article class="pain-card">
-          <div class="frag" aria-hidden="true"><span class="clock">02:47</span><div class="dict"><b>Sehnsucht</b><span>?</span></div><div class="dict"><b>Verklärung</b><span>?</span></div><span class="frag-note" data-i18n="pain.c1.fragNote">還在查第 14 個單字</span></div>
-          <div class="pain-body"><span class="pain-no">01</span><h3 data-i18n="pain.c1.h3">查字典查到半夜</h3><p data-i18n="pain.c1.p">一首歌查一小時，歌還沒開始練。</p>
-          <div class="sol-chip"><span><span class="no">01</span><i class="dotc" style="background:#3B82F6"></i><span data-i18n="pain.c1.sol">藍字歌詞・逐句譯好</span></span></div></div>
-        </article>
-        <article class="pain-card">
-          <div class="frag" aria-hidden="true"><div class="bubble-ui"><small data-i18n="pain.c2.teacher">老師</small><span data-i18n="pain.c2.teacherSay">這個音，再唸一次？</span></div><div class="bubble-ui me"><small data-i18n="pain.c2.me">你</small>Excusez-moi…</div><span class="frag-note" data-i18n="pain.c2.fragNote">唸成英文了</span></div>
-          <div class="pain-body"><span class="pain-no">02</span><h3 data-i18n="pain.c2.h3">IPA 唸錯，被老師當場糾正</h3><p data-i18n="pain.c2.p">意思懂了，音唸錯，整句就垮了。</p>
-          <div class="sol-chip"><span><span class="no">02</span><i class="dotc" style="background:#8B5CF6"></i><span data-i18n="pain.c2.sol">紫字 IPA・逐音節對齊</span></span></div></div>
-        </article>
-        <article class="pain-card">
-          <div class="frag" aria-hidden="true"><div class="staff"><i></i><i></i><i></i><i class="hl"></i><i></i><i></i></div><div class="frag-row"><span class="frag-note" data-i18n="pain.c3.fragNote">你的樂句在哪一頁？</span><span class="pg-tag">p. 187</span></div></div>
-          <div class="pain-body"><span class="pain-no">03</span><h3 data-i18n="pain.c3.h3">排練翻譜，找不到自己的樂句</h3><p data-i18n="pain.c3.p">全團都在等你，你還在翻頁。</p>
-          <div class="sol-chip"><span><span class="no">03</span><i class="dotc" style="background:#F5C451"></i><span data-i18n="pain.c3.sol">黃字角色高光・整段亮起</span></span></div></div>
-        </article>
-        <article class="pain-card">
-          <div class="frag" aria-hidden="true"><div class="term-row"><span class="term">Andante con moto <b>?</b></span><span class="term">dolce <b>?</b></span><span class="term">rit. <b>?</b></span><span class="term">a tempo <b>?</b></span></div><span class="frag-note" data-i18n="pain.c4.fragNote">速度、表情，全靠猜</span></div>
-          <div class="pain-body"><span class="pain-no">04</span><h3 data-i18n="pain.c4.h3">術語看不懂，只能用猜的</h3><p data-i18n="pain.c4.p">速度、表情猜錯，詮釋就偏了。</p>
-          <div class="sol-chip"><span><span class="no">04</span><i class="dotc" style="background:#10B981"></i><span data-i18n="pain.c4.sol">綠字術語・貼在記號旁</span></span></div></div>
-        </article>
-        <article class="pain-card">
-          <div class="frag" aria-hidden="true"><div class="frag-row"><span class="big-num">453</span><span class="pg-tag" data-i18n="pain.c5.tag">整部歌劇・頁</span></div><div class="bar"><i></i></div><span class="frag-note" data-i18n="pain.c5.fragNote">自己標了一晚，才 12 頁</span></div>
-          <div class="pain-body"><span class="pain-no">05</span><h3 data-i18n="pain.c5.h3">整部歌劇，幾百頁自己標</h3><p data-i18n="pain.c5.p">還沒進排練，光標譜先耗掉一週。</p>
-          <div class="sol-chip"><span><span class="no">05</span><span data-i18n="pain.c5.sol">一般歌曲 15 分鐘交件</span></span></div></div>
-        </article>
-        <article class="pain-card">
-          <div class="frag" aria-hidden="true"><div class="scribble"><i></i><i></i><i></i></div><div class="frag-row"><span class="frag-note" data-i18n="pain.c6.fragNote">字寫到自己都看不懂</span><span class="pg-tag">forScore</span></div></div>
-          <div class="pain-body"><span class="pain-no">06</span><h3 data-i18n="pain.c6.h3">手寫標注，潦草到看不懂</h3><p data-i18n="pain.c6.p">排練當下看不懂，寫了等於沒寫。</p>
-          <div class="sol-chip"><span><span class="no">06</span><span data-i18n="pain.c6.sol">可編輯格式・原生文字框</span></span></div></div>
-        </article>
-      </div>
-      <div class="sol-strip">
-        <div><span class="no">01</span><b data-i18n="pain.s1.b">藍字歌詞</b><span data-i18n="pain.s1.s">逐句譯好，寫在樂句上方</span></div>
-        <div><span class="no">02</span><b data-i18n="pain.s2.b">紫字 IPA</b><span data-i18n="pain.s2.s">逐音節對齊，照著念</span></div>
-        <div><span class="no">03</span><b data-i18n="pain.s3.b">黃字角色高光</b><span data-i18n="pain.s3.s">你的樂句整段亮起</span></div>
-        <div><span class="no">04</span><b data-i18n="pain.s4.b">綠字術語</b><span data-i18n="pain.s4.s">速度、表情一眼看懂</span></div>
-        <div><span class="no">05</span><b data-i18n="pain.s5.b">15 分鐘交件</b><span data-i18n="pain.s5.s">一般歌曲；大譜另計</span></div>
-        <div><span class="no">06</span><b data-i18n="pain.s6.b">可編輯格式</b><span data-i18n="pain.s6.s">PDF、forScore、GoodNotes</span></div>
-      </div>
-    </section>
 
     <!-- ===== 02 Four-Color Solution ===== -->
     <section class="big-sec colors-sec stone-band">
@@ -1326,6 +1589,7 @@ html.lang-switching .fxr{transition:none!important}
     </footer>
   </div>
 </main>
+<a class="float-cta" id="floatCta" href="order/" data-i18n="hero.cta">立即交譜 →</a>
 
 <script>
 // ===== Whole-Sentence i18n Engine (v2, content.json) =====
@@ -1468,7 +1732,7 @@ document.querySelectorAll('.lang-switch button').forEach(function(btn){
   });
 })();
 
-fetch('content.json?v=20261230',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).then(function(c){
+fetch('content.json?v=20261230b',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).then(function(c){
   if(c&&c.items){COPY_ITEMS=c.items;}
   applyLang(currentLang);
 }).catch(function(){applyLang(currentLang);});
@@ -1862,9 +2126,7 @@ fetch('content.json?v=20261230',{cache:'no-cache'}).then(function(r){return r.ok
   function readScrollP(){
     var rect=track.getBoundingClientRect();
     var maxScroll=Math.max(1, track.offsetHeight - window.innerHeight);
-    var p=clamp01(-rect.top / maxScroll);
-    document.body.classList.toggle('over-cine', rect.bottom > 70);
-    return p;
+    return clamp01(-rect.top / maxScroll);
   }
 
   // Clickable beat dots jump smoothly to that beat
@@ -1883,7 +2145,9 @@ fetch('content.json?v=20261230',{cache:'no-cache'}).then(function(r){return r.ok
       curP=manualP;
     }else{
       targetP=readScrollP();
-      curP+=(targetP-curP)*0.16;
+      var diff=targetP-curP;
+      if(Math.abs(diff)>0.28)curP=targetP;
+      else curP+=diff*0.18;
       if(Math.abs(targetP-curP)<0.0005)curP=targetP;
     }
     render(curP);
@@ -1915,9 +2179,170 @@ fetch('content.json?v=20261230',{cache:'no-cache'}).then(function(r){return r.ok
     curP=targetP;
     render(curP);
     kick();
-  }else{
-    document.body.classList.remove('over-cine');
   }
+})();
+
+// ===== Unified Scroll Hub: Solid Dark/Light Topbar Sync + Desktop Floating CTA + Act 2 Controller =====
+(function(){
+  var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var darkActs=[].slice.call(document.querySelectorAll('[data-dark-act]'));
+  var cineTrack=document.getElementById('cineTrack');
+  var finalSec=document.querySelector('.final');
+  var floatCta=document.getElementById('floatCta');
+
+  function clamp01(v){return v<0?0:v>1?1:v;}
+  function easeIO(u){u=clamp01(u);return u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;}
+  function seg(p,a,b){return easeIO((p-a)/((b-a)||1));}
+
+  function syncChrome(){
+    var overDark=false;
+    for(var i=0;i<darkActs.length;i++){
+      var r=darkActs[i].getBoundingClientRect();
+      if(r.top<=70 && r.bottom>70){overDark=true;break;}
+    }
+    if(new URLSearchParams(location.search).get('cineP')!==null)overDark=true;
+    document.body.classList.toggle('over-cine', overDark);
+
+    if(floatCta && cineTrack){
+      var cr=cineTrack.getBoundingClientRect();
+      var pastAct1=cr.bottom < window.innerHeight*0.45;
+      var nearFinal=finalSec ? finalSec.getBoundingClientRect().top < window.innerHeight*0.85 : false;
+      floatCta.classList.toggle('show', pastAct1 && !nearFinal);
+    }
+  }
+
+  // Act 2: 3 Pain Scenes (02:47, Teacher Red Marks, Rehearsal) + 4-Color Convergence
+  var act2=document.getElementById('pain');
+  var scenes=act2?[].slice.call(act2.querySelectorAll('.act2-scene')):[];
+  var stepBtns=act2?[].slice.call(act2.querySelectorAll('[data-act2-jump]')):[];
+  var glows={
+    blue:document.getElementById('act2GlowBlue'),
+    pg:document.getElementById('act2GlowPg'),
+    yellow:document.getElementById('act2GlowYellow'),
+    all:document.getElementById('act2GlowAll')
+  };
+  var frames=[
+    document.getElementById('act2Frame0'),
+    document.getElementById('act2Frame1'),
+    document.getElementById('act2Frame2'),
+    document.getElementById('act2Frame3')
+  ];
+  var hlBar=document.getElementById('act2HlBar');
+  var act2InView=true, act2Manual=null, act2Cur=0, act2Target=0, act2Raf=0;
+
+  // Scene windows [inStart, inEnd, outStart, outEnd]
+  var WINS=[
+    [0.00, 0.04, 0.24, 0.30], // Scene 0: 02:47
+    [0.27, 0.34, 0.52, 0.58], // Scene 1: Teacher's red marks
+    [0.55, 0.62, 0.78, 0.84], // Scene 2: Rehearsal stand
+    [0.81, 0.88, 1.00, 1.05]  // Scene 3: Four colors converge
+  ];
+
+  function renderAct2(p){
+    if(!act2||!scenes.length||reduced)return;
+    var activeIdx=p<0.28?0:p<0.56?1:p<0.82?2:3;
+
+    scenes.forEach(function(sc, idx){
+      var w=WINS[idx];
+      var enter=idx===0 ? 1 : seg(p, w[0], w[1]);
+      var exit=idx===3 ? 0 : seg(p, w[2], w[3]);
+      var op=clamp01(enter*(1-exit));
+      var ty=(1-enter)*28 - exit*22;
+      var scVal=0.96 + 0.04*enter - 0.02*exit;
+      sc.style.opacity=op.toFixed(3);
+      sc.style.transform='translate3d(0,'+ty.toFixed(1)+'px,0) scale('+scVal.toFixed(4)+')';
+      sc.classList.toggle('on', idx===activeIdx);
+
+      // Edge light builds up in second half of each scene
+      if(frames[idx]){
+        var edgeStart=w[0]+(w[2]-w[0])*0.30;
+        var edgeEnd=w[0]+(w[2]-w[0])*0.68;
+        var edgeVal=idx===3 ? seg(p,0.82,0.92) : seg(p, edgeStart, edgeEnd)*(1-exit);
+        frames[idx].style.setProperty('--edge-o', clamp01(edgeVal).toFixed(3));
+      }
+    });
+
+    // Ambient scene color washes
+    if(glows.blue)glows.blue.style.opacity=(seg(p,0.06,0.18)*(1-seg(p,0.24,0.32))).toFixed(3);
+    if(glows.pg)glows.pg.style.opacity=(seg(p,0.34,0.46)*(1-seg(p,0.52,0.60))).toFixed(3);
+    if(glows.yellow)glows.yellow.style.opacity=(seg(p,0.60,0.72)*(1-seg(p,0.78,0.85))).toFixed(3);
+    if(glows.all)glows.all.style.opacity=seg(p,0.82,0.92).toFixed(3);
+
+    // Rehearsal yellow highlight sweep in Scene 3
+    if(hlBar){
+      var hlp=seg(p,0.62,0.75);
+      hlBar.style.setProperty('--hl-o', hlp.toFixed(3));
+      hlBar.style.setProperty('--hl-s', (0.25+0.75*hlp).toFixed(3));
+    }
+
+    stepBtns.forEach(function(b,i){b.classList.toggle('on', i===activeIdx);});
+  }
+
+  function readAct2P(){
+    if(!act2)return 0;
+    var r=act2.getBoundingClientRect();
+    var maxS=Math.max(1, act2.offsetHeight - window.innerHeight);
+    return clamp01(-r.top / maxS);
+  }
+
+  function act2Tick(){
+    if(act2Manual!==null){
+      act2Cur=act2Manual;
+    }else{
+      act2Target=readAct2P();
+      var d=act2Target-act2Cur;
+      if(Math.abs(d)>0.28)act2Cur=act2Target;
+      else act2Cur+=d*0.20;
+      if(Math.abs(act2Target-act2Cur)<0.0005)act2Cur=act2Target;
+    }
+    renderAct2(act2Cur);
+    if((act2InView && Math.abs(act2Target-act2Cur)>0.0005) || act2Manual!==null){
+      act2Raf=requestAnimationFrame(act2Tick);
+    }else{
+      act2Raf=0;
+    }
+  }
+  function kickAct2(){
+    if(!act2Raf && !reduced && act2)act2Raf=requestAnimationFrame(act2Tick);
+  }
+
+  stepBtns.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      if(!act2)return;
+      var jp=parseFloat(btn.getAttribute('data-act2-jump'))||0;
+      var maxS=Math.max(1, act2.offsetHeight - window.innerHeight);
+      window.scrollTo({top:act2.offsetTop + jp*maxS, behavior:'smooth'});
+    });
+  });
+
+  if(act2 && 'IntersectionObserver' in window){
+    new IntersectionObserver(function(es){
+      act2InView=es[0].isIntersecting;
+      if(act2InView){act2Target=readAct2P();kickAct2();}
+    },{rootMargin:'160px'}).observe(act2);
+  }
+
+  var q2=new URLSearchParams(location.search);
+  if(q2.get('act2P')!==null && act2){
+    act2Manual=clamp01(parseFloat(q2.get('act2P'))||0);
+    act2Cur=act2Manual;
+    renderAct2(act2Cur);
+  }else if(act2 && !reduced){
+    act2Target=readAct2P();
+    act2Cur=act2Target;
+    renderAct2(act2Cur);
+  }
+
+  function onScroll(){
+    syncChrome();
+    if(act2 && !reduced && act2Manual===null){
+      act2Target=readAct2P();
+      if(act2InView)kickAct2();
+    }
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', function(){syncChrome();if(act2&&!reduced)renderAct2(readAct2P());});
+  syncChrome();
 })();
 
 // ===== Real-Score Before/After Compare Slider =====
