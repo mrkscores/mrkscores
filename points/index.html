@@ -1,5 +1,8 @@
 <!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="../assets/brand/mrk-mark.svg?v=20261230">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/brand/favicon-192.png?v=20261230">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/brand/apple-touch-icon.png?v=20261230">
 <title>Mr. K Scores — Buy K Points</title>
 <meta name="description" content="Upload a vocal score and get it back with lyric translations written phrase by phrase above the staff, in your own language. PDF, forScore, and GoodNotes">
 <meta property="og:type" content="website">
@@ -15,36 +18,36 @@
 <meta name="twitter:description" content="Upload a vocal score and get it back with lyric translations written phrase by phrase above the staff, in your own language. PDF, forScore, and GoodNotes">
 <meta name="twitter:image" content="https://mrkscores.com/assets/og-cover.jpg">
 <style>
-:root{--green:#123a2b;--green2:#0b2a1f;--brass:#c9a227;--gold:#f0d48a;--cream:#f7efdb;--ink:#1d2b24}
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang TC","Noto Sans TC","Noto Sans SC",sans-serif;background:#f4efe3;color:var(--ink)}
+:root{--green:#061A13;--green2:#0D2B20;--brass:#F5C451;--gold:#F5C451;--cream:#faf8f4;--ink:#161c19}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Inter","PingFang TC","Noto Sans TC","Noto Sans SC",sans-serif;background:#f4efe3;color:var(--ink)}
 h1,p,label{text-wrap:balance}a{color:inherit;text-decoration:none}
-.topbar{position:sticky;top:0;z-index:60;background:rgba(18,58,43,.96);color:var(--cream);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.topbar{position:sticky;top:0;z-index:60;background:rgba(6,26,19,.96);color:var(--cream);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 .topin{max-width:680px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap}
-.brand{font-weight:900;font-size:17px;letter-spacing:.04em;margin-right:auto}.brand span{color:var(--gold)}
-.backnav{flex:1 1 100%;display:flex;gap:8px}.backpill{display:inline-flex;align-items:center;gap:6px;color:var(--cream);font-size:13px;font-weight:700;line-height:1;padding:7px 13px;border-radius:999px;white-space:nowrap;border:1px solid rgba(240,212,138,.45);background:rgba(247,239,219,.07);transition:background 60ms,border-color 60ms,transform 60ms}.backpill .arr{color:var(--gold);font-weight:900}.backpill:hover{background:rgba(240,212,138,.16);border-color:rgba(240,212,138,.8)}.backpill:active{transform:translateY(1px)}.backpill:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.brand{display:inline-flex;align-items:center;gap:8px;font-weight:900;font-size:17px;letter-spacing:.04em;margin-right:auto}.brand span{color:var(--gold)}.brand-ic{width:26px;height:26px;border-radius:7px;display:block;flex:none}
+.backnav{flex:1 1 100%;display:flex;gap:8px}.backpill{display:inline-flex;align-items:center;gap:6px;color:var(--cream);font-size:13px;font-weight:700;line-height:1;padding:7px 13px;border-radius:999px;white-space:nowrap;border:1px solid rgba(245,196,81,.45);background:rgba(250,248,244,.07);transition:background 60ms,border-color 60ms,transform 60ms}.backpill .arr{color:var(--gold);font-weight:900}.backpill:hover{background:rgba(245,196,81,.16);border-color:rgba(245,196,81,.8)}.backpill:active{transform:translateY(1px)}.backpill:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .acctBtn{position:relative;width:38px;height:38px;color:var(--cream);padding:6px;border-radius:50%;display:inline-block}
 .acctBtn svg{width:24px;height:24px;display:block}
-.acctBtn .dot{position:absolute;right:2px;top:2px;min-width:18px;height:18px;padding:0 4px;border-radius:999px;background:var(--brass);color:var(--green2);font-size:11px;font-weight:900;display:none;align-items:center;justify-content:center}
+.acctBtn .dot{position:absolute;right:2px;top:2px;min-width:18px;height:18px;padding:0 4px;border-radius:999px;background:var(--brass);color:var(--green);font-size:11px;font-weight:900;display:none;align-items:center;justify-content:center}
 .wrap{max-width:640px;margin:0 auto;padding:10px 16px 56px}.wrap>.card:first-child{margin-top:0}
-.card{background:#fffdf6;border:1px solid #e3d9bd;border-radius:24px;padding:26px 22px;margin:10px 0;box-shadow:0 6px 24px rgba(18,58,43,.08)}
+.card{background:#fffdf6;border:1px solid #e3d9bd;border-radius:24px;padding:24px 18px;margin:10px 0;box-shadow:0 6px 24px rgba(6,26,19,.08)}
 h1{font-size:32px;color:var(--green);margin:0 0 8px;line-height:1.25}
-.sub{color:#5c6a60;font-size:17px;line-height:1.65;margin:0 0 18px}
+.sub{color:#5c6a60;font-size:16.5px;line-height:1.65;margin:0 0 18px}
 .balCap{font-size:14px;font-weight:800;color:#6b766e;text-align:center}
 .big{font-size:64px;font-weight:900;color:var(--green);line-height:1.1;text-align:center;margin-bottom:6px}
-.big small{font-size:20px;color:#8a6d1f}
-.btn{display:flex;align-items:center;justify-content:center;text-align:center;width:100%;padding:17px;border:0;border-radius:16px;background:var(--green);color:var(--cream);font-size:18px;font-weight:800;cursor:pointer;margin-top:14px;text-align:center;transition:filter 60ms,transform 60ms}
+.big small{font-size:20px;color:#9A6700}
+.btn{display:flex;align-items:center;justify-content:center;text-align:center;width:100%;padding:16px 14px;border:0;border-radius:16px;background:var(--green);color:var(--cream);font-size:17px;font-weight:800;cursor:pointer;margin-top:14px;text-align:center;transition:filter 60ms,transform 60ms}
 .btn:hover{filter:brightness(1.08)}.btn:active{transform:translateY(1px)}
-.btn.gold{background:var(--brass);color:var(--green2)}
+.btn.gold{background:var(--brass);color:var(--green)}
 .btn.ghost{background:transparent;color:var(--green);border:2px solid #d8cda6}
-.packs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.pack{border:2px solid #e3d9bd;background:#fff;border-radius:18px;padding:18px;text-align:left;cursor:pointer;color:var(--ink);font:inherit;transition:border-color 60ms,box-shadow 60ms,transform 60ms}
+.packs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pack{border:2px solid #e3d9bd;background:#fff;border-radius:18px;padding:16px 14px;text-align:left;cursor:pointer;color:var(--ink);font:inherit;min-width:0;transition:border-color 60ms,box-shadow 60ms,transform 60ms}
 .pack:active{transform:translateY(1px)}
-.pack b{font-size:30px;color:var(--green);display:block}.pack .amt{font-size:20px;font-weight:900}
-.pack .off{background:#e7f4e9;color:#17663a;border-radius:999px;padding:2px 10px;font-weight:800;font-size:13px}
-.pack.rec{border-color:var(--brass);box-shadow:0 0 0 3px var(--gold)}
+.pack b{font-size:clamp(22px,6vw,30px);color:var(--green);display:block;white-space:nowrap}.pack .amt{font-size:20px;font-weight:900}
+.pack .off{display:inline-block;background:#e7f4e9;color:#059669;border-radius:999px;padding:2px 9px;font-weight:800;font-size:12px;white-space:nowrap;max-width:100%}
+.pack.rec{border-color:var(--green);box-shadow:0 0 0 2px var(--gold)}
 .pack.sel{border-color:var(--green);box-shadow:0 0 0 3px var(--brass)}
 .mut{color:#6b766e;font-size:14px;line-height:1.65}
-.okbox{background:#e7f4e9;color:#17663a;border-radius:14px;padding:14px;font-weight:800;text-align:center;font-size:17px;margin-top:14px;display:none}
+.okbox{background:#e7f4e9;color:#059669;border-radius:14px;padding:14px;font-weight:800;text-align:center;font-size:17px;margin-top:14px;display:none}
 .proto{color:#8a927f;font-size:12.5px;line-height:1.6;text-align:center;margin-top:22px}
 .nav{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}.nav .btn{margin-top:0}
 .payPack{margin-top:18px;text-align:center;background:#fdf6dd;border:2px solid var(--brass);border-radius:18px;padding:22px}
@@ -92,7 +95,7 @@ h1{font-size:32px;color:var(--green);margin:0 0 8px;line-height:1.25}
 @keyframes hsPop{0%{transform:scale(.5);opacity:0}100%{transform:scale(1);opacity:1}}
 @keyframes hsRise{0%{transform:translateY(26px);opacity:0}100%{transform:translateY(0);opacity:1}}
 @keyframes hsPulse{0%{transform:scale(1)}40%{transform:scale(1.22)}100%{transform:scale(1)}}
-</style><link rel="stylesheet" href="../assets/design-system.css?v=20261228d">
+</style><link rel="stylesheet" href="../assets/design-system.css?v=20261230">
 </head><body data-page="points">
 
 <header class="topbar"><div class="topin">
@@ -167,23 +170,23 @@ try{const s=localStorage.getItem("mrk-lang");if(s==="sc"||s==="tc"||s==="en")L=s
 const T={
 tc:{backHome:"回主頁",kUnit:"K點",backHome2:"回主頁",backOrder:"返回交譜",
 title:"買 K點",sub:"1 點 = US$1 = 抄 1 頁 PDF。買越多，每點越便宜。",balCap:"目前餘額",
-loginGuide:"先登入凱爺帳號（新帳號送 10 點）",rec:"推薦",off:d=>d+" 折",perPt:a=>"每點 US$"+a,
+loginGuide:"先登入凱爺帳號（送 10 點）",rec:"推薦",off:d=>d+" 折",perPt:a=>"每點 US$"+a,
 payTitle:"付款",
 payBal:(bal,after)=>"目前餘額 "+bal+" 點 → 付完 "+after+" 點",
 payStripe:amt=>"用 Stripe 付 US$"+amt,paidWait:"付款完成，正在確認入帳…",paidOk:bal=>"入帳成功！現在有 "+bal+" K點。",paidSlow:"還在確認入帳，稍等幾秒或重新整理；若一直沒到，寄信到 hello@mrkscores.com。",cancelled:"付款已取消，沒有扣款。",checkoutFail:"付款頁開不起來，稍後再試。",
 payBack:"返回改選檔位",
-note:"付款在 Stripe 安全頁完成；付款成功後點數自動入帳，通常幾秒內到。",deal:"成交",hsSub:"凱爺親自走出來跟你握手成交",hsStart:"開始交譜",hsTap:"點一下，凱爺走出來跟你握手"},
+note:"付款在 Stripe 安全頁完成；付款成功後點數自動入帳，通常幾秒內到。",deal:"成交",hsSub:"凱爺走出來跟你握手成交",hsStart:"開始交譜",hsTap:"點一下，凱爺走出來跟你握手"},
 sc:{backHome:"回主页",kUnit:"K点",backHome2:"回主页",backOrder:"返回交谱",
 title:"买 K点",sub:"1 点 = US$1 = 抄 1 页 PDF。买越多，每点越便宜。",balCap:"目前余额",
-loginGuide:"先登录凯爷账号（新账号送 10 点）",rec:"推荐",off:d=>d+" 折",perPt:a=>"每点 US$"+a,
+loginGuide:"先登录凯爷账号（送 10 点）",rec:"推荐",off:d=>d+" 折",perPt:a=>"每点 US$"+a,
 payTitle:"付款",
 payBal:(bal,after)=>"目前余额 "+bal+" 点 → 付完 "+after+" 点",
 payStripe:amt=>"用 Stripe 付 US$"+amt,paidWait:"付款完成，正在确认入账…",paidOk:bal=>"入账成功！现在有 "+bal+" K点。",paidSlow:"还在确认入账，稍等几秒或重新整理；若一直没到，寄信到 hello@mrkscores.com。",cancelled:"付款已取消，没有扣款。",checkoutFail:"付款页开不起来，稍后再试。",
 payBack:"返回改选档位",
-note:"付款在 Stripe 安全页完成；付款成功后点数自动入账，通常几秒内到。",deal:"成交",hsSub:"凯爷亲自走出来跟你握手成交",hsStart:"开始交谱",hsTap:"点一下，凯爷走出来跟你握手"},
+note:"付款在 Stripe 安全页完成；付款成功后点数自动入账，通常几秒内到。",deal:"成交",hsSub:"凯爷走出来跟你握手成交",hsStart:"开始交谱",hsTap:"点一下，凯爷走出来跟你握手"},
 en:{backHome:"Home",kUnit:"K pts",backHome2:"Home",backOrder:"Back to your score",
 title:"Buy K points",sub:"1 point = US$1 = 1 PDF page. Bigger packs, cheaper per point.",balCap:"Your balance",
-loginGuide:"Log in to Mr. K first (new accounts get 10 free points)",rec:"Recommended",off:d=>d+"% off",perPt:a=>"US$"+a+" / point",
+loginGuide:"Log in first (10 free points)",rec:"Popular",off:d=>d+"% off",perPt:a=>"US$"+a+" / point",
 payTitle:"Payment",
 payBal:(bal,after)=>"Balance now "+bal+" points → after paying "+after+" points",
 payStripe:amt=>"Pay US$"+amt+" with Stripe",paidWait:"Payment done — confirming your points…",paidOk:bal=>"You’re topped up — balance: "+bal+" K points.",paidSlow:"Still confirming — wait a few seconds or refresh. If they never arrive, email hello@mrkscores.com.",cancelled:"Payment cancelled — you were not charged.",checkoutFail:"Could not open the payment page. Try again shortly.",

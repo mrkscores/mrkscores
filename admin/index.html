@@ -1,10 +1,12 @@
 <!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/svg+xml" href="../assets/brand/mrk-mark.svg?v=20261230">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/brand/favicon-192.png?v=20261230">
 <title>凱爺抄譜｜站長後台</title>
 <style>
-:root{--green:#123a2b;--brass:#c9a227;--cream:#f7efdb;--ink:#1d2b24}
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang TC","Noto Sans TC",sans-serif;background:#f4efe3;color:var(--ink)}
+:root{--green:#061A13;--brass:#F5C451;--cream:#faf8f4;--ink:#161c19}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Inter","PingFang TC","Noto Sans TC",sans-serif;background:#f4efe3;color:var(--ink)}
 .wrap{max-width:860px;margin:0 auto;padding:20px 16px 60px}
 .card{background:#fffdf6;border:1px solid #e3d9bd;border-radius:20px;padding:20px;margin:16px 0}
 h1{color:var(--green);font-size:26px;margin:0 0 6px}h2{color:var(--green);font-size:19px;margin:0 0 10px}
@@ -12,7 +14,7 @@ h1{color:var(--green);font-size:26px;margin:0 0 6px}h2{color:var(--green);font-s
 input,select{width:100%;padding:11px;border:2px solid #d8cda6;border-radius:12px;font-size:15px;margin:6px 0;background:#fff}
 .btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;padding:11px 18px;border:0;border-radius:13px;background:var(--green);color:var(--cream);
 font-size:15px;font-weight:800;cursor:pointer;margin:6px 6px 0 0;text-decoration:none}
-.btn.gold{background:var(--brass);color:#0b2a1f}.btn.ghost{background:transparent;color:var(--green);border:2px solid #d8cda6}
+.btn.gold{background:var(--brass);color:#061A13}.btn.ghost{background:transparent;color:var(--green);border:2px solid #d8cda6}
 .btn:disabled{opacity:.5}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px;margin-top:12px}
 .stat{background:#fff;border:2px solid #e3d9bd;border-radius:14px;padding:12px;text-align:center}
@@ -34,9 +36,10 @@ label{font-size:13px;font-weight:700;color:var(--green)}
 <div class="wrap">
 <section class="card">
 <h1>凱爺抄譜｜站長後台</h1>
-<p class="sub">全部訂單狀態與全部帳號狀態一頁看完。訂單的接件、上傳成品、完成交付在訂單管理頁。</p>
+<p class="sub">全部訂單狀態與全部帳號狀態一頁看完。訂單的接件、上傳成品、完成交付在訂單管理頁；首頁三語整句文案在文案編輯頁。</p>
 <div>
 <a class="btn gold" href="orders">訂單管理（接件／交付）</a>
+<a class="btn ghost" href="copy.html">三語文案編輯（content.json）</a>
 <button class="btn" id="load">重新載入</button>
 </div>
 <p class="sub" id="loginHint" hidden>先回首頁用管理員信箱登入，再回來。
