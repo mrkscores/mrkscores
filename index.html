@@ -4,24 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<link rel="icon" href="data:,">
-<title>Mr. K Scores — Lyric Translations Written Right Into Your Score</title>
-<meta name="description" content="Upload a vocal score and get it back with lyric translations written phrase by phrase above the staff, in your own language. PDF, forScore, and GoodNotes">
+<link rel="icon" type="image/svg+xml" href="assets/brand/mrk-mark.svg?v=20261229brand">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/brand/favicon-192.png?v=20261229brand">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/brand/apple-touch-icon.png?v=20261229brand">
+<link rel="preload" as="image" href="assets/trav-scroll-orig.webp?v=20261229b">
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("trav-anim")</script>
+<title>Mr. K Scores — Translation, Purple IPA and Your Role in Yellow, Written Into Your Score</title>
+<meta name="description" content="Upload a vocal score and get it back with phrase-by-phrase translation in blue, markings in green, IPA under every syllable in purple, and your role highlighted in yellow. PDF, forScore, and GoodNotes">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mr. K Scores">
-<meta property="og:title" content="Mr. K Scores — Lyric Translations Written Right Into Your Score">
-<meta property="og:description" content="Upload a vocal score and get it back with lyric translations written phrase by phrase above the staff, in your own language. PDF, forScore, and GoodNotes">
+<meta property="og:title" content="Mr. K Scores — Translation, Purple IPA and Your Role in Yellow, Written Into Your Score">
+<meta property="og:description" content="Upload a vocal score and get it back with phrase-by-phrase translation in blue, markings in green, IPA under every syllable in purple, and your role highlighted in yellow. PDF, forScore, and GoodNotes">
 <meta property="og:url" content="https://mrkscores.com/">
 <meta property="og:image" content="https://mrkscores.com/assets/og-cover.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Mr. K Scores — Lyric Translations Written Right Into Your Score">
-<meta name="twitter:description" content="Upload a vocal score and get it back with lyric translations written phrase by phrase above the staff, in your own language. PDF, forScore, and GoodNotes">
+<meta name="twitter:title" content="Mr. K Scores — Translation, Purple IPA and Your Role in Yellow, Written Into Your Score">
+<meta name="twitter:description" content="Upload a vocal score and get it back with phrase-by-phrase translation in blue, markings in green, IPA under every syllable in purple, and your role highlighted in yellow. PDF, forScore, and GoodNotes">
 <meta name="twitter:image" content="https://mrkscores.com/assets/og-cover.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+SC:wght@600;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+SC:wght@500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --paper:#fbf8f1; --paper2:#f4ecdd; --ink:#1d2a24; --muted:#68766d;
@@ -695,14 +699,19 @@ html.lang-switching{scroll-behavior:auto}
 html.lang-switching .fxr{transition:none!important}
 body{overflow-anchor:none}
 /* ===== 2026-12-22 精簡大改：大標題＋一句話＋大圖 ===== */
-.hero-copy>p,.hero-note{display:none}
+.hero-note{display:none}
+.hero-copy>p{display:block}
+.audience-badge .cb{color:#7cc4ff}.audience-badge .cg{color:#7fe3a8}.audience-badge .cp{color:#e3b3ff}.audience-badge .cy{color:#ffe27a}
+.audience-badge{flex-wrap:wrap;justify-content:center;line-height:1.5}
+.legend .y{color:#b8860b}
+@media(max-width:600px){.hero-copy h1{font-size:6.05vw}}
 .hero .btn{padding:20px 52px;font-size:21px;border-radius:999px}
 .anno-picker-head span{display:none}
 .anno-picker-head b{font-size:clamp(24px,4.5vw,34px);font-family:"Noto Serif TC","Noto Serif SC",serif}
 .big-sec{padding:96px 0 8px;text-align:center}
 .big-sec h2{font-size:clamp(36px,7vw,64px);line-height:1.2;margin:0 0 14px}
 .big-sec .one{font-size:clamp(17px,2.8vw,22px);color:var(--muted);margin:0 auto 44px;max-width:640px;line-height:1.6;text-wrap:balance}
-.big-sec h2 .b{color:var(--blue)} .big-sec h2 .g{color:var(--mark)} .big-sec h2 .p{color:#8e2fa8}
+.big-sec h2 .b{color:var(--blue)} .big-sec h2 .g{color:var(--mark)} .big-sec h2 .p{color:#8e2fa8} .big-sec h2 .y{color:#e0a100}
 /* 藍綠紫區：藍→綠→紫漸變背景膠囊（2026-12-28） */
 .colors-sec{margin-top:72px;padding:64px 36px 44px;border-radius:40px;
   background:linear-gradient(135deg,#e3f0fd 0%,#e6f7ec 48%,#f3e8fb 100%);
@@ -1201,7 +1210,7 @@ html[lang="en"] .vault-mark{font-size:12px;letter-spacing:.03em}
 /* 隱私副標語意斷行：片段不可中途斷（防「不經真／人」），英文自然換行 */
 #privacy-promise .one .ph{display:inline-block}
 .colors-sec .tile p .ph{display:inline-block}
-.tile h3{word-break:keep-all}
+.tile h3{word-break:normal}
 html[lang="en"] .colors-sec .tile h3{font-size:clamp(18px,2.05vw,27px)}
 html[lang="en"] .colors-sec .tile p .ph{display:inline}
 html[lang="en"] #privacy-promise .one .ph{display:inline}
@@ -1328,16 +1337,303 @@ html[lang="en"] .num-card .n small{font-size:.3em}
 .flow-demo.lang-chips span{flex:1 1 0;min-width:0;text-align:center;font-size:clamp(10px,7cqw,14px);padding:.4em 0}
 [data-page="home"] .fmt-steps-sec .flow-demo.lang-chips span{min-width:0;padding:.4em 0}
 @media(max-width:640px){html[lang="en"] [data-page="home"] .fmt-steps-sec .num-card .n{font-size:clamp(22px,28cqw,44px)}}
+
 </style>
 <script>document.documentElement.classList.add('i18n-pending');setTimeout(function(){document.documentElement.classList.remove('i18n-pending')},1500);if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('fx-js');setTimeout(function(){if(!window.__fxReady)document.documentElement.classList.remove('fx-js')},4000);}</script>
 <noscript><style>.i18n-pending body{visibility:visible}</style></noscript>
-<link rel="stylesheet" href="assets/design-system.css?v=20261228d">
+<link rel="stylesheet" href="assets/design-system.css?v=20261229b">
+
+<style id="mrk-editorial">
+/* Editorial Atelier tokens (Gemini direction, preview only) */
+:root{--mrk-bg-primary:#faf8f4;--mrk-bg-secondary:#f2efe9;--mrk-surface-card:#fff;--mrk-border-hairline:#e5e0d6;
+--mrk-text-primary:#1a1d1b;--mrk-text-secondary:#5b605c;--mrk-text-on-dark:#faf8f4;--mrk-text-on-dark-muted:#c8c4ba;
+--mrk-brand-green:#102d25;--mrk-brand-green-hover:#173d32;--mrk-brand-green-line:rgba(250,248,244,.14);
+--mrk-brand-brass:#9e7d45;--mrk-brand-brass-light:#c9a96e;--mrk-brand-brass-soft:rgba(158,125,69,.14);
+--mrk-score-blue:#1d5f8a;--mrk-score-green:#1f6b50;--mrk-score-purple:#5b3e8c;--mrk-score-yellow:rgba(243,210,102,.45);
+--mrk-font-serif:"Newsreader","Noto Serif TC","Noto Serif SC",Georgia,serif;
+--mrk-font-sans:"Inter","Noto Sans TC","Noto Sans SC",-apple-system,sans-serif;
+--mrk-font-mono:ui-monospace,"SF Mono",Menlo,monospace;
+--paper:#faf8f4;--paper2:#f2efe9;--ink:#1a1d1b;--muted:#5b605c;--green:#102d25;--green2:#173d32;
+--brass:#9e7d45;--brass2:#c9a96e;--blue:#1d5f8a;--mark:#1f6b50;--card:#fff;--line:#e5e0d6;
+--radius:16px;--shadow:0 12px 32px rgba(16,45,37,.08)}
+body{background:#faf8f4;color:#1a1d1b;font-family:var(--mrk-font-sans);line-height:1.72}
+h1,h2,h3,.serif,.logo{font-family:var(--mrk-font-serif);font-weight:600;letter-spacing:-.01em;text-wrap:balance}
+p{text-wrap:pretty}
+.wrap{max-width:1120px;padding:0 clamp(20px,4vw,40px)}
+.topbar{background:rgba(250,248,244,.92);border-bottom:1px solid #e5e0d6}
+.logo{color:#102d25}.logo-badge{background:#102d25}
+.cta,.btn,.big-cta{background:#102d25!important;color:#faf8f4!important;box-shadow:none!important;border-radius:999px}
+.cta:hover,.btn:hover,.big-cta:hover{background:#173d32!important}
+.hero h1 em{color:#1d5f8a}
+.langrow span{background:#fff!important;color:#102d25!important;border:1px solid #e5e0d6;box-shadow:none}
+.langrow .zh{background:#102d25!important;color:#faf8f4!important}
+.langrow .arrow{background:transparent!important;border:0;color:#9e7d45!important}
+.audience-badge{background:#fff!important;border:1px solid #e5e0d6!important;color:#1a1d1b!important;box-shadow:none!important}
+.audience-badge .note-ic{color:#9e7d45!important}
+.demo{background:#fff;border:1px solid #e5e0d6;border-radius:20px;box-shadow:0 12px 32px rgba(16,45,37,.08)}
+.demo-head{background:#f2efe9;border-bottom:1px solid #e5e0d6}
+.demo .dot{background:#e5e0d6!important}
+.legend .b{color:#1d5f8a}.legend .g{color:#1f6b50}.legend .p{color:#5b3e8c}
+.big-sec h2 .b{color:#1d5f8a}.big-sec h2 .g{color:#1f6b50}.big-sec h2 .p{color:#5b3e8c}.big-sec h2 .y{color:#8a6d1f}
+.big-sec .one{color:#5b605c!important}
+/* remove macaron capsules: alternate warm white / warm stone, hairline paper cards */
+.colors-sec,.who-scores-sec{background:#f2efe9!important;border:1px solid #e5e0d6;border-radius:20px}
+.fmt-steps-sec{background:#f2efe9!important;border:1px solid #e5e0d6;border-radius:20px}
+.tile,.num-card,.scene,.stat,.vault-card,.faq details{background:#fff!important;color:#1a1d1b!important;border:1px solid #e5e0d6!important;box-shadow:none!important;border-radius:16px!important}
+.tile .glyph{color:#102d25!important;font-family:var(--mrk-font-serif);font-weight:600}
+.tile h3{color:#1a1d1b}.tile p{color:#5b605c}
+.tile-anim::after{display:none}
+.tile-anim .glyph{animation:none}
+.app-sticker,.fig-note,.kb-note,.fin-note,.flow-demo .eq,.flow-demo .piano,.flow-demo .float-notes{display:none!important}
+.demo-blue .trans{color:#1d5f8a!important}.demo-green .tempo{color:#1f6b50!important}
+.demo-purple .ipa{color:#5b3e8c!important}.demo-purple .caret{background:#5b3e8c}
+.hl-line span{background:rgba(243,210,102,.45)!important;color:#1a1d1b!important}
+.vault{background:#f2efe9!important;border:1px solid #e5e0d6;border-radius:20px;color:#1a1d1b}
+.vault-mark{background:#102d25!important;color:#c9a96e!important;border-color:#9e7d45!important}
+.vault-env{background:#fff!important;border:1px solid #9e7d45!important;color:#9e7d45!important}
+.title-lock svg *{stroke:#9e7d45}
+.final{background:#102d25!important;color:#faf8f4!important;border-radius:20px;box-shadow:none}
+.final h2,.final p{color:#faf8f4!important}
+.final .btn{background:#faf8f4!important;color:#102d25!important}
+footer{color:#5b605c}
+.fx-js .fxr{opacity:.85;transform:translateY(10px);transition:opacity .32s cubic-bezier(.22,1,.36,1),transform .32s cubic-bezier(.22,1,.36,1)}
+.kaiye-more{background:#102d25!important;color:#faf8f4!important;box-shadow:none!important}
+.kaiye-plus{background:#c9a96e!important;color:#102d25!important}
+/* Screen 1 IPA */
+.ipa-sec{background:#102d25!important;border:0;border-radius:20px;color:#faf8f4;text-align:left}
+.ipa-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:3.5rem;align-items:center}
+.ipa-eyebrow{font-size:.75rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#c9a96e;margin:0 0 18px}
+.ipa-sec h2{color:#faf8f4!important;text-align:left;font-size:clamp(30px,4.4vw,46px);line-height:1.25;margin:0}
+.ipa-rule{width:48px;height:1px;background:#9e7d45;margin:26px 0 8px}
+.ipa-points{list-style:none;margin:0;padding:0}
+.ipa-points li{display:flex;gap:14px;padding:18px 0;border-bottom:1px solid rgba(250,248,244,.14)}
+.ipa-points li:last-child{border-bottom:0}
+.ipa-points svg{width:18px;height:18px;flex:none;margin-top:5px;stroke:#c9a96e;fill:none;stroke-width:1.5}
+.ipa-points b{display:block;color:#faf8f4;font-size:16px;margin-bottom:3px}
+.ipa-points span{color:#c8c4ba;font-size:14.5px;line-height:1.65}
+.ipa-free{color:#c8c4ba;font-size:13.5px;margin:16px 0 0}
+.ipa-card{background:#fff;border-radius:10px;box-shadow:0 18px 44px rgba(0,0,0,.28);padding:clamp(26px,4vw,44px);color:#1a1d1b}
+.ipa-card .lab{font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#9e7d45;margin-bottom:22px}
+.ipa-ex{text-align:center}
+.ipa-ex .tr{color:#1d5f8a;font-size:17px;font-weight:600;margin-bottom:10px}
+.ipa-cols{display:grid;grid-template-columns:1.15fr 1fr 1.15fr 1.05fr;max-width:420px;margin:0 auto}
+.ipa-cols .o{font-family:var(--mrk-font-serif);font-size:clamp(26px,4.6vw,38px);color:#1a1d1b;line-height:1.2;padding-bottom:8px;border-bottom:1px solid #e5e0d6}
+.ipa-cols .i{color:#5b3e8c;font-size:clamp(17px,3vw,23px);padding-top:10px;font-family:var(--mrk-font-sans)}
+.ipa-card .note{width:auto;height:auto;color:#5b605c;font-size:13.5px;text-align:center;margin:24px 0 0;line-height:1.7}
+@media(max-width:820px){.ipa-grid{grid-template-columns:1fr;gap:2.2rem}}
+/* Screen 2 stats */
+.stats-sec{background:#faf8f4}
+.stats-card{position:relative;overflow:hidden;border:1px solid #9e7d45;border-radius:20px;background:#102d25;color:#faf8f4;text-align:left}
+.stats-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5}
+.stats-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(16,45,37,.94) 30%,rgba(16,45,37,.72) 65%,rgba(16,45,37,.45))}
+.stats-in{position:relative;padding:clamp(34px,5.5vw,64px)}
+.stats-nums{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.stat-cell{padding:6px 0}
+.stat-cell+.stat-cell{border-left:1px solid #9e7d45;padding-left:clamp(24px,4vw,48px)}
+.stat-cell .lab{font-size:.78rem;font-weight:600;letter-spacing:.14em;color:#c9a96e;white-space:nowrap}
+.stat-cell .odo{font-family:var(--mrk-font-serif);font-variant-numeric:tabular-nums;color:#faf8f4;justify-content:flex-start;margin:8px 0 4px}.stat-cell .odo .d{background:transparent;color:#faf8f4;box-shadow:none;border-radius:0;font-family:var(--mrk-font-serif);font-weight:500;font-size:clamp(52px,7vw,76px);width:.58em}.stat-cell .odo .d i b{font-weight:500}.stat-cell .odo .comma{color:#c9a96e}
+.stat-cell .unit{color:#c8c4ba;font-size:14px;white-space:nowrap}
+.stats-story{border-top:1px solid rgba(250,248,244,.2);margin-top:36px;padding-top:28px;display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.stats-story p{margin:0;color:#e8e4da;max-width:640px;line-height:1.75;font-size:15.5px}
+.stats-story button{background:transparent;border:1px solid #c9a96e;color:#faf8f4;border-radius:999px;padding:12px 26px;font-weight:600;white-space:nowrap}
+.stats-story button:hover{background:rgba(201,169,110,.16)}
+@media(max-width:680px){.stats-nums{grid-template-columns:1fr}.stat-cell+.stat-cell{border-left:0;border-top:1px solid rgba(201,169,110,.55);padding-left:0;margin-top:22px;padding-top:22px}
+.stats-shade{background:linear-gradient(180deg,rgba(16,45,37,.94),rgba(16,45,37,.78) 60%,rgba(16,45,37,.6))}}
+/* Screen 3 formats */
+.fmt-grid{display:grid;grid-template-columns:1.18fr 1fr 1fr;gap:20px;text-align:left;margin-top:8px}
+.fmt-card{background:#fff;border:1px solid #e5e0d6;border-radius:16px;padding:28px 26px;display:flex;flex-direction:column}
+.fmt-card.featured{border-color:#9e7d45}
+.fmt-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.fmt-top svg{width:20px;height:20px;stroke:#102d25;fill:none;stroke-width:1.5}
+.fmt-ext{font-family:var(--mrk-font-mono);font-size:12.5px;color:#5b605c;border:1px solid #e5e0d6;border-radius:999px;padding:3px 11px}
+.fmt-badge{align-self:flex-start;background:rgba(158,125,69,.14);color:#7a5f2e;font-size:12.5px;font-weight:600;border-radius:999px;padding:4px 12px;margin-bottom:14px}
+.fmt-card h3{font-size:21px;margin:0 0 10px;color:#1a1d1b}
+.fmt-card p{color:#5b605c;font-size:14.5px;line-height:1.7;margin:0 0 20px}
+.fmt-feats{margin-top:auto;border-top:1px solid #e5e0d6;padding-top:16px;display:grid;gap:9px}
+.fmt-feats span{display:flex;align-items:center;gap:9px;font-size:13.5px;color:#3c423e}
+.fmt-feats i{width:8px;height:8px;border-radius:50%;flex:none}
+.fmt-feats .fb{background:#1d5f8a}.fmt-feats .fg{background:#1f6b50}.fmt-feats .fp{background:#5b3e8c}.fmt-feats .fy{background:rgba(243,210,102,.9);border:1px solid #d9b94f}
+.price-strip{margin-top:26px;background:#fff;border:1px solid #e5e0d6;border-radius:16px;padding:20px 26px;color:#3c423e;font-size:14.5px;line-height:1.8}
+.price-strip b{color:#102d25}
+.fmt-cta-row{display:flex;gap:16px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:28px}
+.fmt-cta-row .ghost{color:#102d25;font-weight:600;text-decoration:none;border-bottom:1px solid #9e7d45;padding-bottom:2px}
+@media(max-width:820px){.fmt-grid{grid-template-columns:1fr}}
+
+.audience-badge span{color:#3c423e!important}
+.audience-badge .note-ic{color:#9e7d45!important}
+.tile .demo{max-width:100%;overflow:hidden}
+.who-scores-sec .tile .glyph{display:none}
+.who-scores-sec .tile{min-height:0}
+.colors-sec .tile .demo,.colors-sec .tile .demo span{max-width:100%}
+@media(prefers-reduced-motion:reduce){.fx-js .fxr{transition:none;opacity:1;transform:none}}
+
+/* ===== Storely-benchmark pass: unified components, breathing rhythm ===== */
+.big-sec{padding:clamp(72px,9vw,112px) 0 8px}
+.who-scores-sec,.fmt-steps-sec{margin-top:clamp(56px,7vw,88px);padding:clamp(8px,2vw,24px) clamp(18px,4vw,44px) clamp(40px,5vw,64px);border-radius:24px}
+.colors-sec{border-radius:24px;padding-left:clamp(18px,4vw,44px);padding-right:clamp(18px,4vw,44px);padding-bottom:clamp(40px,5vw,64px)}
+.ipa-sec{border-radius:24px;padding:clamp(44px,6vw,72px) clamp(22px,5vw,56px);margin-top:clamp(56px,7vw,88px)}
+.tile,.fmt-card,.vault-card,.faq details{border-radius:20px!important}
+.demo,.stats-card,.vault,.final,.kaiye-big{border-radius:24px}
+.ipa-card{border-radius:20px}
+.btn,.cta,.big-cta,.kaiye-more,.stats-story button,.anno-chips button,.lang-switch button{border-radius:999px!important}
+.audience-badge .cb{color:#1d5f8a}.audience-badge .cg{color:#1f6b50}.audience-badge .cp{color:#5b3e8c}.audience-badge .cy{color:#8a6d1f}
+.title-lock svg rect{fill:#102d25}
+.title-lock svg circle,.title-lock svg path{stroke:#c9a96e}
+.langrow span{border-radius:999px}
+/* numbered eyebrow tag, repeated site-wide */
+.mrk-eyebrow{display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px solid #e5e0d6;border-radius:999px;padding:7px 16px 7px 8px;margin:0 auto 22px;font-size:13px;font-weight:600;letter-spacing:.08em;color:#7a5f2e}
+.mrk-eyebrow .no{background:#102d25;color:#faf8f4;border-radius:999px;padding:3px 11px;font-family:var(--mrk-font-mono);font-size:12px;letter-spacing:.06em}
+.mrk-eyebrow img{width:26px;height:26px;border-radius:50%;object-fit:cover;display:block}
+.mrk-eyebrow.on-dark{background:transparent;border-color:rgba(201,169,110,.55);color:#c9a96e}
+.mrk-eyebrow.on-dark .no{background:#c9a96e;color:#102d25}
+.big-sec>.mrk-eyebrow{display:inline-flex}
+.eyebrow-row{text-align:center}
+.ipa-sec .mrk-eyebrow{margin-left:0}
+/* pain cards */
+.pain-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:left;margin-top:8px}
+.pain-card{background:#fff;border:1px solid #e5e0d6;border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
+.frag{background:#f2efe9;border-bottom:1px solid #e5e0d6;min-height:148px;padding:20px 22px;display:flex;flex-direction:column;justify-content:center;gap:10px;font-size:14px;color:#3c423e}
+.frag .clock{font-family:var(--mrk-font-mono);font-size:30px;font-weight:600;color:#102d25;line-height:1}
+.frag .dict{display:flex;justify-content:space-between;gap:12px;background:#fff;border:1px solid #e5e0d6;border-radius:12px;padding:8px 14px}
+.frag .dict b{font-family:var(--mrk-font-serif);font-weight:600;color:#1a1d1b}
+.frag .dict span{color:#7a5f2e;font-weight:700}
+.frag .bubble-ui{background:#fff;border:1px solid #e5e0d6;border-radius:16px 16px 16px 4px;padding:10px 14px;max-width:88%}
+.frag .bubble-ui.me{align-self:flex-end;border-radius:16px 16px 4px 16px;background:#102d25;color:#faf8f4;border-color:#102d25}
+.frag .bubble-ui small{display:block;font-size:11.5px;letter-spacing:.08em;color:#7a5f2e;font-weight:700;margin-bottom:2px}
+.frag .bubble-ui.me small{color:#c9a96e}
+.frag .staff{display:grid;gap:7px}
+.frag .staff i{display:block;height:2px;background:#d8d2c4;border-radius:2px}
+.frag .staff i.hl{background:rgba(243,210,102,.85);height:9px;border-radius:999px;width:46%}
+.frag .frag-row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.frag .pg-tag{font-family:var(--mrk-font-mono);font-size:12.5px;background:#fff;border:1px solid #e5e0d6;border-radius:999px;padding:3px 12px;color:#5b605c;white-space:nowrap}
+.frag .term{display:inline-block;background:#fff;border:1px solid #e5e0d6;border-radius:999px;padding:6px 14px;font-family:var(--mrk-font-serif);font-style:italic;color:#1a1d1b;margin-right:8px}
+.frag .term b{color:#1f6b50;font-style:normal}
+.frag .big-num{font-family:var(--mrk-font-serif);font-size:40px;font-weight:600;color:#102d25;line-height:1}
+.frag .bar{height:8px;background:#e5e0d6;border-radius:999px;overflow:hidden}
+.frag .bar i{display:block;height:100%;width:9%;background:#9e7d45;border-radius:999px}
+.frag .scribble{display:grid;gap:9px}
+.frag .scribble i{display:block;height:10px;border-radius:999px;background:repeating-linear-gradient(90deg,#b9b2a2 0 14px,transparent 14px 20px);opacity:.75}
+.frag .scribble i:nth-child(2){width:82%}.frag .scribble i:nth-child(3){width:64%}
+.frag .frag-note{font-size:13px;color:#5b605c}
+.pain-body{padding:22px 24px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
+.pain-no{font-family:var(--mrk-font-mono);font-size:12.5px;font-weight:600;letter-spacing:.1em;color:#7a5f2e}
+.pain-body h3{font-size:20px;margin:0;color:#1a1d1b;line-height:1.4}
+.pain-body p{margin:0;color:#5b605c;font-size:14.5px;line-height:1.7}
+.sol-chip{margin-top:auto;padding-top:14px}
+.sol-chip span{display:inline-flex;align-items:center;gap:8px;border:1px solid #e5e0d6;background:#faf8f4;border-radius:999px;padding:7px 14px 7px 8px;font-size:13.5px;font-weight:600;color:#102d25}
+.sol-chip .no{background:#102d25;color:#faf8f4;border-radius:999px;padding:2px 9px;font-family:var(--mrk-font-mono);font-size:11.5px}
+.sol-chip .dotc{width:9px;height:9px;border-radius:50%;flex:none}
+.sol-strip{margin-top:26px;background:#102d25;border-radius:24px;padding:26px clamp(20px,4vw,36px);display:grid;grid-template-columns:repeat(6,1fr);gap:18px;text-align:left}
+.sol-strip div{color:#faf8f4;font-size:14px;line-height:1.55}
+.sol-strip .no{display:block;font-family:var(--mrk-font-mono);font-size:12px;color:#c9a96e;letter-spacing:.1em;margin-bottom:6px}
+.sol-strip b{display:block;font-size:15.5px;margin-bottom:2px}
+.sol-strip span{color:#c8c4ba;font-size:13px}
+@media(max-width:1020px){.pain-grid{grid-template-columns:repeat(2,1fr)}.sol-strip{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:620px){.pain-grid{grid-template-columns:1fr}.sol-strip{grid-template-columns:repeat(2,1fr)}}
+/* founder */
+.founder-card{background:#fff;border:1px solid #e5e0d6;border-radius:24px;padding:clamp(28px,5vw,52px);display:grid;grid-template-columns:.74fr 1.26fr;gap:clamp(28px,5vw,56px);text-align:left;align-items:start}
+.founder-side{text-align:center}
+.founder-side img{width:min(220px,60vw);aspect-ratio:1;object-fit:cover;border-radius:24px;border:1px solid #e5e0d6;display:block;margin:0 auto 18px}
+.founder-name{font-family:var(--mrk-font-serif);font-size:26px;font-weight:600;color:#102d25;line-height:1.3}
+.founder-role{color:#5b605c;font-size:14.5px;margin-top:4px}
+.cred-pills{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
+.cred-pills span{border:1px solid #e5e0d6;background:#faf8f4;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600;color:#3c423e}
+.founder-txt p{color:#3c423e;font-size:16px;line-height:1.85;margin:0 0 18px}
+.founder-quote{border-top:1px solid #e5e0d6;margin-top:26px;padding-top:24px;display:flex;gap:16px;align-items:center}
+.founder-quote img{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none}
+.founder-quote blockquote{margin:0;font-family:var(--mrk-font-serif);font-size:clamp(19px,2.6vw,23px);font-weight:600;color:#102d25;line-height:1.5}
+.founder-quote figcaption{color:#5b605c;font-size:13.5px;margin-top:4px}
+@media(max-width:820px){.founder-card{grid-template-columns:1fr}}
+/* pricing */
+.free-strip{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:0 auto 30px}
+.free-strip span{display:inline-flex;align-items:center;gap:9px;background:#fff;border:1px solid #e5e0d6;border-radius:999px;padding:10px 20px;font-size:14.5px;font-weight:600;color:#102d25}
+.free-strip svg{width:17px;height:17px;stroke:#1f6b50;fill:none;stroke-width:1.5;flex:none}
+.price-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;text-align:left;align-items:stretch}
+.price-card{background:#fff;border:1px solid #e5e0d6;border-radius:24px;padding:30px 26px;display:flex;flex-direction:column;position:relative}
+.price-card.rec{border:2px solid #102d25;box-shadow:0 16px 40px rgba(16,45,37,.14)}
+.price-badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:#102d25;color:#faf8f4;border-radius:999px;padding:5px 18px;font-size:13px;font-weight:700;letter-spacing:.06em;white-space:nowrap}
+.price-pts{font-family:var(--mrk-font-mono);font-size:13px;letter-spacing:.1em;color:#7a5f2e;font-weight:600}
+.price-amt{font-family:var(--mrk-font-serif);font-size:clamp(38px,4.4vw,48px);font-weight:600;color:#102d25;line-height:1.15;margin:8px 0 2px;white-space:nowrap}
+.price-amt small{font-size:17px;color:#5b605c}
+.price-per{color:#5b605c;font-size:13.5px;margin-bottom:6px}
+.price-for{color:#3c423e;font-size:14.5px;line-height:1.65;margin:0 0 18px}
+.price-feats{list-style:none;margin:0 0 24px;padding:18px 0 0;border-top:1px solid #e5e0d6;display:grid;gap:10px}
+.price-feats li{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#3c423e;line-height:1.55}
+.price-feats svg{width:17px;height:17px;stroke:#1f6b50;fill:none;stroke-width:1.5;flex:none;margin-top:2px}
+.price-cta{margin-top:auto;display:block;text-align:center;background:#faf8f4;border:1.5px solid #102d25;color:#102d25;border-radius:999px;padding:13px 20px;font-weight:700;text-decoration:none;font-size:15.5px}
+.price-card.rec .price-cta{background:#102d25;color:#faf8f4}
+.price-cta:hover{background:#173d32;color:#faf8f4}
+.price-notes{margin-top:26px;display:grid;grid-template-columns:1fr 1fr;gap:18px;text-align:left}
+.price-note-card{background:#f2efe9;border:1px solid #e5e0d6;border-radius:20px;padding:24px 28px;color:#3c423e;font-size:14.5px;line-height:1.8}
+.price-note-card b{color:#102d25}
+.price-note-card .no{font-family:var(--mrk-font-mono);font-size:12px;letter-spacing:.1em;color:#7a5f2e;font-weight:600;display:block;margin-bottom:8px}
+@media(max-width:1020px){.price-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.price-grid{grid-template-columns:1fr}.price-notes{grid-template-columns:1fr}}
+.final .mrk-eyebrow{background:transparent;border-color:rgba(201,169,110,.55);color:#c9a96e}
+.final .mrk-eyebrow .no{background:#c9a96e;color:#102d25}
+.final-say{font-family:var(--mrk-font-serif);font-size:clamp(19px,2.8vw,24px);font-weight:600;color:#faf8f4;margin:0 auto 26px;text-wrap:balance}
+@media(max-width:620px){.mrk-eyebrow{font-size:12px;letter-spacing:.04em;padding:6px 13px 6px 7px}}
+
+.btn,.big-cta{max-width:100%;box-sizing:border-box;white-space:normal;text-align:center}
+.fmt-cta-row{padding:0 4px}
+.mrk-eyebrow{max-width:100%;box-sizing:border-box;text-align:left}
+.sol-chip span{max-width:100%;box-sizing:border-box}
+.free-strip span{max-width:100%;box-sizing:border-box;justify-content:center;text-align:center}
+.founder-quote blockquote{text-wrap:balance}
+@media(max-width:620px){.founder-quote blockquote{font-size:18px}.founder-quote{gap:12px}.founder-quote img{width:44px;height:44px}}
+
+
+/* 新主視覺 2026-12-29 */
+.logo-badge.brand-badge{background:#061A13;border-radius:11px}
+.logo-badge.brand-badge img{width:100%;height:100%;object-fit:cover}
+.brand-panel{margin-top:22px;background:#061A13;border-radius:28px;padding:clamp(26px,5vw,44px) clamp(20px,5vw,48px);text-align:center;box-shadow:var(--shadow)}
+.brand-panel-lockup{width:min(560px,88%);height:auto;display:block;margin:0 auto}
+.brand-colors{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;margin-top:24px;color:#F4EFE3;font-size:15px;font-weight:700}
+.brand-colors span{display:inline-flex;align-items:center;gap:8px}
+.brand-colors i{width:14px;height:14px;border-radius:50%;display:inline-block;flex:none}
+.brand-panel-note{color:rgba(244,239,227,.78);margin:16px auto 0;max-width:34em;line-height:1.7;text-wrap:balance}
+.foot-brand{background:#061A13;border-radius:24px;padding:26px 30px;width:min(520px,90vw);margin:0 auto 18px;box-sizing:border-box}
+.foot-brand img{width:100%;height:auto;display:block}
+footer .foot-brand img{width:100%;height:auto;border-radius:0;border:0;box-shadow:none;margin:0}
+/* Fullscreen energy scroll (test): one morphing ribbon per colour.
+   Logo parts ARE the ribbons (two strands coincident); they stretch, fly,
+   settle exactly onto their annotation rows, hand off, then fly back. */
+.trav{background:#061A13;overflow:hidden;color:#F4EFE3}
+.trav-stage{position:relative;height:calc(100svh - 62px);min-height:540px;overflow:hidden;background:radial-gradient(120% 90% at 50% 38%,#0B2A1F 0%,#061A13 62%)}
+.trav-morph{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;overflow:visible;display:none}
+.trav-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.trav-stage{perspective:1200px}
+.trav-score{transform-origin:50% 88%}
+.trav-spine{position:absolute;inset:0;z-index:5;pointer-events:none;background:linear-gradient(90deg,rgba(6,26,19,.34),rgba(6,26,19,0) 7%,rgba(255,255,255,0) 88%,rgba(6,26,19,.16));opacity:0}
+.trav-morph path{stroke-linejoin:round;stroke-linecap:round}
+.trav-word{position:absolute;left:50%;top:calc(44% + min(24vmin,220px));transform:translateX(-50%);text-align:center;z-index:3;white-space:nowrap;will-change:transform,opacity}
+.trav-word b{font-size:clamp(26px,4.6vmin,42px);letter-spacing:.01em}
+.trav-word b span{font-weight:400}
+.trav-word small{display:block;margin-top:8px;color:rgba(244,239,227,.72);font-size:clamp(13px,2vmin,16px);letter-spacing:.14em}
+.trav-score{position:absolute;left:50%;top:47%;width:min(92vw,980px,calc((100svh - 390px)*1.758));aspect-ratio:1600/910;transform:translate(-50%,-50%);background:#fff;border-radius:20px;box-shadow:0 34px 90px rgba(0,0,0,.5);overflow:hidden;opacity:0;z-index:1;will-change:transform,opacity}
+.trav-score img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;will-change:opacity}
+.trav-anim .trav-layer{opacity:0}
+.trav-caps{position:absolute;left:50%;bottom:7.5%;transform:translateX(-50%);width:min(92vw,680px);text-align:center;z-index:4;min-height:96px}
+.trav-cap{position:absolute;inset:0;opacity:0;transform:translateY(10px);transition:opacity .35s,transform .35s}
+.trav-cap.on{opacity:1;transform:none}
+.trav-cap b{display:block;font-size:clamp(21px,3.4vmin,30px);margin-bottom:6px}
+.trav-cap span{color:rgba(244,239,227,.82);line-height:1.7;font-size:clamp(14px,2.1vmin,16.5px)}
+.trav-cap .cb{color:#6FA8F8}.trav-cap .cg{color:#2FD69B}.trav-cap .cp{color:#B79CFA}.trav-cap .cy{color:#F5C451}
+.trav-dots{position:absolute;left:50%;bottom:3.4%;transform:translateX(-50%);display:flex;gap:8px;z-index:4}
+.trav-dots i{width:26px;height:5px;border-radius:999px;background:rgba(244,239,227,.22)}
+.trav-dots i.on{background:#F5C451}
+.trav-hint{position:absolute;left:50%;bottom:3.2%;transform:translateX(-50%);color:rgba(244,239,227,.65);font-size:13px;letter-spacing:.2em;z-index:4;animation:travBob 2.2s ease-in-out infinite}
+@keyframes travBob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,7px)}}
+.trav-eyebrow{position:absolute;top:22px;left:50%;transform:translateX(-50%);z-index:4;display:inline-flex;gap:8px;align-items:center;border:1px solid rgba(244,239,227,.25);border-radius:999px;padding:7px 16px;font-size:13px;font-weight:700;white-space:nowrap}
+@media(max-width:820px){.trav-score{width:min(94vw,calc((100svh - 390px)*1.758))}.trav-word{top:calc(40% + min(30vmin,190px))}.trav-caps{bottom:9%}}
+@media(prefers-reduced-motion:reduce){.trav-stage{height:auto;min-height:0;padding:70px 16px 90px}.trav-morph,.trav-canvas,.trav-word,.trav-hint{display:none}.trav-score{position:relative;left:auto;top:auto;transform:none!important;opacity:1!important;margin:0 auto}.trav-layer{opacity:1!important}.trav-caps{position:relative;left:auto;bottom:auto;transform:none;margin:26px auto 0;min-height:0}.trav-cap{position:static;opacity:1;transform:none}.trav-cap:not(:last-child){display:none}.trav-dots{display:none}}
+</style>
 </head>
 <body data-page="home">
 
 <header class="topbar">
   <div class="topbar-in">
-    <a class="logo" href="#top"><span class="logo-badge"><img src="assets/img-4c460909.webp" alt="凱爺"></span>凱爺抄譜</a>
+    <a class="logo" href="#top"><span class="logo-badge brand-badge"><img src="assets/brand/mrk-mark.svg?v=20261229brand" alt="Mr. K Scores"></span>凱爺抄譜</a>
     <nav class="topnav">
       <a href="#about">凱爺是誰</a><a href="#formats">格式</a><a href="#pricing">流程</a><a href="#faq">問凱爺</a>
       <a class="cta" id="topCta" href="order/"><span class="cta-long">交譜給凱爺 →</span><span class="cta-short">交譜 →</span></a>
@@ -1350,6 +1646,40 @@ html[lang="en"] .num-card .n small{font-size:.3em}
 </header>
 
 <main id="top">
+<section class="trav" id="travScroll" aria-label="Verdi — La traviata">
+ <div class="trav-stage" id="travStage">
+  <p class="trav-eyebrow"><span>Verdi —《茶花女》「Libiamo」</span></p>
+  <canvas class="trav-canvas" id="travCanvas" aria-hidden="true"></canvas>
+  <svg class="trav-morph" id="travMorph" aria-hidden="true">
+   <path data-morph-halo="yellow" fill="#F5C451" stroke="#F5C451" stroke-width="7" opacity="0.16"/>
+   <path data-morph-halo="purple" fill="#8B5CF6" stroke="#8B5CF6" stroke-width="7" opacity="0.16"/>
+   <path data-morph-halo="blue" fill="#3B82F6" stroke="#3B82F6" stroke-width="7" opacity="0.16"/>
+   <path data-morph-halo="green" fill="#10B981" stroke="#10B981" stroke-width="7" opacity="0.16"/>
+   <path data-morph="yellow" fill="#F5C451"/>
+   <path data-morph="purple" fill="#8B5CF6"/>
+   <path data-morph="blue" fill="#3B82F6"/>
+   <path data-morph="green" fill="#10B981"/>
+  </svg>
+  <figure class="trav-score" style="margin:0"><i class="trav-spine" aria-hidden="true"></i>
+   <img src="assets/trav-scroll-orig.webp?v=20261229b" alt="Verdi《茶花女》Libiamo 原譜" fetchpriority="high">
+   <img class="trav-layer" data-trav="yellow" src="assets/trav-scroll-tc-yellow.webp?v=20261229b" alt="" aria-hidden="true">
+   <img class="trav-layer" data-trav="blue" src="assets/trav-scroll-tc-blue.webp?v=20261229b" alt="" aria-hidden="true">
+   <img class="trav-layer" data-trav="green" src="assets/trav-scroll-tc-green.webp?v=20261229b" alt="" aria-hidden="true">
+   <img class="trav-layer" data-trav="purple" src="assets/trav-scroll-tc-purple.webp?v=20261229b" alt="" aria-hidden="true">
+  </figure>
+  <div class="trav-word"><b>Mr. K <span>Scores</span></b><small>凱爺抄譜</small></div>
+  <div class="trav-caps" id="travCaps">
+   <div class="trav-cap on"><b>一個音符，一個 K</b><span>四種顏色，就是凱爺抄進你譜裡的四件事。往下捲。</span></div>
+   <div class="trav-cap"><b class="cb">藍字・歌詞翻譯</b><span>逐句譯好，唱到哪一句，意思就在哪一句上方。</span></div>
+   <div class="trav-cap"><b class="cg">綠字・音樂術語</b><span>速度與表情術語，抄在它該在的位置旁邊。</span></div>
+   <div class="trav-cap"><b class="cp">紫字・IPA 音標</b><span>逐音節寫在歌詞正下方，依古典聲樂發音學標註。</span></div>
+   <div class="trav-cap"><b class="cy">黃字・角色高光</b><span>Alfredo 的樂句整段亮起，分場排練一眼找到自己。</span></div>
+   <div class="trav-cap"><b>你負責唱。剩下的，交給凱爺。</b><span>繼續往下，看看凱爺怎麼抄。</span></div>
+  </div>
+  <div class="trav-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+  <p class="trav-hint">往下捲 ↓</p>
+ </div>
+</section>
 <div class="wrap">
 
   <!-- HERO -->
@@ -1360,9 +1690,9 @@ html[lang="en"] .num-card .n small{font-size:.3em}
           <span class="l1">德</span><span class="l2">義</span><span class="l3">法</span><span class="l4">英</span>
           <span class="arrow">→</span><span class="zh" id="annoCircle">中</span>
         </div>
-        <div><span class="audience-badge"><span class="note-ic">♪</span>專為歌手而抄，聲樂樂譜的歌詞以及音樂術語翻譯。</span></div>
-        <h1>把樂譜交給凱爺，<br>他幫你把<em id="annoHeroWord">中文</em>翻譯抄上去。</h1>
-        <p>這是專為歌手做的服務——凱爺是巴哈的抄譜員，三百年後還在抄，抄的是你唱的歌詞翻譯，抄上譜的語言由你選。他把歌詞一句一句譯好，亮藍色翻譯就寫在每一句樂句上方，速度與表情術語用綠字。全新紫字 IPA 發音可免費加選，逐音節寫在歌詞正下方。你手工查詞標注一首要一小時起，這段時間，留給唱歌。</p>
+        <div><span class="audience-badge"><span class="note-ic">♪</span><span class="cb">藍字歌詞</span>・<span class="cg">綠字術語</span>・<span class="cp">紫字 IPA 音標</span>・<span class="cy">黃字角色高光</span></span></div>
+        <h1>把樂譜交給凱爺，<br><em id="annoHeroWord">中文</em>翻譯、紫字 IPA、<br>黃字角色高光，<br>一次抄好。</h1>
+        <p>藍字逐句譯歌詞，綠字標術語，紫字 IPA 音標逐音節寫在歌詞正下方——查字典容易，唱準才難，凱爺替你抄好。唱歌劇再加黃字角色高光，你的樂句整段亮起，分場排練一眼找到。</p>
         <a class="btn" href="order/">交譜給凱爺 →</a>
         <div class="hero-note"><b>試營運・正在收譜</b>：點「交譜給凱爺」，把譜交給他。查字典的時間，留給唱歌。</div>
       </div>
@@ -1398,16 +1728,65 @@ html[lang="en"] .num-card .n small{font-size:.3em}
       </div>
       <div class="demo-foot">
         <span class="cmp-hint" id="cmpHint">左右拖動，看看抄前抄後</span><span class="cmp-pager"><button type="button" id="cmpPrev" aria-label="Previous page">&#8249;</button><span class="pg" id="cmpPage">1 / 4</span><button type="button" id="cmpNext" aria-label="Next page">&#8250;</button></span>
-        <div class="legend"><span><b class="b">藍字</b> 歌詞逐句翻譯</span><span><b class="g">綠字</b> 速度／表情術語</span><span><b class="p">紫字</b> IPA 音標</span></div>
+        <div class="legend"><span><b class="b">藍字</b> 歌詞逐句翻譯</span><span><b class="g">綠字</b> 速度／表情術語</span><span><b class="p">紫字</b> IPA 音標</span><span><b class="y">黃字</b> 角色高光</span></div>
       </div>
     </div>
     </div>
   </div>
 
+
+  <!-- 痛點卡：迷你 UI 碎片 + 編號對應解法 -->
+  <section id="pain" class="big-sec">
+    <div class="eyebrow-row"><p class="mrk-eyebrow"><span class="no">01</span><img src="assets/img-4c460909.webp" alt="" aria-hidden="true"><span>凱爺先唸你兩句・歌手最常卡住的地方</span></p></div>
+    <h2>唱之前，卡住你的<br>不是音樂。</h2>
+    <p class="one">是查不完的字典、唸不準的音，還有找不到自己的那一句。</p>
+    <div class="pain-grid">
+      <article class="pain-card">
+        <div class="frag" aria-hidden="true"><span class="clock">02:47</span><div class="dict"><b>Sehnsucht</b><span>?</span></div><div class="dict"><b>Verklärung</b><span>?</span></div><span class="frag-note">還在查第 14 個單字</span></div>
+        <div class="pain-body"><span class="pain-no">01</span><h3>查字典查到半夜</h3><p>一首歌查一小時，歌還沒開始練。</p>
+        <div class="sol-chip"><span><span class="no">01</span><i class="dotc" style="background:#1d5f8a"></i>藍字歌詞・逐句譯好</span></div></div>
+      </article>
+      <article class="pain-card">
+        <div class="frag" aria-hidden="true"><div class="bubble-ui"><small>老師</small>這個音，再唸一次？</div><div class="bubble-ui me"><small>你</small>Excusez-moi…</div><span class="frag-note">唸成英文了</span></div>
+        <div class="pain-body"><span class="pain-no">02</span><h3>IPA 唸錯，被老師當場糾正</h3><p>意思懂了，音唸錯，整句就垮了。</p>
+        <div class="sol-chip"><span><span class="no">02</span><i class="dotc" style="background:#5b3e8c"></i>紫字 IPA・逐音節對齊</span></div></div>
+      </article>
+      <article class="pain-card">
+        <div class="frag" aria-hidden="true"><div class="staff"><i></i><i></i><i></i><i class="hl"></i><i></i><i></i></div><div class="frag-row"><span class="frag-note">你的樂句在哪一頁？</span><span class="pg-tag">p. 187</span></div></div>
+        <div class="pain-body"><span class="pain-no">03</span><h3>排練翻譜，找不到自己的樂句</h3><p>全團都在等你，你還在翻頁。</p>
+        <div class="sol-chip"><span><span class="no">03</span><i class="dotc" style="background:rgba(243,210,102,.9);border:1px solid #d9b94f"></i>黃字角色高光・整段亮起</span></div></div>
+      </article>
+      <article class="pain-card">
+        <div class="frag" aria-hidden="true"><div><span class="term">Andante con moto <b>?</b></span><span class="term">dolce <b>?</b></span></div><div><span class="term">rit. <b>?</b></span><span class="term">a tempo <b>?</b></span></div><span class="frag-note">速度、表情，全靠猜</span></div>
+        <div class="pain-body"><span class="pain-no">04</span><h3>術語看不懂，只能用猜的</h3><p>速度、表情猜錯，詮釋就偏了。</p>
+        <div class="sol-chip"><span><span class="no">04</span><i class="dotc" style="background:#1f6b50"></i>綠字術語・貼在記號旁</span></div></div>
+      </article>
+      <article class="pain-card">
+        <div class="frag" aria-hidden="true"><div class="frag-row"><span class="big-num">453</span><span class="pg-tag">整部歌劇・頁</span></div><div class="bar"><i></i></div><span class="frag-note">自己標了一晚，才 12 頁</span></div>
+        <div class="pain-body"><span class="pain-no">05</span><h3>整部歌劇，幾百頁自己標</h3><p>還沒進排練，光標譜先耗掉一週。</p>
+        <div class="sol-chip"><span><span class="no">05</span>一般歌曲 15 分鐘交件</span></div></div>
+      </article>
+      <article class="pain-card">
+        <div class="frag" aria-hidden="true"><div class="scribble"><i></i><i></i><i></i></div><div class="frag-row"><span class="frag-note">字寫到自己都看不懂</span><span class="pg-tag">forScore</span></div></div>
+        <div class="pain-body"><span class="pain-no">06</span><h3>手寫標注，潦草到看不懂</h3><p>排練當下看不懂，寫了等於沒寫。</p>
+        <div class="sol-chip"><span><span class="no">06</span>可編輯格式・原生文字框</span></div></div>
+      </article>
+    </div>
+    <div class="sol-strip">
+      <div><span class="no">01</span><b>藍字歌詞</b><span>逐句譯好，寫在樂句上方</span></div>
+      <div><span class="no">02</span><b>紫字 IPA</b><span>逐音節對齊，照著念</span></div>
+      <div><span class="no">03</span><b>黃字角色高光</b><span>你的樂句整段亮起</span></div>
+      <div><span class="no">04</span><b>綠字術語</b><span>速度、表情一眼看懂</span></div>
+      <div><span class="no">05</span><b>15 分鐘交件</b><span>一般歌曲；大譜另計</span></div>
+      <div><span class="no">06</span><b>可編輯格式</b><span>PDF、forScore、GoodNotes</span></div>
+    </div>
+  </section>
+
   <!-- 精簡：藍綠字 -->
   <section class="big-sec colors-sec">
-    <h2><span class="b">藍字</span>歌詞。<br><span class="g">綠字</span>術語。<br><span class="p">紫字</span>音標。</h2>
-    <p class="one">藍綠抄在樂句上方，紫字緊貼歌詞下方。不擋音符。</p>
+    <div class="eyebrow-row"><p class="mrk-eyebrow"><span class="no">02</span><span>四色解法</span></p></div>
+    <h2><span class="b">藍字</span>歌詞。<br><span class="g">綠字</span>術語。<br><span class="p">紫字</span>音標。<br><span class="y">黃字</span>角色。</h2>
+    <p class="one">藍綠抄在樂句上方，紫字緊貼歌詞下方，黃字標出你的樂句。不擋音符。</p>
     <div class="tiles four">
       <div class="tile s3 tile-anim"><div class="glyph" style="color:var(--blue)">藍</div><div class="demo demo-blue"><span class="trans">我心中不再感到</span><span class="orig">Nel cor più non mi sento</span></div><h3>歌詞翻譯</h3><p><span class="ph">你唱的每一句，</span><span class="ph">意思都在。</span></p></div>
       <div class="tile tile-anim" style="background:linear-gradient(150deg,#e2f6e6,#b9e8c6);color:#14532d"><div class="glyph" style="color:var(--mark)">綠</div><div class="demo demo-green"><span class="tempo">Andante ♩= 72</span><span class="beat"></span><span class="hair">＜ ＜ ＜</span></div><h3>術語翻譯</h3><p><span class="ph">速度、表情，</span><span class="ph">一眼看懂。</span></p></div>
@@ -1418,18 +1797,36 @@ html[lang="en"] .num-card .n small{font-size:.3em}
 
   <!-- 全新：紫字 IPA -->
   <section id="ipa" class="big-sec ipa-sec">
-    <h2>全新：<span class="p">紫字</span>IPA 音標。</h2>
-    <p class="one">不再猜發音。歌詞怎麼念，紫字寫給你看。</p>
-    <div class="tiles">
-      <div class="tile tile-anim" style="background:linear-gradient(150deg,#f3e6fa,#dfc2f2);color:#4a145e"><div class="glyph" style="color:#8e2fa8">準</div><h3>逐音節寫好</h3><p>每個 IPA 就寫在它那個音節正下方。唱到哪，眼睛跟到哪。</p></div>
-      <div class="tile tile-anim" style="background:linear-gradient(150deg,#efe9fb,#d8cbf4);color:#37215e"><div class="glyph" style="color:#6d3fc0">典</div><h3>文獻依據，嚴格學術</h3><p>每種語言的發音資料，都來自該語言 diction 的權威學術文獻。字典式 IPA，不是隨手拼讀。</p></div>
-      <div class="tile tile-anim" style="background:linear-gradient(150deg,#e9e2fa,#cdbcf0);color:#2e1a52"><div class="glyph" style="color:#5b2ea6">驗</div><h3>逐字驗算，精準定位</h3><p>每一份交件前都經過精準驗算，藍字、綠字、紫字定位優雅、精準，不擋音符。</p></div>
+    <div class="ipa-grid">
+      <div>
+        <p class="mrk-eyebrow on-dark"><span class="no">03</span><span>DICTION-BASED IPA・學術發音資料庫</span></p>
+        <h2>不是 AI 亂猜，依古典聲樂發音學標註。</h2>
+        <div class="ipa-rule" aria-hidden="true"></div>
+        <ul class="ipa-points">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2Zm0 0a2 2 0 0 0 2 2h13"/></svg><div><b>文獻為本</b><span>德文、義大利文、法文依 David Adams《A Handbook of Diction for Singers》第三版，並與 Oxford Song 交叉核對；俄文、英文（美式）各有專門文獻依據。</span></div></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg><div><b>考量演唱情境</b><span>連音、弱化與重音依實際演唱處理，逐音節寫在歌詞正下方，唱到哪、眼睛跟到哪。</span></div></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5.5"/></svg><div><b>可追溯、不裝懂</b><span>字典式嚴格轉寫，每個音標都有出處；目前支援德文、義大利文、法文、俄文、英文（美式）五種歌詞語言。</span></div></li>
+        </ul>
+        <p class="ipa-free">紫字 IPA 是免費加選：交譜時勾選即可，同價、不加點。</p>
+      </div>
+      <div class="ipa-card">
+        <div class="lab">紫字 IPA・逐音節對齊</div>
+        <div class="ipa-ex">
+          <div class="tr">不好意思</div>
+          <div class="ipa-cols" aria-label="Excusez-moi，IPA ɛk.sky.ze.mwa">
+            <span class="o">Ex</span><span class="o">cu</span><span class="o">sez</span><span class="o">-moi</span>
+            <span class="i">ɛk</span><span class="i">sky</span><span class="i">ze</span><span class="i">mwa</span>
+          </div>
+        </div>
+        <p class="note">藍字翻譯在上方，原文在中間，紫字 IPA 緊貼每個音節正下方。</p>
+      </div>
     </div>
   </section>
 
   <!-- 精簡：誰用＋什麼譜（淡灰膠囊） -->
   <div class="who-scores-sec">
   <section id="who" class="big-sec">
+    <div class="eyebrow-row"><p class="mrk-eyebrow"><span class="no">04</span><span>為誰而抄</span></p></div>
     <h2>為歌手而抄。</h2>
     <p class="one">有歌詞的譜，就是凱爺的主場。</p>
     <div class="tiles">
@@ -1452,40 +1849,79 @@ html[lang="en"] .num-card .n small{font-size:.3em}
   </section>
   </div>
 
-  <!-- 精簡：數字 -->
-  <section class="big-sec">
+  <section class="big-sec stats-sec">
+    <div class="eyebrow-row"><p class="mrk-eyebrow"><span class="no">05</span><span>凱爺的書桌</span></p></div>
     <h2>每一天，凱爺…</h2>
     <p class="one">他還在書桌前，一份一份抄。</p>
-
-    <div class="live-cards">
-      <div class="live-card desk">
-        <div class="lab">凱爺已抄了</div>
-        <div class="odo" data-odo data-stat="scores" data-start="362" aria-label="362"></div>
-        <div class="unit">份樂譜</div>
-        <div class="live-art" role="img" aria-label="凱爺全身坐在書桌前抄譜，羽毛筆、燭光與音符">
-          <video src="assets/kaiye-desk-loop.mp4" poster="assets/kaiye-desk-full.webp" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+    <div class="stats-card">
+      <img class="stats-bg" src="assets/kaiye-desk-full.webp" alt="" loading="lazy">
+      <div class="stats-shade" aria-hidden="true"></div>
+      <div class="stats-in">
+        <div class="stats-nums">
+          <div class="stat-cell">
+            <div class="lab">已抄樂譜</div>
+            <div class="odo" data-odo data-stat="scores" data-start="362" aria-label="362"></div>
+            <div class="unit">份樂譜</div>
+          </div>
+          <div class="stat-cell">
+            <div class="lab">服務歌手</div>
+            <div class="odo" data-odo data-stat="singers" data-start="69" aria-label="69"></div>
+            <div class="unit">位歌手</div>
+          </div>
         </div>
-      </div>
-      <div class="live-card crowd">
-        <div class="lab">凱爺已服務</div>
-        <div class="odo" data-odo data-stat="singers" data-start="69" aria-label="69"></div>
-        <div class="unit">位歌手</div>
-        <div class="live-art" role="img" aria-label="凱爺全身站在歌手群中央，揮手迎接大家">
-          <video src="assets/kaiye-singers-loop.mp4" poster="assets/kaiye-singers-full.webp" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+        <div class="stats-story">
+          <p>Johann Peter Kellner（1705–1772），巴哈的學生與抄譜員。三百年後，凱爺還在書桌前，一份一份為歌手抄。</p>
+          <button type="button" onclick="document.getElementById('kaiyeMoreBtn').click()">認識凱爺 →</button>
         </div>
       </div>
     </div>
-
   </section>
 
   <!-- 精簡：凱爺 -->
   <section id="about" class="big-sec">
+    <div class="eyebrow-row"><p class="mrk-eyebrow"><span class="no">06</span><img src="assets/img-4c460909.webp" alt="" aria-hidden="true"><span>認識凱爺</span></p></div>
     <div class="kaiye-big">
       <img src="assets/img-2bef93f9.webp" alt="凱爺" loading="lazy">
       <span class="kb-note" style="right:9%;top:14%;font-size:34px" aria-hidden="true">♪</span><span class="kb-note" style="right:17%;top:30%;font-size:24px;animation-delay:.8s" aria-hidden="true">♩</span><span class="kb-note" style="left:7%;top:18%;font-size:26px;animation-delay:1.6s" aria-hidden="true">♬</span>
       <div class="cap"><div class="t">巴哈的抄譜員。</div><div class="s">三百年後，還在抄。Johann Peter Kellner（1705–1772）</div></div>
     </div>
+    <div class="brand-panel">
+      <img class="brand-panel-lockup" src="assets/brand/mrk-lockup-horizontal.svg?v=20261229brand" alt="Mr. K Scores" loading="lazy">
+      <div class="brand-colors">
+        <span><i style="background:#3B82F6"></i>翻譯藍</span>
+        <span><i style="background:#10B981"></i>術語綠</span>
+        <span><i style="background:#F5C451"></i>高光黃</span>
+        <span><i style="background:#8B5CF6"></i>音標紫</span>
+      </div>
+      <p class="brand-panel-note">一個音符，一個 K。四種顏色，就是凱爺抄進你譜裡的四件事。</p>
+    </div>
     <button type="button" class="kaiye-more" id="kaiyeMoreBtn" aria-haspopup="dialog"><span>認識凱爺</span><span class="kaiye-plus" aria-hidden="true">+</span></button>
+  </section>
+
+
+  <!-- 創辦人介紹 -->
+  <section id="founder" class="big-sec">
+    <div class="eyebrow-row"><p class="mrk-eyebrow"><span class="no">07</span><img src="assets/img-4c460909.webp" alt="" aria-hidden="true"><span>創辦人・凱爺背後的人</span></p></div>
+    <h2>凱爺，是被一個男中音<br>逼出來的。</h2>
+    <p class="one">因為他自己，也查字典查到半夜過。</p>
+    <div class="founder-card">
+      <div class="founder-side">
+        <img src="assets/img-2bef93f9.webp" alt="凱爺頭像" loading="lazy">
+        <div class="founder-name">陳亭屹 Ting-Yi Chen</div>
+        <div class="founder-role">台灣男中音・凱爺抄譜創辦人</div>
+        <div class="cred-pills"><span>MSU 聲樂表演 DMA</span><span>國立清華大學學士</span><span>曼尼斯音樂學院碩士</span></div>
+      </div>
+      <div class="founder-txt">
+        <p>我是陳亭屹，來自台灣的男中音，現在在密西根州立大學攻讀聲樂表演博士（DMA），此前在國立清華大學與曼尼斯音樂學院受訓。</p>
+        <p>做凱爺之前，我跟你一樣：新曲目到手，先查字典查到半夜，IPA 一個音一個音對，整部歌劇幾百頁自己慢慢標。唱歌的時間，全耗在查資料上。</p>
+        <p>所以我把這件事交給凱爺——藍字譯歌詞、綠字標術語、紫字寫 IPA、黃字亮出你的樂句。你的譜全程加密、自動化處理，不經真人逐份翻閱。</p>
+        <p>2028 年春天，我將回到國立清華大學任教。在那之前，先讓凱爺陪你把每一首唱懂。</p>
+        <figure class="founder-quote">
+          <img src="assets/img-4c460909.webp" alt="" aria-hidden="true">
+          <div><blockquote>「你負責唱。剩下的，交給凱爺。」</blockquote><figcaption>—— 陳亭屹，凱爺抄譜創辦人</figcaption></div>
+        </figure>
+      </div>
+    </div>
   </section>
 
   <!-- 凱爺介紹卡（Apple 式浮出卡片） -->
@@ -1540,31 +1976,46 @@ html[lang="en"] .num-card .n small{font-size:.3em}
   <!-- 精簡：格式＋流程（淡藍膠囊） -->
   <div class="fmt-steps-sec">
   <section id="formats" class="big-sec">
-    <h2>抄好，怎麼給你？</h2>
-    <p class="one">三種格式，打開就能唱。</p>
-    <div class="tiles">
-      <div class="tile fmt-anim" style="background:linear-gradient(150deg,#f9e9e6,#f3d2cb);color:#7c241a"><div class="glyph">PDF</div><div class="flow-demo" aria-hidden="true"><span class="fmt-pages"><i></i><i></i><i></i></span></div><h3>打開就能唱</h3><p>任何裝置，列印也行。</p></div>
-      <div class="tile sticker fmt-anim" style="background:linear-gradient(150deg,#e9effc,#c9d9f6);color:#1d3a6e"><img class="app-sticker" src="assets/forscore-icon.png" alt="forScore" loading="lazy"><div class="glyph">4SC</div><div class="flow-demo" aria-hidden="true"><span class="edit-bars"><i></i><i></i><i></i></span></div><h3>forScore 原生</h3><p>每條翻譯，都能改。</p></div>
-      <div class="tile sticker fmt-anim" style="background:linear-gradient(150deg,#e6f5f7,#bfe6ec);color:#0a5568"><img class="app-sticker" src="assets/goodnotes-icon.png" alt="GoodNotes" loading="lazy"><div class="glyph">GN</div><div class="flow-demo" aria-hidden="true"><svg class="ink-draw" viewBox="0 0 120 44"><path d="M4 32 C22 6 34 42 50 20 S82 4 94 24 S112 34 117 16"/></svg></div><h3>GoodNotes 可編輯</h3><p>點選、拖動、改字。</p></div>
+    <div class="eyebrow-row"><p class="mrk-eyebrow"><span class="no">08</span><span>三種格式</span></p></div>
+    <h2>抄好，直接進你的譜架。</h2>
+    <p class="one">三種格式，計價透明：1 點抄 1 頁 PDF，forScore 版 ×1.25、Goodnotes 版 ×1.4，總點五捨六入。</p>
+    <div class="fmt-grid">
+      <div class="fmt-card featured">
+        <div class="fmt-top"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M11 18h2"/></svg><span class="fmt-ext">.4sc</span></div>
+        <span class="fmt-badge">iPad 讀譜首選</span>
+        <h3>forScore 原生</h3>
+        <p>藍字、綠字、紫字都是原生可編輯物件，點選就能改字、拖動、刪除；角色高光也能擦除或改色。</p>
+        <div class="fmt-feats"><span><i class="fb"></i>藍字歌詞翻譯</span><span><i class="fg"></i>綠字術語翻譯</span><span><i class="fp"></i>紫字 IPA 音標</span><span><i class="fy"></i>黃字角色高光</span></div>
+      </div>
+      <div class="fmt-card">
+        <div class="fmt-top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/></svg><span class="fmt-ext">.pdf</span></div>
+        <h3>萬用 PDF</h3>
+        <p>定版成品，任何裝置打開就能唱，列印、演出當天都穩妥。</p>
+        <div class="fmt-feats"><span><i class="fb"></i>藍字歌詞翻譯</span><span><i class="fg"></i>綠字術語翻譯</span><span><i class="fp"></i>紫字 IPA 音標</span><span><i class="fy"></i>黃字角色高光</span></div>
+      </div>
+      <div class="fmt-card">
+        <div class="fmt-top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5 5 5L8 21H3v-5Z"/><path d="m12 7 5 5"/></svg><span class="fmt-ext">.goodnotes</span></div>
+        <h3>Goodnotes 編輯版</h3>
+        <p>藍字、綠字、紫字都是可編輯文字框，點選、拖動、改字，你的手寫筆記照常疊在上面。</p>
+        <div class="fmt-feats"><span><i class="fb"></i>藍字歌詞翻譯</span><span><i class="fg"></i>綠字術語翻譯</span><span><i class="fp"></i>紫字 IPA 音標</span><span><i class="fy"></i>黃字角色高光</span></div>
+      </div>
+    </div>
+    <div class="price-strip"><b>計價透明：</b>1 點＝抄 1 頁 PDF；forScore 版總點 ×1.25、Goodnotes 版 ×1.4，五捨六入、不出現小數點。藍字、綠字、紫字 IPA、角色高光全含，紫字免費加選、不另外收點。</div>
+    <div class="fmt-cta-row">
+      <a class="btn" href="order/">上傳樂譜，挑選格式 →</a>
+      <a class="ghost" href="#demo">查看實譜對比</a>
     </div>
   </section>
-
-    <div class="nums">
-      <div class="num-card" style="background:linear-gradient(150deg,#f2ecdc,#e4dccb);color:var(--green)"><div class="n">11<small> 種</small></div><div class="c">支援翻譯語言</div><div class="stat-demo lang-chips" aria-hidden="true"><span>中</span><span>EN</span><span>日</span><span>한</span></div></div>
-      <div class="num-card" style="background:linear-gradient(150deg,#efe9fb,#d8cbf4);color:#37215e"><div class="n">5<small> 種語言</small></div><div class="c">支援 IPA 國際音標</div><div class="stat-demo ipa-chips" aria-hidden="true"><span>德</span><span>義</span><span>法</span><span>俄</span><span>英</span></div></div>
-      <div class="num-card" style="background:linear-gradient(150deg,#e3eef8,#bfd6ec);color:#1d3a57"><div class="n">15<small> 分鐘之內</small></div><div class="c">一般歌曲交件</div><div class="stat-demo" aria-hidden="true"><span class="demo-clock"></span></div></div>
-      <div class="num-card" style="background:linear-gradient(150deg,#f6e3d3,#ecc9ae);color:#5c3418"><div class="n">60<small> 分鐘以上</small></div><div class="c">每首可省下的查詢時間</div><div class="stat-demo" aria-hidden="true"><span class="demo-save"><i></i></span></div></div>
-    </div>
-
-  <!-- 精簡：流程 -->
+<!-- 精簡：流程 -->
   <section id="pricing" class="big-sec">
+    <div class="eyebrow-row"><p class="mrk-eyebrow"><span class="no">09</span><span>交譜流程</span></p></div>
     <h2>四步，拿到成品。</h2>
     <p class="one">交譜、選語言、凱爺開抄、收到成品。</p>
     <div class="flow4">
       <div class="tile s1 tile-anim"><div class="glyph">1</div><div class="flow-demo" aria-hidden="true"><span class="up-doc">PDF</span><span class="up-arrow">↑</span></div><h3>交譜</h3><p>上傳你的 PDF。</p></div>
       <div class="tile s3 tile-anim"><div class="glyph">2</div><div class="flow-demo lang-chips" aria-hidden="true"><span>中</span><span>EN</span><span>日</span><span>한</span></div><h3>選語言</h3><p>抄成你的母語。</p></div>
       <div class="tile s4 tile-anim"><div class="glyph">3</div><div class="flow-demo" aria-hidden="true"><span class="write-lines"><i></i><i></i><i></i></span></div><h3>凱爺開抄</h3><p>一句一句，抄上去。</p></div>
-      <div class="tile tile-done tile-anim"><div class="glyph">4</div><div class="flow-demo" aria-hidden="true"><span class="done-check">✓</span><span class="done-spark">✦</span><span class="done-spark">✦</span></div><h3>收到</h3><p>一般歌曲 15 分鐘之內交件；整部歌劇等大譜依頁數另計。遇系統維護順延，最遲 6 小時內交件。</p></div>
+      <div class="tile tile-done tile-anim"><div class="glyph">4</div><div class="flow-demo" aria-hidden="true"><span class="done-check">✓</span><span class="done-spark">✦</span><span class="done-spark">✦</span></div><h3>收到</h3><p>一般歌曲 15 分鐘之內交件。</p></div>
     </div>
     <a class="big-cta" href="order/">交譜給凱爺 →</a>
   </section>
@@ -1572,9 +2023,65 @@ html[lang="en"] .num-card .n small{font-size:.3em}
 
 
 
+
+  <!-- 定價卡：K 點四檔 -->
+  <section id="points-pricing" class="big-sec">
+    <div class="eyebrow-row"><p class="mrk-eyebrow"><span class="no">10</span><img src="assets/img-4c460909.webp" alt="" aria-hidden="true"><span>定價・K 點</span></p></div>
+    <h2>先免費試，<br>合用再買點。</h2>
+    <p class="one">註冊就送 10 點，夠抄十頁 PDF。點數不過期，慢慢用。</p>
+    <div class="free-strip">
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg>註冊送 10 點</span>
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg>邀請朋友，雙方各 +5 點（邀請人上限 5 次）</span>
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg>點數不過期</span>
+    </div>
+    <div class="price-grid">
+      <article class="price-card">
+        <span class="price-pts">10 K 點</span>
+        <div class="price-amt"><small>US$</small>9.5</div>
+        <div class="price-per">每點 US$0.95</div>
+        <p class="price-for">適合先試一首詠嘆調，看看凱爺抄得合不合你的譜架。</p>
+        <ul class="price-feats"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg><span>藍、綠、紫、黃四色全含，不加點</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg><span>PDF、forScore、GoodNotes 三格式</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg><span>點數不過期</span></li></ul>
+        <a class="price-cta" href="points/?pack=10">買這檔 →</a>
+      </article>
+      <article class="price-card">
+        <span class="price-pts">30 K 點</span>
+        <div class="price-amt"><small>US$</small>25.5</div>
+        <div class="price-per">每點 US$0.85</div>
+        <p class="price-for">一套藝術歌曲剛好，整組一次抄完。</p>
+        <ul class="price-feats"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg><span>藍、綠、紫、黃四色全含，不加點</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg><span>PDF、forScore、GoodNotes 三格式</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg><span>點數不過期</span></li></ul>
+        <a class="price-cta" href="points/?pack=30">買這檔 →</a>
+      </article>
+      <article class="price-card rec"><span class="price-badge">推薦</span>
+        <span class="price-pts">50 K 點</span>
+        <div class="price-amt"><small>US$</small>37.5</div>
+        <div class="price-per">每點 US$0.75</div>
+        <p class="price-for">常用曲目一次備齊，排練季不用臨時買點。</p>
+        <ul class="price-feats"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg><span>藍、綠、紫、黃四色全含，不加點</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg><span>PDF、forScore、GoodNotes 三格式</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg><span>點數不過期</span></li></ul>
+        <a class="price-cta" href="points/?pack=50">買這檔 →</a>
+      </article>
+      <article class="price-card">
+        <span class="price-pts">100 K 點</span>
+        <div class="price-amt"><small>US$</small>70</div>
+        <div class="price-per">每點 US$0.70</div>
+        <p class="price-for">一學期的譜都交給凱爺，每點最划算。</p>
+        <ul class="price-feats"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg><span>藍、綠、紫、黃四色全含，不加點</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg><span>PDF、forScore、GoodNotes 三格式</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg><span>點數不過期</span></li></ul>
+        <a class="price-cta" href="points/?pack=100">買這檔 →</a>
+      </article>
+    </div>
+    <div class="price-notes">
+      <div class="price-note-card"><span class="no">10-A</span><b>計價方式：</b>1 點＝抄 1 頁 PDF；forScore 版總點 ×1.25、GoodNotes 版 ×1.4，總點五捨六入。藍字、綠字、紫字 IPA、黃字角色高光全含，不另外收點。翻譯支援 11 種語言；紫字 IPA 支援德文、義大利文、法文、俄文、英文（美式），免費加選。</div>
+      <div class="price-note-card"><span class="no">10-B</span><b>交件承諾：</b>一般歌曲 15 分鐘之內交件；整部歌劇等大譜依頁數另計。遇系統維護順延，最遲 6 小時內交件。</div>
+    </div>
+    <div class="fmt-cta-row">
+      <a class="btn" href="order/">先用免費 10 點交譜 →</a>
+      <a class="ghost" href="points/">前往買點</a>
+    </div>
+  </section>
+
   <!-- 精簡：隱私 -->
   <section id="privacy-promise" class="big-sec">
     <div class="vault" id="vaultScene">
+    <div class="eyebrow-row"><p class="mrk-eyebrow"><span class="no">11</span><span>隱私承諾</span></p></div>
     <h2>你的譜，只屬於你。<span class="title-lock" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><defs><linearGradient id="lockGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d98a9b"/><stop offset=".55" stop-color="#b84a63"/><stop offset="1" stop-color="#93354e"/></linearGradient><radialGradient id="lockEnd" cx=".38" cy=".35" r=".85"><stop offset="0" stop-color="#f6cdd5"/><stop offset=".55" stop-color="#c65d76"/><stop offset="1" stop-color="#7e2c42"/></radialGradient></defs><g class="lock-tube" fill="none" stroke-linecap="round"><path class="lt-edge" d="M20 34 L20 15 A12 11 0 0 1 44 15 L44 21" stroke="#6f2438" stroke-width="8.2"/><path class="lt-main" d="M20 34 L20 15 A12 11 0 0 1 44 15 L44 21" stroke="#b84a63" stroke-width="6.6"/><path class="lt-shade" d="M20 34 L20 15 A12 11 0 0 1 44 15 L44 21" stroke="#8a3249" stroke-width="2.4" opacity=".55" transform="translate(1.5,1.2)"/><path class="lt-hi" d="M20 34 L20 15 A12 11 0 0 1 44 15 L44 21" stroke="#f3c3cd" stroke-width="2.1" opacity=".95" transform="translate(-1.3,-1.1)"/><path class="lt-spec" d="M20 34 L20 15 A12 11 0 0 1 44 15 L44 21" stroke="#ffe9ed" stroke-width=".85" opacity=".9" transform="translate(-2,-1.7)"/></g><ellipse class="lock-end" cx="44" cy="21" rx="4.1" ry="1.7" fill="url(#lockEnd)"/><g class="lock-body"><rect x="13" y="31" width="38" height="27" rx="8" fill="url(#lockGold)"/><rect x="13" y="31" width="38" height="27" rx="8" stroke="#7e2c42" stroke-width="1.6"/><circle cx="32" cy="42.5" r="4.2" fill="#14342b"/><path d="M32 45v6" stroke="#14342b" stroke-width="4.4" stroke-linecap="round"/></g></svg></span></h2>
     <p class="one"><span class="ph">全程加密傳輸、自動化處理，</span><span class="ph">不經真人逐份翻閱——你的隱私，凱爺守好。</span></p>
       <div class="vault-points">
@@ -1589,6 +2096,7 @@ html[lang="en"] .num-card .n small{font-size:.3em}
 
   <!-- 精簡：FAQ -->
   <section id="faq" class="big-sec">
+    <div class="eyebrow-row"><p class="mrk-eyebrow"><span class="no">12</span><span>常見問題</span></p></div>
     <h2>問凱爺。</h2>
     <p class="one">五個問題，答完。</p>
     <div class="faq" style="text-align:left">
@@ -1606,11 +2114,13 @@ html[lang="en"] .num-card .n small{font-size:.3em}
     <img class="final-ava" src="assets/img-4c460909.webp" alt="凱爺">
     <h2>下一首新曲目，<br>交給凱爺就好。</h2>
     <p>「譜放這兒吧，抄好了叫你。」附上 PDF 寄到 hello@mrkscores.com，把查字典的一小時，還給音樂本身。</p>
+    <div class="mrk-eyebrow"><span class="no">13</span><img src="assets/img-4c460909.webp" alt="" aria-hidden="true"><span>凱爺在書桌前等你</span></div>
+    <div class="final-say">你負責唱。剩下的，交給凱爺。</div>
     <a class="btn" href="order/">交譜給凱爺 →</a>
   </div>
 
   <footer>
-    <img src="assets/img-4c460909.webp" alt="凱爺">
+    <div class="foot-brand"><img src="assets/brand/mrk-lockup-horizontal.svg?v=20261229brand" alt="Mr. K Scores" loading="lazy"></div>
     <div class="serif">凱爺抄譜</div>
     <div class="foot-rule" aria-hidden="true"><span>♪</span></div>
     <p class="foot-intro">凱爺（Johann Peter Kellner，1705–1772）・巴哈的抄譜員，三百年後還在抄</p>
@@ -1653,14 +2163,14 @@ fetch('content.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():n
   if(window.__applyLangReady)applyLang(currentLang);
 }).catch(function(){});
 var TITLES = {
-  tc:'凱爺抄譜 — 專為歌手把歌詞翻譯抄上樂譜',
-  sc:'凯爷抄谱 — 专为歌手把歌词翻译抄上乐谱',
-  en:'Mr. K Scores — Lyric translation for singers, written above the notes'
+  tc:'凱爺抄譜 — 歌詞翻譯、紫字 IPA 音標、黃字角色高光，一次抄好',
+  sc:'凯爷抄谱 — 歌词翻译、紫字 IPA 音标、黄字角色高光，一次抄好',
+  en:'Mr. K Scores — Translation, purple IPA and your role in yellow, written into your score'
 };
 var DESCS = {
-  tc:'專為歌手做的樂譜歌詞翻譯：凱爺（Johann Peter Kellner，巴哈的抄譜員）三百年後還在抄，把歌詞翻譯一句一句抄到樂句上方，綠字譯好速度與表情術語，紫字 IPA 發音免費加選，PDF 基礎版，可加 forScore／GoodNotes 可編輯版。',
-  sc:'专为歌手做的乐谱歌词翻译：凯爷（Johann Peter Kellner，巴赫的抄谱员）三百年后还在抄，把歌词翻译一句一句抄到乐句上方，绿字译好速度与表情术语，紫字 IPA 发音免费加选，标注语言可自选，PDF 基础版，可加 forScore／GoodNotes 可编辑版。',
-  en:'Lyric translation made for singers: Mr. K, Bach’s copyist, writes what the words mean (English) above every phrase of your vocal score — blue for the lyrics, green for tempo and expression markings, purple IPA pronunciation as a free add-on. Annotated PDF base — add native forScore or editable GoodNotes.'
+  tc:'專為歌手而抄：藍字逐句譯歌詞，綠字標速度與表情術語，紫字 IPA 音標逐音節寫在歌詞正下方，黃字角色高光讓你的樂句整段亮起。PDF、forScore、GoodNotes 三種格式。',
+  sc:'专为歌手而抄：蓝字逐句译歌词，绿字标速度与表情术语，紫字 IPA 音标逐音节写在歌词正下方，黄字角色高光让你的乐句整段亮起。PDF、forScore、GoodNotes 三种格式。',
+  en:'Made for singers: blue translates the words phrase by phrase, green covers tempo and expression markings, purple IPA sits under every syllable, and yellow role highlighting lights up your lines. PDF, forScore, and GoodNotes.'
 };
 var DYN = {
   tc:{
@@ -1878,15 +2388,15 @@ function setAnno(id,manual){
 }
 function annoTitle(lang){
   var hero=annoById(annoId).hero[lang];
-  if(lang==='sc')return '凯爷抄谱 — 把乐谱交给凯爷，他帮你把'+hero+'翻译抄上去';
-  if(lang==='tc')return '凱爺抄譜 — 把樂譜交給凱爺，他幫你把'+hero+'翻譯抄上去';
-  return 'Mr. K Scores — Send your score, get the '+hero+' translation written above the notes';
+  if(lang==='sc')return '凯爷抄谱 — '+hero+'翻译、紫字 IPA 音标、黄字角色高光，一次抄好';
+  if(lang==='tc')return '凱爺抄譜 — '+hero+'翻譯、紫字 IPA 音標、黃字角色高光，一次抄好';
+  return 'Mr. K Scores — '+hero+' translation, purple IPA and your role in yellow, written into your score';
 }
 function annoDesc(lang){
   var word=annoById(annoId).word[lang];
-  if(lang==='sc')return '专为歌手做的乐谱歌词翻译：凯爷（Johann Peter Kellner，巴赫的抄谱员）三百年后还在抄，把歌词翻译（'+word+'）一句一句抄到乐句上方，绿字译好速度与表情术语，紫字 IPA 发音免费加选，标注语言可自选，PDF 基础版，可加 forScore／GoodNotes 可编辑版。';
-  if(lang==='tc')return '專為歌手做的樂譜歌詞翻譯：凱爺（Johann Peter Kellner，巴哈的抄譜員）三百年後還在抄，把歌詞翻譯（'+word+'）一句一句抄到樂句上方，綠字譯好速度與表情術語，標注語言可自選，PDF 基礎版，可加 forScore／GoodNotes 可編輯版。';
-  return 'Mr. K, Bach’s copyist, now writes what the words mean ('+word+') above every phrase of your vocal score — blue for the lyrics, green for tempo and expression markings, purple IPA pronunciation as a free add-on. Annotated PDF base — add native forScore or editable GoodNotes.';
+  if(lang==='sc')return '专为歌手而抄：蓝字逐句译歌词（'+word+'），绿字标术语，紫字 IPA 音标逐音节写在歌词正下方，黄字角色高光让你的乐句整段亮起。PDF、forScore、GoodNotes 三种格式。';
+  if(lang==='tc')return '專為歌手而抄：藍字逐句譯歌詞（'+word+'），綠字標術語，紫字 IPA 音標逐音節寫在歌詞正下方，黃字角色高光讓你的樂句整段亮起。PDF、forScore、GoodNotes 三種格式。';
+  return 'Made for singers: blue translates the words ('+word+') phrase by phrase, green covers the markings, purple IPA sits under every syllable, and yellow role highlighting lights up your lines. PDF, forScore, and GoodNotes.';
 }
 var ANNO_UI={
   tc:{pickerTitle:'抄上譜的語言，你選',
@@ -2006,7 +2516,7 @@ var cmpSong=CMP_SONGS[(function(){
   }catch(e){}
   var idx=stored===null?NaN:parseInt(stored,10);
   if(!keep||!(idx>=0&&idx<CMP_SONGS.length)){
-    idx=Math.floor(Math.random()*CMP_SONGS.length);
+    idx=[0,1,2,2,3][Math.floor(Math.random()*5)];
     try{sessionStorage.setItem('mrk-score-pick',String(idx));}catch(e){}
   }
   return idx;
@@ -2146,7 +2656,7 @@ window.__applyLangReady=true;applyLang(currentLang);
 (function(){
   var root=document.documentElement;
   if(!root.classList.contains('fx-js'))return;
-  var SEL=['.hero-copy>*','.kaiye-fig','.lang-demo','main section:not(#privacy-promise) h2','main section:not(#privacy-promise) .one','main section .lede','.legend','.rail>*','.rail-nav','.who-note','.wall-note','.about>img','.about>div>*','.stats>*','.works>*','.tile','.vault','.live-card','.num-card','.kaiye-big','.big-cta','.steps-cta','.price-note','.faq details','.final>*','footer>*'].join(',');
+  var SEL=['.hero-copy>*','.kaiye-fig','.lang-demo','main section:not(#privacy-promise) h2','main section:not(#privacy-promise) .one','main section .lede','.legend','.rail>*','.rail-nav','.who-note','.wall-note','.about>img','.about>div>*','.stats>*','.works>*','.tile','.pain-card','.price-card','.founder-card','.sol-strip','.free-strip','.vault','.live-card','.num-card','.kaiye-big','.big-cta','.steps-cta','.price-note','.faq details','.final>*','footer>*'].join(',');
   var els=[].slice.call(document.querySelectorAll(SEL));
   els.forEach(function(el){el.classList.add('fxr');});
   function ready(){return !root.classList.contains('i18n-pending');}
@@ -2323,6 +2833,287 @@ window.MrkInviteConfig={
       else if(!e.isIntersecting&&running)stop();
     });},{threshold:.35}).observe(box);
   }else{running=true;later(start,350);}
+})();
+</script>
+
+<script src="assets/gsap.min.js?v=20261229b" defer></script>
+<script src="assets/ScrollTrigger.min.js?v=20261229b" defer></script>
+<script>
+(function(){
+  var T=14.6, curT=0, tracks=null, stage=document.getElementById('travStage'),
+      score=document.querySelector('.trav-score'), word=document.querySelector('.trav-word'),
+      hint=document.querySelector('.trav-hint'), morph=document.getElementById('travMorph'),
+      layers={}, caps=[].slice.call(document.querySelectorAll('.trav-cap')),
+      dots=[].slice.call(document.querySelectorAll('.trav-dots i')), paths={}, halos={};
+  document.querySelectorAll('[data-trav]').forEach(function(img){layers[img.getAttribute('data-trav')]=img;});
+  document.querySelectorAll('[data-morph]').forEach(function(p){paths[p.getAttribute('data-morph')]=p;});
+  document.querySelectorAll('[data-morph-halo]').forEach(function(p){halos[p.getAttribute('data-morph-halo')]=p;});
+  function setLang(){
+    var lang=(typeof currentLang!=='undefined'&&['tc','sc','en'].indexOf(currentLang)>=0)?currentLang:'tc';
+    Object.keys(layers).forEach(function(k){
+      var next='assets/trav-scroll-'+lang+'-'+k+'.webp?v=20261229b';
+      if(layers[k].getAttribute('src')!==next)layers[k].src=next;
+    });
+  }
+  var prev=window.refreshDynamicUI;
+  window.refreshDynamicUI=function(){if(prev)prev();setLang();};
+  setLang();
+  ['tc','sc','en'].forEach(function(l){['blue','green','purple','yellow'].forEach(function(k){var i=new Image();i.src='assets/trav-scroll-'+l+'-'+k+'.webp?v=20261229b';});});
+
+  /* Colour definitions. Logo control points/widths are in the mark's own
+     1024 space (crop centre 510,512.5); flight arcs are stage fractions;
+     landing rows are measured fractions of the 1600x910 score image
+     [x0,x1,yCentre,halfHeight] per strand. */
+  var DEFS={
+    blue:{logo:[[127.5,707.2],[185.2,692.2],[242.9,677.1],[300.7,662.1],[358.4,647],[416.1,632]],
+      lw:[4,70,85,85,70,4],
+      fly:[[.34,.40],[.26,.33],[.28,.25],[.36,.20],[.46,.185],[.56,.19]], sep:[2,2],
+      rows:[[559/1600,1174/1600,32.5/910,16.5/910],[556/1600,1247/1600,453/910,13/910]],
+      land:3.7, exit:11.65, fs:0.8, ph:2.6},
+    green:{logo:[[404,620],[404,545],[404,470],[404,395],[404,325],[406,272]],
+      lw:[21,21,21,21,21,14],
+      fly:[[.48,.40],[.45,.31],[.45,.24],[.47,.20],[.51,.185],[.55,.20]], sep:[2.5,0],
+      rows:[[561/1600,794/1600,40.5/910,7.5/910],[561/1600,794/1600,40.5/910,7.5/910]],
+      land:5.0, exit:11.0, fs:1.9, ph:4.4},
+    purple:{logo:[[426,554],[540,532],[640,555],[740,640],[835,725],[893,767]],
+      lw:[8,26,36,44,30,3],
+      fly:[[.56,.42],[.66,.38],[.74,.33],[.76,.28],[.70,.25],[.60,.26]], sep:[2,-2],
+      rows:[[512/1600,1349/1600,209/910,9/910],[364/1600,1367/1600,611.5/910,8.5/910]],
+      land:6.3, exit:10.35, fs:2.1, ph:0.6},
+    yellow:{logo:[[426,503],[500,447],[600,385],[700,335],[800,295],[874,275]],
+      lw:[34,46,68,58,34,3],
+      fly:[[.54,.38],[.64,.33],[.72,.29],[.76,.25],[.70,.225],[.60,.23]], sep:[2,2],
+      rows:[[257/1600,1380/1600,112.5/910,23.5/910],[261/1600,1381/1600,505/910,23/910]],
+      land:7.6, exit:9.7, fs:1.0, ph:5.5}
+  };
+  var FLYW=[1.5,8,12.5,12.5,8,1.5];
+  function lerp(a,b,u){return a+(b-a)*u;}
+  function ease(u){return u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;} /* power2.inOut */
+  function clamp01(u){return u<0?0:u>1?1:u;}
+  function seg(t,a,b){return ease(clamp01((t-a)/(b-a)));}
+
+  function build(){
+    var W=stage.clientWidth,H=stage.clientHeight,mobile=W<=820,
+        vmin=Math.min(window.innerWidth,window.innerHeight)/100,
+        logoW=Math.min((mobile?58:46)*vmin,mobile?360:420), sc=logoW/800,
+        cx=W/2, cy=H*(mobile?.40:.44),
+        sw=score.offsetWidth, sh=score.offsetHeight, SS=1.05,
+        scx=W/2, scy=H*.47;
+    morph.setAttribute('viewBox','0 0 '+W+' '+H);
+    tracks={};
+    Object.keys(DEFS).forEach(function(k){
+      var d=DEFS[k];
+      var logo=d.logo.map(function(p){return [cx+(p[0]-510)*sc,cy+(p[1]-512.5)*sc];});
+      var lw=d.lw.map(function(w){return Math.max(1.2,w*sc);});
+      var fly=d.fly.map(function(p){return [p[0]*W,p[1]*H];});
+      var fw=FLYW.map(function(w){return w*Math.max(.5,Math.min(1.1,W/1150));});
+      function orbit(a0,rad){var pts=[];for(var i=0;i<6;i++){var a=a0+i*.62;var rr=rad*(1+.20*Math.sin(i*1.35+d.ph));pts.push([cx+Math.cos(a)*logoW*.66*rr,cy+Math.sin(a)*logoW*.36*rr+Math.sin(a*2+d.ph)*logoW*.05]);}return pts;}
+      tracks[k]=[0,1].map(function(strand){
+        var sign=strand?1:-1, row=d.rows[strand];
+        var land=[],landW=[];
+        for(var i=0;i<6;i++){
+          var fx=lerp(row[0],row[1],i/5);
+          land.push([scx+(fx-.5)*sw*SS,scy+(row[2]-.5)*sh*SS]);
+          landW.push(Math.max(2.2,row[3]*sh*SS));
+        }
+        function off(pts,amt){return pts.map(function(p){return [p[0]+sign*d.sep[0]*amt,p[1]+sign*d.sep[1]*amt];});}
+        function blend(a,b,u,lift){return a.map(function(p,i){
+          var l=(i>0&&i<5)?lift:0;
+          return [lerp(p[0],b[i][0],u),lerp(p[1],b[i][1],u)-l];});}
+        /* strands travel together toward the top row; they only part
+           during the landing segment itself (and rejoin on exit) */
+        var topRow=d.rows[0], landTop=[];
+        for(var ti=0;ti<6;ti++){
+          var tfx=lerp(topRow[0],topRow[1],ti/5);
+          landTop.push([scx+(tfx-.5)*sw*SS,scy+(topRow[2]-.5)*sh*SS]);
+        }
+        var hover=blend(off(fly,1),landTop,.38,H*.035),
+            hover2=blend(off(fly,1),landTop,.55,H*.02),
+            L=d.land,X=d.exit;
+        /* keyframes: [time, controlPts, halfWidths] — same element throughout */
+        return [
+          [0,logo,lw],[d.fs,logo,lw],
+          [d.fs+0.95,orbit(d.ph,1),fw],
+          [d.fs+1.75,orbit(d.ph+2.4,1.12),fw],
+          [3.55,off(fly,1),fw],
+          [Math.max(3.6,L-0.9),hover2,fw],
+          [L+1.0,land,landW],
+          [L+1.55,land,landW],
+          [X,land,landW],
+          [X+0.5,land,landW],
+          [12.35,orbit(d.ph+4.6,1.15),fw],
+          [13.25,orbit(d.ph+6.6,.92),fw],
+          [14.15,logo,lw],[T,logo,lw]
+        ];
+      });
+    });
+  }
+  function sample(pts,w){
+    /* Catmull-Rom through 6 controls -> 24 centreline points + widths */
+    var out=[],N=24;
+    function cr(p0,p1,p2,p3,u){
+      var u2=u*u,u3=u2*u;
+      return .5*((2*p1)+(-p0+p2)*u+(2*p0-5*p1+4*p2-p3)*u2+(-p0+3*p1-3*p2+p3)*u3);
+    }
+    for(var i=0;i<N;i++){
+      var g=i/(N-1)*5, j=Math.min(4,Math.floor(g)), u=g-j;
+      function P(idx,axis){return pts[Math.max(0,Math.min(5,idx))][axis];}
+      function Wd(idx){return w[Math.max(0,Math.min(5,idx))];}
+      out.push([cr(P(j-1,0),P(j,0),P(j+1,0),P(j+2,0),u),
+                cr(P(j-1,1),P(j,1),P(j+1,1),P(j+2,1),u),
+                Math.max(.8,cr(Wd(j-1),Wd(j),Wd(j+1),Wd(j+2),u))]);
+    }
+    return out;
+  }
+  function ribbonD(pts,w){
+    var c=sample(pts,w),left=[],right=[],i;
+    for(i=0;i<c.length;i++){
+      var a=c[Math.max(0,i-1)],b=c[Math.min(c.length-1,i+1)],
+          dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy)||1,
+          nx=-dy/len,ny=dx/len;
+      left.push([c[i][0]+nx*c[i][2],c[i][1]+ny*c[i][2]]);
+      right.push([c[i][0]-nx*c[i][2],c[i][1]-ny*c[i][2]]);
+    }
+    var all=left.concat(right.reverse());
+    return 'M'+all.map(function(p){return p[0].toFixed(1)+','+p[1].toFixed(1);}).join('L')+'Z';
+  }
+  function trackAt(kf,t){
+    if(t<=kf[0][0])return kf[0];
+    for(var i=1;i<kf.length;i++){
+      if(t<=kf[i][0]){
+        var a=kf[i-1],b=kf[i],u=ease(clamp01((t-a[0])/((b[0]-a[0])||1)));
+        return [t,
+          a[1].map(function(p,j){return [lerp(p[0],b[1][j][0],u),lerp(p[1],b[1][j][1],u)];}),
+          a[2].map(function(w,j){return lerp(w,b[2][j],u);})];
+      }
+    }
+    return kf[kf.length-1];
+  }
+  function layerOp(k,t){
+    var d=DEFS[k];
+    if(t<d.land+1.0)return 0;
+    if(t<d.land+1.55)return seg(t,d.land+1.0,d.land+1.55);
+    if(t<d.exit)return 1;
+    if(t<d.exit+0.5)return 1-seg(t,d.exit,d.exit+0.5);
+    return 0;
+  }
+  function step(i){
+    caps.forEach(function(c,j){c.classList.toggle('on',j===i);});
+    dots.forEach(function(d,j){d.classList.toggle('on',j<=i);});
+  }
+
+  var canvas=document.getElementById('travCanvas'),ctx=canvas.getContext('2d'),CW=0,CH=0,DPR=1;
+  var COLORS={blue:[59,130,246],green:[16,185,129],purple:[139,92,246],yellow:[245,196,81]};
+  var seeds=[];for(var si2=0;si2<400;si2++){var x=Math.sin(si2*127.1)*43758.5453;seeds.push(x-Math.floor(x));}
+  function sizeCanvas(){DPR=Math.min(window.devicePixelRatio||1,stage.clientWidth<=820?1.5:2);
+    CW=stage.clientWidth;CH=stage.clientHeight;
+    canvas.width=Math.round(CW*DPR);canvas.height=Math.round(CH*DPR);}
+  function flyAmt(k,t){var d=DEFS[k];
+    var a=seg(t,d.fs,d.fs+0.9)*(1-seg(t,d.land+0.55,d.land+1.35));
+    var b=seg(t,d.exit+0.15,d.exit+0.85)*(1-seg(t,13.55,14.15));
+    return Math.max(a,b);}
+  function drawRibbon(k,pts,w,t,alpha){
+    var c=sample(pts,w),col=COLORS[k],fa=flyAmt(k,t),i,j;
+    function rgba(a){return 'rgba('+col[0]+','+col[1]+','+col[2]+','+a+')';}
+    /* silk body: translucent filled ribbon, solid when it IS the logo */
+    var left=[],right=[];
+    for(i=0;i<c.length;i++){var a=c[Math.max(0,i-1)],b=c[Math.min(c.length-1,i+1)],
+      dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy)||1,nx=-dy/len,ny=dx/len;
+      left.push([c[i][0]+nx*c[i][2],c[i][1]+ny*c[i][2],nx,ny]);
+      right.push([c[i][0]-nx*c[i][2],c[i][1]-ny*c[i][2]]);}
+    ctx.beginPath();
+    left.forEach(function(p,i){i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]);});
+    right.reverse().forEach(function(p){ctx.lineTo(p[0],p[1]);});
+    ctx.closePath();
+    ctx.globalCompositeOperation='source-over';ctx.fillStyle=rgba(alpha*(1-fa*.48));ctx.fill();ctx.globalCompositeOperation='lighter';
+    if(fa>0.02){
+      /* glow halo + silk strands + white core */
+      ctx.lineJoin='round';ctx.lineCap='round';
+      [-0.72,-0.38,0,0.38,0.72].forEach(function(off,oi){
+        ctx.beginPath();
+        for(i=0;i<c.length;i++){var px=c[i][0]+left[i][2]*c[i][2]*off,py=c[i][1]+left[i][3]*c[i][2]*off;
+          i?ctx.lineTo(px,py):ctx.moveTo(px,py);}
+        ctx.strokeStyle=oi===2?'rgba(255,255,255,'+(alpha*fa*.55)+')':rgba(alpha*fa*(oi%2?.34:.5));
+        ctx.lineWidth=oi===2?1.6:2.6;ctx.stroke();});
+      ctx.beginPath();
+      c.forEach(function(p,i){i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]);});
+      ctx.strokeStyle=rgba(alpha*fa*.16);ctx.lineWidth=16;ctx.stroke();
+      /* stardust trailing the ribbon */
+      var base={blue:0,green:100,purple:200,yellow:300}[k];
+      for(j=0;j<85;j++){
+        var sd=seeds[base+j],u=(sd+t*.045*(0.6+seeds[base+((j+37)%85)]))%1;
+        var gi=u*(c.length-1),gj=Math.min(c.length-2,Math.floor(gi)),gu=gi-gj;
+        var px2=c[gj][0]+(c[gj+1][0]-c[gj][0])*gu,py2=c[gj][1]+(c[gj+1][1]-c[gj][1])*gu;
+        var spread=(seeds[base+((j+53)%85)]-.5)*2,dist=spread*(10+26*seeds[base+((j+71)%85)]);
+        var tw=.35+.65*Math.abs(Math.sin(t*2.2+j*1.7));
+        ctx.beginPath();
+        ctx.arc(px2+dist*.7,py2+dist,0.6+1.7*seeds[base+((j+19)%85)],0,6.283);
+        ctx.fillStyle=j%3?'rgba(255,244,214,'+(alpha*fa*.75*tw)+')':rgba(alpha*fa*.8*tw);
+        ctx.fill();}
+    }
+  }
+  function render(t){
+    curT=t;
+    if(!tracks)build();
+    if(canvas.width!==Math.round(stage.clientWidth*DPR))sizeCanvas();
+    ctx.setTransform(DPR,0,0,DPR,0,0);ctx.clearRect(0,0,CW,CH);
+    ['yellow','purple','blue','green'].forEach(function(k){
+      var lo=layerOp(k,t);
+      tracks[k].forEach(function(kf){var s2=trackAt(kf,t);drawRibbon(k,s2[1],s2[2],t,1-lo);});
+      if(layers[k])layers[k].style.opacity=lo.toFixed(3);
+    });
+    ctx.globalCompositeOperation='source-over';
+    /* score: rises from behind the logo, settles before first landing,
+       leaves only after every ribbon has lifted off it */
+    var si=seg(t,2.9,4.0), so=seg(t,12.15,12.95);
+    var sScale=lerp(.72,1.05,si)*(1-.2*so),
+        sY=lerp(120,0,si)-70*so,
+        rX=lerp(52,0,si)+34*so, rY=lerp(-13,0,si)-7*so;
+    score.style.opacity=(Math.min(1,si*1.6)*(1-so)).toFixed(3);
+    score.style.transform='translate(-50%,-50%) translateY('+sY.toFixed(1)+'px) rotateX('+rX.toFixed(2)+'deg) rotateY('+rY.toFixed(2)+'deg) scale('+sScale.toFixed(4)+')';
+    var spine=score.querySelector('.trav-spine');
+    if(spine)spine.style.opacity=(Math.max(1-si,so)*.9).toFixed(3);
+    var wo=1-seg(t,0.75,1.5)+seg(t,13.6,14.3);
+    word.style.opacity=clamp01(wo).toFixed(3);
+    word.style.transform='translateX(-50%) translateY('+(-14*(1-clamp01(wo))).toFixed(1)+'px)';
+    hint.style.opacity=(1-seg(t,0.6,1.2)).toFixed(3);
+    step(t<3.55?0:t<4.85?1:t<6.15?2:t<7.45?3:t<9.55?4:5);
+  }
+  sizeCanvas(); build(); render(0);
+  var rt;window.addEventListener('resize',function(){
+    clearTimeout(rt);rt=setTimeout(function(){sizeCanvas();build();render(curT);
+      if(window.ScrollTrigger)ScrollTrigger.refresh();},180);});
+
+  function init(){
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches||!window.gsap||!window.ScrollTrigger){
+      Object.keys(layers).forEach(function(k){layers[k].style.opacity='1';});
+      caps.forEach(function(c,i){c.classList.toggle('on',i===caps.length-1);});
+      dots.forEach(function(d){d.classList.add('on');});
+      score.style.opacity='1';score.style.transform='none';
+      return;
+    }
+    document.querySelector('.trav').classList.add('trav-anim');
+    gsap.registerPlugin(ScrollTrigger);
+    ScrollTrigger.config({ignoreMobileResize:true});
+    var proxy={t:0};
+    var tl=gsap.timeline({scrollTrigger:{
+      trigger:'#travScroll',start:'top top+=62',end:'+=460%',scrub:0.7,
+      pin:'#travStage',pinSpacing:true,anticipatePin:1,invalidateOnRefresh:true,
+      onLeave:function(){render(T);},onLeaveBack:function(){render(0);}
+    }});
+    tl.to(proxy,{t:T,duration:T,ease:'none',onUpdate:function(){render(proxy.t);}});
+    /* verification hook: ?travT=<seconds>&travLang=tc|sc|en */
+    var q=new URLSearchParams(location.search);
+    if(q.get('travLang')&&window.applyLang){applyLang(q.get('travLang'));setLang();}
+    if(q.get('travT')!==null){
+      var v=Math.max(0,Math.min(T,parseFloat(q.get('travT'))||0));
+      if(tl.scrollTrigger)tl.scrollTrigger.kill();
+      tl.progress(v/T);render(v);
+      document.title='CHK sw='+document.documentElement.scrollWidth+' iw='+window.innerWidth;
+    }
+  }
+  if(document.readyState==='complete')init();
+  else window.addEventListener('load',init);
 })();
 </script>
 </body>
