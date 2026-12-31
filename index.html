@@ -589,6 +589,226 @@ section.act2-track{
   .a2-scrim-top,.a2-scrim-bot,.a2-dots,.a2-hud,.a2-vignette-focus{display:none}
 }
 
+/* ===== ACT 3: Scene 03 — The Four-Color System (Scroll-Driven Macro Score Choreography) ===== */
+section.act3-track{
+  position:relative;width:100%;height:600svh;background:var(--brand-ink);
+}
+@media(max-width:768px){section.act3-track{height:520svh}}
+.act3-stage{
+  position:sticky;top:0;height:100svh;min-height:540px;width:100%;
+  overflow:hidden;background:var(--brand-ink);color:#FFFFFF;
+}
+/* Subtle directional studio lighting matching Act 2 ending & reference film */
+.a3-ambient{
+  position:absolute;inset:0;pointer-events:none;z-index:1;
+  background:
+    radial-gradient(ellipse 76% 62% at 24% 18%,rgba(26,78,59,.46) 0%,rgba(11,41,30,.24) 48%,rgba(6,26,19,0) 76%),
+    radial-gradient(ellipse 68% 54% at 76% 86%,rgba(3,14,10,.56) 0%,rgba(6,26,19,0) 72%);
+}
+.a3-tint{
+  position:absolute;inset:0;pointer-events:none;z-index:2;
+  opacity:0;transition:opacity 360ms var(--ds-ease);will-change:opacity;
+}
+/* Centered Score Stage (Macro Camera World) */
+.a3-world{
+  position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;
+  padding:clamp(108px,14svh,128px) clamp(16px,3.2vw,42px) clamp(206px,27svh,248px);
+  pointer-events:none;
+}
+.a3-cam{
+  position:relative;display:flex;align-items:center;justify-content:center;
+  transform-origin:50% 50%;will-change:transform;
+}
+/* Soft studio cast shadow beneath floating score (fades smoothly during macro close-ups) */
+.a3-shadow{
+  position:absolute;left:50%;bottom:-26px;width:88%;height:32px;
+  transform:translateX(-50%);border-radius:50%;pointer-events:none;
+  background:radial-gradient(ellipse 60% 60% at 50% 50%,rgba(0,0,0,.64) 0%,rgba(0,0,0,.22) 55%,transparent 78%);
+  will-change:opacity,transform;
+}
+/* Genuine Verdi Engraved Vocal Score Sheet */
+.a3-sheet{
+  position:relative;width:min(668px,78vw);aspect-ratio:1600/910;
+  border-radius:6px;overflow:hidden;background:#F7F3EA;
+  box-shadow:0 28px 68px rgba(0,0,0,.58),0 6px 18px rgba(0,0,0,.32),0 0 0 1px rgba(255,255,255,.14);
+}
+.a3-base,.a3-layer{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block;
+  user-select:none;-webkit-user-drag:none;
+}
+.a3-base{
+  filter:sepia(.08) brightness(.97) contrast(1.03);
+}
+.a3-layer{
+  opacity:0;clip-path:inset(0 100% 0 0);will-change:opacity,clip-path;
+}
+.a3-layer-yellow{mix-blend-mode:multiply}
+/* Subtle directional studio lighting gradient across paper surface */
+.a3-paper-light{
+  position:absolute;inset:0;z-index:6;pointer-events:none;
+  background:linear-gradient(128deg,rgba(255,253,246,.08) 0%,transparent 48%,rgba(12,24,18,.11) 100%);
+}
+
+/* Precision Left-to-Right Optical Highlight Sweep Bands (aligned to genuine Verdi score lines) */
+.a3-sweep{
+  position:absolute;z-index:5;pointer-events:none;border-radius:3px;
+  opacity:0;clip-path:inset(0 100% 0 0);will-change:opacity,clip-path;
+}
+.a3-sweep::after{
+  content:"";position:absolute;top:0;bottom:0;right:0;width:20px;pointer-events:none;
+}
+.a3-sweep-blue{
+  background:linear-gradient(90deg,rgba(59,130,246,.05) 0%,rgba(59,130,246,.22) 74%,rgba(147,197,253,.48) 96%,rgba(219,234,254,.64) 100%);
+  box-shadow:inset 0 0 0 1px rgba(59,130,246,.16);
+}
+.a3-sweep-blue-1{left:30%;top:1.0%;width:50%;height:5.0%}
+.a3-sweep-blue-2{left:33%;top:47.6%;width:47%;height:4.8%}
+
+.a3-sweep-green{
+  background:linear-gradient(90deg,rgba(16,185,129,.06) 0%,rgba(16,185,129,.24) 72%,rgba(110,231,183,.50) 95%,rgba(209,250,229,.68) 100%);
+  box-shadow:inset 0 0 0 1px rgba(16,185,129,.18);
+}
+.a3-sweep-green-1{left:32%;top:2.8%;width:20%;height:6.4%}
+
+.a3-sweep-purple{
+  background:linear-gradient(90deg,rgba(139,92,246,.05) 0%,rgba(139,92,246,.22) 74%,rgba(196,181,253,.48) 96%,rgba(237,233,254,.66) 100%);
+  box-shadow:inset 0 0 0 1px rgba(139,92,246,.16);
+}
+.a3-sweep-purple-1{left:28%;top:21.2%;width:59%;height:3.4%}
+.a3-sweep-purple-2{left:21.5%;top:65.6%;width:65.5%;height:3.2%}
+
+.a3-sweep-gold{
+  background:linear-gradient(90deg,rgba(245,196,81,.06) 0%,rgba(245,196,81,.28) 76%,rgba(255,244,204,.68) 95%,rgba(255,252,235,.88) 100%);
+  box-shadow:inset 0 0 0 1px rgba(245,196,81,.28);
+}
+.a3-sweep-gold-1{left:15.5%;top:9.2%;width:71.5%;height:6.0%}
+.a3-sweep-gold-2{left:15.5%;top:52.6%;width:71.5%;height:5.8%}
+
+/* Unified Specular Confirmation Sheen across the complete four-color score (pull-back finale) */
+.a3-glint{
+  position:absolute;top:-12%;bottom:-12%;left:-36%;width:34%;z-index:7;pointer-events:none;
+  background:linear-gradient(104deg,transparent 0%,rgba(255,248,225,.08) 32%,rgba(255,245,204,.46) 50%,rgba(255,248,225,.08) 68%,transparent 100%);
+  opacity:0;transform:translate3d(0,0,0);will-change:transform,opacity;
+}
+
+/* Top & Bottom Cinematic Scrims (guarantee WCAG AA caption contrast during macro close-ups) */
+.a3-scrim-top{
+  position:absolute;left:0;right:0;top:0;height:112px;z-index:8;pointer-events:none;
+  background:linear-gradient(180deg,rgba(6,26,19,.86) 0%,rgba(6,26,19,.28) 62%,transparent 100%);
+}
+.a3-scrim-bot{
+  position:absolute;left:0;right:0;bottom:0;height:34%;z-index:8;pointer-events:none;
+  background:linear-gradient(0deg,rgba(6,26,19,.99) 0%,rgba(6,26,19,.90) 50%,rgba(6,26,19,.34) 78%,transparent 100%);
+}
+
+/* Chapter HUD */
+.a3-hud{
+  position:absolute;left:0;right:0;top:72px;z-index:9;
+  max-width:1120px;margin:0 auto;padding:0 var(--ds-s5);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;pointer-events:none;
+}
+.a3-chapter{
+  display:inline-flex;align-items:center;gap:8px;padding:4px 12px 4px 6px;border-radius:999px;
+  background:rgba(6,26,19,.88);border:1px solid rgba(245,196,81,.36);
+  color:var(--brand-yellow);font-size:var(--ds-small);font-weight:500;line-height:1.35;
+}
+.a3-chapter .no{
+  background:var(--brand-yellow);color:var(--brand-ink);border-radius:999px;
+  padding:2px 8px;font-family:var(--mono);font-size:var(--ds-caption);font-weight:600;line-height:1.3;
+}
+.a3-score-tag{
+  display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;
+  background:rgba(6,26,19,.82);border:1px solid rgba(255,255,255,.14);
+  color:var(--on-dark-muted);font-size:var(--ds-small);font-weight:500;line-height:1.35;
+}
+.a3-score-tag .dots{display:inline-flex;gap:4px}
+.a3-score-tag .dots i{display:block;width:6px;height:6px;border-radius:50%;opacity:.35;transition:opacity 260ms var(--ds-ease),transform 260ms var(--ds-ease)}
+.a3-score-tag .dots i.lit{opacity:1;transform:scale(1.18)}
+
+/* Editorial Captions (1 color tag + 1 headline + 1 quiet sub-line) */
+.a3-caps{
+  position:absolute;left:50%;bottom:clamp(62px,8.5svh,88px);transform:translateX(-50%);
+  width:min(680px,calc(100% - 32px));z-index:9;text-align:center;pointer-events:none;
+  min-height:126px;
+}
+.a3-cap{
+  position:absolute;left:0;right:0;bottom:0;opacity:0;transform:translate3d(0,14px,0);
+  transition:opacity 280ms var(--ds-ease),transform 280ms var(--ds-ease);
+}
+.a3-cap.on{opacity:1;transform:none}
+.a3-pill{
+  display:inline-flex;align-items:center;gap:8px;padding:5px 14px;border-radius:999px;
+  margin-bottom:8px;background:rgba(6,26,19,.92);border:1px solid var(--a3-bd,rgba(255,255,255,.22));
+  color:var(--a3-fg,#FFFFFF);font-size:var(--ds-small);font-weight:600;line-height:1.35;
+}
+.a3-pill i{display:block;width:8px;height:8px;border-radius:50%;background:var(--a3-dot,#FAF8F4);flex:none}
+.a3-pill .quad{display:inline-flex;gap:4px;align-items:center}
+.a3-pill .quad i{width:7px;height:7px}
+.a3-cap h2{
+  margin:0 0 6px;color:#FFFFFF;font-size:var(--ds-h2);font-weight:600;line-height:1.25;
+}
+.a3-cap p{
+  margin:0 auto;max-width:560px;color:var(--on-dark-muted);font-size:var(--ds-body);line-height:1.6;
+}
+.a3-cap[data-a3-cap="5"] h2{font-size:var(--ds-h1)}
+
+/* 6 Minimal Progress Segments */
+.a3-dots{
+  position:absolute;left:50%;bottom:max(18px,env(safe-area-inset-bottom,18px));transform:translateX(-50%);
+  z-index:10;display:flex;align-items:center;gap:8px;
+}
+.a3-dots button{
+  width:28px;height:8px;min-height:24px;padding:8px 0;border:0;background:transparent;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+}
+.a3-dots button::before{
+  content:"";display:block;width:100%;height:4px;border-radius:999px;
+  background:rgba(255,255,255,.28);transition:background var(--ds-dur) var(--ds-ease),transform var(--ds-dur) var(--ds-ease);
+}
+.a3-dots button.on::before{background:var(--dc,#F5C451);transform:scaleY(1.38)}
+
+@media(max-width:900px) and (min-width:641px){
+  .a3-sheet{width:min(620px,86vw)}
+  .a3-world{padding:clamp(108px,13svh,132px) 24px clamp(210px,24svh,250px)}
+}
+@media(max-width:768px){
+  .a3-hud{top:62px;padding:0 var(--ds-s4)}
+  .a3-score-tag{display:none}
+  .a3-caps{bottom:60px;min-height:120px}
+  .a3-cap h2{font-size:var(--ds-h3)}
+  .a3-cap[data-a3-cap="5"] h2{font-size:var(--ds-h2)}
+  .a3-dots button{width:24px}
+}
+@media(max-width:640px){
+  .a3-world{padding:clamp(88px,11svh,108px) 14px clamp(192px,27svh,228px)}
+  .a3-sheet{width:min(344px,92vw)}
+}
+@media(max-width:359px),(max-height:670px){
+  .a3-world{padding:76px 10px 180px}
+  .a3-sheet{width:min(296px,92vw)}
+  .a3-caps{bottom:50px;min-height:112px}
+  .a3-pill{margin-bottom:6px;padding:4px 12px}
+}
+
+/* Reduced-motion graceful static presentation (complete 4-color score + all 4 descriptions) */
+@media(prefers-reduced-motion:reduce){
+  section.act3-track{height:auto}
+  .act3-stage{position:relative;height:auto;min-height:0;padding:56px var(--ds-s4);display:flex;flex-direction:column;align-items:center;gap:28px}
+  .a3-world{position:static;padding:0;width:100%}
+  .a3-cam{transform:none!important}
+  .a3-sheet{width:min(740px,100%)}
+  .a3-layer{opacity:1!important;clip-path:none!important}
+  .a3-sweep,.a3-glint,.a3-scrim-top,.a3-scrim-bot,.a3-dots,.a3-shadow{display:none}
+  .a3-hud{position:static;padding:0;width:100%;max-width:740px;justify-content:center}
+  .a3-caps{position:static;transform:none;width:100%;max-width:740px;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;text-align:left}
+  .a3-cap{position:static;opacity:1!important;transform:none!important;padding:18px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12)}
+  .a3-cap[data-a3-cap="0"],.a3-cap[data-a3-cap="5"]{grid-column:1/-1;text-align:center}
+  .a3-cap h2,.a3-cap[data-a3-cap="5"] h2{font-size:var(--ds-h4)}
+}
+@media(prefers-reduced-motion:reduce) and (max-width:640px){
+  .a3-caps{grid-template-columns:1fr}
+}
+
 /* ===== Persistent Floating Desktop CTA (never obstructs mobile viewports) ===== */
 .float-cta{
   position:fixed;right:24px;bottom:24px;z-index:55;
@@ -1098,6 +1318,108 @@ html.lang-switching .fxr{transition:none!important}
         <button type="button" data-act2-jump="0.54" aria-label="The Fragmented Workflow"></button>
         <button type="button" data-act2-jump="0.74" aria-label="The Moment of Frustration"></button>
         <button type="button" data-act2-jump="0.95" aria-label="The Question"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ACT 3: Scene 03 — The Four-Color System (Scroll-Driven Macro Choreography) ===== -->
+  <section class="act3-track" id="fourColors" data-dark-act="3" aria-label="四色系統">
+    <div class="act3-stage" id="act3Stage">
+      <div class="a3-ambient" aria-hidden="true"></div>
+      <div class="a3-tint" id="a3Tint" aria-hidden="true"></div>
+
+      <!-- Macro Camera Rig + Genuine Verdi La traviata ("Libiamo") 4-Layer Score -->
+      <div class="a3-world" aria-hidden="true">
+        <div class="a3-cam" id="a3Cam">
+          <div class="a3-shadow" id="a3Shadow"></div>
+          <div class="a3-sheet" id="a3Sheet">
+            <img class="a3-base" src="assets/trav-scroll-orig.webp?v=20261229b" alt="" loading="lazy">
+            <img class="a3-layer a3-layer-yellow" id="a3LayerGold" data-hs-layer="yellow" src="assets/trav-scroll-tc-yellow.webp?v=20261229b" alt="" loading="lazy">
+            <img class="a3-layer a3-layer-blue" id="a3LayerBlue" data-hs-layer="blue" src="assets/trav-scroll-tc-blue.webp?v=20261229b" alt="" loading="lazy">
+            <img class="a3-layer a3-layer-green" id="a3LayerGreen" data-hs-layer="green" src="assets/trav-scroll-tc-green.webp?v=20261229b" alt="" loading="lazy">
+            <img class="a3-layer a3-layer-purple" id="a3LayerPurple" data-hs-layer="purple" src="assets/trav-scroll-tc-purple.webp?v=20261229b" alt="" loading="lazy">
+
+            <!-- Left-to-Right Optical Highlight Sweep Bands (aligned to genuine score markings) -->
+            <div class="a3-sweep a3-sweep-blue a3-sweep-blue-1" id="a3SweepBlue1"></div>
+            <div class="a3-sweep a3-sweep-blue a3-sweep-blue-2" id="a3SweepBlue2"></div>
+            <div class="a3-sweep a3-sweep-green a3-sweep-green-1" id="a3SweepGreen1"></div>
+            <div class="a3-sweep a3-sweep-purple a3-sweep-purple-1" id="a3SweepPurple1"></div>
+            <div class="a3-sweep a3-sweep-purple a3-sweep-purple-2" id="a3SweepPurple2"></div>
+            <div class="a3-sweep a3-sweep-gold a3-sweep-gold-1" id="a3SweepGold1"></div>
+            <div class="a3-sweep a3-sweep-gold a3-sweep-gold-2" id="a3SweepGold2"></div>
+
+            <div class="a3-paper-light"></div>
+            <div class="a3-glint" id="a3Glint"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="a3-scrim-top" aria-hidden="true"></div>
+      <div class="a3-scrim-bot" aria-hidden="true"></div>
+
+      <!-- Quiet Chapter Indicator + Live 4-Color System Status -->
+      <div class="a3-hud">
+        <div class="a3-chapter"><span class="no">03</span><span data-i18n="act3.kicker">四色系統</span></div>
+        <div class="a3-score-tag">
+          <span class="dots" id="a3HudDots" aria-hidden="true">
+            <i data-a3-dot="blue" style="background:#3B82F6"></i>
+            <i data-a3-dot="green" style="background:#10B981"></i>
+            <i data-a3-dot="purple" style="background:#8B5CF6"></i>
+            <i data-a3-dot="gold" style="background:#F5C451"></i>
+          </span>
+          <span data-i18n="hero.scoreTitle">Verdi —《茶花女》「Libiamo」</span>
+        </div>
+      </div>
+
+      <!-- 6 Understated Editorial Captions -->
+      <div class="a3-caps">
+        <div class="a3-cap on" data-a3-cap="0">
+          <h2 data-i18n-rich="act3.s0.title"><span class="ph">四種功能，</span><span class="ph">一份完整樂譜。</span></h2>
+          <p data-i18n-rich="act3.s0.sub"><span class="ph">不用切換工具，</span><span class="ph">所有資訊直接寫回譜面。</span></p>
+        </div>
+        <div class="a3-cap" data-a3-cap="1">
+          <span class="a3-pill" style="--a3-dot:#3B82F6;--a3-fg:#93C5FD;--a3-bd:rgba(59,130,246,.42)"><i></i><span data-i18n="act3.s1.tag">藍字・歌詞翻譯</span></span>
+          <h2 data-i18n-rich="act3.s1.title"><span class="ph">唱到哪一句，</span><span class="ph">意思就在正上方。</span></h2>
+          <p data-i18n-rich="act3.s1.sub"><span class="ph">自然通順的母語對照，</span><span class="ph">不再邊練唱邊翻字典。</span></p>
+        </div>
+        <div class="a3-cap" data-a3-cap="2">
+          <span class="a3-pill" style="--a3-dot:#10B981;--a3-fg:#6EE7B7;--a3-bd:rgba(16,185,129,.42)"><i></i><span data-i18n="act3.s2.tag">綠字・音樂術語</span></span>
+          <h2 data-i18n-rich="act3.s2.title"><span class="ph">術語不用查，</span><span class="ph">一眼就懂。</span></h2>
+          <p data-i18n-rich="act3.s2.sub"><span class="ph">速度與表情記號直接譯在原處，</span><span class="ph">視線不離開譜面。</span></p>
+        </div>
+        <div class="a3-cap" data-a3-cap="3">
+          <span class="a3-pill" style="--a3-dot:#8B5CF6;--a3-fg:#C4B5FD;--a3-bd:rgba(139,92,246,.46)"><i></i><span data-i18n="act3.s3.tag">紫字・IPA 音標</span></span>
+          <h2 data-i18n="act3.s3.title">音標跟著你唱。</h2>
+          <p data-i18n-rich="act3.s3.sub"><span class="ph">逐音節精準驗算，</span><span class="ph">支援德義法俄英五語免費加選。</span></p>
+        </div>
+        <div class="a3-cap" data-a3-cap="4">
+          <span class="a3-pill" style="--a3-dot:#F5C451;--a3-fg:#FDE08A;--a3-bd:rgba(245,196,81,.46)"><i></i><span data-i18n="act3.s4.tag">黃字・角色高光</span></span>
+          <h2 data-i18n="act3.s4.title">排練一眼找到。</h2>
+          <p data-i18n-rich="act3.s4.sub"><span class="ph">你的聲部與關鍵樂句整段標亮，</span><span class="ph">翻頁瞬間鎖定進場點。</span></p>
+        </div>
+        <div class="a3-cap" data-a3-cap="5">
+          <span class="a3-pill" style="--a3-fg:#FDE08A;--a3-bd:rgba(245,196,81,.42)">
+            <span class="quad" aria-hidden="true">
+              <i style="background:#3B82F6"></i>
+              <i style="background:#10B981"></i>
+              <i style="background:#8B5CF6"></i>
+              <i style="background:#F5C451"></i>
+            </span>
+            <span data-i18n="act3.s5.tag">四色系統・完整整合</span>
+          </span>
+          <h2 data-i18n-rich="act3.s5.title"><span class="ph">四色合一，</span><span class="ph">翻開就能唱。</span></h2>
+          <p data-i18n-rich="act3.s5.sub"><span class="ph">藍字歌詞、綠字術語、紫字音標與黃字角色，</span><span class="ph">一次寫進同一份樂譜。</span></p>
+        </div>
+      </div>
+
+      <!-- 6 Minimal Progress Segments (Color-Coded) -->
+      <div class="a3-dots" id="act3Steps" role="group" aria-label="Act 3 four-color system progress">
+        <button type="button" class="on" data-act3-jump="0.04" style="--dc:#FAF8F4" aria-label="Clean Score"></button>
+        <button type="button" data-act3-jump="0.24" style="--dc:#3B82F6" aria-label="Blue: Lyric Translation"></button>
+        <button type="button" data-act3-jump="0.42" style="--dc:#10B981" aria-label="Green: Musical Terminology"></button>
+        <button type="button" data-act3-jump="0.59" style="--dc:#8B5CF6" aria-label="Purple: IPA Pronunciation"></button>
+        <button type="button" data-act3-jump="0.75" style="--dc:#F5C451" aria-label="Gold: Character Interpretation"></button>
+        <button type="button" data-act3-jump="0.96" style="--dc:#F5C451" aria-label="Complete Four-Color Score"></button>
       </div>
     </div>
   </section>
@@ -1715,7 +2037,7 @@ document.querySelectorAll('.lang-switch button').forEach(function(btn){
   });
 })();
 
-fetch('content.json?v=20261230c',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).then(function(c){
+fetch('content.json?v=20261230d',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).then(function(c){
   if(c&&c.items){COPY_ITEMS=c.items;}
   applyLang(currentLang);
 }).catch(function(){applyLang(currentLang);});
@@ -2185,7 +2507,8 @@ fetch('content.json?v=20261230c',{cache:'no-cache'}).then(function(r){return r.o
       var r=darkActs[i].getBoundingClientRect();
       if(r.top<=70 && r.bottom>70){overDark=true;break;}
     }
-    if(new URLSearchParams(location.search).get('cineP')!==null)overDark=true;
+    var qs=new URLSearchParams(location.search);
+    if(qs.get('cineP')!==null||qs.get('act3P')!==null)overDark=true;
     document.body.classList.toggle('over-cine', overDark);
 
     if(floatCta && cineTrack){
@@ -2354,15 +2677,230 @@ fetch('content.json?v=20261230c',{cache:'no-cache'}).then(function(r){return r.o
     renderAct2(act2Cur);
   }
 
+  // Act 3: Scene 03 — The Four-Color System (Scroll-Driven Macro Choreography)
+  // Stage 0 (0.00-0.14): Clean score push-in (continues Act 2 Scene 5 deep emerald stillness)
+  // Stage 1 (0.14-0.31): Blue — Lyric Translation macro zoom & left-to-right optical sweep
+  // Stage 2 (0.31-0.48): Green — Musical Terminology macro zoom & sweep (con grazia / leggierissimo)
+  // Stage 3 (0.48-0.65): Purple — IPA Pronunciation macro zoom & syllable-aligned sweep
+  // Stage 4 (0.65-0.80): Gold — Character Interpretation macro zoom & luminous vocal-line sweep
+  // Stage 5 (0.80-1.00): Pull-back to full 4-color score + unified confirmation glint + final balanced hold
+  var act3=document.getElementById('fourColors');
+  var a3Cam=document.getElementById('a3Cam'), a3Shadow=document.getElementById('a3Shadow');
+  var a3Tint=document.getElementById('a3Tint'), a3Glint=document.getElementById('a3Glint');
+  var a3Blue=document.getElementById('a3LayerBlue'), a3Green=document.getElementById('a3LayerGreen');
+  var a3Purple=document.getElementById('a3LayerPurple'), a3Gold=document.getElementById('a3LayerGold');
+  var a3SwBlue=[document.getElementById('a3SweepBlue1'), document.getElementById('a3SweepBlue2')];
+  var a3SwGreen=[document.getElementById('a3SweepGreen1')];
+  var a3SwPurple=[document.getElementById('a3SweepPurple1'), document.getElementById('a3SweepPurple2')];
+  var a3SwGold=[document.getElementById('a3SweepGold1'), document.getElementById('a3SweepGold2')];
+  var a3Caps=act3?[].slice.call(act3.querySelectorAll('[data-a3-cap]')):[];
+  var a3Btns=act3?[].slice.call(act3.querySelectorAll('[data-act3-jump]')):[];
+  var a3HudDots=act3?[].slice.call(act3.querySelectorAll('[data-a3-dot]')):[];
+  var act3InView=false, act3Manual=null, act3Cur=0, act3Target=0, act3Raf=0, act3LastStage=-1;
+
+  // Piecewise C1-smooth macro camera keyframes: [p, focusX, focusY, scaleDesktop, scaleMobile]
+  var A3_CAM=[
+    [0.00, 0.50, 0.500, 0.92, 0.94],
+    [0.10, 0.50, 0.450, 1.06, 1.05],
+    [0.16, 0.55, 0.195, 2.02, 1.62],
+    [0.29, 0.57, 0.195, 2.08, 1.66],
+    [0.34, 0.43, 0.165, 2.34, 1.82],
+    [0.46, 0.44, 0.165, 2.40, 1.86],
+    [0.51, 0.57, 0.255, 2.04, 1.64],
+    [0.63, 0.59, 0.255, 2.10, 1.68],
+    [0.68, 0.50, 0.205, 1.76, 1.44],
+    [0.78, 0.52, 0.205, 1.80, 1.46],
+    [0.87, 0.50, 0.500, 1.00, 1.00],
+    [1.00, 0.50, 0.500, 1.00, 1.00]
+  ];
+  var A3_TINTS=[
+    {op:0, bg:'none'},
+    {op:1, bg:'radial-gradient(ellipse 64% 56% at 52% 40%,rgba(59,130,246,.16) 0%,transparent 72%)'},
+    {op:1, bg:'radial-gradient(ellipse 64% 56% at 46% 38%,rgba(16,185,129,.17) 0%,transparent 72%)'},
+    {op:1, bg:'radial-gradient(ellipse 64% 56% at 54% 42%,rgba(139,92,246,.17) 0%,transparent 72%)'},
+    {op:1, bg:'radial-gradient(ellipse 64% 56% at 50% 40%,rgba(245,196,81,.16) 0%,transparent 72%)'},
+    {op:1, bg:'radial-gradient(ellipse 70% 58% at 50% 46%,rgba(245,196,81,.09) 0%,transparent 72%)'}
+  ];
+
+  function sampleA3Cam(p, isMob){
+    for(var i=0;i<A3_CAM.length-1;i++){
+      var a=A3_CAM[i], b=A3_CAM[i+1];
+      if(p<=b[0]){
+        var u=easeIO((p-a[0])/((b[0]-a[0])||1));
+        var sA=isMob?a[4]:a[3], sB=isMob?b[4]:b[3];
+        return {
+          fx:a[1]+(b[1]-a[1])*u,
+          fy:a[2]+(b[2]-a[2])*u,
+          sc:sA+(sB-sA)*u
+        };
+      }
+    }
+    var last=A3_CAM[A3_CAM.length-1];
+    return {fx:last[1], fy:last[2], sc:isMob?last[4]:last[3]};
+  }
+
+  function applyA3Layer(el, wipe, op){
+    if(!el)return;
+    var insetR=((1-wipe)*100).toFixed(2);
+    el.style.clipPath='inset(0 '+insetR+'% 0 0)';
+    el.style.opacity=op.toFixed(3);
+  }
+  function applyA3Sweeps(list, wipe, focusOp, settleBase){
+    var insetR=((1-wipe)*100).toFixed(2);
+    // Soft glow peaks during the active sweep and gently settles while focused
+    var sheen=Math.sin(wipe*Math.PI);
+    var op=wipe>0 ? clamp01((sheen*0.86 + settleBase*wipe) * focusOp) : 0;
+    for(var i=0;i<list.length;i++){
+      var el=list[i];
+      if(!el)continue;
+      el.style.clipPath='inset(0 '+insetR+'% 0 0)';
+      el.style.opacity=op.toFixed(3);
+    }
+  }
+
+  function renderAct3(p){
+    if(!act3||reduced)return;
+    var isMob=window.innerWidth<=640;
+    var stage=p<0.14?0:p<0.31?1:p<0.48?2:p<0.65?3:p<0.80?4:5;
+
+    // 1. Macro Camera Transform & Floating Studio Shadow
+    var c=sampleA3Cam(p, isMob);
+    var tx=-c.sc*(c.fx-0.5)*100;
+    var ty=-c.sc*(c.fy-0.5)*100;
+    if(a3Cam){
+      a3Cam.style.transform='translate3d('+tx.toFixed(2)+'%,'+ty.toFixed(2)+'%,0) scale('+c.sc.toFixed(4)+')';
+    }
+    if(a3Shadow){
+      var shOp=clamp01(1-(c.sc-1.04)/0.30);
+      a3Shadow.style.opacity=shOp.toFixed(3);
+    }
+
+    // 2. Sequential Four-Color Reveal + Focus Dimming + Unified Restore
+    var blueWipe  =seg(p, 0.165, 0.270);
+    var greenWipe =seg(p, 0.345, 0.440);
+    var purpleWipe=seg(p, 0.515, 0.610);
+    var goldWipe  =seg(p, 0.680, 0.765);
+    var uniteU    =seg(p, 0.795, 0.865);
+
+    var blueFocus  =1 - seg(p, 0.295, 0.335);
+    var greenFocus =seg(p, 0.320, 0.350) * (1 - seg(p, 0.465, 0.505));
+    var purpleFocus=seg(p, 0.490, 0.520) * (1 - seg(p, 0.635, 0.675));
+    var goldFocus  =seg(p, 0.660, 0.690) * (1 - seg(p, 0.790, 0.835));
+
+    var blueOp  =blueWipe>0   ? Math.min(1, 0.26 + 0.74*Math.max(blueFocus, uniteU))   : 0;
+    var greenOp =greenWipe>0  ? Math.min(1, 0.26 + 0.74*Math.max(greenFocus, uniteU))  : 0;
+    var purpleOp=purpleWipe>0 ? Math.min(1, 0.26 + 0.74*Math.max(purpleFocus, uniteU)) : 0;
+    var goldOp  =goldWipe>0   ? Math.min(1, 0.34 + 0.66*Math.max(goldFocus, uniteU))   : 0;
+
+    applyA3Layer(a3Blue,   blueWipe,   blueOp);
+    applyA3Layer(a3Green,  greenWipe,  greenOp);
+    applyA3Layer(a3Purple, purpleWipe, purpleOp);
+    applyA3Layer(a3Gold,   goldWipe,   goldOp);
+
+    applyA3Sweeps(a3SwBlue,   blueWipe,   blueFocus,   0.26);
+    applyA3Sweeps(a3SwGreen,  greenWipe,  greenFocus,  0.30);
+    applyA3Sweeps(a3SwPurple, purpleWipe, purpleFocus, 0.26);
+    applyA3Sweeps(a3SwGold,   goldWipe,   goldFocus,   0.40);
+
+    // 3. Unified Specular Confirmation Sheen across full score (0.875 -> 0.945)
+    if(a3Glint){
+      var gU=seg(p, 0.875, 0.945);
+      var gOp=Math.sin(gU*Math.PI)*0.86;
+      var gX=-36 + gU*460;
+      a3Glint.style.opacity=gOp.toFixed(3);
+      a3Glint.style.transform='translate3d('+gX.toFixed(1)+'%,0,0)';
+    }
+
+    // 4. Subtle Ambient Mood Tint + Captions + Progress Segments + HUD Color Dots
+    if(stage!==act3LastStage){
+      act3LastStage=stage;
+      if(a3Tint){
+        var tm=A3_TINTS[stage]||A3_TINTS[0];
+        if(tm.bg!=='none')a3Tint.style.background=tm.bg;
+        a3Tint.style.opacity=String(tm.op);
+      }
+      a3Caps.forEach(function(cEl, idx){cEl.classList.toggle('on', idx===stage);});
+      a3Btns.forEach(function(bEl, idx){bEl.classList.toggle('on', idx===stage);});
+    }
+    var litFlags=[blueWipe>0.12, greenWipe>0.12, purpleWipe>0.12, goldWipe>0.12];
+    a3HudDots.forEach(function(dEl, idx){dEl.classList.toggle('lit', !!litFlags[idx]);});
+  }
+
+  function readAct3P(){
+    if(!act3)return 0;
+    var r=act3.getBoundingClientRect();
+    var maxS=Math.max(1, act3.offsetHeight - window.innerHeight);
+    return clamp01(-r.top / maxS);
+  }
+
+  function act3Tick(){
+    if(act3Manual!==null){
+      act3Cur=act3Manual;
+    }else{
+      act3Target=readAct3P();
+      var d=act3Target-act3Cur;
+      // Velocity-bounded smooth chase: tracks normal scroll tightly while preventing abrupt state-skipping on fast flings
+      var step=d*0.20;
+      if(step>0.055)step=0.055;
+      else if(step<-0.055)step=-0.055;
+      act3Cur+=step;
+      if(Math.abs(act3Target-act3Cur)<0.0004)act3Cur=act3Target;
+    }
+    renderAct3(act3Cur);
+    if((act3InView && Math.abs(act3Target-act3Cur)>0.0004) || act3Manual!==null){
+      act3Raf=requestAnimationFrame(act3Tick);
+    }else{
+      act3Raf=0;
+    }
+  }
+  function kickAct3(){
+    if(!act3Raf && !reduced && act3)act3Raf=requestAnimationFrame(act3Tick);
+  }
+
+  a3Btns.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      if(!act3)return;
+      var jp=parseFloat(btn.getAttribute('data-act3-jump'))||0;
+      var maxS=Math.max(1, act3.offsetHeight - window.innerHeight);
+      window.scrollTo({top:act3.offsetTop + jp*maxS, behavior:'smooth'});
+    });
+  });
+
+  if(act3 && 'IntersectionObserver' in window){
+    new IntersectionObserver(function(es){
+      act3InView=es[0].isIntersecting;
+      if(act3InView){act3Target=readAct3P();kickAct3();}
+    },{rootMargin:'180px'}).observe(act3);
+  }
+
+  if(q2.get('act3P')!==null && act3){
+    act3Manual=clamp01(parseFloat(q2.get('act3P'))||0);
+    act3Cur=act3Manual;
+    renderAct3(act3Cur);
+    document.body.classList.add('over-cine');
+  }else if(act3 && !reduced){
+    act3Target=readAct3P();
+    act3Cur=act3Target;
+    renderAct3(act3Cur);
+  }
+
   function onScroll(){
     syncChrome();
     if(act2 && !reduced && act2Manual===null){
       act2Target=readAct2P();
       if(act2InView)kickAct2();
     }
+    if(act3 && !reduced && act3Manual===null){
+      act3Target=readAct3P();
+      if(act3InView)kickAct3();
+    }
   }
   window.addEventListener('scroll', onScroll, {passive:true});
-  window.addEventListener('resize', function(){syncChrome();if(act2&&!reduced)renderAct2(readAct2P());});
+  window.addEventListener('resize', function(){
+    syncChrome();
+    if(act2&&!reduced)renderAct2(act2Manual!==null?act2Manual:readAct2P());
+    if(act3&&!reduced)renderAct3(act3Manual!==null?act3Manual:readAct3P());
+  });
   syncChrome();
 })();
 
