@@ -615,47 +615,52 @@ section.act3-track{
 .a3-layer{
   opacity:0;clip-path:inset(0 100% 0 0);will-change:opacity,clip-path;
 }
-.a3-layer-yellow{mix-blend-mode:multiply}
+.a3-layer-blue{filter:saturate(1.58) contrast(1.26)}
+.a3-layer-green{filter:saturate(1.64) contrast(1.30)}
+.a3-layer-purple{filter:saturate(1.52) contrast(1.26)}
+.a3-layer-yellow{mix-blend-mode:multiply;filter:saturate(1.32) contrast(1.08)}
+/* Full-Stage Luminous Energy Beam & Particle Canvas (allows beams to fly in from outside score edges) */
+.a3-beam-canvas{
+  position:absolute;inset:0;width:100%;height:100%;z-index:7;pointer-events:none;
+  display:block;will-change:opacity;
+}
 /* Subtle directional studio lighting gradient across paper surface */
 .a3-paper-light{
   position:absolute;inset:0;z-index:6;pointer-events:none;
   background:linear-gradient(128deg,rgba(255,253,246,.08) 0%,transparent 48%,rgba(12,24,18,.11) 100%);
 }
 
-/* Precision Left-to-Right Optical Highlight Sweep Bands (aligned to genuine Verdi score lines) */
+/* Precision Left-to-Right Luminous Residual Highlight Ribbons (aligned to genuine Verdi score lines) */
 .a3-sweep{
-  position:absolute;z-index:5;pointer-events:none;border-radius:3px;
+  position:absolute;z-index:5;pointer-events:none;border-radius:4px;
   opacity:0;clip-path:inset(0 100% 0 0);will-change:opacity,clip-path;
 }
-.a3-sweep::after{
-  content:"";position:absolute;top:0;bottom:0;right:0;width:20px;pointer-events:none;
-}
 .a3-sweep-blue{
-  background:linear-gradient(90deg,rgba(59,130,246,.05) 0%,rgba(59,130,246,.22) 74%,rgba(147,197,253,.48) 96%,rgba(219,234,254,.64) 100%);
-  box-shadow:inset 0 0 0 1px rgba(59,130,246,.16);
+  background:linear-gradient(90deg,rgba(59,130,246,.12) 0%,rgba(59,130,246,.26) 76%,rgba(96,165,250,.48) 100%);
+  box-shadow:inset 0 0 0 1px rgba(59,130,246,.28);
 }
-.a3-sweep-blue-1{left:30%;top:1.0%;width:50%;height:5.0%}
-.a3-sweep-blue-2{left:33%;top:47.6%;width:47%;height:4.8%}
+.a3-sweep-blue-1{left:34.2%;top:1.4%;width:40.2%;height:4.6%}
+.a3-sweep-blue-2{left:34.2%;top:48.0%;width:44.6%;height:4.0%}
 
 .a3-sweep-green{
-  background:linear-gradient(90deg,rgba(16,185,129,.06) 0%,rgba(16,185,129,.24) 72%,rgba(110,231,183,.50) 95%,rgba(209,250,229,.68) 100%);
-  box-shadow:inset 0 0 0 1px rgba(16,185,129,.18);
+  background:linear-gradient(90deg,rgba(16,185,129,.14) 0%,rgba(16,185,129,.30) 72%,rgba(52,211,153,.52) 100%);
+  box-shadow:inset 0 0 0 1px rgba(16,185,129,.32);
 }
-.a3-sweep-green-1{left:32%;top:2.8%;width:20%;height:6.4%}
+.a3-sweep-green-1{left:34.4%;top:3.0%;width:16.4%;height:3.2%}
 
 .a3-sweep-purple{
-  background:linear-gradient(90deg,rgba(139,92,246,.05) 0%,rgba(139,92,246,.22) 74%,rgba(196,181,253,.48) 96%,rgba(237,233,254,.66) 100%);
-  box-shadow:inset 0 0 0 1px rgba(139,92,246,.16);
+  background:linear-gradient(90deg,rgba(139,92,246,.12) 0%,rgba(139,92,246,.28) 74%,rgba(167,139,250,.50) 100%);
+  box-shadow:inset 0 0 0 1px rgba(139,92,246,.30);
 }
-.a3-sweep-purple-1{left:28%;top:21.2%;width:59%;height:3.4%}
-.a3-sweep-purple-2{left:21.5%;top:65.6%;width:65.5%;height:3.2%}
+.a3-sweep-purple-1{left:31.2%;top:21.6%;width:54.2%;height:3.0%}
+.a3-sweep-purple-2{left:22.2%;top:65.9%;width:64.0%;height:2.8%}
 
 .a3-sweep-gold{
-  background:linear-gradient(90deg,rgba(245,196,81,.06) 0%,rgba(245,196,81,.28) 76%,rgba(255,244,204,.68) 95%,rgba(255,252,235,.88) 100%);
-  box-shadow:inset 0 0 0 1px rgba(245,196,81,.28);
+  background:linear-gradient(90deg,rgba(245,196,81,.12) 0%,rgba(245,196,81,.32) 76%,rgba(254,240,138,.58) 100%);
+  box-shadow:inset 0 0 0 1px rgba(245,196,81,.36);
 }
-.a3-sweep-gold-1{left:15.5%;top:9.2%;width:71.5%;height:6.0%}
-.a3-sweep-gold-2{left:15.5%;top:52.6%;width:71.5%;height:5.8%}
+.a3-sweep-gold-1{left:15.5%;top:9.5%;width:71.4%;height:5.8%}
+.a3-sweep-gold-2{left:15.5%;top:52.8%;width:71.4%;height:5.6%}
 
 /* Unified Specular Confirmation Sheen across the complete four-color score (pull-back finale) */
 .a3-glint{
@@ -712,6 +717,7 @@ section.act3-track{
 .a3-pill{
   display:inline-flex;align-items:center;gap:8px;padding:5px 14px;border-radius:999px;
   margin-bottom:8px;background:rgba(6,26,19,.92);border:1px solid var(--a3-bd,rgba(255,255,255,.22));
+  box-shadow:0 0 22px var(--a3-bd,transparent);
   color:var(--a3-fg,#FFFFFF);font-size:var(--ds-small);font-weight:600;line-height:1.35;
 }
 .a3-pill i{display:block;width:8px;height:8px;border-radius:50%;background:var(--a3-dot,#FAF8F4);flex:none}
@@ -771,7 +777,7 @@ section.act3-track{
   .a3-cam{transform:none!important}
   .a3-sheet{width:min(740px,100%)}
   .a3-layer{opacity:1!important;clip-path:none!important}
-  .a3-sweep,.a3-glint,.a3-scrim-top,.a3-scrim-bot,.a3-dots,.a3-shadow{display:none}
+  .a3-sweep,.a3-glint,.a3-scrim-top,.a3-scrim-bot,.a3-dots,.a3-shadow,.a3-beam-canvas{display:none}
   .a3-hud{position:static;padding:0;width:100%;max-width:740px;justify-content:center}
   .a3-caps{position:static;transform:none;width:100%;max-width:740px;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;text-align:left}
   .a3-cap{position:static;opacity:1!important;transform:none!important;padding:18px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12)}
@@ -1318,6 +1324,9 @@ html.lang-switching .fxr{transition:none!important}
           </div>
         </div>
       </div>
+
+      <!-- Full-Stage Luminous Energy Beam & Particle Canvas (flies in from outside score edges) -->
+      <canvas class="a3-beam-canvas" id="a3BeamCanvas" aria-hidden="true"></canvas>
 
       <div class="a3-scrim-top" aria-hidden="true"></div>
       <div class="a3-scrim-bot" aria-hidden="true"></div>
@@ -2725,15 +2734,19 @@ fetch('content.json?v=20261231',{cache:'no-cache'}).then(function(r){return r.ok
     renderAct2(act2Cur);
   }
 
-  // Act 3: Scene 03 — The Four-Color System (Scroll-Driven Macro Choreography)
-  // Stage 0 (0.00-0.14): Clean score push-in (continues Act 2 Scene 5 deep emerald stillness)
-  // Stage 1 (0.14-0.31): Blue — Lyric Translation macro zoom & left-to-right optical sweep
-  // Stage 2 (0.31-0.48): Green — Musical Terminology macro zoom & sweep (con grazia / leggierissimo)
-  // Stage 3 (0.48-0.65): Purple — IPA Pronunciation macro zoom & syllable-aligned sweep
-  // Stage 4 (0.65-0.80): Gold — Character Interpretation macro zoom & luminous vocal-line sweep
-  // Stage 5 (0.80-1.00): Pull-back to full 4-color score + unified confirmation glint + final balanced hold
+  // Act 3: Scene 03 — The Four-Color System (Scroll-Driven Luminous Particle Beams + Real Verdi Score Reveal)
+  // Stage 0 (0.00-0.13): Clean score push-in (continues Act 2 Scene 5 deep emerald stillness)
+  // Stage 1 (0.13-0.31): Blue energy beam + particles fly in from outside edge -> paint Lyric Translation
+  // Stage 2 (0.31-0.48): Green energy beam + particles fly in -> paint Musical Terminology
+  // Stage 3 (0.48-0.65): Purple energy beam + particles fly in -> paint IPA Pronunciation
+  // Stage 4 (0.65-0.80): Gold energy beam + particles fly in -> paint Character Highlight
+  // Stage 5 (0.80-1.00): Pull-back to complete 4-color score + unified confirmation glint + balanced hold
   var act3=document.getElementById('fourColors');
+  var act3Stage=document.getElementById('act3Stage');
   var a3Cam=document.getElementById('a3Cam'), a3Shadow=document.getElementById('a3Shadow');
+  var a3Sheet=document.getElementById('a3Sheet');
+  var a3Canvas=document.getElementById('a3BeamCanvas');
+  var a3Ctx=a3Canvas?a3Canvas.getContext('2d'):null;
   var a3Tint=document.getElementById('a3Tint'), a3Glint=document.getElementById('a3Glint');
   var a3Blue=document.getElementById('a3LayerBlue'), a3Green=document.getElementById('a3LayerGreen');
   var a3Purple=document.getElementById('a3LayerPurple'), a3Gold=document.getElementById('a3LayerGold');
@@ -2745,29 +2758,220 @@ fetch('content.json?v=20261231',{cache:'no-cache'}).then(function(r){return r.ok
   var a3Btns=act3?[].slice.call(act3.querySelectorAll('[data-act3-jump]')):[];
   var a3HudDots=act3?[].slice.call(act3.querySelectorAll('[data-a3-dot]')):[];
   var act3InView=false, act3Manual=null, act3Cur=0, act3Target=0, act3Raf=0, act3LastStage=-1;
+  var a3W=0, a3H=0, a3DPR=1;
+
+  function resizeA3Canvas(){
+    if(!a3Canvas||!act3Stage)return;
+    a3W=act3Stage.clientWidth||window.innerWidth;
+    a3H=act3Stage.clientHeight||window.innerHeight;
+    a3DPR=Math.min(window.devicePixelRatio||1, a3W<=768?1.75:2);
+    a3Canvas.width=Math.round(a3W*a3DPR);
+    a3Canvas.height=Math.round(a3H*a3DPR);
+    if(a3Ctx)a3Ctx.setTransform(a3DPR,0,0,a3DPR,0,0);
+  }
+
+  // Deterministic sparkle particle seeds (100% scroll-reversible, zero jitter)
+  var A3_SEEDS=[];
+  for(var _pk=0;_pk<32;_pk++){
+    var _h1=Math.sin(_pk*127.1 + 311.7)*43758.5453; _h1-=_h1|0; if(_h1<0)_h1+=1;
+    var _h2=Math.sin(_pk*269.5 + 183.3)*43758.5453; _h2-=_h2|0; if(_h2<0)_h2+=1;
+    var _h3=Math.sin(_pk*419.2 + 97.1)*43758.5453;  _h3-=_h3|0; if(_h3<0)_h3+=1;
+    A3_SEEDS.push({
+      lag:0.012 + Math.pow(_pk/31, 1.15)*0.96,
+      side:(_pk%2===0?1:-1)*(0.25 + _h1*0.95),
+      size:1.15 + _h2*2.25,
+      phase:_h3*Math.PI*2,
+      drift:0.55 + _h1*0.9
+    });
+  }
+
+  // Brand-exact palettes engineered for high luminous contrast on BOTH dark emerald AND cream score paper
+  var A3_COLS={
+    blue:  {deep:[29,78,216],  mid:[59,130,246],  bright:[147,197,253], core:[239,246,255]},
+    green: {deep:[5,150,105],  mid:[16,185,129],  bright:[110,231,183], core:[236,253,245]},
+    purple:{deep:[109,40,217], mid:[139,92,246],  bright:[196,181,253], core:[245,243,255]},
+    gold:  {deep:[217,119,6],  mid:[245,196,81],  bright:[254,240,138], core:[255,253,235]}
+  };
+  function rgbaStr(rgb, a){
+    return 'rgba('+rgb[0]+','+rgb[1]+','+rgb[2]+','+clamp01(a).toFixed(3)+')';
+  }
+
+  // Exact pixel-measured annotation paths on Verdi La traviata ("Libiamo") 1600x910 score
+  // Each beam flies in from outside the score's left edge (sx0, sy0) -> sweeps left-to-right across (x0..x1, y) -> dissolves
+  var A3_BEAMS={
+    blue:[
+      {sx0:-0.20, sy0:-0.14, x0:0.340, x1:0.765, y:0.036, thick:1.10, delay:0.00},
+      {sx0:-0.18, sy0: 0.36, x0:0.340, x1:0.790, y:0.499, thick:0.95, delay:0.06}
+    ],
+    green:[
+      {sx0:-0.18, sy0:-0.11, x0:0.342, x1:0.515, y:0.045, thick:1.15, delay:0.00}
+    ],
+    purple:[
+      {sx0:-0.20, sy0: 0.13, x0:0.310, x1:0.860, y:0.230, thick:1.08, delay:0.00},
+      {sx0:-0.20, sy0: 0.56, x0:0.220, x1:0.868, y:0.673, thick:0.95, delay:0.06}
+    ],
+    gold:[
+      {sx0:-0.20, sy0: 0.02, x0:0.155, x1:0.870, y:0.124, thick:1.45, delay:0.00},
+      {sx0:-0.20, sy0: 0.44, x0:0.155, x1:0.870, y:0.555, thick:1.25, delay:0.06}
+    ]
+  };
+
+  function evalBeamPt(b, t, box){
+    var nx, ny;
+    if(t < 0.28){
+      // Smooth cubic Bezier fly-in from outside score edge arriving horizontally tangent at (x0, y)
+      var u=easeIO(t/0.28), inv=1-u;
+      var p0x=b.sx0, p0y=b.sy0;
+      var p1x=b.sx0 + (b.x0 - b.sx0)*0.42, p1y=b.sy0 + (b.y - b.sy0)*0.15;
+      var p2x=b.x0 - 0.14, p2y=b.y;
+      var p3x=b.x0, p3y=b.y;
+      nx=inv*inv*inv*p0x + 3*inv*inv*u*p1x + 3*inv*u*u*p2x + u*u*u*p3x;
+      ny=inv*inv*inv*p0y + 3*inv*inv*u*p1y + 3*inv*u*u*p2y + u*u*u*p3y;
+    }else if(t <= 0.86){
+      var u2=(t-0.28)/(0.86-0.28);
+      nx=b.x0 + (b.x1 - b.x0)*u2;
+      ny=b.y + Math.sin(u2*Math.PI*2)*0.0025;
+    }else{
+      var u3=(t-0.86)/(1.00-0.86);
+      nx=b.x1 + 0.10*u3;
+      ny=b.y - 0.022*u3*u3;
+    }
+    return {x:box.x + nx*box.w, y:box.y + ny*box.h};
+  }
+
+  function drawEnergyBeam(b, uRaw, box, col){
+    var u=(uRaw - b.delay)/(1 - b.delay);
+    if(!a3Ctx || u<=0.002 || u>=0.998)return;
+    var fadeIn=clamp01(u/0.08);
+    var fadeOut=clamp01((1-u)/0.14);
+    var vis=fadeIn*fadeOut;
+    if(vis<=0.004)return;
+
+    var baseW=Math.max(4.5, Math.min(11.5, box.w*0.0095)) * b.thick;
+    var tailSpan=0.28;
+    var t0=Math.max(0, u - tailSpan);
+    var steps=22;
+    var pts=[];
+    for(var i=0;i<=steps;i++){
+      var tt=t0 + (u - t0)*(i/steps);
+      pts.push(evalBeamPt(b, tt, box));
+    }
+    var tail=pts[0], head=pts[pts.length-1];
+
+    a3Ctx.save();
+    a3Ctx.lineCap='round';
+    a3Ctx.lineJoin='round';
+
+    function strokeCurve(width, grad){
+      a3Ctx.beginPath();
+      a3Ctx.moveTo(pts[0].x, pts[0].y);
+      for(var k=1;k<pts.length;k++)a3Ctx.lineTo(pts[k].x, pts[k].y);
+      a3Ctx.lineWidth=width;
+      a3Ctx.strokeStyle=grad;
+      a3Ctx.stroke();
+    }
+
+    // 1. Saturated outer halo (gives strong chromatic contrast on cream paper & emerald backdrop)
+    var gOuter=a3Ctx.createLinearGradient(tail.x, tail.y, head.x, head.y);
+    gOuter.addColorStop(0,   rgbaStr(col.deep, 0));
+    gOuter.addColorStop(0.5, rgbaStr(col.deep, 0.24*vis));
+    gOuter.addColorStop(1,   rgbaStr(col.mid,  0.48*vis));
+    strokeCurve(baseW*3.5, gOuter);
+
+    // 2. Vivid luminous mid ribbon
+    var gMid=a3Ctx.createLinearGradient(tail.x, tail.y, head.x, head.y);
+    gMid.addColorStop(0,   rgbaStr(col.mid,    0));
+    gMid.addColorStop(0.4, rgbaStr(col.mid,    0.72*vis));
+    gMid.addColorStop(0.9, rgbaStr(col.bright, 0.96*vis));
+    gMid.addColorStop(1,   rgbaStr(col.core,   0.98*vis));
+    strokeCurve(baseW*1.42, gMid);
+
+    // 3. Incandescent inner filament
+    var gCore=a3Ctx.createLinearGradient(tail.x, tail.y, head.x, head.y);
+    gCore.addColorStop(0,   rgbaStr(col.core, 0));
+    gCore.addColorStop(0.55,rgbaStr(col.core, 0.68*vis));
+    gCore.addColorStop(1,   rgbaStr([255,255,255], 0.98*vis));
+    strokeCurve(baseW*0.48, gCore);
+
+    // 4. Sparkling deterministic particle trail behind the glowing head
+    for(var pIdx=0;pIdx<A3_SEEDS.length;pIdx++){
+      var sd=A3_SEEDS[pIdx];
+      var tp=u - sd.lag*0.36;
+      if(tp<=0.005)continue;
+      var pt=evalBeamPt(b, tp, box);
+      var pt2=evalBeamPt(b, Math.max(0, tp - 0.012), box);
+      var dx=pt.x - pt2.x, dy=pt.y - pt2.y;
+      var len=Math.hypot(dx, dy)||1;
+      var nx=-dy/len, ny=dx/len;
+      var spread=(0.30 + sd.lag*1.65)*baseW*2.35*sd.side;
+      var px=pt.x + nx*spread;
+      var py=pt.y + ny*spread;
+      var twinkle=0.58 + 0.42*Math.sin(u*28 + sd.phase);
+      var pAlpha=(1 - sd.lag*0.82)*vis*twinkle;
+      if(pAlpha<=0.03)continue;
+      var r=sd.size*(baseW/6.5);
+
+      // Colored halo dot (crisp against cream paper)
+      a3Ctx.fillStyle=rgbaStr(col.deep, 0.36*pAlpha);
+      a3Ctx.beginPath(); a3Ctx.arc(px, py, r*2.35, 0, Math.PI*2); a3Ctx.fill();
+
+      // Vivid mid dot
+      a3Ctx.fillStyle=rgbaStr(col.bright, 0.88*pAlpha);
+      a3Ctx.beginPath(); a3Ctx.arc(px, py, r*1.25, 0, Math.PI*2); a3Ctx.fill();
+
+      // White-hot sparkle core
+      a3Ctx.fillStyle=rgbaStr([255,255,255], 0.96*pAlpha);
+      a3Ctx.beginPath(); a3Ctx.arc(px, py, r*0.58, 0, Math.PI*2); a3Ctx.fill();
+    }
+
+    // 5. Luminous comet head flare + subtle 4-point star glint
+    var headR=baseW*3.4;
+    var gHead=a3Ctx.createRadialGradient(head.x, head.y, 0, head.x, head.y, headR);
+    gHead.addColorStop(0,    rgbaStr([255,255,255], 0.98*vis));
+    gHead.addColorStop(0.22, rgbaStr(col.bright,    0.88*vis));
+    gHead.addColorStop(0.55, rgbaStr(col.mid,       0.42*vis));
+    gHead.addColorStop(1,    rgbaStr(col.deep,      0));
+    a3Ctx.fillStyle=gHead;
+    a3Ctx.beginPath(); a3Ctx.arc(head.x, head.y, headR, 0, Math.PI*2); a3Ctx.fill();
+
+    // Crisp 4-point starlight cross at tip
+    var rayL=baseW*2.75, rayW=baseW*0.36;
+    a3Ctx.fillStyle=rgbaStr([255,255,255], 0.92*vis);
+    a3Ctx.beginPath();
+    a3Ctx.moveTo(head.x - rayL, head.y);
+    a3Ctx.quadraticCurveTo(head.x, head.y - rayW, head.x + rayL, head.y);
+    a3Ctx.quadraticCurveTo(head.x, head.y + rayW, head.x - rayL, head.y);
+    a3Ctx.moveTo(head.x, head.y - rayL*0.85);
+    a3Ctx.quadraticCurveTo(head.x + rayW, head.y, head.x, head.y + rayL*0.85);
+    a3Ctx.quadraticCurveTo(head.x - rayW, head.y, head.x, head.y - rayL*0.85);
+    a3Ctx.fill();
+
+    a3Ctx.restore();
+  }
 
   // Piecewise C1-smooth macro camera keyframes: [p, focusX, focusY, scaleDesktop, scaleMobile]
+  // Gives generous left emerald margin for fly-in beams while magnifying each annotation row cleanly
   var A3_CAM=[
     [0.00, 0.50, 0.500, 0.92, 0.94],
-    [0.10, 0.50, 0.450, 1.06, 1.05],
-    [0.16, 0.55, 0.195, 2.02, 1.62],
-    [0.29, 0.57, 0.195, 2.08, 1.66],
-    [0.34, 0.43, 0.165, 2.34, 1.82],
-    [0.46, 0.44, 0.165, 2.40, 1.86],
-    [0.51, 0.57, 0.255, 2.04, 1.64],
-    [0.63, 0.59, 0.255, 2.10, 1.68],
-    [0.68, 0.50, 0.205, 1.76, 1.44],
-    [0.78, 0.52, 0.205, 1.80, 1.46],
+    [0.10, 0.50, 0.450, 1.05, 1.04],
+    [0.15, 0.48, 0.145, 1.72, 1.42],
+    [0.29, 0.54, 0.145, 1.78, 1.46],
+    [0.33, 0.42, 0.125, 2.02, 1.62],
+    [0.46, 0.44, 0.125, 2.08, 1.66],
+    [0.50, 0.52, 0.245, 1.76, 1.46],
+    [0.63, 0.56, 0.245, 1.82, 1.50],
+    [0.67, 0.49, 0.195, 1.56, 1.32],
+    [0.78, 0.51, 0.195, 1.60, 1.35],
     [0.87, 0.50, 0.500, 1.00, 1.00],
     [1.00, 0.50, 0.500, 1.00, 1.00]
   ];
   var A3_TINTS=[
     {op:0, bg:'none'},
-    {op:1, bg:'radial-gradient(ellipse 64% 56% at 52% 40%,rgba(59,130,246,.16) 0%,transparent 72%)'},
-    {op:1, bg:'radial-gradient(ellipse 64% 56% at 46% 38%,rgba(16,185,129,.17) 0%,transparent 72%)'},
-    {op:1, bg:'radial-gradient(ellipse 64% 56% at 54% 42%,rgba(139,92,246,.17) 0%,transparent 72%)'},
-    {op:1, bg:'radial-gradient(ellipse 64% 56% at 50% 40%,rgba(245,196,81,.16) 0%,transparent 72%)'},
-    {op:1, bg:'radial-gradient(ellipse 70% 58% at 50% 46%,rgba(245,196,81,.09) 0%,transparent 72%)'}
+    {op:1, bg:'radial-gradient(ellipse 64% 56% at 50% 40%,rgba(59,130,246,.20) 0%,transparent 72%)'},
+    {op:1, bg:'radial-gradient(ellipse 64% 56% at 45% 38%,rgba(16,185,129,.20) 0%,transparent 72%)'},
+    {op:1, bg:'radial-gradient(ellipse 64% 56% at 52% 42%,rgba(139,92,246,.20) 0%,transparent 72%)'},
+    {op:1, bg:'radial-gradient(ellipse 64% 56% at 50% 40%,rgba(245,196,81,.19) 0%,transparent 72%)'},
+    {op:1, bg:'radial-gradient(ellipse 70% 58% at 50% 46%,rgba(245,196,81,.10) 0%,transparent 72%)'}
   ];
 
   function sampleA3Cam(p, isMob){
@@ -2787,17 +2991,23 @@ fetch('content.json?v=20261231',{cache:'no-cache'}).then(function(r){return r.ok
     return {fx:last[1], fy:last[2], sc:isMob?last[4]:last[3]};
   }
 
-  function applyA3Layer(el, wipe, op){
+  // Head-locked progressive wipe: annotation stays hidden while beam flies in, then reveals pixel-for-pixel behind the beam head
+  function applyA3LayerHead(el, sweepU, x0, x1, op){
     if(!el)return;
-    var insetR=((1-wipe)*100).toFixed(2);
+    if(sweepU<=0.001){
+      el.style.clipPath='inset(0 100% 0 0)';
+      el.style.opacity='0';
+      return;
+    }
+    var xHead=sweepU>=0.999 ? 1.0 : (x0 + (x1 - x0)*sweepU);
+    var insetR=((1 - xHead)*100).toFixed(2);
     el.style.clipPath='inset(0 '+insetR+'% 0 0)';
     el.style.opacity=op.toFixed(3);
   }
-  function applyA3Sweeps(list, wipe, focusOp, settleBase){
-    var insetR=((1-wipe)*100).toFixed(2);
-    // Soft glow peaks during the active sweep and gently settles while focused
-    var sheen=Math.sin(wipe*Math.PI);
-    var op=wipe>0 ? clamp01((sheen*0.86 + settleBase*wipe) * focusOp) : 0;
+  function applyA3Sweeps(list, sweepU, focusOp, settleBase){
+    var insetR=((1-sweepU)*100).toFixed(2);
+    var sheen=Math.sin(sweepU*Math.PI);
+    var op=sweepU>0 ? clamp01((sheen*0.72 + settleBase*sweepU) * focusOp) : 0;
     for(var i=0;i<list.length;i++){
       var el=list[i];
       if(!el)continue;
@@ -2809,7 +3019,7 @@ fetch('content.json?v=20261231',{cache:'no-cache'}).then(function(r){return r.ok
   function renderAct3(p){
     if(!act3||reduced)return;
     var isMob=window.innerWidth<=640;
-    var stage=p<0.14?0:p<0.31?1:p<0.48?2:p<0.65?3:p<0.80?4:5;
+    var stage=p<0.13?0:p<0.31?1:p<0.48?2:p<0.65?3:p<0.80?4:5;
 
     // 1. Macro Camera Transform & Floating Studio Shadow
     var c=sampleA3Cam(p, isMob);
@@ -2823,34 +3033,58 @@ fetch('content.json?v=20261231',{cache:'no-cache'}).then(function(r){return r.ok
       a3Shadow.style.opacity=shOp.toFixed(3);
     }
 
-    // 2. Sequential Four-Color Reveal + Focus Dimming + Unified Restore
-    var blueWipe  =seg(p, 0.165, 0.270);
-    var greenWipe =seg(p, 0.345, 0.440);
-    var purpleWipe=seg(p, 0.515, 0.610);
-    var goldWipe  =seg(p, 0.680, 0.765);
-    var uniteU    =seg(p, 0.795, 0.865);
+    // 2. Four-Color Energy Beam Progress (0..0.28 fly-in from outside -> 0.28..0.86 paint across line -> 0.86..1.00 dissolve)
+    var blueU  =clamp01((p - 0.132)/(0.282 - 0.132));
+    var greenU =clamp01((p - 0.310)/(0.456 - 0.310));
+    var purpleU=clamp01((p - 0.484)/(0.630 - 0.484));
+    var goldU  =clamp01((p - 0.652)/(0.790 - 0.652));
+
+    var blueSweep  =clamp01((blueU   - 0.28)/(0.86 - 0.28));
+    var greenSweep =clamp01((greenU  - 0.28)/(0.86 - 0.28));
+    var purpleSweep=clamp01((purpleU - 0.28)/(0.86 - 0.28));
+    var goldSweep  =clamp01((goldU   - 0.28)/(0.86 - 0.28));
+    var uniteU     =seg(p, 0.795, 0.865);
 
     var blueFocus  =1 - seg(p, 0.295, 0.335);
     var greenFocus =seg(p, 0.320, 0.350) * (1 - seg(p, 0.465, 0.505));
     var purpleFocus=seg(p, 0.490, 0.520) * (1 - seg(p, 0.635, 0.675));
     var goldFocus  =seg(p, 0.660, 0.690) * (1 - seg(p, 0.790, 0.835));
 
-    var blueOp  =blueWipe>0   ? Math.min(1, 0.26 + 0.74*Math.max(blueFocus, uniteU))   : 0;
-    var greenOp =greenWipe>0  ? Math.min(1, 0.26 + 0.74*Math.max(greenFocus, uniteU))  : 0;
-    var purpleOp=purpleWipe>0 ? Math.min(1, 0.26 + 0.74*Math.max(purpleFocus, uniteU)) : 0;
-    var goldOp  =goldWipe>0   ? Math.min(1, 0.34 + 0.66*Math.max(goldFocus, uniteU))   : 0;
+    var blueOp  =blueSweep>0   ? Math.min(1, 0.26 + 0.74*Math.max(blueFocus, uniteU))   : 0;
+    var greenOp =greenSweep>0  ? Math.min(1, 0.26 + 0.74*Math.max(greenFocus, uniteU))  : 0;
+    var purpleOp=purpleSweep>0 ? Math.min(1, 0.26 + 0.74*Math.max(purpleFocus, uniteU)) : 0;
+    var goldOp  =goldSweep>0   ? Math.min(1, 0.34 + 0.66*Math.max(goldFocus, uniteU))   : 0;
 
-    applyA3Layer(a3Blue,   blueWipe,   blueOp);
-    applyA3Layer(a3Green,  greenWipe,  greenOp);
-    applyA3Layer(a3Purple, purpleWipe, purpleOp);
-    applyA3Layer(a3Gold,   goldWipe,   goldOp);
+    applyA3LayerHead(a3Blue,   blueSweep,   0.340, 0.785, blueOp);
+    applyA3LayerHead(a3Green,  greenSweep,  0.342, 0.515, greenOp);
+    applyA3LayerHead(a3Purple, purpleSweep, 0.220, 0.868, purpleOp);
+    applyA3LayerHead(a3Gold,   goldSweep,   0.155, 0.870, goldOp);
 
-    applyA3Sweeps(a3SwBlue,   blueWipe,   blueFocus,   0.26);
-    applyA3Sweeps(a3SwGreen,  greenWipe,  greenFocus,  0.30);
-    applyA3Sweeps(a3SwPurple, purpleWipe, purpleFocus, 0.26);
-    applyA3Sweeps(a3SwGold,   goldWipe,   goldFocus,   0.40);
+    applyA3Sweeps(a3SwBlue,   blueSweep,   blueFocus,   0.36);
+    applyA3Sweeps(a3SwGreen,  greenSweep,  greenFocus,  0.42);
+    applyA3Sweeps(a3SwPurple, purpleSweep, purpleFocus, 0.36);
+    applyA3Sweeps(a3SwGold,   goldSweep,   goldFocus,   0.46);
 
-    // 3. Unified Specular Confirmation Sheen across full score (0.875 -> 0.945)
+    // 3. Draw Luminous Energy Beams & Sparkling Particles on Full-Stage Canvas (synced to live sheet screen rect)
+    if(a3Canvas && a3Ctx && a3Sheet && act3Stage){
+      if(!a3W||!a3H)resizeA3Canvas();
+      a3Ctx.setTransform(a3DPR,0,0,a3DPR,0,0);
+      a3Ctx.clearRect(0,0,a3W,a3H);
+      var hasBeam=(blueU>0 && blueU<1) || (greenU>0 && greenU<1) || (purpleU>0 && purpleU<1) || (goldU>0 && goldU<1);
+      if(hasBeam){
+        var sr=a3Sheet.getBoundingClientRect();
+        var st=act3Stage.getBoundingClientRect();
+        var box={x:sr.left - st.left, y:sr.top - st.top, w:sr.width, h:sr.height};
+        if(box.w>10 && box.h>10){
+          if(blueU>0 && blueU<1)   A3_BEAMS.blue.forEach(function(b){drawEnergyBeam(b, blueU, box, A3_COLS.blue);});
+          if(greenU>0 && greenU<1) A3_BEAMS.green.forEach(function(b){drawEnergyBeam(b, greenU, box, A3_COLS.green);});
+          if(purpleU>0 && purpleU<1) A3_BEAMS.purple.forEach(function(b){drawEnergyBeam(b, purpleU, box, A3_COLS.purple);});
+          if(goldU>0 && goldU<1)   A3_BEAMS.gold.forEach(function(b){drawEnergyBeam(b, goldU, box, A3_COLS.gold);});
+        }
+      }
+    }
+
+    // 4. Unified Specular Confirmation Sheen across full score (0.875 -> 0.945)
     if(a3Glint){
       var gU=seg(p, 0.875, 0.945);
       var gOp=Math.sin(gU*Math.PI)*0.86;
@@ -2859,7 +3093,7 @@ fetch('content.json?v=20261231',{cache:'no-cache'}).then(function(r){return r.ok
       a3Glint.style.transform='translate3d('+gX.toFixed(1)+'%,0,0)';
     }
 
-    // 4. Subtle Ambient Mood Tint + Captions + Progress Segments + HUD Color Dots
+    // 5. Subtle Ambient Mood Tint + Captions + Progress Segments + HUD Color Dots
     if(stage!==act3LastStage){
       act3LastStage=stage;
       if(a3Tint){
@@ -2870,7 +3104,7 @@ fetch('content.json?v=20261231',{cache:'no-cache'}).then(function(r){return r.ok
       a3Caps.forEach(function(cEl, idx){cEl.classList.toggle('on', idx===stage);});
       a3Btns.forEach(function(bEl, idx){bEl.classList.toggle('on', idx===stage);});
     }
-    var litFlags=[blueWipe>0.12, greenWipe>0.12, purpleWipe>0.12, goldWipe>0.12];
+    var litFlags=[blueSweep>0.10, greenSweep>0.10, purpleSweep>0.10, goldSweep>0.10];
     a3HudDots.forEach(function(dEl, idx){dEl.classList.toggle('lit', !!litFlags[idx]);});
   }
 
@@ -2914,6 +3148,7 @@ fetch('content.json?v=20261231',{cache:'no-cache'}).then(function(r){return r.ok
     });
   });
 
+  resizeA3Canvas();
   if(act3 && 'IntersectionObserver' in window){
     new IntersectionObserver(function(es){
       act3InView=es[0].isIntersecting;
@@ -2947,7 +3182,7 @@ fetch('content.json?v=20261231',{cache:'no-cache'}).then(function(r){return r.ok
   window.addEventListener('resize', function(){
     syncChrome();
     if(act2&&!reduced){resizeA2Canvas();renderAct2(act2Manual!==null?act2Manual:readAct2P());}
-    if(act3&&!reduced)renderAct3(act3Manual!==null?act3Manual:readAct3P());
+    if(act3&&!reduced){resizeA3Canvas();renderAct3(act3Manual!==null?act3Manual:readAct3P());}
   });
   syncChrome();
 })();
