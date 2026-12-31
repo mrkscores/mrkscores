@@ -3,7 +3,7 @@
   "sections": [
     { "id": "meta", "label": "頁面標題與 SEO" },
     { "id": "nav", "label": "頂部導覽列" },
-    { "id": "hero", "label": "第一幕：品牌登場" },
+    { "id": "hero", "label": "第一幕：四色誕生" },
     { "id": "demo", "label": "實譜對比示範" },
     { "id": "pain", "label": "第二幕：歌者的痛點" },
     { "id": "act3", "label": "第三幕：四色系統" },
@@ -165,93 +165,87 @@
       "sc": "凯爷：圆眼镜、假发绑绿缎带、烛光下伏案抄谱的老抄谱员",
       "en": "Mr. K, a Bach-era copyist in round spectacles working by candlelight"
     },
-    "hero.beatBlue.tag": {
+    "hero.kicker": {
       "section": "hero",
-      "label": "鏡頭解說：藍字標籤",
-      "tc": "藍字・歌詞翻譯",
-      "sc": "蓝字・歌词翻译",
-      "en": "Blue · Lyric translation"
+      "label": "第一幕章節標記",
+      "tc": "四色誕生",
+      "sc": "四色诞生",
+      "en": "The Birth of Four Colors"
     },
-    "hero.beatBlue.title": {
+    "hero.st2.title": {
       "section": "hero",
-      "label": "鏡頭解說：藍字標題",
+      "label": "階段 2 標題（筆尖落紙）",
+      "tc": "筆尖落紙的瞬間。",
+      "sc": "笔尖落纸的瞬间。",
+      "en": "The nib meets the page."
+    },
+    "hero.st2.sub": {
+      "section": "hero",
+      "label": "階段 2 說明",
       "rich": true,
-      "tc": "{ph}唱到哪一句，{/ph}{ph}意思就在正上方。{/ph}",
-      "sc": "{ph}唱到哪一句，{/ph}{ph}意思就在正上方。{/ph}",
-      "en": "Every phrase translated right above the staff."
+      "tc": "{ph}一筆一畫，{/ph}{ph}從讀懂你的樂譜開始。{/ph}",
+      "sc": "{ph}一笔一画，{/ph}{ph}从读懂你的乐谱开始。{/ph}",
+      "en": "Every carefully prepared score begins with a single touch."
     },
-    "hero.beatBlue.desc": {
+    "hero.st3.title": {
       "section": "hero",
-      "label": "鏡頭解說：藍字說明",
-      "tc": "逐句譯成自然通順的母語，緊貼原樂句上方，再也不用邊練唱邊翻字典。",
-      "sc": "逐句译成自然通顺的母语，紧贴原乐句上方，再也不用边练唱边翻字典。",
-      "en": "Natural, contextual translations placed phrase by phrase above your vocal line — no more flipping through dictionaries."
-    },
-    "hero.beatGreen.tag": {
-      "section": "hero",
-      "label": "鏡頭解說：綠字標籤",
-      "tc": "綠字・術語翻譯",
-      "sc": "绿字・术语翻译",
-      "en": "Green · Musical markings"
-    },
-    "hero.beatGreen.title": {
-      "section": "hero",
-      "label": "鏡頭解說：綠字標題",
+      "label": "階段 3 標題（四色誕生）",
       "rich": true,
-      "tc": "{ph}速度與表情，{/ph}{ph}記號旁一眼看懂。{/ph}",
-      "sc": "{ph}速度与表情，{/ph}{ph}记号旁一眼看懂。{/ph}",
-      "en": "Tempo and expression, right beside every cue."
+      "tc": "{ph}藍、綠、紫、金，{/ph}{ph}四色誕生。{/ph}",
+      "sc": "{ph}蓝、绿、紫、金，{/ph}{ph}四色诞生。{/ph}",
+      "en": "Blue, green, purple, and gold awaken."
     },
-    "hero.beatGreen.desc": {
+    "hero.st3.sub": {
       "section": "hero",
-      "label": "鏡頭解說：綠字說明",
-      "tc": "義大利文、德文、法文音樂術語直接譯在原標記旁邊，詮釋細節不再靠猜。",
-      "sc": "意大利文、德文、法文音乐术语直接译在原标记旁边，诠释细节不再靠猜。",
-      "en": "Italian, German, and French score markings translated cleanly next to the original symbols so you never guess an inflection."
+      "label": "階段 3 說明",
+      "tc": "四種顏色，對應歌者練唱最需要的四件事。",
+      "sc": "四种颜色，对应歌者练唱最需要的四件事。",
+      "en": "Four distinct streams born directly from the copyist’s pen."
     },
-    "hero.beatPurple.tag": {
+    "hero.st4.title": {
       "section": "hero",
-      "label": "鏡頭解說：紫字標籤",
-      "tc": "紫字・IPA 音標",
-      "sc": "紫字・IPA 音标",
-      "en": "Purple · IPA diction"
-    },
-    "hero.beatPurple.title": {
-      "section": "hero",
-      "label": "鏡頭解說：紫字標題",
+      "label": "階段 4 標題（能量蔓延譜面）",
       "rich": true,
-      "tc": "{ph}逐音節精準驗算，{/ph}{ph}五語免費加選。{/ph}",
-      "sc": "{ph}逐音节精准验算，{/ph}{ph}五语免费加选。{/ph}",
-      "en": "Syllable-aligned IPA — free in five languages."
+      "tc": "{ph}四道能量，{/ph}{ph}蔓延整頁樂譜。{/ph}",
+      "sc": "{ph}四道能量，{/ph}{ph}蔓延整页乐谱。{/ph}",
+      "en": "Flowing across every measure."
     },
-    "hero.beatPurple.desc": {
+    "hero.st4.sub": {
       "section": "hero",
-      "label": "鏡頭解說：紫字說明",
-      "tc": "依古典聲樂發音文獻精準驗算，緊貼歌詞正下方；支援德、義、法、俄、英五語免費加選。",
-      "sc": "依古典声乐发音文献精准验算，紧贴歌词正下方；支持德、意、法、俄、英五语免费加选。",
-      "en": "Grounded in classical vocal diction literature and precision-verified under every syllable — free for German, Italian, French, Russian, and English."
-    },
-    "hero.beatYellow.tag": {
-      "section": "hero",
-      "label": "鏡頭解說：黃字標籤",
-      "tc": "黃字・角色高光",
-      "sc": "黄字・角色高光",
-      "en": "Yellow · Role highlight"
-    },
-    "hero.beatYellow.title": {
-      "section": "hero",
-      "label": "鏡頭解說：黃字標題",
+      "label": "階段 4 說明",
       "rich": true,
-      "tc": "{ph}你的樂句整段亮起，{/ph}{ph}排練一眼找到。{/ph}",
-      "sc": "{ph}你的乐句整段亮起，{/ph}{ph}排练一眼找到。{/ph}",
-      "en": "Your lines lit end to end for every entrance."
+      "tc": "{ph}歌詞翻譯、音樂術語、IPA 音標與角色高光，{/ph}{ph}各自就位。{/ph}",
+      "sc": "{ph}歌词翻译、音乐术语、IPA 音标与角色高光，{/ph}{ph}各自就位。{/ph}",
+      "en": "Lyrics, markings, IPA diction, and role highlights glide into place."
     },
-    "hero.beatYellow.desc": {
+    "hero.st5.title": {
       "section": "hero",
-      "label": "鏡頭解說：黃字說明",
-      "tc": "歌劇與重唱直接標亮你的聲部，分場排練翻頁瞬間鎖定進場點，全團不用等你。",
-      "sc": "歌剧与重唱直接标亮你的声部，分场排练翻页瞬间锁定进场点，全团不用等你。",
-      "en": "Your vocal part glows across dense ensemble pages so you spot every entrance the moment you turn."
+      "label": "階段 5 標題（離紙升起）",
+      "tc": "四色離紙升起。",
+      "sc": "四色离纸升起。",
+      "en": "Lifting off the page in harmony."
+    },
+    "hero.st5.sub": {
+      "section": "hero",
+      "label": "階段 5 說明",
+      "tc": "從譜面躍動而出，帶著秩序與光采。",
+      "sc": "从谱面跃动而出，带着秩序与光彩。",
+      "en": "Rising together from the engraving into clear light."
+    },
+    "hero.st6.title": {
+      "section": "hero",
+      "label": "階段 6 標題（空中匯聚）",
+      "rich": true,
+      "tc": "{ph}匯聚成{/ph}{ph}屬於歌者的印記。{/ph}",
+      "sc": "{ph}汇聚成{/ph}{ph}属于歌者的印记。{/ph}",
+      "en": "Converging into one unmistakable mark."
+    },
+    "hero.st6.sub": {
+      "section": "hero",
+      "label": "階段 6 說明",
+      "tc": "四種顏色，融合成 Mr. K Scores。",
+      "sc": "四种颜色，融合成 Mr. K Scores。",
+      "en": "Four streams united as the Mr. K Scores signature."
     },
     "hero.outroTitle": {
       "section": "hero",

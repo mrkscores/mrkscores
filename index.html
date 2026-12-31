@@ -105,73 +105,42 @@ body.over-cine .home-acct-dot{border-color:var(--brand-ink)}
   .top-lang{padding:0 8px;font-size:var(--ds-small)}
 }
 
-/* ===== ACT 1: Apple-Minimalist Cinematic Opening Film ===== */
+/* ===== ACT 1: Scene 01 — The Birth of Four Colors (Scroll-Driven Cinema Film) ===== */
 section.cine-track{position:relative;height:660svh;padding:0!important;margin:0;background:var(--brand-ink);color:var(--on-dark)}
 @media(max-width:768px){section.cine-track{height:560svh}}
 .cine-stage{
   position:sticky;top:0;height:100svh;min-height:560px;width:100%;overflow:hidden;
   background:var(--brand-ink);isolation:isolate;
 }
-/* Restrained studio emerald illumination (no busy multi-color blobs) */
-.cine-ambient{
-  position:absolute;inset:0;z-index:0;pointer-events:none;
-  background:radial-gradient(ellipse 62% 54% at 50% 48%, rgba(16,120,86,.26), rgba(6,26,19,0) 68%);
-  opacity:0.45;will-change:opacity;
-}
-.cine-tint{
-  position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;
-  background:radial-gradient(ellipse 58% 48% at 50% 42%, var(--tint-col,rgba(59,130,246,.14)), transparent 66%);
-  transition:opacity 320ms var(--ds-ease);
-}
+/* High-DPI Scroll-Driven Film Sequence + Official Vector Logo Canvas */
+.cine-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;display:block}
+/* Reduced-motion static visual showcase (hidden during animated playback) */
+.cine-static-media{display:none}
 
-/* Balanced Camera Rig + Genuine Engraved Vocal Score */
-.cine-world{position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none}
-.cine-cam{
-  position:absolute;left:50%;top:50%;
-  will-change:transform,opacity;
-}
-.cine-score{
-  position:relative;background:#FFFFFF;border-radius:14px;overflow:hidden;
-  box-shadow:0 28px 72px rgba(0,0,0,.58), 0 0 0 1px rgba(255,255,255,.14);
-  transform-origin:center center;will-change:transform,opacity,clip-path;
-}
-.cine-score::after{
-  content:"";position:absolute;inset:0;border-radius:14px;pointer-events:none;z-index:5;
-  border:1.5px solid transparent;
-  background:linear-gradient(120deg,rgba(59,130,246,.78) 0%,rgba(16,185,129,.78) 34%,rgba(139,92,246,.78) 68%,rgba(245,196,81,.85) 100%) border-box;
-  -webkit-mask:linear-gradient(#fff 0 0) padding-box,linear-gradient(#fff 0 0);
-  -webkit-mask-composite:xor;mask-composite:exclude;
-  opacity:var(--rim-op,0);transition:opacity 280ms var(--ds-ease);
-}
-.cine-score img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
-.cine-score .cine-layer{will-change:opacity,clip-path}
+/* Subtle top & bottom vignettes for WCAG AA text legibility */
+.cine-vig-top{position:absolute;left:0;right:0;top:0;height:112px;z-index:4;pointer-events:none;
+  background:linear-gradient(180deg,rgba(6,26,19,.86) 0%,rgba(6,26,19,.24) 60%,transparent 100%)}
+.cine-vig-bot{position:absolute;left:0;right:0;bottom:0;height:42%;z-index:4;pointer-events:none;
+  background:linear-gradient(0deg,rgba(6,26,19,.98) 0%,rgba(6,26,19,.86) 44%,rgba(6,26,19,.36) 76%,transparent 100%)}
 
-/* High-DPI Exact Logo + Optical Light Ribbons Canvas */
-.cine-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
-
-/* Subtle top & bottom vignettes for crisp WCAG AA readability */
-.cine-vig-top{position:absolute;left:0;right:0;top:0;height:124px;z-index:5;pointer-events:none;
-  background:linear-gradient(180deg,rgba(6,26,19,.84) 0%,rgba(6,26,19,.28) 58%,transparent 100%)}
-.cine-vig-bot{position:absolute;left:0;right:0;bottom:0;height:46%;z-index:5;pointer-events:none;
-  background:linear-gradient(0deg,rgba(6,26,19,1) 0%,rgba(6,26,19,.96) 44%,rgba(6,26,19,.70) 70%,rgba(6,26,19,.16) 88%,transparent 100%)}
-
-/* Top HUD: Score label + Skip button */
+/* Top HUD: Chapter Badge + Skip Animation */
 .cine-hud-top{
-  position:absolute;left:0;right:0;top:68px;z-index:7;
+  position:absolute;left:0;right:0;top:70px;z-index:7;
   max-width:1120px;margin:0 auto;padding:0 var(--ds-s5);
   display:flex;align-items:center;justify-content:space-between;gap:12px;pointer-events:none;
 }
-.cine-score-pill{
-  display:inline-flex;align-items:center;gap:8px;padding:4px 12px;border-radius:999px;
-  background:var(--brand-ink-2);border:1px solid rgba(255,255,255,.22);
-  color:#FFFFFF;font-size:var(--ds-small);font-weight:500;line-height:1.4;opacity:0;transform:translateY(-6px);
-  transition:opacity var(--ds-dur) var(--ds-ease),transform var(--ds-dur) var(--ds-ease);white-space:nowrap;max-width:66%;overflow:hidden;text-overflow:ellipsis;
+.cine-chapter{
+  display:inline-flex;align-items:center;gap:8px;padding:4px 12px 4px 6px;border-radius:999px;
+  background:rgba(6,26,19,.88);border:1px solid rgba(245,196,81,.36);
+  color:var(--brand-yellow);font-size:var(--ds-small);font-weight:500;line-height:1.35;white-space:nowrap;
 }
-.cine-score-pill.on{opacity:1;transform:none}
-.cine-score-pill i{width:8px;height:8px;border-radius:50%;background:var(--brand-yellow);flex:none}
+.cine-chapter .no{
+  background:var(--brand-yellow);color:var(--brand-ink);border-radius:999px;
+  padding:2px 8px;font-family:var(--mono);font-size:var(--ds-caption);font-weight:600;line-height:1.3;
+}
 .cine-skip{
   pointer-events:auto;margin-left:auto;border:1px solid rgba(255,255,255,.26);
-  background:var(--brand-ink-2);
+  background:rgba(6,26,19,.86);
   color:#FFFFFF;border-radius:999px;padding:4px 12px;min-height:32px;
   font-size:var(--ds-small);font-weight:500;line-height:1.4;text-decoration:none;white-space:nowrap;
   display:inline-flex;align-items:center;
@@ -179,58 +148,59 @@ section.cine-track{position:relative;height:660svh;padding:0!important;margin:0;
 }
 .cine-skip:hover{background:#143B2D;border-color:var(--brand-yellow)}
 
-/* Beat 0: Opening Hero Header */
+/* Stage 1 Opening Header: sits cleanly in lower scrim on desktop so Kaiye's face & pen stay 100% clear */
 .cine-intro{
-  position:absolute;left:50%;top:clamp(108px,13.5svh,136px);transform:translateX(-50%);
+  position:absolute;left:50%;bottom:clamp(124px,16svh,152px);transform:translateX(-50%);
   width:min(680px,calc(100% - 32px));text-align:center;z-index:6;
   will-change:transform,opacity;pointer-events:none;
 }
 .cine-slogan-pill{
-  display:inline-flex;align-items:center;gap:8px;padding:4px 16px;border-radius:999px;
-  background:rgba(255,255,255,.08);border:1px solid rgba(245,196,81,.44);
-  color:var(--brand-yellow);font-size:var(--ds-small);font-weight:500;line-height:1.45;margin-bottom:12px;
+  display:inline-flex;align-items:center;gap:8px;padding:4px 14px;border-radius:999px;
+  background:rgba(6,26,19,.86);border:1px solid rgba(245,196,81,.44);
+  color:var(--brand-yellow);font-size:var(--ds-small);font-weight:500;line-height:1.4;margin-bottom:8px;
 }
 .cine-intro h1{
-  margin:0 0 12px;color:#FFFFFF;font-family:var(--ds-font);font-weight:600;
+  margin:0 0 6px;color:#FFFFFF;font-family:var(--ds-font);font-weight:600;
   font-size:var(--ds-h1);line-height:1.2;
 }
-.cine-intro p{margin:0 auto;max-width:480px;font-size:var(--ds-body);font-weight:400;color:var(--on-dark-muted);line-height:1.6}
+@media(min-width:900px) and (min-aspect-ratio:115/100){
+  .cine-intro{bottom:clamp(124px,17svh,148px);width:min(820px,calc(100% - 48px))}
+  .cine-intro h1{font-size:clamp(28px,2.7vw,36px)}
+  .cine-intro h1 br{display:none}
+}
+.cine-intro p{margin:0 auto;max-width:520px;font-size:var(--ds-body);font-weight:400;color:var(--on-dark-muted);line-height:1.6}
 
-/* Beats 2-5: Editorial Feature Captions */
+/* Stages 2-6 Understated Cinema Captions */
 .cine-caps{
-  position:absolute;left:50%;bottom:clamp(132px,17svh,156px);transform:translateX(-50%);
-  width:min(600px,calc(100% - 32px));z-index:6;text-align:center;pointer-events:none;
-  min-height:136px;
+  position:absolute;left:50%;bottom:clamp(124px,16svh,152px);transform:translateX(-50%);
+  width:min(640px,calc(100% - 32px));z-index:6;text-align:center;pointer-events:none;
+  min-height:92px;
 }
 .cine-cap{
-  position:absolute;left:0;right:0;bottom:0;opacity:0;transform:translateY(16px);
-  transition:opacity var(--ds-dur) var(--ds-ease),transform var(--ds-dur) var(--ds-ease);
+  position:absolute;left:0;right:0;bottom:0;opacity:0;transform:translate3d(0,12px,0);
+  transition:opacity 280ms var(--ds-ease),transform 280ms var(--ds-ease);
 }
 .cine-cap.on{opacity:1;transform:none}
-.cine-cap-tag{
-  display:inline-flex;align-items:center;gap:8px;padding:4px 12px;border-radius:999px;
-  background:var(--brand-ink);border:1.5px solid var(--cc);color:#FFFFFF;
-  font-size:var(--ds-small);font-weight:500;line-height:1.4;margin-bottom:8px;
-}
-.cine-cap-tag i{width:8px;height:8px;border-radius:50%;background:var(--cc)}
+.cine-quad{display:inline-flex;align-items:center;gap:6px;margin-bottom:8px;padding:4px 12px;border-radius:999px;background:rgba(6,26,19,.86);border:1px solid rgba(255,255,255,.16)}
+.cine-quad i{display:block;width:8px;height:8px;border-radius:50%}
 .cine-cap h2{
-  margin:0 0 8px;color:#FFFFFF;font-family:var(--ds-font);font-weight:600;
+  margin:0 0 6px;color:#FFFFFF;font-family:var(--ds-font);font-weight:600;
   font-size:var(--ds-h2);line-height:1.25;
 }
 .cine-cap p{margin:0 auto;max-width:520px;color:var(--on-dark-muted);font-size:var(--ds-body);font-weight:400;line-height:1.6}
 
-/* Beat 6: Outro Brand Lockup (logo wordmark + brand quote in serif) */
+/* Stage 7: Final Official Logo Brand Lockup */
 .cine-outro{
-  position:absolute;left:50%;bottom:clamp(132px,17svh,160px);transform:translateX(-50%) translateY(14px);
+  position:absolute;left:50%;bottom:clamp(124px,16svh,152px);transform:translateX(-50%) translateY(14px);
   width:min(600px,calc(100% - 32px));z-index:6;text-align:center;pointer-events:none;
   opacity:0;will-change:transform,opacity;
 }
-.cine-outro .outro-word{font-size:var(--ds-h2);font-weight:600;color:#FFFFFF;line-height:1.2;margin:0 0 8px}
+.cine-outro .outro-word{font-size:var(--ds-h2);font-weight:600;color:#FFFFFF;line-height:1.2;margin:0 0 6px}
 .cine-outro .outro-word span{font-weight:400;opacity:.88}
-.cine-outro .outro-say{font-size:var(--ds-h4);font-weight:600;color:var(--brand-yellow);line-height:1.35;margin:0 0 8px}
+.cine-outro .outro-say{font-size:var(--ds-h4);font-weight:600;color:var(--brand-yellow);line-height:1.35;margin:0 0 6px}
 .cine-outro .outro-trust{margin:0;font-size:var(--ds-small);font-weight:400;color:var(--on-dark-muted);line-height:1.5}
 
-/* Bottom Persistent Bar: Scroll Hint + Beat Dots + Persistent CTA */
+/* Bottom Persistent Bar: Scroll Hint + 7 Stage Segments + Persistent CTA */
 .cine-bottom{
   position:absolute;left:50%;bottom:max(16px,env(safe-area-inset-bottom,16px));transform:translateX(-50%);
   width:min(420px,calc(100% - 32px));z-index:7;
@@ -245,7 +215,7 @@ section.cine-track{position:relative;height:660svh;padding:0!important;margin:0;
   content:"";display:block;width:100%;height:4px;border-radius:999px;
   background:rgba(255,255,255,.28);transition:background var(--ds-dur) var(--ds-ease),transform var(--ds-dur) var(--ds-ease);
 }
-.cine-dots button.on::before{background:var(--dc,var(--brand-yellow));transform:scaleY(1.35)}
+.cine-dots button.on::before{background:var(--dc,var(--brand-yellow));transform:scaleY(1.38)}
 .cine-cta-row{display:flex;align-items:center;justify-content:center;gap:12px;width:100%}
 .hero-cta{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
@@ -264,42 +234,41 @@ section.cine-track{position:relative;height:660svh;padding:0!important;margin:0;
 .cine-scroll-cue b{display:inline-block;animation:cueBob 1.9s ease-in-out infinite;color:var(--brand-yellow);font-weight:600}
 @keyframes cueBob{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
 
+/* Portrait Tablet & Mobile: place opening header cleanly ABOVE the uncropped 16:9 Kaiye frame */
+@media(max-aspect-ratio:115/100),(max-width:768px){
+  .cine-hud-top{top:62px;padding:0 var(--ds-s4)}
+  .cine-intro{top:clamp(104px,13svh,142px);bottom:auto}
+  .cine-caps{bottom:126px;min-height:86px}
+  .cine-cap h2{font-size:var(--ds-h3)}
+  .cine-outro{bottom:126px}
+}
 @media(max-width:768px){
-  .cine-hud-top{top:60px;padding:0 var(--ds-s4)}
-  .cine-intro{top:104px}
-  .cine-caps{bottom:132px;min-height:128px}
-  .cine-outro{bottom:132px}
   .hero-cta{width:100%;max-width:300px;min-height:48px}
+  .cine-dots button{width:20px}
 }
 @media(max-width:359px),(max-height:670px){
   .cine-hud-top{top:56px;padding:0 12px}
-  .cine-intro{top:96px;width:calc(100% - 24px)}
-  .cine-slogan-pill{margin-bottom:8px;padding:4px 12px}
-  .cine-intro h1{margin-bottom:8px}
+  .cine-intro{top:94px;width:calc(100% - 24px)}
+  .cine-slogan-pill{margin-bottom:6px;padding:4px 12px}
+  .cine-intro h1{margin-bottom:6px;font-size:var(--ds-h2)}
   .cine-intro p{font-size:var(--ds-body);line-height:1.5}
-  .cine-caps{bottom:120px;min-height:112px;width:calc(100% - 24px)}
-  .cine-cap-tag{margin-bottom:4px}
+  .cine-caps{bottom:112px;min-height:76px;width:calc(100% - 24px)}
   .cine-cap h2{margin-bottom:4px}
   .cine-cap p{font-size:var(--ds-body);line-height:1.5}
-  .cine-outro{bottom:120px;width:calc(100% - 24px)}
+  .cine-outro{bottom:112px;width:calc(100% - 24px)}
   .cine-bottom{bottom:12px;gap:4px}
   .hero-cta{min-height:44px}
 }
+
 /* Reduced-motion graceful static showcase */
 @media(prefers-reduced-motion:reduce){
   section.cine-track{height:auto}
-  .cine-stage{position:relative;height:auto;min-height:0;padding:88px 16px 32px;display:flex;flex-direction:column;align-items:center;gap:16px}
-  .cine-intro,.cine-caps,.cine-outro,.cine-bottom{position:static;transform:none;width:min(640px,100%);opacity:1!important}
-  .cine-intro{order:1}.cine-world{order:2}.cine-caps{order:3}.cine-outro{order:4}.cine-bottom{order:5}
-  .cine-hud-top,.cine-canvas,.cine-scroll-cue,.cine-dots,.cine-vig-top,.cine-vig-bot{display:none}
-  .cine-world{position:relative;inset:auto;width:min(680px,100%);height:auto;aspect-ratio:1600/910}
-  .cine-cam{position:relative;left:auto;top:auto;transform:none!important;width:100%;height:100%}
-  .cine-score{width:100%!important;height:100%!important;margin:0!important;transform:none!important;opacity:1!important}
-  .cine-score .cine-layer{opacity:1!important;clip-path:none!important}
-  .cine-caps{min-height:0}
-  .cine-cap{position:static;opacity:1;transform:none;margin-bottom:8px}
-  .cine-cap:not([data-beat="yellow"]){display:none}
-  .cine-outro{opacity:1!important;transform:none!important}
+  .cine-stage{position:relative;height:auto;min-height:0;padding:88px 16px 36px;display:flex;flex-direction:column;align-items:center;gap:20px}
+  .cine-canvas,.cine-hud-top,.cine-scroll-cue,.cine-dots,.cine-vig-top,.cine-vig-bot,.cine-caps{display:none}
+  .cine-intro,.cine-outro,.cine-bottom{position:static;transform:none;width:min(640px,100%);opacity:1!important}
+  .cine-static-media{display:flex;flex-direction:column;align-items:center;gap:16px;width:min(680px,100%)}
+  .cine-static-frame{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;display:block;border:1px solid rgba(255,255,255,.12)}
+  .cine-static-mark{width:120px;height:120px;display:block}
 }
 
 /* ===== Shared Wrap & Section System (8-point spacing) ===== */
@@ -1131,87 +1100,82 @@ html.lang-switching .fxr{transition:none!important}
 </header>
 
 <main id="top">
-  <!-- ===== ACT 1: Brand Opening Film (4 Continuous Minimalist Scenes) ===== -->
-  <section class="cine-track" id="cineTrack" data-dark-act="1" aria-label="Mr. K Scores">
+  <!-- ===== ACT 1: Scene 01 — The Birth of Four Colors (Scroll-Driven Cinema Sequence) ===== -->
+  <section class="cine-track" id="cineTrack" data-dark-act="1" aria-label="Mr. K Scores — The Birth of Four Colors">
     <div class="cine-stage" id="cineStage">
-      <div class="cine-ambient" id="cineAmbient" aria-hidden="true"></div>
-      <div class="cine-tint" id="cineTint" aria-hidden="true"></div>
-
-      <!-- Balanced Camera Rig + Genuine Engraved Vocal Score -->
-      <div class="cine-world" aria-hidden="true">
-        <div class="cine-cam" id="cineCam">
-          <div class="cine-score" id="cineScore">
-            <img src="assets/trav-scroll-orig.webp?v=20261229b" data-i18n-alt="hero.scoreAlt" alt="Verdi《茶花女》Libiamo 真譜標注示範" fetchpriority="high">
-            <img class="cine-layer" data-hs-layer="yellow" src="assets/trav-scroll-tc-yellow.webp?v=20261229b" alt="">
-            <img class="cine-layer" data-hs-layer="blue" src="assets/trav-scroll-tc-blue.webp?v=20261229b" alt="">
-            <img class="cine-layer" data-hs-layer="green" src="assets/trav-scroll-tc-green.webp?v=20261229b" alt="">
-            <img class="cine-layer" data-hs-layer="purple" src="assets/trav-scroll-tc-purple.webp?v=20261229b" alt="">
-          </div>
-        </div>
-      </div>
-
-      <!-- High-DPI Exact Logo + Optical Light Ribbons Canvas -->
+      <!-- High-DPI Scroll-Driven Frame Sequence + Official Vector K Logo Canvas -->
       <canvas class="cine-canvas" id="cineCanvas" aria-hidden="true"></canvas>
+
+      <!-- Reduced-motion graceful static showcase (hidden during animated scroll) -->
+      <div class="cine-static-media" aria-hidden="true">
+        <img class="cine-static-frame" src="assets/act1/birth-poster.webp?v=20261231" alt="" fetchpriority="high">
+        <img class="cine-static-mark" src="assets/brand/mrk-mark.svg?v=20261230" alt="Mr. K Scores">
+      </div>
 
       <div class="cine-vig-top" aria-hidden="true"></div>
       <div class="cine-vig-bot" aria-hidden="true"></div>
 
-      <!-- Top HUD -->
+      <!-- Top HUD: Chapter 01 Badge + Skip Animation -->
       <div class="cine-hud-top">
-        <span class="cine-score-pill" id="cineScorePill"><i></i><span data-i18n="hero.scoreTitle">Verdi —《茶花女》「Libiamo」</span></span>
+        <div class="cine-chapter"><span class="no">01</span><span data-i18n="hero.kicker">四色誕生</span></div>
         <a class="cine-skip" href="#langDemo" data-i18n="hero.skip">跳過動畫 ↓</a>
       </div>
 
-      <!-- Scene 1: The Brand Awakens -->
+      <!-- Stage 1: Kaiye Holding Fountain Pen — Opening Hero Header -->
       <div class="cine-intro" id="cineIntro">
         <div class="cine-slogan-pill" data-i18n="hero.slogan">你負責唱。剩下的，交給凱爺。</div>
         <h1 data-i18n-rich="hero.h1"><span class="ph">把樂譜交給凱爺，</span><br><span class="ph">四色標注</span><span class="ph">一次抄好。</span></h1>
         <p data-i18n-rich="hero.sub"><span class="ph">歌詞翻譯、音樂術語、IPA 音標與角色高光，</span><span class="ph">一次完成。</span></p>
       </div>
 
-      <!-- Scene 4: Four-Color Precision Annotation Captions -->
+      <!-- Stages 2-6: Restrained Cinema Captions -->
       <div class="cine-caps" id="cineCaps">
-        <div class="cine-cap" data-beat="blue" style="--cc:#3B82F6">
-          <span class="cine-cap-tag"><i></i><span data-i18n="hero.beatBlue.tag">藍字・歌詞翻譯</span></span>
-          <h2 data-i18n-rich="hero.beatBlue.title"><span class="ph">唱到哪一句，</span><span class="ph">意思就在正上方。</span></h2>
-          <p data-i18n="hero.beatBlue.desc">逐句譯成自然通順的母語，緊貼原樂句上方，再也不用邊練唱邊翻字典。</p>
+        <div class="cine-cap" data-stage="1">
+          <h2 data-i18n="hero.st2.title">筆尖落紙的瞬間。</h2>
+          <p data-i18n-rich="hero.st2.sub"><span class="ph">一筆一畫，</span><span class="ph">從讀懂你的樂譜開始。</span></p>
         </div>
-        <div class="cine-cap" data-beat="green" style="--cc:#10B981">
-          <span class="cine-cap-tag"><i></i><span data-i18n="hero.beatGreen.tag">綠字・術語翻譯</span></span>
-          <h2 data-i18n-rich="hero.beatGreen.title"><span class="ph">速度與表情，</span><span class="ph">記號旁一眼看懂。</span></h2>
-          <p data-i18n="hero.beatGreen.desc">義大利文、德文、法文音樂術語直接譯在原標記旁邊，詮釋細節不再靠猜。</p>
+        <div class="cine-cap" data-stage="2">
+          <span class="cine-quad" aria-hidden="true">
+            <i style="background:#3B82F6"></i>
+            <i style="background:#10B981"></i>
+            <i style="background:#8B5CF6"></i>
+            <i style="background:#F5C451"></i>
+          </span>
+          <h2 data-i18n-rich="hero.st3.title"><span class="ph">藍、綠、紫、金，</span><span class="ph">四色誕生。</span></h2>
+          <p data-i18n="hero.st3.sub">四種顏色，對應歌者練唱最需要的四件事。</p>
         </div>
-        <div class="cine-cap" data-beat="purple" style="--cc:#8B5CF6">
-          <span class="cine-cap-tag"><i></i><span data-i18n="hero.beatPurple.tag">紫字・IPA 音標</span></span>
-          <h2 data-i18n-rich="hero.beatPurple.title"><span class="ph">逐音節精準驗算，</span><span class="ph">五語免費加選。</span></h2>
-          <p data-i18n="hero.beatPurple.desc">依古典聲樂發音文獻精準驗算，緊貼歌詞正下方；支援德、義、法、俄、英五語免費加選。</p>
+        <div class="cine-cap" data-stage="3">
+          <h2 data-i18n-rich="hero.st4.title"><span class="ph">四道能量，</span><span class="ph">蔓延整頁樂譜。</span></h2>
+          <p data-i18n-rich="hero.st4.sub"><span class="ph">歌詞翻譯、音樂術語、IPA 音標與角色高光，</span><span class="ph">各自就位。</span></p>
         </div>
-        <div class="cine-cap" data-beat="yellow" style="--cc:#F5C451">
-          <span class="cine-cap-tag"><i></i><span data-i18n="hero.beatYellow.tag">黃字・角色高光</span></span>
-          <h2 data-i18n-rich="hero.beatYellow.title"><span class="ph">你的樂句整段亮起，</span><span class="ph">排練一眼找到。</span></h2>
-          <p data-i18n="hero.beatYellow.desc">歌劇與重唱直接標亮你的聲部，分場排練翻頁瞬間鎖定進場點，全團不用等你。</p>
+        <div class="cine-cap" data-stage="4">
+          <h2 data-i18n="hero.st5.title">四色離紙升起。</h2>
+          <p data-i18n="hero.st5.sub">從譜面躍動而出，帶著秩序與光采。</p>
+        </div>
+        <div class="cine-cap" data-stage="5">
+          <h2 data-i18n-rich="hero.st6.title"><span class="ph">匯聚成</span><span class="ph">屬於歌者的印記。</span></h2>
+          <p data-i18n="hero.st6.sub">四種顏色，融合成 Mr. K Scores。</p>
         </div>
       </div>
 
-      <!-- Final Balanced Hold Impression -->
+      <!-- Stage 7: Final Official Logo Brand Lockup -->
       <div class="cine-outro" id="cineOutro">
         <div class="outro-word">Mr. K <span>Scores</span></div>
         <div class="outro-say" data-i18n="hero.outroTitle">你負責唱。剩下的，交給凱爺。</div>
         <p class="outro-trust" data-i18n-rich="hero.outroSub"><span class="ph">註冊送 10 點</span> · <span class="ph">點數不過期</span> · <span class="ph">一般歌曲 15 分鐘內交件</span></p>
       </div>
 
-      <!-- Minimal Bottom Controls -->
+      <!-- Minimal Bottom Controls: Scroll Cue + 7 Stage Segments + Persistent CTA -->
       <div class="cine-bottom">
         <div class="cine-scroll-cue" id="cineCue"><span data-i18n="hero.scrollHint">向下滑動探索</span><b>↓</b></div>
-        <div class="cine-dots" id="cineDots" role="group" aria-label="Film progress">
-          <button type="button" data-jump="0.00" style="--dc:#faf8f4" aria-label="The Brand Awakens"></button>
-          <button type="button" data-jump="0.30" style="--dc:#D1DDD7" aria-label="Four Colors Come to Life"></button>
-          <button type="button" data-jump="0.48" style="--dc:#F5C451" aria-label="The Score Emerges"></button>
-          <button type="button" data-jump="0.61" style="--dc:#3B82F6" aria-label="Blue lyric translation"></button>
-          <button type="button" data-jump="0.70" style="--dc:#10B981" aria-label="Green musical markings"></button>
-          <button type="button" data-jump="0.79" style="--dc:#8B5CF6" aria-label="Purple IPA"></button>
-          <button type="button" data-jump="0.87" style="--dc:#F5C451" aria-label="Gold role highlight"></button>
-          <button type="button" data-jump="0.97" style="--dc:#faf8f4" aria-label="Final composition"></button>
+        <div class="cine-dots" id="cineDots" role="group" aria-label="Scene 01 progress">
+          <button type="button" class="on" data-jump="0.00" style="--dc:#FAF8F4" aria-label="Stage 1: Mr. K poised to write"></button>
+          <button type="button" data-jump="0.21" style="--dc:#F5C451" aria-label="Stage 2: Pen nib meets the score"></button>
+          <button type="button" data-jump="0.34" style="--dc:#3B82F6" aria-label="Stage 3: Birth of four colors"></button>
+          <button type="button" data-jump="0.48" style="--dc:#10B981" aria-label="Stage 4: Four colors spread across the score"></button>
+          <button type="button" data-jump="0.63" style="--dc:#8B5CF6" aria-label="Stage 5: Four colors rise from the paper"></button>
+          <button type="button" data-jump="0.77" style="--dc:#F5C451" aria-label="Stage 6: Converging into the K Logo"></button>
+          <button type="button" data-jump="0.96" style="--dc:#FAF8F4" aria-label="Stage 7: Official Mr. K Scores Logo"></button>
         </div>
         <div class="cine-cta-row">
           <a class="hero-cta" href="order/" data-i18n="hero.cta">立即交譜 →</a>
@@ -2037,400 +2001,334 @@ document.querySelectorAll('.lang-switch button').forEach(function(btn){
   });
 })();
 
-fetch('content.json?v=20261230d',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).then(function(c){
+fetch('content.json?v=20261231',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).then(function(c){
   if(c&&c.items){COPY_ITEMS=c.items;}
   applyLang(currentLang);
 }).catch(function(){applyLang(currentLang);});
 
-// ===== ACT 1: Apple-Minimalist Cinematic Opening Film Engine (4 Continuous Scenes) =====
+// ===== ACT 1: Scene 01 — The Birth of Four Colors (Scroll-Driven 84-Frame Film + Official Vector Logo) =====
 (function(){
   var track=document.getElementById('cineTrack'),
       stage=document.getElementById('cineStage'),
-      ambientEl=document.getElementById('cineAmbient'),
-      cam=document.getElementById('cineCam'),
-      scoreEl=document.getElementById('cineScore'),
       canvas=document.getElementById('cineCanvas'),
-      tint=document.getElementById('cineTint'),
-      vigBot=stage?stage.querySelector('.cine-vig-bot'):null,
       introEl=document.getElementById('cineIntro'),
       outroEl=document.getElementById('cineOutro'),
-      scorePill=document.getElementById('cineScorePill'),
       cueEl=document.getElementById('cineCue'),
       dots=[].slice.call(document.querySelectorAll('#cineDots button')),
-      caps={};
+      stageCaps=[].slice.call(document.querySelectorAll('#cineCaps .cine-cap'));
   if(!track||!stage||!canvas)return;
-  document.querySelectorAll('.cine-cap').forEach(function(el){caps[el.getAttribute('data-beat')]=el;});
-  var layers={};
-  document.querySelectorAll('.cine-layer[data-hs-layer]').forEach(function(el){layers[el.getAttribute('data-hs-layer')]=el;});
 
-  // Preload all 4 genuine score annotation layers for current + alternate languages
-  ['tc','sc','en'].forEach(function(l){
-    ['blue','green','purple','yellow'].forEach(function(k){
-      var im=new Image();im.src='assets/trav-scroll-'+l+'-'+k+'.webp?v=20261229b';
+  // Frame-sequence configuration (5 GPU-safe WebP sprite sheets <= 1680x1890, 84 frames 0..83)
+  var FW=560, FH=315, COLS=3, ROWS=6, PER_SHEET=18, TOTAL_FRAMES=84, SHEET_COUNT=5;
+  var VER='?v=20261231';
+  var posterImg=new Image();
+  posterImg.decoding='async';
+  if('fetchPriority' in posterImg)posterImg.fetchPriority='high';
+  posterImg.src='assets/act1/birth-poster.webp'+VER;
+
+  var sheets=new Array(SHEET_COUNT);
+  for(var si=0;si<SHEET_COUNT;si++){
+    (function(idx){
+      var im=new Image();
+      im.decoding='async';
+      if(idx===0 && 'fetchPriority' in im)im.fetchPriority='high';
+      im.onload=function(){
+        if(inView||manualP!==null)render(curP);
+      };
+      im.src='assets/act1/birth-s'+idx+'.webp'+VER;
+      sheets[idx]=im;
+    })(si);
+  }
+  posterImg.onload=function(){if(inView||manualP!==null)render(curP);};
+
+  // Defer Act 3 Verdi score layer preload slightly so Act 1 opening sheets get full bandwidth first
+  setTimeout(function(){
+    ['tc','sc','en'].forEach(function(l){
+      ['blue','green','purple','yellow'].forEach(function(k){
+        var im=new Image();im.src='assets/trav-scroll-'+l+'-'+k+'.webp?v=20261229b';
+      });
     });
-  });
+  },900);
 
-  // Exact original vector geometry from assets/brand/mrk-mark.svg (1024x1024, centered 510, 512.5)
+  // Piecewise scroll-to-frame knots giving each of the 7 visual stages generous, unmistakable travel
+  // [scrollProgress, frameFloat (0..83)]
+  var FRAME_KNOTS=[
+    [0.00,  0.0], // Stage 1: Kaiye sitting at desk holding gold fountain pen
+    [0.14, 17.0], // Smooth restrained push-in toward hands & pen
+    [0.27, 23.0], // Stage 2: Pen nib contacts score paper & micro-ignition (deliberate pace)
+    [0.41, 35.0], // Stage 3: Blue, Green, Purple, Gold 3D energy ribbons bloom from nib
+    [0.56, 48.0], // Stage 4: Four ribbons spread across all corners of the score
+    [0.70, 62.0], // Stage 5: Four ribbons detach cleanly from paper & rise into dark emerald air
+    [0.85, 81.5], // Stage 6: Four ribbons converge in mid-air into Mr. K Scores K Logo
+    [1.00, 83.0]  // Stage 7: Cross-fade into official vector mrk-mark.svg + specular sweep + final hold
+  ];
+
+  // Exact official Mr. K Scores K Logo vector geometry from assets/brand/mrk-mark.svg (1024x1024)
   var LOGO_PATHS={
     yellow: new Path2D('M426 537C426 537 420.8 484.5 426 469C431.2 453.5 446.2 453.8 457 444C467.8 434.2 476.7 425.8 491 410C505.3 394.2 529.7 363.8 543 349C556.3 334.2 561.2 329.5 571 321C580.8 312.5 590 305.2 602 298C614 290.8 628 283.3 643 278C658 272.7 678.5 268.5 692 266C705.5 263.5 693.7 263.5 724 263C754.3 262.5 874 263 874 263C874 263 854 271.8 844 278C834 284.2 837.3 279 814 300C790.7 321 726.7 383 704 404C681.3 425 687.3 418.8 678 426C668.7 433.2 661.5 439.3 648 447C634.5 454.7 625.2 461.7 597 472C568.8 482.3 507.5 498.2 479 509C450.5 519.8 426 537 426 537Z'),
     purple: new Path2D('M426 556C426 556 425.3 554 426 553C426.7 552 423.5 553.3 430 550C436.5 546.7 453.7 537.7 465 533C476.3 528.3 487.5 524.8 498 522C508.5 519.2 519.8 517.3 528 516C536.2 514.7 536.2 514 547 514C557.8 514 578.5 513.7 593 516C607.5 518.3 621.8 523 634 528C646.2 533 656.2 539.3 666 546C675.8 552.7 663.3 537 693 568C722.7 599 815.3 701.7 844 732C872.7 762.3 856.8 744.2 865 750C873.2 755.8 893 767 893 767C893 767 796.5 768 769 767C741.5 766 740.7 764 728 761C715.3 758 703.7 753.7 693 749C682.3 744.3 673.5 739.5 664 733C654.5 726.5 654.3 729.8 636 710C617.7 690.2 573 634.8 554 614C535 593.2 529.3 591.2 522 585C514.7 578.8 517.2 580.7 510 577C502.8 573.3 488.5 566.3 479 563C469.5 559.7 461.8 558.2 453 557C444.2 555.8 426 556 426 556Z'),
-    green: new Path2D('M384 598L384 301L425 257L425 627Z')
+    green:  new Path2D('M384 598L384 301L425 257L425 627Z')
   };
 
-  // Four independent light streams & exact genuine Verdi score annotation zones (normalized 1600x910)
-  var STREAMS={
-    blue:   {rgb:[59,130,246], hex:'#3B82F6', logoPt:[272,670], c1:[-0.28, 0.14], c2:[-0.18,-0.16], scoreA:[0.34,0.038], scoreB:[0.77,0.038], botA:[0.35,0.502], botB:[0.78,0.502], relA:0.18, relB:0.43, sweepA:0.55, sweepB:0.64},
-    green:  {rgb:[16,185,129], hex:'#10B981', logoPt:[405,360], c1:[-0.16,-0.26], c2:[-0.04,-0.18], scoreA:[0.34,0.046], scoreB:[0.52,0.046], botA:null,          botB:null,          relA:0.20, relB:0.44, sweepA:0.65, sweepB:0.73},
-    purple: {rgb:[139,92,246], hex:'#8B5CF6', logoPt:[650,635], c1:[ 0.28, 0.18], c2:[ 0.18, 0.08], scoreA:[0.31,0.232], scoreB:[0.85,0.232], botA:[0.23,0.672], botB:[0.86,0.672], relA:0.22, relB:0.45, sweepA:0.74, sweepB:0.82},
-    yellow: {rgb:[245,196,81], hex:'#F5C451', logoPt:[645,355], c1:[ 0.26,-0.22], c2:[ 0.16,-0.12], scoreA:[0.16,0.126], scoreB:[0.86,0.126], botA:[0.16,0.558], botB:[0.86,0.558], relA:0.19, relB:0.44, sweepA:0.83, sweepB:0.90}
-  };
-  var ORDER=['blue','green','purple','yellow'];
-
-  // Dedicated offscreen buffer for razor-sharp logo + source-atop specular sheen
+  // Dedicated offscreen Retina buffer for crisp vector Logo + diagonal source-atop specular sheen
   var logoBuf=document.createElement('canvas');
   logoBuf.width=640; logoBuf.height=640;
   var lctx=logoBuf.getContext('2d');
 
-  var ctx=canvas.getContext('2d'), W=0, H=0, DPR=1, baseW=600, baseH=341, mobile=false;
+  var ctx=canvas.getContext('2d'), W=0, H=0, DPR=1;
   var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var targetP=0, curP=0, manualP=null, inView=true, rafId=0, timeSec=0;
+  var targetP=0, curP=0, manualP=null, inView=true, rafId=0, lastStage=-1;
 
   function clamp01(v){return v<0?0:v>1?1:v;}
-  function lerp(a,b,u){return a+(b-a)*u;}
   function easeIO(u){u=clamp01(u);return u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;}
-  function easeOut(u){u=clamp01(u);return 1-Math.pow(1-u,3);}
   function seg(p,a,b){return easeIO((p-a)/((b-a)||1));}
 
-  function resize(){
-    W=stage.clientWidth||window.innerWidth;
-    H=stage.clientHeight||window.innerHeight;
-    mobile=W<=768;
-    DPR=Math.min(window.devicePixelRatio||1, mobile?1.75:2);
-    canvas.width=Math.round(W*DPR);
-    canvas.height=Math.round(H*DPR);
-    baseW=Math.min(W*(mobile?0.92:0.62), H*(mobile?0.52:0.44)*(1600/910), 820);
-    baseH=baseW*(910/1600);
-    scoreEl.style.width=baseW.toFixed(1)+'px';
-    scoreEl.style.height=baseH.toFixed(1)+'px';
-    scoreEl.style.marginLeft=(-baseW/2).toFixed(1)+'px';
-    scoreEl.style.marginTop=(-baseH/2).toFixed(1)+'px';
-  }
-
-  function logoScreen(pt, scale, cx, cy){
-    return [cx+(pt[0]-510)*scale, cy+(pt[1]-512.5)*scale];
-  }
-
-  function cubicBez(p0,p1,p2,p3,t){
-    var mt=1-t, mt2=mt*mt, t2=t*t;
-    return [
-      mt2*mt*p0[0] + 3*mt2*t*p1[0] + 3*mt*t2*p2[0] + t2*t*p3[0],
-      mt2*mt*p0[1] + 3*mt2*t*p1[1] + 3*mt*t2*p2[1] + t2*t*p3[1]
-    ];
-  }
-
-  // Restrained, deliberate Apple product-film camera framing (never fast or chaotic)
-  // [p, focusX, focusY, zoomMobile, zoomDesktop, vyMobile, vyDesktop]
-  var CAM_KF=[
-    [0.00, 0.50, 0.46, 0.94, 0.94, 0.42, 0.37],
-    [0.42, 0.50, 0.46, 0.96, 0.96, 0.42, 0.37], // Scene 3: Score unfolds cleanly at center
-    [0.54, 0.50, 0.46, 1.00, 1.00, 0.41, 0.37], // Central balanced score focus
-    [0.60, 0.52, 0.38, 1.08, 1.05, 0.39, 0.36], // Scene 4a: Subtle blue lyrics emphasis
-    [0.69, 0.48, 0.38, 1.10, 1.05, 0.39, 0.36], // Scene 4b: Subtle green markings emphasis
-    [0.78, 0.52, 0.42, 1.08, 1.05, 0.39, 0.36], // Scene 4c: Subtle purple IPA emphasis
-    [0.86, 0.50, 0.46, 1.02, 1.02, 0.40, 0.36], // Scene 4d: Gold vocal passage emphasis
-    [0.92, 0.50, 0.48, 0.98, 1.00, 0.40, 0.37], // Final hold: Calm, perfectly balanced composition
-    [1.00, 0.50, 0.48, 0.98, 1.00, 0.40, 0.37]
-  ];
-  function evalCam(p){
-    for(var i=1;i<CAM_KF.length;i++){
-      if(p<=CAM_KF[i][0]){
-        var a=CAM_KF[i-1], b=CAM_KF[i], u=easeIO((p-a[0])/((b[0]-a[0])||1));
-        return {
-          fx:lerp(a[1],b[1],u),
-          fy:lerp(a[2],b[2],u),
-          zoom:lerp(mobile?a[3]:a[4], mobile?b[3]:b[4], u),
-          vy:lerp(mobile?a[5]:a[6], mobile?b[5]:b[6], u)
-        };
+  function mapScrollToFrame(p){
+    p=clamp01(p);
+    for(var i=0;i<FRAME_KNOTS.length-1;i++){
+      var a=FRAME_KNOTS[i], b=FRAME_KNOTS[i+1];
+      if(p<=b[0]){
+        var u=(p-a[0])/((b[0]-a[0])||1);
+        return a[1]+(b[1]-a[1])*u;
       }
     }
-    var last=CAM_KF[CAM_KF.length-1];
-    return {fx:last[1],fy:last[2],zoom:mobile?last[3]:last[4],vy:mobile?last[5]:last[6]};
+    return TOTAL_FRAMES-1;
   }
 
-  // Scene 1: Exact original K symbol with refined studio glow & delicate diagonal specular sheen
-  function drawExactLogoWithSheen(cx, cy, drawSize, alpha, glow, sheenU){
-    if(alpha<=0.005)return;
-    var B=640, sc=B/820;
+  // Responsive 16:9 cinema rect: full-bleed on 16:9 desktop, zero-crop contain-width on iPad & portrait mobile
+  function calcFrameRect(){
+    var vidAR=FW/FH; // 1.7778
+    var vpAR=W/Math.max(1,H);
+    var vw, vh, vx, vy;
+    if(vpAR>=1.62 && vpAR<=1.88){
+      // Standard 16:9 / 16:10 widescreen: clean edge-to-edge cinema fill
+      vw=W; vh=W/vidAR;
+      if(vh<H){vh=H;vw=H*vidAR;}
+      vx=(W-vw)*0.5;
+      vy=(H-vh)*0.45;
+    }else if(vpAR>1.88){
+      // Ultra-wide monitor: fit full height so nib & rising energy never crop vertically
+      vh=H; vw=H*vidAR;
+      vx=(W-vw)*0.5; vy=0;
+    }else if(vpAR>=1.15){
+      // iPad landscape / square-ish desktop: full width visible, zero horizontal crop
+      vw=W; vh=W/vidAR;
+      vx=0; vy=(H-vh)*0.43;
+    }else{
+      // Portrait iPad & Mobile: 100% horizontal visibility nestled cleanly between opening header & bottom CTA
+      vw=W; vh=W/vidAR;
+      vx=0;
+      var cy=W<=359 ? H*0.525 : (W<=768 ? H*0.515 : H*0.50);
+      vy=cy - vh*0.5;
+    }
+    return {x:vx, y:vy, w:vw, h:vh, portrait:vpAR<1.15};
+  }
 
-    // 1. Render exact vector logo onto offscreen buffer
+  function sheetReady(s){
+    var im=sheets[s];
+    return !!(im && im.complete && im.naturalWidth>0);
+  }
+  function frameReady(idx){
+    return sheetReady(Math.floor(idx/PER_SHEET));
+  }
+  function drawSingleFrame(idx, rect, alpha){
+    if(alpha<=0.002)return;
+    idx=Math.max(0, Math.min(TOTAL_FRAMES-1, idx));
+    var s=Math.floor(idx/PER_SHEET);
+    ctx.save();
+    ctx.globalAlpha=alpha;
+    if(sheetReady(s)){
+      var local=idx - s*PER_SHEET;
+      var col=local % COLS, row=Math.floor(local/COLS);
+      ctx.drawImage(sheets[s], col*FW, row*FH, FW, FH, rect.x, rect.y, rect.w, rect.h);
+    }else{
+      // Graceful fallback while sheet streams: nearest loaded frame or instant 15KB poster (zero blank flash)
+      var drawn=false;
+      for(var d=1;d<=TOTAL_FRAMES;d++){
+        var cand=idx-d;
+        if(cand>=0 && frameReady(cand)){
+          var cs=Math.floor(cand/PER_SHEET), cl=cand-cs*PER_SHEET;
+          ctx.drawImage(sheets[cs], (cl%COLS)*FW, Math.floor(cl/COLS)*FH, FW, FH, rect.x, rect.y, rect.w, rect.h);
+          drawn=true; break;
+        }
+      }
+      if(!drawn && posterImg.complete && posterImg.naturalWidth>0){
+        ctx.drawImage(posterImg, 0, 0, FW, FH, rect.x, rect.y, rect.w, rect.h);
+      }
+    }
+    ctx.restore();
+  }
+
+  function drawEdgeFeathers(rect){
+    // Softly melt 16:9 cinema edges into #061A13 on portrait/non-16:9 viewports
+    if(rect.y>1){
+      var fTop=Math.min(rect.h*0.14, 44);
+      var gT=ctx.createLinearGradient(0, rect.y, 0, rect.y+fTop);
+      gT.addColorStop(0,'rgba(6,26,19,1)');
+      gT.addColorStop(1,'rgba(6,26,19,0)');
+      ctx.fillStyle=gT;
+      ctx.fillRect(0, rect.y-1, W, fTop+2);
+    }
+    if(rect.y+rect.h < H-1){
+      var fBot=Math.min(rect.h*0.14, 44);
+      var gB=ctx.createLinearGradient(0, rect.y+rect.h-fBot, 0, rect.y+rect.h);
+      gB.addColorStop(0,'rgba(6,26,19,0)');
+      gB.addColorStop(1,'rgba(6,26,19,1)');
+      ctx.fillStyle=gB;
+      ctx.fillRect(0, rect.y+rect.h-fBot, W, fBot+2);
+    }
+    if(rect.x>1){
+      var fSide=Math.min(rect.w*0.09, 64);
+      var gL=ctx.createLinearGradient(rect.x, 0, rect.x+fSide, 0);
+      gL.addColorStop(0,'rgba(6,26,19,1)');
+      gL.addColorStop(1,'rgba(6,26,19,0)');
+      ctx.fillStyle=gL;
+      ctx.fillRect(rect.x-1, 0, fSide+2, H);
+      var gR=ctx.createLinearGradient(rect.x+rect.w-fSide, 0, rect.x+rect.w, 0);
+      gR.addColorStop(0,'rgba(6,26,19,0)');
+      gR.addColorStop(1,'rgba(6,26,19,1)');
+      ctx.fillStyle=gR;
+      ctx.fillRect(rect.x+rect.w-fSide, 0, fSide+2, H);
+    }
+  }
+
+  function renderOfficialLogo(rect, alpha, liftU, sheenU){
+    if(alpha<=0.002)return;
+    var S=logoBuf.width/1024;
     lctx.setTransform(1,0,0,1,0,0);
-    lctx.clearRect(0,0,B,B);
+    lctx.clearRect(0,0,logoBuf.width,logoBuf.height);
     lctx.save();
-    lctx.translate(B*0.5, B*0.5);
-    lctx.scale(sc, sc);
-    lctx.translate(-510, -512.5);
-
-    // Blue notehead
+    lctx.scale(S,S);
+    // Exact 4 brand elements from assets/brand/mrk-mark.svg
     lctx.save();
     lctx.translate(271.8, 669.6);
-    lctx.rotate(-14.61*Math.PI/180);
+    lctx.rotate(-14.61 * Math.PI / 180);
     lctx.fillStyle='#3B82F6';
     lctx.beginPath();
-    lctx.ellipse(0,0,149.1,86.7,0,0,Math.PI*2);
+    lctx.ellipse(0, 0, 149.1, 86.7, 0, 0, Math.PI*2);
     lctx.fill();
     lctx.restore();
-    // Gold upper wing
+
     lctx.fillStyle='#F5C451';
     lctx.fill(LOGO_PATHS.yellow);
-    // Purple lower wing
     lctx.fillStyle='#8B5CF6';
     lctx.fill(LOGO_PATHS.purple);
-    // Green stem
     lctx.fillStyle='#10B981';
     lctx.fill(LOGO_PATHS.green);
 
-    // 2. Delicate specular reflection traveling cleanly across ONLY the 4 K sections
-    if(sheenU>-0.2 && sheenU<1.2){
-      lctx.setTransform(1,0,0,1,0,0);
+    // Restrained diagonal specular reflection across official vector strokes (matches GIF f_086..f_099 without dithering)
+    if(sheenU>0.001 && sheenU<0.999){
       lctx.globalCompositeOperation='source-atop';
-      var sx=lerp(-B*0.35, B*1.35, sheenU);
-      var grd=lctx.createLinearGradient(sx-120, 0, sx+120, B*0.85);
-      grd.addColorStop(0.00,'rgba(255,255,255,0)');
-      grd.addColorStop(0.36,'rgba(255,255,255,0.06)');
-      grd.addColorStop(0.50,'rgba(255,255,255,0.44)');
-      grd.addColorStop(0.64,'rgba(255,255,255,0.06)');
-      grd.addColorStop(1.00,'rgba(255,255,255,0)');
-      lctx.fillStyle=grd;
-      lctx.fillRect(0,0,B,B);
+      var sx=-260 + sheenU*1560;
+      var sg=lctx.createLinearGradient(sx-190, 220, sx+190, 780);
+      sg.addColorStop(0,'rgba(255,255,255,0)');
+      sg.addColorStop(0.42,'rgba(255,252,240,0.08)');
+      sg.addColorStop(0.50,'rgba(255,255,255,0.52)');
+      sg.addColorStop(0.58,'rgba(255,252,240,0.08)');
+      sg.addColorStop(1,'rgba(255,255,255,0)');
+      lctx.fillStyle=sg;
+      lctx.fillRect(0,0,1024,1024);
       lctx.globalCompositeOperation='source-over';
     }
     lctx.restore();
 
-    // 3. Soft restrained ambient glow behind the four colored sections (zero glare / particles)
-    if(glow>0.01){
-      ctx.save();
-      ctx.globalAlpha=alpha*glow*0.26;
-      var scale=drawSize/820;
-      ORDER.forEach(function(k){
-        var st=STREAMS[k];
-        var pt=logoScreen(st.logoPt, scale, cx, cy);
-        var rad=drawSize*0.34;
-        var g=ctx.createRadialGradient(pt[0],pt[1],0,pt[0],pt[1],rad);
-        g.addColorStop(0,'rgba('+st.rgb[0]+','+st.rgb[1]+','+st.rgb[2]+',0.72)');
-        g.addColorStop(0.55,'rgba('+st.rgb[0]+','+st.rgb[1]+','+st.rgb[2]+',0.16)');
-        g.addColorStop(1,'rgba('+st.rgb[0]+','+st.rgb[1]+','+st.rgb[2]+',0)');
-        ctx.fillStyle=g;
-        ctx.beginPath();ctx.arc(pt[0],pt[1],rad,0,Math.PI*2);ctx.fill();
-      });
-      ctx.restore();
-    }
+    // Pixel-exact match to converged K Logo in frame 83 (cx=48.93%, cy=50.32%, box=0.9816*vh)
+    // On final hold, gently lift vertically so Mr. K Scores wordmark sits cleanly below with generous space
+    var box=rect.h * 0.9816;
+    if(rect.portrait) box=Math.max(box, Math.min(W*0.64, 300));
+    var cx=rect.x + rect.w*0.4893;
+    var baseCy=rect.y + rect.h*0.5032;
+    var targetCy=rect.portrait ? Math.min(baseCy, H*0.415) : Math.min(baseCy, H*0.395);
+    var cy=baseCy + (targetCy - baseCy)*liftU;
 
-    // 4. Composite razor-sharp original logo onto main canvas (perfectly still, exact proportions)
     ctx.save();
+    // Subtle deep-emerald studio aura behind the official vector mark
+    var aura=ctx.createRadialGradient(cx, cy, box*0.08, cx, cy, box*0.68);
+    aura.addColorStop(0,'rgba(22,94,68,'+(0.28*alpha).toFixed(3)+')');
+    aura.addColorStop(0.55,'rgba(10,48,35,'+(0.12*alpha).toFixed(3)+')');
+    aura.addColorStop(1,'rgba(6,26,19,0)');
+    ctx.fillStyle=aura;
+    ctx.fillRect(cx-box*0.72, cy-box*0.72, box*1.44, box*1.44);
+
     ctx.globalAlpha=alpha;
-    ctx.drawImage(logoBuf, cx-drawSize*0.5, cy-drawSize*0.5, drawSize, drawSize);
+    ctx.drawImage(logoBuf, cx - box*0.498, cy - box*0.500, box, box);
     ctx.restore();
   }
 
-  // Sleek, restrained optical light ribbon (precision geometry, zero particles or explosive flares)
-  function drawOpticalStream(pts, rgb, alpha, thickness){
-    if(alpha<=0.01||pts.length<2)return;
-    var r=rgb[0], g=rgb[1], b=rgb[2], n=pts.length;
-    ctx.save();
-    ctx.lineCap='round'; ctx.lineJoin='round';
-
-    for(var i=1;i<n;i++){
-      var u=i/(n-1);
-      var env=Math.sin(Math.min(1, u)*Math.PI*0.88);
-      var taper=0.22 + 0.78*Math.pow(u, 1.15);
-      var segA=alpha*(0.08 + 0.92*env);
-      var p0=pts[i-1], p1=pts[i];
-
-      // Restrained soft halo
-      ctx.beginPath();ctx.moveTo(p0[0],p0[1]);ctx.lineTo(p1[0],p1[1]);
-      ctx.strokeStyle='rgba('+r+','+g+','+b+','+(segA*0.16).toFixed(3)+')';
-      ctx.lineWidth=Math.max(2, thickness*2.6*taper);
-      ctx.stroke();
-
-      // Precision brand-color optical fiber
-      ctx.strokeStyle='rgba('+r+','+g+','+b+','+(segA*0.78).toFixed(3)+')';
-      ctx.lineWidth=Math.max(1.2, thickness*taper);
-      ctx.stroke();
-
-      // Fine luminous silk spine
-      ctx.strokeStyle='rgba(255,255,255,'+(segA*0.56).toFixed(3)+')';
-      ctx.lineWidth=Math.max(0.7, thickness*0.28*taper);
-      ctx.stroke();
-    }
-
-    // Refined small optical tip (no flashy starburst)
-    var tip=pts[n-1];
-    var tr=thickness*1.9;
-    var tg=ctx.createRadialGradient(tip[0],tip[1],0,tip[0],tip[1],tr);
-    tg.addColorStop(0,'rgba(255,255,255,'+(alpha*0.85).toFixed(3)+')');
-    tg.addColorStop(0.45,'rgba('+r+','+g+','+b+','+(alpha*0.48).toFixed(3)+')');
-    tg.addColorStop(1,'rgba('+r+','+g+','+b+',0)');
-    ctx.fillStyle=tg;
-    ctx.beginPath();ctx.arc(tip[0],tip[1],tr,0,Math.PI*2);ctx.fill();
-    ctx.restore();
+  function resize(){
+    W=stage.clientWidth||window.innerWidth;
+    H=stage.clientHeight||window.innerHeight;
+    DPR=Math.min(window.devicePixelRatio||1, W<=768?1.75:2);
+    canvas.width=Math.round(W*DPR);
+    canvas.height=Math.round(H*DPR);
+    ctx.setTransform(DPR,0,0,DPR,0,0);
   }
 
   function render(p){
+    if(reduced)return;
+    p=clamp01(p);
     ctx.setTransform(DPR,0,0,DPR,0,0);
-    ctx.clearRect(0,0,W,H);
 
-    // Subtle emerald studio illumination rises gently across Scene 1
-    if(ambientEl){
-      var amb=0.45 + 0.55*easeOut(Math.min(1, p*5.5 + (p<0.02 ? 0.35+0.25*Math.sin(timeSec*0.9) : 0)));
-      ambientEl.style.opacity=amb.toFixed(3);
-    }
+    // Clear stage with exact brand deep emerald
+    ctx.fillStyle='#061A13';
+    ctx.fillRect(0,0,W,H);
 
-    // Exact logo sizing & perfectly still center placement in Scene 1
-    var shortH=H<680;
-    var logoDraw=Math.min(W*(mobile?0.48:0.28), H*(shortH?0.29:0.34), 296);
-    var logoScale=logoDraw/820;
-    var logoCX=W*0.5;
-    var logoCY=H*(mobile?(shortH?0.57:0.56):0.56);
+    var rect=calcFrameRect();
+    var frameF=mapScrollToFrame(p);
+    var f0=Math.floor(frameF);
+    var f1=Math.min(TOTAL_FRAMES-1, f0+1);
+    var frac=frameF - f0;
 
-    // ===== SCENE 1: The Brand Awakens (0.00 -> 0.24) =====
-    var logoOp=1 - seg(p, 0.20, 0.31);
-    var idleCycle=(timeSec%4.8)/4.8;
-    var idleSheen=idleCycle<0.46 ? easeIO(idleCycle/0.46) : -0.5;
-    var sheenU=p<0.02 ? idleSheen : lerp(-0.1, 1.15, seg(p, 0.01, 0.18));
-    var logoGlow=lerp(0.28, 0.95, seg(p, 0.02, 0.19));
-    drawExactLogoWithSheen(logoCX, logoCY, logoDraw, logoOp, logoGlow, sheenU);
+    // Cross-fade from converged raster frame 81..83 into crisp official vector mrk-mark.svg
+    var logoBridge=seg(p, 0.805, 0.865);
+    var rasterAlpha=1 - logoBridge;
 
-    // ===== SCENE 3: The Classical Vocal Score Emerges (0.38 -> 0.55) =====
-    var camState=evalCam(p);
-    var unfold=seg(p, 0.39, 0.54);
-    var dx=(0.5-camState.fx)*baseW;
-    var dy=(0.5-camState.fy)*baseH;
-    var tx=dx*camState.zoom;
-    var ty=(camState.vy-0.5)*H + dy*camState.zoom;
-
-    cam.style.opacity=unfold.toFixed(3);
-    if(vigBot)vigBot.style.opacity=unfold.toFixed(3);
-    cam.style.transform='translate3d('+tx.toFixed(1)+'px,'+ty.toFixed(1)+'px,0)';
-    scoreEl.style.transform='scale('+camState.zoom.toFixed(4)+')';
-    var insetX=((1-unfold)*46).toFixed(2);
-    scoreEl.style.clipPath=unfold>=0.995 ? 'none' : 'inset(0 '+insetX+'% 0 '+insetX+'% round 14px)';
-
-    // Subtle colored hairline border accents around emerging & completed score
-    var rimOp=seg(p, 0.42, 0.56)*0.78 + seg(p, 0.90, 0.96)*0.18;
-    scoreEl.style.setProperty('--rim-op', clamp01(rimOp).toFixed(3));
-
-    function scoreToScreen(nx, ny){
-      return [
-        W*0.5 + tx + (nx-0.5)*baseW*camState.zoom,
-        H*0.5 + ty + (ny-0.5)*baseH*camState.zoom
-      ];
-    }
-
-    var ribThick=mobile?3.4:4.6;
-    var centerTarget=[W*0.5 + tx, H*0.5 + ty];
-
-    // ===== SCENE 2 (Four Light Streams) + SCENE 4 (Four-Color Score Annotations) =====
-    ORDER.forEach(function(k){
-      var s=STREAMS[k];
-      var layerEl=layers[k];
-
-      // Scene 2: Independent smooth cubic Bezier streams flowing out from K -> converging on center score
-      if(p>0.16 && p<0.50){
-        var u=seg(p, s.relA, s.relB);
-        if(u>0.005){
-          var p0=logoScreen(s.logoPt, logoScale, logoCX, logoCY);
-          var p3=centerTarget;
-          var p1=[logoCX + W*s.c1[0], logoCY + H*s.c1[1]];
-          var p2=[centerTarget[0] + W*s.c2[0], centerTarget[1] + H*s.c2[1]];
-          var pts=[], N=30;
-          var tail=Math.max(0, u-0.58);
-          for(var i=0;i<=N;i++){
-            pts.push(cubicBez(p0, p1, p2, p3, lerp(tail, u, i/N)));
-          }
-          var al=seg(p, s.relA, s.relA+0.04)*(1 - seg(p, s.relB-0.02, s.relB+0.04));
-          drawOpticalStream(pts, s.rgb, al, ribThick);
-        }
+    if(rasterAlpha>0.002){
+      drawSingleFrame(f0, rect, rasterAlpha);
+      if(frac>0.02 && f1!==f0 && frameReady(f0) && frameReady(f1)){
+        drawSingleFrame(f1, rect, frac * rasterAlpha);
       }
-
-      // Scene 4: Sequential four-color reveal on genuine Verdi score (all 4 remain visible in final balanced hold!)
-      var rev=seg(p, s.sweepA, s.sweepB);
-      if(layerEl){
-        layerEl.style.opacity=rev.toFixed(3);
-        layerEl.style.clipPath=rev>=0.995 ? 'none' : 'inset(0 '+((1-rev)*100).toFixed(1)+'% 0 0)';
-      }
-
-      // Clean precision optical highlight sweep tracing each genuine annotation band
-      if(p>s.sweepA-0.015 && p<s.sweepB+0.03){
-        var swU=seg(p, s.sweepA, s.sweepB);
-        var a1=scoreToScreen(s.scoreA[0], s.scoreA[1]);
-        var b1=scoreToScreen(s.scoreB[0], s.scoreB[1]);
-        var swPts=[];
-        var headX=lerp(a1[0], b1[0], swU);
-        var tailX=lerp(a1[0], b1[0], Math.max(0, swU-0.42));
-        for(var j=0;j<=16;j++)swPts.push([lerp(tailX, headX, j/16), a1[1]]);
-        var swAl=seg(p, s.sweepA-0.01, s.sweepA+0.02)*(1 - seg(p, s.sweepB-0.015, s.sweepB+0.025));
-        drawOpticalStream(swPts, s.rgb, swAl*0.92, ribThick*0.82);
-
-        if(s.botA){
-          var a2=scoreToScreen(s.botA[0], s.botA[1]);
-          var b2=scoreToScreen(s.botB[0], s.botB[1]);
-          var bPts=[];
-          var bhX=lerp(a2[0], b2[0], swU);
-          var btX=lerp(a2[0], b2[0], Math.max(0, swU-0.42));
-          for(var bj=0;bj<=14;bj++)bPts.push([lerp(btX, bhX, bj/14), a2[1]]);
-          drawOpticalStream(bPts, s.rgb, swAl*0.76, ribThick*0.72);
-        }
-      }
-    });
-
-    // Subtle soft convergence glow right as the score unfolds in Scene 3
-    var convAl=seg(p, 0.36, 0.43)*(1 - seg(p, 0.46, 0.54));
-    if(convAl>0.01){
-      ctx.save();
-      var cr=Math.min(W,H)*0.22;
-      var cg=ctx.createRadialGradient(centerTarget[0],centerTarget[1],0,centerTarget[0],centerTarget[1],cr);
-      cg.addColorStop(0,'rgba(245,196,81,'+(convAl*0.24).toFixed(3)+')');
-      cg.addColorStop(0.55,'rgba(16,185,129,'+(convAl*0.10).toFixed(3)+')');
-      cg.addColorStop(1,'rgba(6,26,19,0)');
-      ctx.fillStyle=cg;
-      ctx.beginPath();ctx.arc(centerTarget[0],centerTarget[1],cr,0,Math.PI*2);ctx.fill();
-      ctx.restore();
+      drawEdgeFeathers(rect);
     }
 
-    // Intro text fades smoothly as Scene 2 starts
-    var introOp=1 - seg(p, 0.14, 0.24);
-    introEl.style.opacity=introOp.toFixed(3);
-    introEl.style.transform='translateX(-50%) translateY('+(-18*(1-introOp)).toFixed(1)+'px)';
+    // Stage 7: Official Mr. K Scores Vector Logo + Diagonal Specular Sheen + Serene Final Hold
+    var liftU=seg(p, 0.855, 0.935);
+    var sheenU=seg(p, 0.865, 0.945);
+    renderOfficialLogo(rect, logoBridge, liftU, sheenU);
 
-    // Final balanced hold brand impression (0.91 -> 1.00) alongside the completed 4-color score
-    var outroOp=seg(p, 0.91, 0.96);
-    outroEl.style.opacity=outroOp.toFixed(3);
-    outroEl.style.transform='translateX(-50%) translateY('+(12*(1-outroOp)).toFixed(1)+'px)';
+    // 7-Stage UI Choreography (strictly matching the 7 visual beats)
+    var stageIdx=p<0.14?0 : p<0.27?1 : p<0.41?2 : p<0.56?3 : p<0.70?4 : p<0.85?5 : 6;
 
-    scorePill.classList.toggle('on', p>=0.44);
-    cueEl.style.opacity=(1 - seg(p, 0.04, 0.12)).toFixed(3);
-
-    // Scene 4 sequential annotation captions + restrained ambient tint
-    var activeBeat=null;
-    if(p>=0.54 && p<0.65)activeBeat='blue';
-    else if(p>=0.65 && p<0.74)activeBeat='green';
-    else if(p>=0.74 && p<0.83)activeBeat='purple';
-    else if(p>=0.83 && p<0.91)activeBeat='yellow';
-
-    ORDER.forEach(function(k){
-      if(caps[k])caps[k].classList.toggle('on', activeBeat===k);
-    });
-    if(activeBeat){
-      var rgb=STREAMS[activeBeat].rgb;
-      tint.style.setProperty('--tint-col','rgba('+rgb[0]+','+rgb[1]+','+rgb[2]+',.15)');
-      tint.style.opacity='1';
-    }else{
-      tint.style.opacity='0';
+    // Stage 1 Opening Header (clean fade-out as pen nears paper)
+    if(introEl){
+      var introOp=1 - seg(p, 0.085, 0.145);
+      introEl.style.opacity=introOp.toFixed(3);
+      introEl.style.transform='translateX(-50%) translate3d(0,'+(-12*(1-introOp)).toFixed(1)+'px,0)';
     }
 
-    // 8 Minimal Progress Segments
-    var dotIdx=p<0.20?0:p<0.40?1:p<0.54?2:p<0.65?3:p<0.74?4:p<0.83?5:p<0.91?6:7;
-    dots.forEach(function(d,i){d.classList.toggle('on',i===dotIdx);});
+    // Stage 7 Brand Lockup beneath Official Vector Logo
+    if(outroEl){
+      var outOp=seg(p, 0.865, 0.935);
+      outroEl.style.opacity=outOp.toFixed(3);
+      outroEl.style.transform='translateX(-50%) translate3d(0,'+(14*(1-outOp)).toFixed(1)+'px,0)';
+    }
+
+    // Scroll Hint fades out gently once scrolling begins
+    if(cueEl){
+      cueEl.style.opacity=(1 - seg(p, 0.015, 0.075)).toFixed(3);
+    }
+
+    // Stages 2-6 Understated Captions & 7 Stage Progress Dots
+    if(stageIdx!==lastStage){
+      lastStage=stageIdx;
+      stageCaps.forEach(function(el){
+        var st=parseInt(el.getAttribute('data-stage'),10);
+        el.classList.toggle('on', st===stageIdx);
+      });
+      dots.forEach(function(d, idx){
+        d.classList.toggle('on', idx===stageIdx);
+      });
+    }
   }
 
   function readScrollP(){
@@ -2447,32 +2345,37 @@ fetch('content.json?v=20261230d',{cache:'no-cache'}).then(function(r){return r.o
     });
   });
 
-  function tick(now){
-    timeSec=now*0.001;
+  function tick(){
     if(manualP!==null){
       curP=manualP;
     }else{
       targetP=readScrollP();
-      var diff=targetP-curP;
-      if(Math.abs(diff)>0.28)curP=targetP;
-      else curP+=diff*0.16;
-      if(Math.abs(targetP-curP)<0.0005)curP=targetP;
+      var diff=targetP - curP;
+      // Velocity-bounded smooth chase: tracks normal scroll tightly while preventing abrupt skips during fast flings
+      var step=diff*0.20;
+      if(step>0.045)step=0.045;
+      else if(step<-0.045)step=-0.045;
+      curP+=step;
+      if(Math.abs(targetP-curP)<0.0004)curP=targetP;
     }
     render(curP);
-    if(inView||manualP!==null)rafId=requestAnimationFrame(tick);
-    else rafId=0;
+    if((inView && Math.abs(targetP-curP)>0.0004) || manualP!==null){
+      rafId=requestAnimationFrame(tick);
+    }else{
+      rafId=0;
+    }
   }
-  function kick(){if(!rafId&&!reduced)rafId=requestAnimationFrame(tick);}
+  function kick(){if(!rafId && !reduced)rafId=requestAnimationFrame(tick);}
 
   resize();
   window.addEventListener('resize',function(){resize();render(curP);});
-  window.addEventListener('scroll',function(){targetP=readScrollP();kick();},{passive:true});
+  window.addEventListener('scroll',function(){targetP=readScrollP();if(inView)kick();},{passive:true});
 
   if('IntersectionObserver' in window){
     new IntersectionObserver(function(es){
       inView=es[0].isIntersecting;
-      if(inView)kick();
-    },{rootMargin:'120px'}).observe(track);
+      if(inView){targetP=readScrollP();render(curP);kick();}
+    },{rootMargin:'160px'}).observe(track);
   }
 
   var q=new URLSearchParams(location.search);
