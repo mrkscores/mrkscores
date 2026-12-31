@@ -34,6 +34,10 @@
       "label": "第五幕：從上傳到開唱（實機流程）"
     },
     {
+      "id": "act6",
+      "label": "第六幕：每一點的價值（價格與點數系統）"
+    },
+    {
       "id": "colors",
       "label": "02 四色解法"
     },
@@ -881,6 +885,243 @@
       "tc": "{ph}四色標注直接貼齊原譜音符，{/ph}{ph}打開就能站上台練唱。{/ph}",
       "sc": "{ph}四色标注直接贴齐原谱音符，{/ph}{ph}打开就能站上台练唱。{/ph}",
       "en": "Four-color annotations aligned directly onto your original score — ready for the stage."
+    },
+    "act6.kicker": {
+      "section": "act6",
+      "label": "第六幕章節標記",
+      "tc": "每一點的價值",
+      "sc": "每一点的价值",
+      "en": "The Value of Every Point"
+    },
+    "act6.badge": {
+      "section": "act6",
+      "label": "第六幕頂部標籤",
+      "tc": "清楚透明・點數永久有效",
+      "sc": "清楚透明・点数永久有效",
+      "en": "Clear Pricing · Points Never Expire"
+    },
+    "act6.s1.tag": {
+      "section": "act6",
+      "label": "階段 1 標記",
+      "tc": "01 — 樂譜與點數",
+      "sc": "01 — 乐谱与点数",
+      "en": "01 — The Value of Music"
+    },
+    "act6.s1.headline": {
+      "section": "act6",
+      "label": "階段 1 主視覺標題",
+      "tc": "1 點 ＝ US$1",
+      "sc": "1 点 ＝ US$1",
+      "en": "1 POINT = US$1"
+    },
+    "act6.s1.sub": {
+      "section": "act6",
+      "label": "階段 1 說明",
+      "rich": true,
+      "tc": "{ph}1 點抄 1 頁 PDF 樂譜。{/ph}{ph}角色高光 +0 點、紫色 IPA +0 點，自由免費加選。{/ph}",
+      "sc": "{ph}1 点抄 1 页 PDF 乐谱。{/ph}{ph}角色高光 +0 点、紫色 IPA +0 点，自由免费加选。{/ph}",
+      "en": "1 Point processes 1 page of PDF. Character Highlights (+0 pts) and Purple IPA (+0 pts) are free optional add-ons."
+    },
+    "act6.s1.freeNote": {
+      "section": "act6",
+      "label": "階段 1 免費加選補充",
+      "tc": "預設關閉・交譜勾選不加收任何點數",
+      "sc": "默认关闭・交谱勾选不加收任何点数",
+      "en": "Off by default — enable either add-on at zero extra points"
+    },
+    "act6.s2.tag": {
+      "section": "act6",
+      "label": "階段 2 標記",
+      "tc": "02 — 三種交付格式",
+      "sc": "02 — 三种交付格式",
+      "en": "02 — Simple and Flexible Formats"
+    },
+    "act6.s2.f1": {
+      "section": "act6",
+      "label": "格式 1 名稱",
+      "tc": "純 PDF",
+      "sc": "纯 PDF",
+      "en": "PDF Only"
+    },
+    "act6.s2.f2": {
+      "section": "act6",
+      "label": "格式 2 名稱",
+      "tc": "PDF + forScore 或 GoodNotes",
+      "sc": "PDF + forScore 或 GoodNotes",
+      "en": "PDF + forScore / GoodNotes"
+    },
+    "act6.s2.f3": {
+      "section": "act6",
+      "label": "格式 3 名稱",
+      "tc": "三版全要",
+      "sc": "三版全要",
+      "en": "All Three Formats"
+    },
+    "act6.s2.round": {
+      "section": "act6",
+      "label": "五捨六入說明",
+      "rich": true,
+      "tc": "{ph}總點數採五捨六入整數計算：{/ph}{ph}1 頁加選格式＝1 點；4 頁 PDF + GoodNotes＝5 點。{/ph}",
+      "sc": "{ph}总点数采五舍六入整数计算：{/ph}{ph}1 页加选格式＝1 点；4 页 PDF + GoodNotes＝5 点。{/ph}",
+      "en": "Final totals use our five-down, six-up integer rule (e.g., 1 page + add-on = 1 pt; 4 pages PDF + GoodNotes = 5 pts)."
+    },
+    "act6.s3.tag": {
+      "section": "act6",
+      "label": "階段 3 標記",
+      "tc": "03 — 選擇你的點數方案",
+      "sc": "03 — 选择你的点数方案",
+      "en": "03 — Choose Your Points"
+    },
+    "act6.s3.rec": {
+      "section": "act6",
+      "label": "推薦方案標籤",
+      "tc": "最推薦",
+      "sc": "最推荐",
+      "en": "RECOMMENDED"
+    },
+    "act6.s3.pkg1": {
+      "section": "act6",
+      "label": "方案 01 標記",
+      "tc": "方案 01",
+      "sc": "方案 01",
+      "en": "PACKAGE 01"
+    },
+    "act6.s3.pkg2": {
+      "section": "act6",
+      "label": "方案 02 標記",
+      "tc": "方案 02",
+      "sc": "方案 02",
+      "en": "PACKAGE 02"
+    },
+    "act6.s3.pkg3": {
+      "section": "act6",
+      "label": "方案 03 標記",
+      "tc": "方案 03",
+      "sc": "方案 03",
+      "en": "PACKAGE 03"
+    },
+    "act6.s3.pkg4": {
+      "section": "act6",
+      "label": "方案 04 標記",
+      "tc": "方案 04",
+      "sc": "方案 04",
+      "en": "PACKAGE 04"
+    },
+    "act6.s3.unit": {
+      "section": "act6",
+      "label": "點數單位",
+      "tc": "點",
+      "sc": "点",
+      "en": "POINTS"
+    },
+    "act6.s3.sub": {
+      "section": "act6",
+      "label": "階段 3 說明",
+      "tc": "按需儲值、絕無訂閱月費，所有點數永久有效。",
+      "sc": "按需充值、绝无订阅月费，所有点数永久有效。",
+      "en": "Pay only for what you sing — no subscriptions, and points never expire."
+    },
+    "act6.s4.tag": {
+      "section": "act6",
+      "label": "階段 4 標記",
+      "tc": "04 — 零期限壓力",
+      "sc": "04 — 零期限压力",
+      "en": "04 — Points Never Expire"
+    },
+    "act6.s4.headline": {
+      "section": "act6",
+      "label": "階段 4 主標題",
+      "tc": "點數永久有效",
+      "sc": "点数永久有效",
+      "en": "POINTS NEVER EXPIRE"
+    },
+    "act6.s4.sub": {
+      "section": "act6",
+      "label": "階段 4 說明",
+      "rich": true,
+      "tc": "{ph}這個樂季唱不完，{/ph}{ph}留到下一次獨唱會一樣有效。{/ph}",
+      "sc": "{ph}这个乐季唱不完，{/ph}{ph}留到下一次独唱会一样有效。{/ph}",
+      "en": "No expiration dates, no countdowns — your balance waits for your next recital."
+    },
+    "act6.s5.tag": {
+      "section": "act6",
+      "label": "階段 5 標記",
+      "tc": "05 — 免費開始",
+      "sc": "05 — 免费开始",
+      "en": "05 — Start for Free"
+    },
+    "act6.s5.headline": {
+      "section": "act6",
+      "label": "階段 5 主標題",
+      "tc": "註冊即送 10 點",
+      "sc": "注册即送 10 点",
+      "en": "10 FREE POINTS"
+    },
+    "act6.s5.sub": {
+      "section": "act6",
+      "label": "階段 5 說明",
+      "rich": true,
+      "tc": "{ph}每個新帳號註冊完成立即獲得 10 免費點數，{/ph}{ph}馬上免費體驗抄譜。{/ph}",
+      "sc": "{ph}每个新账号注册完成立即获得 10 免费点数，{/ph}{ph}马上免费体验抄谱。{/ph}",
+      "en": "Every new account receives 10 free points upon registration — start annotating right away."
+    },
+    "act6.s6.tag": {
+      "section": "act6",
+      "label": "階段 6 標記",
+      "tc": "06 — 分享同享",
+      "sc": "06 — 分享同享",
+      "en": "06 — Share and Earn"
+    },
+    "act6.s6.you": {
+      "section": "act6",
+      "label": "邀請人獎勵",
+      "tc": "你獲得 +5 點",
+      "sc": "你获得 +5 点",
+      "en": "YOU GET +5 POINTS"
+    },
+    "act6.s6.friend": {
+      "section": "act6",
+      "label": "受邀人獎勵",
+      "tc": "好友獲得 +5 點",
+      "sc": "好友获得 +5 点",
+      "en": "YOUR FRIEND GETS +5 POINTS"
+    },
+    "act6.s6.max": {
+      "section": "act6",
+      "label": "最高免費點數上限",
+      "tc": "單一帳號最高累計 35 免費點數",
+      "sc": "单一账号最高累计 35 免费点数",
+      "en": "Up to 35 FREE POINTS per account"
+    },
+    "act6.s6.terms": {
+      "section": "act6",
+      "label": "邀請細則",
+      "rich": true,
+      "tc": "{ph}新帳號註冊後 48 小時內兌換有效邀請碼，雙方各得 +5 點；{/ph}{ph}每帳號限兌換 1 次、不可自邀，最多成功邀請 5 位好友。{/ph}",
+      "sc": "{ph}新账号注册后 48 小时内兑换有效邀请码，双方各得 +5 点；{/ph}{ph}每账号限兑换 1 次、不可自邀，最多成功邀请 5 位好友。{/ph}",
+      "en": "Redeem a valid invite code within 48 hours of sign-up for +5 pts each. One redemption per account, no self-referrals, up to 5 invites."
+    },
+    "act6.s7.tag": {
+      "section": "act6",
+      "label": "階段 7 標記",
+      "tc": "07 — 每一點的價值",
+      "sc": "07 — 每一点的价值",
+      "en": "07 — The Value of Every Point"
+    },
+    "act6.s7.headline": {
+      "section": "act6",
+      "label": "階段 7 結語",
+      "tc": "多唱一點。少花一點。",
+      "sc": "多唱一点。少花一点。",
+      "en": "MORE MUSIC. LESS COST."
+    },
+    "act6.s7.sub": {
+      "section": "act6",
+      "label": "階段 7 說明",
+      "rich": true,
+      "tc": "{ph}把繁瑣查字典的深夜省下來，{/ph}{ph}讓每一點都化作台上的從容。{/ph}",
+      "sc": "{ph}把繁琐查字典的深夜省下来，{/ph}{ph}让每一点都化作台上的从容。{/ph}",
+      "en": "Turn hours of dictionary prep into stage-ready confidence — one clear point at a time."
     },
     "colors.eyebrow": {
       "section": "colors",

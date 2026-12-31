@@ -1209,6 +1209,286 @@ section.act5-track{
   .a5-static-grid{grid-template-columns:1fr}
 }
 
+/* ===== ACT 6: Scene 06 — The Value of Every Point (Frame-by-Frame Scroll-Driven Pricing Cinema) ===== */
+section.act6-track{
+  position:relative;width:100%;height:680svh;padding:0!important;margin:0;
+  background:var(--brand-ink);color:#FFFFFF;
+}
+@media(max-width:768px){section.act6-track{height:580svh}}
+.act6-stage{
+  position:sticky;top:0;height:100svh;min-height:580px;width:100%;
+  overflow:hidden;background:var(--brand-ink);isolation:isolate;
+}
+/* Full-stage 60-frame GIF blueprint canvas (scroll-driven, never autoplays) */
+.a6-bg-canvas{
+  position:absolute;inset:0;width:100%;height:100%;display:block;
+  z-index:1;pointer-events:none;will-change:opacity;
+}
+/* Radial studio edge feathering + crisp bottom readability scrim for Stage 01 & Stage 07 */
+.a6-edge-vignette{
+  position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:
+    radial-gradient(ellipse 76% 70% at 50% 44%,transparent 44%,rgba(6,26,19,.74) 84%,rgba(6,26,19,.98) 100%),
+    linear-gradient(180deg,rgba(6,26,19,.88) 0%,transparent 18%,transparent 58%,rgba(6,26,19,.84) 74%,rgba(6,26,19,.98) 88%,rgba(6,26,19,1) 100%);
+}
+/* Dynamic stage-aware emerald veil (suppresses baked GIF text during HTML pricing/reward stages) */
+.a6-veil{
+  position:absolute;inset:0;z-index:3;pointer-events:none;
+  background:radial-gradient(ellipse 76% 68% at 50% 50%,rgba(6,26,19,.98) 0%,rgba(6,26,19,.93) 56%,rgba(6,26,19,.74) 100%);
+  opacity:0;will-change:opacity;
+}
+/* Stage 02 localized top-band mask covering faint GIF upper labels while keeping 3 golden octahedra glowing below */
+.a6-s2-mask{
+  position:absolute;inset:0;z-index:3;pointer-events:none;
+  background:linear-gradient(180deg,rgba(6,26,19,.96) 0%,rgba(6,26,19,.94) 42%,rgba(6,26,19,.20) 53%,transparent 68%,rgba(6,26,19,.92) 86%,rgba(6,26,19,.98) 100%);
+  opacity:0;will-change:opacity;
+}
+/* Stage 06 upper/lower masks keeping twin golden octahedra & center starburst crystal-clear with zero baked GIF text */
+.a6-s6-mask{
+  position:absolute;inset:0;z-index:3;pointer-events:none;
+  background:linear-gradient(180deg,rgba(6,26,19,.98) 0%,rgba(6,26,19,.96) 36%,transparent 45%,transparent 63%,rgba(6,26,19,.96) 71%,rgba(6,26,19,.99) 100%);
+  opacity:0;will-change:opacity;
+}
+/* Top HUD */
+.a6-hud{
+  position:absolute;inset:0 0 auto 0;z-index:6;pointer-events:none;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:clamp(68px,8.2svh,88px) clamp(16px,4vw,40px) 0;
+}
+.a6-chapter{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:var(--ds-small);font-weight:500;line-height:1.3;
+  letter-spacing:0;color:rgba(255,255,255,.88);
+}
+.a6-chapter .no{color:var(--brand-yellow);font-weight:600;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.a6-badge{
+  display:inline-flex;align-items:center;gap:8px;padding:5px 14px;border-radius:999px;
+  background:rgba(245,196,81,.12);border:1px solid rgba(245,196,81,.34);
+  font-size:var(--ds-small);font-weight:500;line-height:1.35;color:rgba(255,248,230,.94);
+  white-space:nowrap;
+}
+.a6-badge i{width:7px;height:7px;border-radius:50%;background:var(--brand-yellow);box-shadow:0 0 10px var(--brand-yellow)}
+/* Precision 7-Stage HTML/CSS Layer Container (pure GPU transform + opacity ONLY) */
+.a6-layers{
+  position:absolute;inset:0;z-index:5;pointer-events:none;
+}
+.a6-layer{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:clamp(94px,12svh,118px) clamp(16px,4vw,40px) clamp(50px,7svh,74px);
+  text-align:center;opacity:0;transform:translate3d(0,18px,0);
+  will-change:transform,opacity;
+}
+.a6-layer.bot{justify-content:flex-end;padding-bottom:clamp(46px,6.4svh,72px)}
+.a6-layer.split{justify-content:space-between;padding-top:clamp(104px,14svh,132px);padding-bottom:clamp(46px,6.4svh,68px)}
+.a6-pill{
+  display:inline-flex;align-items:center;gap:8px;padding:4px 14px;border-radius:999px;
+  margin-bottom:10px;background:rgba(245,196,81,.14);border:1px solid rgba(245,196,81,.42);
+  font-size:var(--ds-small);font-weight:600;line-height:1.35;letter-spacing:0;
+  color:#FCE29B;
+}
+html[lang="en"] .a6-pill{letter-spacing:.03em}
+.a6-pill i{width:8px;height:8px;border-radius:50%;background:var(--brand-yellow);box-shadow:0 0 10px var(--brand-yellow)}
+.a6-gold-title{
+  margin:0;font-size:clamp(28px,4.6vw,54px);font-weight:600;line-height:1.15;
+  letter-spacing:0;font-variant-numeric:tabular-nums;color:#F7D46F;
+  text-shadow:0 4px 24px rgba(6,26,19,.96),0 0 28px rgba(245,196,81,.22);
+}
+html[lang="en"] .a6-gold-title{letter-spacing:.02em}
+.a6-sub{
+  margin:10px auto 0;max-width:44em;color:rgba(255,255,255,.92);
+  font-size:var(--ds-body);font-weight:400;line-height:1.6;
+  text-shadow:0 2px 14px rgba(6,26,19,.92);
+}
+.a6-note{
+  margin:8px auto 0;max-width:44em;color:rgba(252,226,155,.92);
+  font-size:var(--ds-small);font-weight:500;line-height:1.5;
+  text-shadow:0 1px 10px rgba(6,26,19,.92);
+}
+/* Stage 01 free-addon tags */
+.a6-free-chips{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:12px;
+}
+.a6-free-chip{
+  display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;
+  background:rgba(6,26,19,.86);border:1px solid rgba(255,255,255,.18);
+  font-size:var(--ds-small);font-weight:500;line-height:1.35;color:#FFFFFF;
+}
+.a6-free-chip i{width:9px;height:9px;border-radius:50%;flex:none}
+/* Stage 02: Official PDF / forScore / GoodNotes Format Multipliers */
+.a6-fmt-row{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;
+  width:min(920px,100%);margin:0 auto;
+}
+.a6-fmt-card{
+  background:rgba(7,28,20,.88);border:1px solid rgba(245,196,81,.32);
+  border-radius:18px;padding:18px 16px;
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  box-shadow:0 16px 40px rgba(0,0,0,.45);
+}
+.a6-logos{
+  display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;
+}
+.a6-logo{
+  width:42px;height:42px;object-fit:contain;display:block;flex:none;
+}
+.a6-logo.app{border-radius:10px;box-shadow:0 4px 12px rgba(0,0,0,.38)}
+.a6-logo-op{
+  color:rgba(252,226,155,.86);font-size:var(--ds-small);font-weight:600;line-height:1;
+}
+.a6-fmt-name{
+  font-size:var(--ds-body);font-weight:500;line-height:1.35;color:#FFFFFF;
+}
+.a6-fmt-mult{
+  font-size:clamp(22px,2.4vw,30px);font-weight:600;line-height:1.15;
+  color:var(--brand-yellow);font-variant-numeric:tabular-nums;
+}
+.a6-round-box{
+  max-width:740px;padding:10px 18px;border-radius:14px;
+  background:rgba(6,26,19,.86);border:1px solid rgba(245,196,81,.26);
+  font-size:var(--ds-small);font-weight:400;line-height:1.55;color:rgba(255,255,255,.90);
+}
+/* Stage 03: Four Official Point Packages (matching GIF dark-emerald & champagne-gold cards) */
+.a6-pkg-grid{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;
+  width:min(960px,100%);margin:14px auto 0;align-items:stretch;
+}
+.a6-pkg{
+  position:relative;border-radius:18px;padding:24px 16px 22px;
+  background:linear-gradient(180deg,rgba(14,44,33,.90) 0%,rgba(6,24,18,.94) 100%);
+  border:1px solid rgba(255,255,255,.16);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  box-shadow:0 20px 48px rgba(0,0,0,.52);
+}
+.a6-pkg.rec{
+  border:1.5px solid var(--brand-yellow);
+  background:linear-gradient(180deg,rgba(32,58,42,.95) 0%,rgba(10,30,22,.96) 100%);
+  box-shadow:0 24px 60px rgba(0,0,0,.62),0 0 36px rgba(245,196,81,.22);
+}
+.a6-rec-badge{
+  position:absolute;top:-13px;left:50%;transform:translateX(-50%);
+  padding:4px 14px;border-radius:999px;white-space:nowrap;
+  background:var(--brand-yellow);color:var(--brand-ink);
+  font-size:14px;font-weight:600;line-height:1.25;letter-spacing:0;
+}
+html[lang="en"] .a6-rec-badge{letter-spacing:.04em}
+.a6-pkg-code{
+  font-size:var(--ds-small);font-weight:500;line-height:1.3;
+  color:rgba(255,255,255,.72);letter-spacing:0;
+}
+html[lang="en"] .a6-pkg-code{letter-spacing:.06em}
+.a6-pkg-pts{
+  display:flex;align-items:baseline;justify-content:center;gap:5px;margin:4px 0 8px;
+}
+.a6-pkg-num{
+  font-size:clamp(34px,4vw,50px);font-weight:600;line-height:1.05;
+  color:#FFFFFF;font-variant-numeric:tabular-nums;
+}
+.a6-pkg.rec .a6-pkg-num{color:#FFF5D6}
+.a6-pkg-unit{
+  font-size:var(--ds-small);font-weight:500;color:rgba(255,255,255,.78);
+}
+.a6-pkg-div{
+  width:56%;height:1px;background:rgba(245,196,81,.26);margin:4px 0 10px;
+}
+.a6-pkg-price{
+  font-size:clamp(22px,2.5vw,30px);font-weight:600;line-height:1.15;
+  color:var(--brand-yellow);font-variant-numeric:tabular-nums;
+}
+/* Stage 04 & Stage 05 Hero Callouts */
+.a6-hero-box{
+  padding:26px 36px;border-radius:26px;max-width:760px;
+  background:radial-gradient(ellipse 92% 88% at 50% 50%,rgba(6,26,19,.98) 0%,rgba(6,26,19,.94) 64%,rgba(6,26,19,.52) 100%);
+}
+.a6-big-10{
+  font-size:clamp(68px,11vw,124px);font-weight:600;line-height:1;
+  font-variant-numeric:tabular-nums;margin-bottom:4px;color:#F7D46F;
+  text-shadow:0 8px 30px rgba(245,196,81,.30),0 4px 18px rgba(6,26,19,.96);
+}
+/* Stage 06: Share and Earn (Twin +5 Rewards framing the GIF twin golden octahedra) */
+.a6-ref-top{
+  display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,6vw,96px);
+  width:min(820px,100%);margin:0 auto;align-items:stretch;
+}
+.a6-ref-side{
+  padding:14px 18px;border-radius:16px;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(6,26,19,.92);border:1px solid rgba(245,196,81,.36);
+}
+.a6-ref-side strong{
+  display:block;font-size:clamp(18px,2.2vw,24px);font-weight:600;line-height:1.25;
+  color:#FFF3CC;
+}
+.a6-ref-bot{
+  display:flex;flex-direction:column;align-items:center;gap:8px;max-width:760px;
+}
+.a6-max-pill{
+  display:inline-flex;align-items:center;gap:8px;padding:7px 18px;border-radius:999px;
+  background:rgba(245,196,81,.18);border:1px solid rgba(245,196,81,.52);
+  font-size:var(--ds-body);font-weight:600;line-height:1.35;color:#FFF3CC;
+}
+/* Stage 07: Four-Color Bar & Final Brand Message */
+.a6-four-bar{
+  display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:12px;
+}
+.a6-four-bar i{width:24px;height:4px;border-radius:999px;display:block}
+/* 7 Minimal Progress Segments */
+.a6-dots{
+  position:absolute;left:50%;bottom:clamp(14px,2.0svh,22px);z-index:6;
+  transform:translateX(-50%);display:flex;align-items:center;gap:8px;
+}
+.a6-dots button{
+  width:28px;height:4px;min-height:0;padding:0;border:0;border-radius:999px;
+  background:rgba(255,255,255,.24);position:relative;cursor:pointer;
+  transition:background .35s var(--ds-ease),width .35s var(--ds-ease);
+}
+.a6-dots button::before{content:"";position:absolute;inset:-14px -4px}
+.a6-dots button.done{background:rgba(245,196,81,.56)}
+.a6-dots button.on{width:46px;background:var(--brand-yellow)}
+/* Reduced-motion static showcase (hidden when motion active) */
+.a6-static{display:none}
+/* Responsive layout rules (Desktop -> Tablet -> Mobile 375px -> 320px zero overflow) */
+@media(max-width:860px){
+  .a6-pkg-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px;max-width:540px}
+  .a6-pkg{padding:20px 12px 16px}
+  .a6-fmt-row{grid-template-columns:1fr;gap:10px;max-width:460px}
+  .a6-fmt-card{flex-direction:row;justify-content:space-between;padding:12px 14px;text-align:left;gap:10px}
+  .a6-logos{min-height:36px;gap:6px}
+  .a6-logo{width:32px;height:32px}
+  .a6-logo.app{border-radius:8px}
+  .a6-fmt-info{display:flex;flex-direction:column;align-items:flex-end;gap:2px;min-width:0}
+}
+@media(max-width:768px){
+  .a6-hud{padding:62px 16px 0}
+  .a6-badge{display:none}
+  .a6-layer{padding:86px 14px 44px}
+  .a6-layer.split{padding-top:92px;padding-bottom:44px}
+  .a6-ref-top{grid-template-columns:1fr;gap:10px;max-width:340px}
+  .a6-ref-side{padding:10px 14px}
+  .a6-dots button{width:18px}
+  .a6-dots button.on{width:32px}
+}
+@media(max-width:359px),(max-height:670px){
+  .a6-layer{padding:76px 10px 38px}
+  .a6-pkg-grid{gap:10px}
+  .a6-pkg{padding:16px 8px 12px}
+  .a6-pkg-num{font-size:28px}
+  .a6-pkg-price{font-size:20px}
+  .a6-logo{width:26px;height:26px}
+  .a6-fmt-card{padding:10px 10px}
+  .a6-gold-title{font-size:clamp(24px,7vw,32px)}
+  .a6-sub{font-size:16px}
+}
+/* Prefers-Reduced-Motion complete static pricing presentation */
+@media(prefers-reduced-motion:reduce){
+  section.act6-track{height:auto}
+  .act6-stage{position:relative;height:auto;min-height:0;padding:56px var(--ds-s4);display:flex;flex-direction:column;align-items:center;gap:24px}
+  .a6-bg-canvas,.a6-edge-vignette,.a6-veil,.a6-s2-mask,.a6-s6-mask,.a6-layers,.a6-dots{display:none}
+  .a6-hud{position:static;padding:0;width:100%;max-width:960px;justify-content:center}
+  .a6-static{display:flex;flex-direction:column;align-items:center;gap:28px;width:100%;max-width:960px;text-align:center}
+  .a6-static-block{width:100%;padding:24px 20px;border-radius:20px;background:rgba(255,255,255,.04);border:1px solid rgba(245,196,81,.24)}
+}
+
 /* ===== Persistent Floating Desktop CTA (never obstructs mobile viewports) ===== */
 .float-cta{
   position:fixed;right:24px;bottom:24px;z-index:55;
@@ -1995,6 +2275,218 @@ html.lang-switching .fxr{transition:none!important}
           <h3 data-i18n-rich="act5.s4.title"><span class="ph">更清晰、更好練、</span><span class="ph">唱得更從容。</span></h3>
           <p data-i18n-rich="act5.s4.sub"><span class="ph">四色標注直接貼齊原譜音符，</span><span class="ph">打開就能站上台練唱。</span></p>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ACT 6: Scene 06 — The Value of Every Point (Frame-by-Frame Scroll-Driven Pricing Cinema) ===== -->
+  <section class="act6-track" id="pricingFilm" data-dark-act="6" aria-label="每一點的價值 — 價格與點數系統">
+    <div class="act6-stage" id="act6Stage">
+      <!-- 60-frame scroll-synchronized canvas reconstructed from official Scene 06 reference blueprint -->
+      <canvas class="a6-bg-canvas" id="a6BgCanvas" aria-hidden="true"></canvas>
+      <div class="a6-edge-vignette" aria-hidden="true"></div>
+      <div class="a6-veil" id="a6Veil" aria-hidden="true"></div>
+      <div class="a6-s2-mask" id="a6S2Mask" aria-hidden="true"></div>
+      <div class="a6-s6-mask" id="a6S6Mask" aria-hidden="true"></div>
+
+      <!-- Top HUD -->
+      <div class="a6-hud">
+        <div class="a6-chapter"><span class="no">06</span><span data-i18n="act6.kicker">每一點的價值</span></div>
+        <div class="a6-badge"><i aria-hidden="true"></i><span data-i18n="act6.badge">清楚透明・點數永久有效</span></div>
+      </div>
+
+      <!-- 7 Precision HTML/CSS Layers Synchronized with the Scroll-Driven Cinema -->
+      <div class="a6-layers">
+        <!-- Stage 01 — The Value of Music -->
+        <div class="a6-layer bot" data-a6-layer="0">
+          <span class="a6-pill"><i></i><span data-i18n="act6.s1.tag">01 — 樂譜與點數</span></span>
+          <h2 class="a6-gold-title" data-i18n="act6.s1.headline">1 點 ＝ US$1</h2>
+          <p class="a6-sub" data-i18n-rich="act6.s1.sub"><span class="ph">1 點抄 1 頁 PDF 樂譜。</span><span class="ph">角色高光 +0 點、紫色 IPA +0 點，自由免費加選。</span></p>
+          <div class="a6-free-chips">
+            <span class="a6-free-chip"><i style="background:#F5C451"></i><span data-i18n="colors.yellow.h3">角色高光</span>&nbsp;+0</span>
+            <span class="a6-free-chip"><i style="background:#8B5CF6"></i><span data-i18n="colors.purple.h3">IPA 國際音標</span>&nbsp;+0</span>
+          </div>
+          <p class="a6-note" data-i18n="act6.s1.freeNote">預設關閉・交譜勾選不加收任何點數</p>
+        </div>
+
+        <!-- Stage 02 — Simple and Flexible Formats (Exact Official PDF / forScore / GoodNotes Logos) -->
+        <div class="a6-layer split" data-a6-layer="1">
+          <div style="width:100%;display:flex;flex-direction:column;align-items:center">
+            <span class="a6-pill"><i></i><span data-i18n="act6.s2.tag">02 — 三種交付格式</span></span>
+            <div class="a6-fmt-row">
+              <div class="a6-fmt-card">
+                <div class="a6-logos">
+                  <img class="a6-logo" src="assets/act6/logo-pdf.png" alt="PDF" width="42" height="42">
+                </div>
+                <div class="a6-fmt-info">
+                  <div class="a6-fmt-name" data-i18n="act6.s2.f1">純 PDF</div>
+                  <div class="a6-fmt-mult">×1.00</div>
+                </div>
+              </div>
+              <div class="a6-fmt-card">
+                <div class="a6-logos">
+                  <img class="a6-logo" src="assets/act6/logo-pdf.png" alt="PDF" width="42" height="42">
+                  <span class="a6-logo-op">+</span>
+                  <img class="a6-logo app" src="assets/act6/logo-forscore.png" alt="forScore" width="42" height="42">
+                  <span class="a6-logo-op">/</span>
+                  <img class="a6-logo app" src="assets/act6/logo-goodnotes.png" alt="GoodNotes" width="42" height="42">
+                </div>
+                <div class="a6-fmt-info">
+                  <div class="a6-fmt-name" data-i18n="act6.s2.f2">PDF + forScore 或 GoodNotes</div>
+                  <div class="a6-fmt-mult">×1.25</div>
+                </div>
+              </div>
+              <div class="a6-fmt-card">
+                <div class="a6-logos">
+                  <img class="a6-logo" src="assets/act6/logo-pdf.png" alt="PDF" width="42" height="42">
+                  <span class="a6-logo-op">+</span>
+                  <img class="a6-logo app" src="assets/act6/logo-forscore.png" alt="forScore" width="42" height="42">
+                  <span class="a6-logo-op">+</span>
+                  <img class="a6-logo app" src="assets/act6/logo-goodnotes.png" alt="GoodNotes" width="42" height="42">
+                </div>
+                <div class="a6-fmt-info">
+                  <div class="a6-fmt-name" data-i18n="act6.s2.f3">三版全要</div>
+                  <div class="a6-fmt-mult">×1.40</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="a6-round-box" data-i18n-rich="act6.s2.round"><span class="ph">總點數採五捨六入整數計算：</span><span class="ph">1 頁加選格式＝1 點；4 頁 PDF + GoodNotes＝5 點。</span></div>
+        </div>
+
+        <!-- Stage 03 — Choose Your Points (4 Official Packages, 50 Points Recommended) -->
+        <div class="a6-layer" data-a6-layer="2">
+          <span class="a6-pill"><i></i><span data-i18n="act6.s3.tag">03 — 選擇你的點數方案</span></span>
+          <div class="a6-pkg-grid">
+            <div class="a6-pkg">
+              <span class="a6-pkg-code" data-i18n="act6.s3.pkg1">方案 01</span>
+              <div class="a6-pkg-pts"><span class="a6-pkg-num">10</span><span class="a6-pkg-unit" data-i18n="act6.s3.unit">點</span></div>
+              <div class="a6-pkg-div" aria-hidden="true"></div>
+              <div class="a6-pkg-price">US$9.50</div>
+            </div>
+            <div class="a6-pkg">
+              <span class="a6-pkg-code" data-i18n="act6.s3.pkg2">方案 02</span>
+              <div class="a6-pkg-pts"><span class="a6-pkg-num">30</span><span class="a6-pkg-unit" data-i18n="act6.s3.unit">點</span></div>
+              <div class="a6-pkg-div" aria-hidden="true"></div>
+              <div class="a6-pkg-price">US$25.50</div>
+            </div>
+            <div class="a6-pkg rec">
+              <span class="a6-rec-badge" data-i18n="act6.s3.rec">最推薦</span>
+              <span class="a6-pkg-code" data-i18n="act6.s3.pkg3">方案 03</span>
+              <div class="a6-pkg-pts"><span class="a6-pkg-num">50</span><span class="a6-pkg-unit" data-i18n="act6.s3.unit">點</span></div>
+              <div class="a6-pkg-div" aria-hidden="true"></div>
+              <div class="a6-pkg-price">US$37.50</div>
+            </div>
+            <div class="a6-pkg">
+              <span class="a6-pkg-code" data-i18n="act6.s3.pkg4">方案 04</span>
+              <div class="a6-pkg-pts"><span class="a6-pkg-num">100</span><span class="a6-pkg-unit" data-i18n="act6.s3.unit">點</span></div>
+              <div class="a6-pkg-div" aria-hidden="true"></div>
+              <div class="a6-pkg-price">US$70</div>
+            </div>
+          </div>
+          <p class="a6-sub" data-i18n="act6.s3.sub">按需儲值、絕無訂閱月費，所有點數永久有效。</p>
+        </div>
+
+        <!-- Stage 04 — Points Never Expire -->
+        <div class="a6-layer" data-a6-layer="3">
+          <div class="a6-hero-box">
+            <span class="a6-pill"><i></i><span data-i18n="act6.s4.tag">04 — 零期限壓力</span></span>
+            <h2 class="a6-gold-title" data-i18n="act6.s4.headline">點數永久有效</h2>
+            <p class="a6-sub" data-i18n-rich="act6.s4.sub"><span class="ph">這個樂季唱不完，</span><span class="ph">留到下一次獨唱會一樣有效。</span></p>
+          </div>
+        </div>
+
+        <!-- Stage 05 — Start for Free (10 FREE POINTS) -->
+        <div class="a6-layer" data-a6-layer="4">
+          <div class="a6-hero-box">
+            <span class="a6-pill"><i></i><span data-i18n="act6.s5.tag">05 — 免費開始</span></span>
+            <div class="a6-big-10" aria-hidden="true">10</div>
+            <h2 class="a6-gold-title" data-i18n="act6.s5.headline">註冊即送 10 點</h2>
+            <p class="a6-sub" data-i18n-rich="act6.s5.sub"><span class="ph">每個新帳號註冊完成立即獲得 10 免費點數，</span><span class="ph">馬上免費體驗抄譜。</span></p>
+          </div>
+        </div>
+
+        <!-- Stage 06 — Share and Earn (+5 / +5, Max 35 Free Points) -->
+        <div class="a6-layer split" data-a6-layer="5">
+          <div style="width:100%;display:flex;flex-direction:column;align-items:center">
+            <span class="a6-pill"><i></i><span data-i18n="act6.s6.tag">06 — 分享同享</span></span>
+            <div class="a6-ref-top">
+              <div class="a6-ref-side"><strong data-i18n="act6.s6.you">你獲得 +5 點</strong></div>
+              <div class="a6-ref-side"><strong data-i18n="act6.s6.friend">好友獲得 +5 點</strong></div>
+            </div>
+          </div>
+          <div class="a6-ref-bot">
+            <span class="a6-max-pill" data-i18n="act6.s6.max">單一帳號最高累計 35 免費點數</span>
+            <p class="a6-note" data-i18n-rich="act6.s6.terms"><span class="ph">新帳號註冊後 48 小時內兌換有效邀請碼，雙方各得 +5 點；</span><span class="ph">每帳號限兌換 1 次、不可自邀，最多成功邀請 5 位好友。</span></p>
+          </div>
+        </div>
+
+        <!-- Stage 07 — The Value of Every Point (MORE MUSIC. LESS COST.) -->
+        <div class="a6-layer bot" data-a6-layer="6">
+          <div class="a6-four-bar" aria-hidden="true">
+            <i style="background:#3B82F6"></i>
+            <i style="background:#10B981"></i>
+            <i style="background:#8B5CF6"></i>
+            <i style="background:#F5C451"></i>
+          </div>
+          <span class="a6-pill"><i></i><span data-i18n="act6.s7.tag">07 — 每一點的價值</span></span>
+          <h2 class="a6-gold-title" data-i18n="act6.s7.headline">多唱一點。少花一點。</h2>
+          <p class="a6-sub" data-i18n-rich="act6.s7.sub"><span class="ph">把繁瑣查字典的深夜省下來，</span><span class="ph">讓每一點都化作台上的從容。</span></p>
+        </div>
+      </div>
+
+      <!-- 7 Minimal Progress Segments -->
+      <div class="a6-dots" id="act6Steps" role="group" aria-label="Act 6 pricing stages">
+        <button type="button" class="on" data-act6-jump="0.06" aria-label="01 — The Value of Music"></button>
+        <button type="button" data-act6-jump="0.21" aria-label="02 — Simple and Flexible Formats"></button>
+        <button type="button" data-act6-jump="0.39" aria-label="03 — Choose Your Points"></button>
+        <button type="button" data-act6-jump="0.54" aria-label="04 — Points Never Expire"></button>
+        <button type="button" data-act6-jump="0.66" aria-label="05 — Start for Free"></button>
+        <button type="button" data-act6-jump="0.79" aria-label="06 — Share and Earn"></button>
+        <button type="button" data-act6-jump="0.95" aria-label="07 — The Value of Every Point"></button>
+      </div>
+
+      <!-- Prefers-Reduced-Motion Static Complete Pricing Overview -->
+      <div class="a6-static">
+        <div class="a6-static-block">
+          <span class="a6-pill"><i></i><span data-i18n="act6.s1.tag">01 — 樂譜與點數</span></span>
+          <h2 class="a6-gold-title" data-i18n="act6.s1.headline">1 點 ＝ US$1</h2>
+          <p class="a6-sub" data-i18n-rich="act6.s1.sub"><span class="ph">1 點抄 1 頁 PDF 樂譜。</span><span class="ph">角色高光 +0 點、紫色 IPA +0 點，自由免費加選。</span></p>
+        </div>
+        <div class="a6-static-block">
+          <span class="a6-pill"><i></i><span data-i18n="act6.s2.tag">02 — 三種交付格式</span></span>
+          <div class="a6-fmt-row" style="margin-top:12px">
+            <div class="a6-fmt-card">
+              <div class="a6-logos"><img class="a6-logo" src="assets/act6/logo-pdf.png" alt="PDF" width="42" height="42"></div>
+              <div class="a6-fmt-info"><div class="a6-fmt-name" data-i18n="act6.s2.f1">純 PDF</div><div class="a6-fmt-mult">×1.00</div></div>
+            </div>
+            <div class="a6-fmt-card">
+              <div class="a6-logos"><img class="a6-logo" src="assets/act6/logo-pdf.png" alt="PDF" width="42" height="42"><span class="a6-logo-op">+</span><img class="a6-logo app" src="assets/act6/logo-forscore.png" alt="forScore" width="42" height="42"><span class="a6-logo-op">/</span><img class="a6-logo app" src="assets/act6/logo-goodnotes.png" alt="GoodNotes" width="42" height="42"></div>
+              <div class="a6-fmt-info"><div class="a6-fmt-name" data-i18n="act6.s2.f2">PDF + forScore 或 GoodNotes</div><div class="a6-fmt-mult">×1.25</div></div>
+            </div>
+            <div class="a6-fmt-card">
+              <div class="a6-logos"><img class="a6-logo" src="assets/act6/logo-pdf.png" alt="PDF" width="42" height="42"><span class="a6-logo-op">+</span><img class="a6-logo app" src="assets/act6/logo-forscore.png" alt="forScore" width="42" height="42"><span class="a6-logo-op">+</span><img class="a6-logo app" src="assets/act6/logo-goodnotes.png" alt="GoodNotes" width="42" height="42"></div>
+              <div class="a6-fmt-info"><div class="a6-fmt-name" data-i18n="act6.s2.f3">三版全要</div><div class="a6-fmt-mult">×1.40</div></div>
+            </div>
+          </div>
+          <p class="a6-note" style="margin-top:14px" data-i18n-rich="act6.s2.round"><span class="ph">總點數採五捨六入整數計算：</span><span class="ph">1 頁加選格式＝1 點；4 頁 PDF + GoodNotes＝5 點。</span></p>
+        </div>
+        <div class="a6-static-block">
+          <span class="a6-pill"><i></i><span data-i18n="act6.s3.tag">03 — 選擇你的點數方案</span></span>
+          <div class="a6-pkg-grid">
+            <div class="a6-pkg"><span class="a6-pkg-code" data-i18n="act6.s3.pkg1">方案 01</span><div class="a6-pkg-pts"><span class="a6-pkg-num">10</span><span class="a6-pkg-unit" data-i18n="act6.s3.unit">點</span></div><div class="a6-pkg-div"></div><div class="a6-pkg-price">US$9.50</div></div>
+            <div class="a6-pkg"><span class="a6-pkg-code" data-i18n="act6.s3.pkg2">方案 02</span><div class="a6-pkg-pts"><span class="a6-pkg-num">30</span><span class="a6-pkg-unit" data-i18n="act6.s3.unit">點</span></div><div class="a6-pkg-div"></div><div class="a6-pkg-price">US$25.50</div></div>
+            <div class="a6-pkg rec"><span class="a6-rec-badge" data-i18n="act6.s3.rec">最推薦</span><span class="a6-pkg-code" data-i18n="act6.s3.pkg3">方案 03</span><div class="a6-pkg-pts"><span class="a6-pkg-num">50</span><span class="a6-pkg-unit" data-i18n="act6.s3.unit">點</span></div><div class="a6-pkg-div"></div><div class="a6-pkg-price">US$37.50</div></div>
+            <div class="a6-pkg"><span class="a6-pkg-code" data-i18n="act6.s3.pkg4">方案 04</span><div class="a6-pkg-pts"><span class="a6-pkg-num">100</span><span class="a6-pkg-unit" data-i18n="act6.s3.unit">點</span></div><div class="a6-pkg-div"></div><div class="a6-pkg-price">US$70</div></div>
+          </div>
+          <p class="a6-sub" data-i18n="act6.s3.sub">按需儲值、絕無訂閱月費，所有點數永久有效。</p>
+        </div>
+        <div class="a6-static-block">
+          <span class="a6-pill"><i></i><span data-i18n="act6.s5.tag">05 — 免費開始</span></span>
+          <h3 class="a6-gold-title" style="font-size:clamp(24px,3.2vw,36px)" data-i18n="act6.s5.headline">註冊即送 10 點</h3>
+          <p class="a6-sub" data-i18n="act6.s6.max">單一帳號最高累計 35 免費點數</p>
+          <p class="a6-note" data-i18n-rich="act6.s6.terms"><span class="ph">新帳號註冊後 48 小時內兌換有效邀請碼，雙方各得 +5 點；</span><span class="ph">每帳號限兌換 1 次、不可自邀，最多成功邀請 5 位好友。</span></p>
+        </div>
       </div>
     </div>
   </section>
@@ -3029,7 +3521,7 @@ fetch('content.json?v=20261231',{cache:'no-cache'}).then(function(r){return r.ok
       if(r.top<=70 && r.bottom>70){overDark=true;break;}
     }
     var qs=new URLSearchParams(location.search);
-    if(qs.get('cineP')!==null||qs.get('act2P')!==null||qs.get('act3P')!==null||qs.get('act4P')!==null||qs.get('act5P')!==null)overDark=true;
+    if(qs.get('cineP')!==null||qs.get('act2P')!==null||qs.get('act3P')!==null||qs.get('act4P')!==null||qs.get('act5P')!==null||qs.get('act6P')!==null)overDark=true;
     document.body.classList.toggle('over-cine', overDark);
 
     if(floatCta && cineTrack){
@@ -4540,6 +5032,224 @@ fetch('content.json?v=20261231',{cache:'no-cache'}).then(function(r){return r.ok
     renderAct5(act5Cur);
   }
 
+  // ===== ACT 6: Scene 06 — The Value of Every Point (60-Frame Scroll-Driven Pricing Cinema) =====
+  // Pure GPU compositor architecture: 60 extracted frames from official GIF blueprint + 7 crisp trilingual HTML layers
+  var act6=document.getElementById('pricingFilm');
+  var act6Stage=document.getElementById('act6Stage');
+  var a6Canvas=document.getElementById('a6BgCanvas');
+  var a6Ctx=a6Canvas?a6Canvas.getContext('2d'):null;
+  var a6Veil=document.getElementById('a6Veil');
+  var a6S2Mask=document.getElementById('a6S2Mask');
+  var a6S6Mask=document.getElementById('a6S6Mask');
+  var a6Layers=act6?[].slice.call(act6.querySelectorAll('[data-a6-layer]')):[];
+  var a6Btns=act6?[].slice.call(act6.querySelectorAll('[data-act6-jump]')):[];
+  var act6InView=false, act6Manual=null, act6Cur=0, act6Target=0, act6Raf=0, act6LastStage=-1;
+  var a6W=0, a6H=0, a6DPR=1, a6Loaded=false, a6LastFi=-1;
+
+  var A6_FW=640, A6_FH=360, A6_FRAMES=60, A6_COLS=3, A6_PER=12, A6_VER='?v=20261231';
+  var a6Sheets=[], a6Poster=null;
+
+  // Piecewise continuous scroll-progress -> GIF frame map (aligned 1-to-1 with all 7 narrative beats)
+  var A6_KNOTS=[
+    [0.00, 0],
+    [0.14, 7.2],
+    [0.29, 14.5],
+    [0.48, 24.0],
+    [0.60, 32.2],
+    [0.72, 39.2],
+    [0.85, 45.8],
+    [0.94, 57.5],
+    [1.00, 59.0]
+  ];
+  // Active windows [fadeInStart, fadeInEnd, fadeOutStart, fadeOutEnd] for the 7 crisp HTML/CSS layers
+  var A6_WIN=[
+    [0.00, 0.04, 0.12, 0.155], // Stage 01 — 1 POINT = US$1
+    [0.14, 0.18, 0.27, 0.305], // Stage 02 — Official Format Logos & Multipliers
+    [0.29, 0.33, 0.46, 0.495], // Stage 03 — Four Official Point Packages
+    [0.48, 0.51, 0.58, 0.61],  // Stage 04 — POINTS NEVER EXPIRE
+    [0.60, 0.63, 0.70, 0.73],  // Stage 05 — 10 FREE POINTS
+    [0.72, 0.75, 0.83, 0.86],  // Stage 06 — Share & Earn (+5 / +5, Max 35)
+    [0.85, 0.89, 1.10, 1.20]   // Stage 07 — MORE MUSIC. LESS COST. (holds calmly to 1.00)
+  ];
+
+  function mapA6Frame(p){
+    p=clamp01(p);
+    for(var i=0;i<A6_KNOTS.length-1;i++){
+      var a=A6_KNOTS[i], b=A6_KNOTS[i+1];
+      if(p<=b[0]){
+        var t=(p-a[0])/((b[0]-a[0])||1);
+        return a[1]+(b[1]-a[1])*t;
+      }
+    }
+    return A6_FRAMES-1;
+  }
+
+  function loadAct6Assets(){
+    if(a6Loaded)return;
+    a6Loaded=true;
+    a6Poster=new Image();
+    a6Poster.decoding='async';
+    a6Poster.onload=function(){a6LastFi=-1;if(act6InView||act6Manual!==null)renderAct6(act6Cur);};
+    a6Poster.src='assets/act6/s6-poster.webp'+A6_VER;
+    var sc=Math.ceil(A6_FRAMES/A6_PER);
+    for(var s=0;s<sc;s++){
+      (function(idx){
+        var im=new Image();
+        im.decoding='async';
+        im.onload=function(){a6LastFi=-1;if(act6InView||act6Manual!==null)renderAct6(act6Cur);};
+        im.src='assets/act6/s6-s'+idx+'.webp'+A6_VER;
+        a6Sheets[idx]=im;
+      })(s);
+    }
+  }
+
+  function resizeA6Canvas(){
+    if(!a6Canvas||!act6Stage)return;
+    a6W=act6Stage.clientWidth||window.innerWidth;
+    a6H=act6Stage.clientHeight||window.innerHeight;
+    a6DPR=Math.min(window.devicePixelRatio||1, 2);
+    a6Canvas.width=Math.round(a6W*a6DPR);
+    a6Canvas.height=Math.round(a6H*a6DPR);
+    a6LastFi=-1;
+  }
+
+  function drawA6Frame(fi){
+    if(!a6Ctx)return;
+    fi=Math.max(0, Math.min(A6_FRAMES-1, fi));
+    if(fi===a6LastFi)return;
+    a6LastFi=fi;
+    var si=Math.floor(fi/A6_PER), lf=fi-si*A6_PER;
+    var col=lf%A6_COLS, row=Math.floor(lf/A6_COLS);
+    var sh=a6Sheets[si];
+    a6Ctx.save();
+    a6Ctx.setTransform(a6DPR,0,0,a6DPR,0,0);
+    a6Ctx.fillStyle='#061A13';
+    a6Ctx.fillRect(0,0,a6W,a6H);
+    a6Ctx.imageSmoothingEnabled=true;
+    a6Ctx.imageSmoothingQuality='high';
+    // Smart responsive framing: full bleed on widescreen, balanced vertical fit on portrait mobile so central crystals/score stay uncropped
+    var isPortrait=a6H>a6W*1.05;
+    var sc=isPortrait ? Math.max(a6W/A6_FW, (a6H*0.64)/A6_FH) : Math.max(a6W/A6_FW, a6H/A6_FH);
+    var dw=A6_FW*sc, dh=A6_FH*sc;
+    var dx=(a6W-dw)*0.5;
+    var dy=(a6H-dh)*(isPortrait?0.46:0.50);
+    if(sh && sh.complete && sh.naturalWidth>0){
+      a6Ctx.drawImage(sh, col*A6_FW, row*A6_FH, A6_FW, A6_FH, dx, dy, dw, dh);
+    }else if(a6Poster && a6Poster.complete && a6Poster.naturalWidth>0){
+      a6Ctx.drawImage(a6Poster, dx, dy, dw, dh);
+    }
+    a6Ctx.restore();
+  }
+
+  function renderAct6(p){
+    if(!act6||reduced)return;
+    p=clamp01(p);
+    if(!a6W||!a6H)resizeA6Canvas();
+
+    // 1) Frame-by-frame scroll-synchronized GIF blueprint draw
+    var fi=Math.round(mapA6Frame(p));
+    drawA6Frame(fi);
+
+    // 2) Stage-aware atmospheric masks (keep GIF crystals, arcs & score luminous while preventing any double-text ghosting)
+    var s2Band=seg(p,0.14,0.175)*(1-seg(p,0.27,0.305));
+    var s3Band=seg(p,0.285,0.325)*(1-seg(p,0.46,0.495));
+    var s4Band=seg(p,0.475,0.505)*(1-seg(p,0.58,0.61));
+    var s5Band=seg(p,0.595,0.625)*(1-seg(p,0.70,0.73));
+    var s6Band=seg(p,0.715,0.745)*(1-seg(p,0.83,0.86));
+
+    if(a6S2Mask)a6S2Mask.style.opacity=s2Band.toFixed(3);
+    if(a6S6Mask)a6S6Mask.style.opacity=s6Band.toFixed(3);
+    if(a6Veil){
+      var vOp=Math.max(s3Band*0.84, s5Band*0.72, s4Band*0.30);
+      a6Veil.style.opacity=vOp.toFixed(3);
+    }
+    if(a6Canvas){
+      var cOp=1 - 0.54*s3Band - 0.36*s5Band;
+      a6Canvas.style.opacity=cOp.toFixed(3);
+    }
+
+    // 3) 7 Crisp Trilingual HTML/CSS Layers (pure GPU transform + opacity ONLY)
+    for(var i=0;i<a6Layers.length;i++){
+      var w=A6_WIN[i];
+      var inU=i===0 ? 1 : seg(p, w[0], w[1]);
+      var outU=i===6 ? 0 : seg(p, w[2], w[3]);
+      var op=inU*(1-outU);
+      var y=(1-inU)*18 - outU*14;
+      var sc=0.98 + 0.02*inU - 0.01*outU;
+      var el=a6Layers[i];
+      el.style.opacity=op.toFixed(3);
+      el.style.transform='translate3d(0,'+y.toFixed(1)+'px,0) scale('+sc.toFixed(4)+')';
+    }
+
+    // 4) 7 Progress Indicator Segments
+    var stage=p<0.14?0:p<0.29?1:p<0.48?2:p<0.60?3:p<0.72?4:p<0.85?5:6;
+    if(stage!==act6LastStage){
+      act6LastStage=stage;
+      a6Btns.forEach(function(b,idx){
+        b.classList.toggle('on', idx===stage);
+        b.classList.toggle('done', idx<stage);
+      });
+    }
+  }
+
+  function readAct6P(){
+    if(!act6)return 0;
+    var r=act6.getBoundingClientRect();
+    var maxS=Math.max(1, act6.offsetHeight - window.innerHeight);
+    return clamp01(-r.top / maxS);
+  }
+  function act6Tick(){
+    if(act6Manual!==null){
+      act6Cur=act6Manual;
+    }else{
+      act6Target=readAct6P();
+      var d=act6Target-act6Cur;
+      var step=d*0.20;
+      if(step>0.052)step=0.052;
+      else if(step<-0.052)step=-0.052;
+      act6Cur+=step;
+      if(Math.abs(act6Target-act6Cur)<0.0004)act6Cur=act6Target;
+    }
+    renderAct6(act6Cur);
+    if((act6InView && Math.abs(act6Target-act6Cur)>0.0004) || act6Manual!==null){
+      act6Raf=requestAnimationFrame(act6Tick);
+    }else{
+      act6Raf=0;
+    }
+  }
+  function kickAct6(){
+    if(!act6Raf && !reduced && act6)act6Raf=requestAnimationFrame(act6Tick);
+  }
+
+  a6Btns.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      if(!act6)return;
+      var jp=parseFloat(btn.getAttribute('data-act6-jump'))||0;
+      var maxS=Math.max(1, act6.offsetHeight - window.innerHeight);
+      window.scrollTo({top:act6.offsetTop + jp*maxS, behavior:'smooth'});
+    });
+  });
+
+  resizeA6Canvas();
+  if(act6 && 'IntersectionObserver' in window){
+    new IntersectionObserver(function(es){
+      act6InView=es[0].isIntersecting;
+      if(act6InView){loadAct6Assets();act6Target=readAct6P();kickAct6();}
+    },{rootMargin:'600px'}).observe(act6);
+  }
+
+  if(q2.get('act6P')!==null && act6){
+    loadAct6Assets();
+    act6Manual=clamp01(parseFloat(q2.get('act6P'))||0);
+    act6Cur=act6Manual;
+    renderAct6(act6Cur);
+    document.body.classList.add('over-cine');
+  }else if(act6 && !reduced){
+    act6Target=readAct6P();
+    act6Cur=act6Target;
+    renderAct6(act6Cur);
+  }
+
   function onScroll(){
     syncChrome();
     if(act2 && !reduced && act2Manual===null){
@@ -4558,6 +5268,10 @@ fetch('content.json?v=20261231',{cache:'no-cache'}).then(function(r){return r.ok
       act5Target=readAct5P();
       if(act5InView)kickAct5();
     }
+    if(act6 && !reduced && act6Manual===null){
+      act6Target=readAct6P();
+      if(act6InView)kickAct6();
+    }
   }
   window.addEventListener('scroll', onScroll, {passive:true});
   window.addEventListener('resize', function(){
@@ -4566,6 +5280,7 @@ fetch('content.json?v=20261231',{cache:'no-cache'}).then(function(r){return r.ok
     if(act3&&!reduced){resizeA3Canvas();renderAct3(act3Manual!==null?act3Manual:readAct3P());}
     if(act4&&!reduced){resizeA4Canvas();renderAct4(act4Manual!==null?act4Manual:readAct4P());}
     if(act5&&!reduced){resizeA5Canvas();renderAct5(act5Manual!==null?act5Manual:readAct5P());}
+    if(act6&&!reduced){resizeA6Canvas();renderAct6(act6Manual!==null?act6Manual:readAct6P());}
   });
   syncChrome();
 })();
