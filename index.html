@@ -1436,38 +1436,9 @@ html.lang-switching .fxr{transition:none!important}
         <img class="a2-photo" src="assets/act2/s4-poster.webp?v=20261231" alt="" loading="lazy">
       </div>
 
-      <!-- Scene 5: Visual Silence Pull-Back (Clean Illuminated Vocal Score in Deep Emerald Space) -->
+      <!-- Scene 5 Reduced-Motion Static Poster (Active motion plays 30-frame live-action clip on #a2FilmCanvas) -->
       <div class="a2-layer" data-a2-layer="desk" id="a2Desk">
-        <img class="a2-desk-bg" id="a2DeskBg" src="assets/act2/desk-bg.webp?v=20261230" alt="" loading="lazy">
-        <div class="a2-desk-silence" id="a2DeskSilence" aria-hidden="true"></div>
-        <div class="a2-desk-world" id="a2DeskWorld" aria-hidden="true">
-          <div class="a2-desk-rig">
-            <div class="a2-ref a2-ref-1" id="a2Ref0">
-              <div class="a2-ref-head"><span>LEXICON</span><span>p. 412</span></div>
-              <div class="a2-ref-body"><b>Sehnsucht</b> <em>n.</em><br>longing, yearning<br><b>Knospen</b> <em>pl.</em> buds</div>
-            </div>
-            <div class="a2-ref a2-ref-2" id="a2Ref1">
-              <div class="a2-ref-head"><span>TERMINOLOGY</span><span>IT / DE</span></div>
-              <div class="a2-ref-body"><b>Langsam, zart</b><br>slowly, tenderly<br><em>ritardando · dolce</em></div>
-            </div>
-            <div class="a2-ref a2-ref-3" id="a2Ref2">
-              <div class="a2-ref-head"><span>TRANSLATION</span><span>Op. 48</span></div>
-              <div class="a2-ref-body">In the wonderfully lovely month of May, when all the buds were bursting…</div>
-            </div>
-            <div class="a2-ref a2-ref-4" id="a2Ref3">
-              <div class="a2-ref-head"><span>IPA DICTION</span><span>DE</span></div>
-              <div class="a2-ref-ipa">[ɪm ˈvʊn.dɐ.ʃøː.nən]<br>[ˈmoː.nat maɪ]<br>[als ˈa.lə ˈknɔs.pən]</div>
-            </div>
-            <div class="a2-ref a2-ref-5" id="a2Ref4">
-              <div class="a2-ref-head"><span>DRAMATIC NOTES</span><span>ACT I</span></div>
-              <div class="a2-ref-body"><em>Intimate, suspended</em> — let the unresolved dominant carry the longing.</div>
-            </div>
-            <div class="a2-book" id="a2Book">
-              <img src="assets/score-orig-1.webp?v=20261228c" alt="" loading="lazy">
-              <img src="assets/score-orig-2.webp?v=20261228c" alt="" loading="lazy">
-            </div>
-          </div>
-        </div>
+        <img class="a2-photo" src="assets/act2/s5-poster.webp?v=20261231" alt="" loading="lazy">
       </div>
 
       <div class="a2-scrim-top" aria-hidden="true"></div>
@@ -2754,30 +2725,30 @@ fetch('content.json?v=20261231',{cache:'no-cache'}).then(function(r){return r.ok
   // Scene 2 (0.15-0.39): Too Much to Understand (20-frame scroll-driven live-action sequence)
   // Scene 3 (0.34-0.59): Fragmented Workflow (24-frame overhead desk scroll-driven sequence)
   // Scene 4 (0.54-0.76): Moment of Frustration (35-frame quiet pause scroll-driven sequence)
-  // Scene 5 (0.72-1.00): The Question (Scene 3 desk rewinds f15->f00 clearing books one by one, central score emerges into deep emerald spotlight)
+  // Scene 5 (0.72-1.00): The Question (30-frame live-action sequence: hands withdraw, cluttered books fade away, central score glows alone)
   var act2=document.getElementById('pain');
   var act2Stage=document.getElementById('act2Stage');
   var elPiano=document.getElementById('a2Piano'), imgPiano=document.getElementById('a2PianoImg');
   var a2Canvas=document.getElementById('a2FilmCanvas');
   var a2Ctx=a2Canvas?a2Canvas.getContext('2d'):null;
-  var elDesk=document.getElementById('a2Desk'), imgDeskBg=document.getElementById('a2DeskBg'), elDeskSil=document.getElementById('a2DeskSilence'), elDeskWorld=document.getElementById('a2DeskWorld'), elBook=document.getElementById('a2Book');
-  var refEls=[0,1,2,3,4].map(function(i){return document.getElementById('a2Ref'+i);});
+  var elDesk=document.getElementById('a2Desk');
   var capEls=act2?[].slice.call(act2.querySelectorAll('[data-a2-cap]')):[];
   var stepBtns=act2?[].slice.call(act2.querySelectorAll('[data-act2-jump]')):[];
   var act2InView=false, act2Manual=null, act2Cur=0, act2Target=0, act2Raf=0, act2LastIdx=-1;
   var a2W=0, a2H=0, a2DPR=1, a2Loaded=false;
 
-  // Scroll-driven WebP sprite sequences for Act 2 Scenes 2, 3, and 4 (native 560x315, GPU-safe sheets <= 1680x1890)
+  // Scroll-driven WebP sprite sequences for Act 2 Scenes 2, 3, 4 & 5 (native 560x315, GPU-safe sheets <= 1680x1890)
   var A2_FW=560, A2_FH=315, A2_VER='?v=20261231';
   var A2_CLIPS={
     s2:{prefix:'s2', frames:20, cols:3, per:12, sheets:[], poster:null},
     s3:{prefix:'s3', frames:24, cols:3, per:12, sheets:[], poster:null},
-    s4:{prefix:'s4', frames:35, cols:3, per:18, sheets:[], poster:null}
+    s4:{prefix:'s4', frames:35, cols:3, per:18, sheets:[], poster:null},
+    s5:{prefix:'s5', frames:30, cols:3, per:15, sheets:[], poster:null}
   };
   function loadA2Clips(){
     if(a2Loaded||reduced)return;
     a2Loaded=true;
-    ['s2','s3','s4'].forEach(function(key){
+    ['s2','s3','s4','s5'].forEach(function(key){
       var clip=A2_CLIPS[key];
       var pImg=new Image(); pImg.decoding='async';
       pImg.onload=function(){if(act2InView||act2Manual!==null)renderAct2(act2Cur);};
@@ -2827,11 +2798,6 @@ fetch('content.json?v=20261231',{cache:'no-cache'}).then(function(r){return r.ok
     return {x:vx, y:vy, w:vw, h:vh};
   }
 
-  function a2ClipFrameReady(clip, idx){
-    var s=Math.floor(idx/clip.per);
-    var im=clip.sheets[s];
-    return !!(im && im.complete && im.naturalWidth>0);
-  }
   function drawA2RawFrame(clip, idx, rect, alpha){
     if(!a2Ctx||alpha<=0.002)return;
     idx=Math.max(0, Math.min(clip.frames-1, idx));
@@ -2852,17 +2818,6 @@ fetch('content.json?v=20261231',{cache:'no-cache'}).then(function(r){return r.ok
     if(alpha<=0.002)return;
     var idx=Math.max(0, Math.min(clip.frames-1, Math.round(fFloat)));
     drawA2RawFrame(clip, idx, rect, alpha);
-  }
-  function drawA2Spotlight(rect, strength){
-    if(!a2Ctx||strength<=0.002)return;
-    var cx=rect.x + rect.w*0.50, cy=rect.y + rect.h*0.52;
-    var r0=rect.w*0.16, r1=rect.w*0.54;
-    var g=a2Ctx.createRadialGradient(cx, cy, r0, cx, cy, r1);
-    g.addColorStop(0, 'rgba(6,26,19,0)');
-    g.addColorStop(0.55, 'rgba(6,26,19,'+(strength*0.52).toFixed(3)+')');
-    g.addColorStop(1, 'rgba(6,26,19,'+(strength*0.92).toFixed(3)+')');
-    a2Ctx.fillStyle=g;
-    a2Ctx.fillRect(0, 0, a2W, a2H);
   }
   function drawA2Feathers(rect){
     if(!a2Ctx)return;
@@ -2889,15 +2844,6 @@ fetch('content.json?v=20261231',{cache:'no-cache'}).then(function(r){return r.ok
     }
   }
 
-  // Offscreen recede vectors [dx, dy, baseRot] for Scene 5 quiet visual silence pull-back
-  var REF_CFG=[
-    [-64, -44, -5.5],
-    [  0, -56,  1.2],
-    [ 64, -40,  4.8],
-    [-60,  46,  3.8],
-    [ 60,  48, -3.5]
-  ];
-
   function renderAct2(p){
     if(!act2||reduced)return;
     var activeIdx=p<0.175?0:p<0.365?1:p<0.565?2:p<0.740?3:4;
@@ -2910,12 +2856,14 @@ fetch('content.json?v=20261231',{cache:'no-cache'}).then(function(r){return r.ok
       imgPiano.style.transform='scale('+ps.toFixed(4)+')';
     }
 
-    // 2. Scenes 2, 3, 4 & Scene 5A (Reverse-Clear Overhead Desk) on Scroll-Driven Cinema Canvas
+    // 2. Scenes 2, 3, 4 & 5: Scroll-Driven Live-Action Cinema Canvas (0.150 -> 1.000)
     var s2Op=seg(p, 0.150, 0.200)*(1 - seg(p, 0.340, 0.390));
     var s3Op=seg(p, 0.340, 0.390)*(1 - seg(p, 0.540, 0.590));
     var s4Op=seg(p, 0.540, 0.590)*(1 - seg(p, 0.720, 0.765));
-    var s5RevOp=seg(p, 0.720, 0.765)*(1 - seg(p, 0.885, 0.940));
-    var filmVis=clamp01(s2Op + s3Op + s4Op + s5RevOp);
+    var s5Op=seg(p, 0.720, 0.765);
+    var filmVis=clamp01(s2Op + s3Op + s4Op + s5Op);
+
+    if(elDesk)elDesk.style.opacity='0';
 
     if(a2Canvas && a2Ctx){
       a2Canvas.style.opacity=filmVis.toFixed(3);
@@ -2938,50 +2886,15 @@ fetch('content.json?v=20261231',{cache:'no-cache'}).then(function(r){return r.ok
           var f4=clamp01((p-0.560)/(0.735-0.560))*(A2_CLIPS.s4.frames-1);
           drawA2Clip(A2_CLIPS.s4, f4, rect, s4Op);
         }
-        if(s5RevOp>0.002){
-          // Rewind Scene 3 overhead desk (f15 -> f00) so surrounding books disappear one by one around the central score
-          var clearU=clamp01((p-0.740)/(0.890-0.740));
-          var f5=(1 - clearU)*15;
-          drawA2Clip(A2_CLIPS.s3, f5, rect, s5RevOp);
-          var spotU=seg(p, 0.790, 0.915)*s5RevOp;
-          drawA2Spotlight(rect, spotU);
+        if(s5Op>0.002){
+          var f5=clamp01((p-0.735)/(0.960-0.735))*(A2_CLIPS.s5.frames-1);
+          drawA2Clip(A2_CLIPS.s5, f5, rect, s5Op);
         }
         drawA2Feathers(rect);
       }
     }
 
-    // 3. Scene 5B: Clean Illuminated Central Score Emerges in Deep Emerald Silence (0.865 -> 1.00, hands off to Act 3)
-    var desk5Op=seg(p, 0.865, 0.905);
-    if(elDesk)elDesk.style.opacity=desk5Op.toFixed(3);
-
-    var emergeU=seg(p, 0.875, 0.975);
-    if(elDeskSil)elDeskSil.style.opacity=(0.56 + emergeU*0.32).toFixed(3);
-    if(imgDeskBg){
-      var dBgOp=0.56 - emergeU*0.14;
-      var dBgSc=1.02 - emergeU*0.06;
-      imgDeskBg.style.opacity=dBgOp.toFixed(3);
-      imgDeskBg.style.transform='scale('+dBgSc.toFixed(4)+')';
-    }
-    if(elDeskWorld){
-      var rigSc=0.96 - 0.08*emergeU;
-      elDeskWorld.style.transform='scale('+rigSc.toFixed(4)+')';
-    }
-    if(elBook){
-      var bkSc=0.88 + 0.14*emergeU;
-      elBook.style.transform='scale('+bkSc.toFixed(4)+')';
-      elBook.style.opacity=(0.74 + 0.26*emergeU).toFixed(3);
-    }
-    refEls.forEach(function(ref, idx){
-      if(!ref)return;
-      var cfg=REF_CFG[idx];
-      var op=0.22 - 0.15*emergeU;
-      var dx=cfg[0]*(0.35 + 0.32*emergeU);
-      var dy=cfg[1]*(0.35 + 0.32*emergeU);
-      ref.style.opacity=clamp01(op).toFixed(3);
-      ref.style.transform='translate3d('+dx.toFixed(1)+'px,'+dy.toFixed(1)+'px,0) rotate('+cfg[2]+'deg)';
-    });
-
-    // 4. Captions & 5 Minimal Progress Segments
+    // 3. Captions & 5 Minimal Progress Segments
     if(activeIdx!==act2LastIdx){
       act2LastIdx=activeIdx;
       capEls.forEach(function(c, i){c.classList.toggle('on', i===activeIdx);});
