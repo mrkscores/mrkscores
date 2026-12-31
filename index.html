@@ -788,6 +788,226 @@ section.act3-track{
   .a3-caps{grid-template-columns:1fr}
 }
 
+/* ===== ACT 4: Scene 04 — The Science of Pronunciation (Independent Deep-Purple IPA Experience) ===== */
+section.act4-track{
+  position:relative;width:100%;height:640svh;
+  background:#0D081B;color:#FFFFFF;
+}
+@media(max-width:768px){section.act4-track{height:540svh}}
+.act4-stage{
+  position:sticky;top:0;height:100svh;min-height:560px;width:100%;
+  overflow:hidden;background:#0D081B;color:#FFFFFF;isolation:isolate;
+}
+/* Seamless dark seam fade from Act 3 deep emerald into Act 4 velvet purple */
+.a4-bg{
+  position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(ellipse 84% 72% at 50% 42%,#1A1134 0%,#110A24 46%,#0B0716 100%);
+  will-change:opacity;
+}
+/* Volumetric purple studio light cone (dims smoothly in Stage 6 for Act 5 handoff) */
+.a4-vol{
+  position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:
+    radial-gradient(ellipse 68% 58% at 24% 16%,rgba(167,139,250,.28) 0%,rgba(139,92,246,.12) 42%,transparent 74%),
+    radial-gradient(ellipse 60% 50% at 76% 64%,rgba(124,58,237,.20) 0%,rgba(76,29,149,.08) 46%,transparent 72%);
+  will-change:opacity,transform;
+}
+/* Full-Stage High-DPI Canvas: 3D IPA glyphs, acoustic soundwaves, singer silk wave & Stage 5 soprano silhouette */
+.a4-canvas{
+  position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;
+  display:block;will-change:opacity;
+}
+/* Centered Genuine Schumann IPA Score Stage (Stage 3 reveal & Stage 6 serene handoff hold) */
+.a4-score-wrap{
+  position:absolute;inset:0;z-index:4;display:flex;align-items:center;justify-content:center;
+  padding:clamp(98px,13svh,122px) clamp(16px,3.2vw,42px) clamp(202px,27svh,244px);
+  pointer-events:none;perspective:1100px;
+}
+.a4-score-rig{
+  position:relative;width:min(660px,80vw);aspect-ratio:1280/829;
+  border-radius:8px;overflow:hidden;background:#FAF8F4;
+  box-shadow:0 30px 72px rgba(4,2,12,.72),0 8px 24px rgba(139,92,246,.18),0 0 0 1px rgba(233,213,255,.22);
+  opacity:0;transform-origin:50% 50%;will-change:opacity,transform;
+}
+.a4-score-base,.a4-score-ipa{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block;
+  user-select:none;-webkit-user-drag:none;
+}
+.a4-score-base{filter:sepia(.05) contrast(1.04) brightness(.98)}
+.a4-score-ipa{
+  clip-path:inset(0 100% 0 0);filter:saturate(1.22) contrast(1.12);
+  will-change:clip-path,opacity;
+}
+.a4-score-glow{
+  position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;
+  background:linear-gradient(90deg,transparent 0%,rgba(167,139,250,.10) 40%,rgba(233,213,255,.32) 50%,rgba(167,139,250,.10) 60%,transparent 100%);
+  width:28%;left:-28%;will-change:transform,opacity;
+}
+/* Stage 4: Macro Phonetic Structure Lens (100% authentic verified Schumann German IPA, crisp HTML typography) */
+.a4-phono-wrap{
+  position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;
+  padding:clamp(94px,12svh,118px) clamp(14px,3vw,32px) clamp(206px,28svh,248px);
+  pointer-events:none;
+}
+.a4-phono-card{
+  position:relative;width:min(760px,94vw);
+  padding:clamp(22px,3.2vw,34px) clamp(16px,3vw,32px) clamp(20px,2.8vw,28px);
+  border-radius:18px;background:rgba(19,12,36,.88);
+  border:1px solid rgba(196,181,253,.24);
+  box-shadow:0 28px 68px rgba(4,2,14,.68),0 0 48px rgba(139,92,246,.14);
+  opacity:0;transform:translate3d(0,18px,0) scale(.96);will-change:opacity,transform;
+}
+.a4-phono-meta{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;
+  font-size:var(--ds-small);color:#D8B4FE;font-weight:500;line-height:1.4;
+}
+.a4-phono-meta span:last-child{color:#E2DCF2;opacity:.85}
+.a4-syllables{
+  display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(4px,1vw,10px);
+  align-items:end;text-align:center;
+}
+.a4-syl{
+  position:relative;padding:10px 4px 12px;border-radius:12px;
+  border:1px solid transparent;transition:background 220ms var(--ds-ease),border-color 220ms var(--ds-ease),transform 220ms var(--ds-ease);
+}
+.a4-syl .w{
+  display:block;font-size:clamp(16px,2.1vw,22px);font-weight:600;color:#FFFFFF;
+  line-height:1.35;margin-bottom:8px;letter-spacing:-.01em;
+}
+.a4-syl .p{
+  display:inline-block;font-family:var(--mono);font-size:clamp(14px,1.75vw,19px);font-weight:500;
+  color:#C4B5FD;line-height:1.35;padding:3px 6px;border-radius:8px;position:relative;
+}
+.a4-syl.lit{
+  background:rgba(139,92,246,.22);border-color:rgba(216,180,254,.55);
+  transform:translate3d(0,-3px,0);
+}
+.a4-syl.lit .p{color:#FFFFFF;background:rgba(139,92,246,.42)}
+.a4-syl.lit::after{
+  content:"";position:absolute;left:50%;top:62%;width:52px;height:52px;
+  transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
+  border:1.5px solid rgba(233,213,255,.72);
+  box-shadow:0 0 0 8px rgba(167,139,250,.18),0 0 0 17px rgba(139,92,246,.08);
+}
+.a4-phono-readout{
+  margin-top:18px;padding-top:14px;border-top:1px solid rgba(196,181,253,.16);
+  display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px 14px;
+  font-size:var(--ds-small);line-height:1.5;color:#E9D5FF;
+}
+.a4-phono-badge{
+  display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;
+  background:rgba(139,92,246,.26);border:1px solid rgba(216,180,254,.44);
+  color:#FFFFFF;font-family:var(--mono);font-size:var(--ds-small);font-weight:600;
+}
+.a4-phono-note{color:#E2DCF2;font-size:var(--ds-small)}
+/* Top & Bottom Cinematic Scrims (guarantee WCAG AA caption contrast across all 6 stages) */
+.a4-scrim-top{
+  position:absolute;left:0;right:0;top:0;height:112px;z-index:7;pointer-events:none;
+  background:linear-gradient(180deg,rgba(13,8,27,.86) 0%,rgba(13,8,27,.28) 62%,transparent 100%);
+}
+.a4-scrim-bot{
+  position:absolute;left:0;right:0;bottom:0;height:36%;z-index:7;pointer-events:none;
+  background:linear-gradient(0deg,rgba(11,7,22,.98) 0%,rgba(11,7,22,.88) 48%,rgba(11,7,22,.34) 76%,transparent 100%);
+}
+/* Chapter HUD */
+.a4-hud{
+  position:absolute;left:0;right:0;top:72px;z-index:8;
+  max-width:1120px;margin:0 auto;padding:0 var(--ds-s5);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;pointer-events:none;
+}
+.a4-chapter{
+  display:inline-flex;align-items:center;gap:8px;padding:4px 12px 4px 6px;border-radius:999px;
+  background:rgba(14,9,28,.90);border:1px solid rgba(196,181,253,.42);
+  color:#E9D5FF;font-size:var(--ds-small);font-weight:500;line-height:1.35;
+}
+.a4-chapter .no{
+  background:#C4B5FD;color:#0E091B;border-radius:999px;
+  padding:2px 8px;font-family:var(--mono);font-size:var(--ds-caption);font-weight:600;line-height:1.3;
+}
+.a4-lang-tag{
+  display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;
+  background:rgba(14,9,28,.86);border:1px solid rgba(196,181,253,.26);
+  color:#E2DCF2;font-size:var(--ds-small);font-weight:500;line-height:1.35;
+}
+.a4-lang-tag i{display:block;width:7px;height:7px;border-radius:50%;background:#A78BFA}
+/* Editorial Captions */
+.a4-caps{
+  position:absolute;left:50%;bottom:clamp(60px,8.5svh,86px);transform:translateX(-50%);
+  width:min(680px,calc(100% - 32px));z-index:8;text-align:center;pointer-events:none;
+  min-height:126px;
+}
+.a4-cap{
+  position:absolute;left:0;right:0;bottom:0;opacity:0;transform:translate3d(0,14px,0);
+  transition:opacity 280ms var(--ds-ease),transform 280ms var(--ds-ease);
+}
+.a4-cap.on{opacity:1;transform:none}
+.a4-pill{
+  display:inline-flex;align-items:center;gap:8px;padding:5px 14px;border-radius:999px;
+  margin-bottom:8px;background:rgba(17,10,36,.92);border:1px solid rgba(196,181,253,.44);
+  box-shadow:0 0 22px rgba(139,92,246,.30);
+  color:#E9D5FF;font-size:var(--ds-small);font-weight:600;line-height:1.35;
+}
+.a4-pill i{display:block;width:8px;height:8px;border-radius:50%;background:#A78BFA;flex:none}
+.a4-cap h2{margin:0 0 6px;color:#FFFFFF;font-size:var(--ds-h2);font-weight:600;line-height:1.25}
+.a4-cap p{margin:0 auto;max-width:560px;color:#E2DCF2;font-size:var(--ds-body);line-height:1.6}
+.a4-cap[data-a4-cap="5"] h2{font-size:var(--ds-h1)}
+/* 6 Minimal Progress Segments */
+.a4-dots{
+  position:absolute;left:50%;bottom:max(18px,env(safe-area-inset-bottom,18px));transform:translateX(-50%);
+  z-index:9;display:flex;align-items:center;gap:8px;
+}
+.a4-dots button{
+  width:28px;height:8px;min-height:24px;padding:8px 0;border:0;background:transparent;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+}
+.a4-dots button::before{
+  content:"";display:block;width:100%;height:4px;border-radius:999px;
+  background:rgba(233,213,255,.26);transition:background var(--ds-dur) var(--ds-ease),transform var(--ds-dur) var(--ds-ease);
+}
+.a4-dots button.on::before{background:#C4B5FD;transform:scaleY(1.38)}
+
+@media(max-width:768px){
+  .a4-hud{top:62px;padding:0 var(--ds-s4)}
+  .a4-lang-tag{display:none}
+  .a4-caps{bottom:58px;min-height:118px}
+  .a4-cap h2{font-size:var(--ds-h3)}
+  .a4-cap[data-a4-cap="5"] h2{font-size:var(--ds-h2)}
+  .a4-dots button{width:24px}
+}
+@media(max-width:640px){
+  .a4-score-wrap{padding:clamp(84px,11svh,104px) 14px clamp(190px,27svh,224px)}
+  .a4-score-rig{width:min(344px,92vw)}
+  .a4-phono-wrap{padding:clamp(80px,10svh,100px) 12px clamp(188px,26svh,222px)}
+  .a4-phono-card{padding:16px 12px}
+  .a4-phono-meta{margin-bottom:12px;flex-wrap:wrap;gap:4px}
+  .a4-syllables{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  .a4-syl{padding:8px 2px}
+  .a4-syl.lit::after{width:42px;height:42px}
+  .a4-phono-readout{margin-top:12px;padding-top:10px}
+}
+@media(max-width:359px),(max-height:670px){
+  .a4-score-rig{width:min(296px,92vw)}
+  .a4-caps{bottom:48px;min-height:110px}
+  .a4-pill{margin-bottom:6px;padding:4px 12px}
+}
+/* Reduced-motion graceful static presentation */
+@media(prefers-reduced-motion:reduce){
+  section.act4-track{height:auto}
+  .act4-stage{position:relative;height:auto;min-height:0;padding:56px var(--ds-s4);display:flex;flex-direction:column;align-items:center;gap:24px}
+  .a4-canvas,.a4-scrim-top,.a4-scrim-bot,.a4-dots,.a4-score-glow{display:none}
+  .a4-hud{position:static;padding:0;width:100%;max-width:740px;justify-content:center}
+  .a4-score-wrap,.a4-phono-wrap{position:static;padding:0;width:100%}
+  .a4-score-rig{opacity:1!important;transform:none!important;width:min(740px,100%)}
+  .a4-score-ipa{clip-path:none!important;opacity:1!important}
+  .a4-phono-card{opacity:1!important;transform:none!important;width:min(740px,100%)}
+  .a4-caps{position:static;transform:none;width:100%;max-width:740px;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;text-align:left}
+  .a4-cap{position:static;opacity:1!important;transform:none!important;padding:18px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(196,181,253,.18)}
+  .a4-cap h2,.a4-cap[data-a4-cap="5"] h2{font-size:var(--ds-h4)}
+}
+@media(prefers-reduced-motion:reduce) and (max-width:640px){
+  .a4-caps{grid-template-columns:1fr}
+}
+
 /* ===== Persistent Floating Desktop CTA (never obstructs mobile viewports) ===== */
 .float-cta{
   position:fixed;right:24px;bottom:24px;z-index:55;
@@ -1394,6 +1614,103 @@ html.lang-switching .fxr{transition:none!important}
         <button type="button" data-act3-jump="0.59" style="--dc:#8B5CF6" aria-label="Purple: IPA Pronunciation"></button>
         <button type="button" data-act3-jump="0.75" style="--dc:#F5C451" aria-label="Gold: Character Interpretation"></button>
         <button type="button" data-act3-jump="0.96" style="--dc:#F5C451" aria-label="Complete Four-Color Score"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ACT 4: Scene 04 — The Science of Pronunciation (Scroll-Driven Purple IPA Journey) ===== -->
+  <section class="act4-track" id="scienceIpa" data-dark-act="4" aria-label="發音的科學 — IPA 國際音標">
+    <div class="act4-stage" id="act4Stage">
+      <div class="a4-bg" id="a4Bg" aria-hidden="true"></div>
+      <div class="a4-vol" id="a4Vol" aria-hidden="true"></div>
+
+      <!-- Full-Stage High-DPI Canvas: 3D IPA Space, Formant Soundwaves, Stage 5 Soprano Silhouette + Silk Wave -->
+      <canvas class="a4-canvas" id="a4Canvas" aria-hidden="true"></canvas>
+
+      <!-- Genuine Engraved Schumann Dichterliebe Score + Verified Purple-IPA-Only Layer (Stage 3 & Stage 6 Handoff) -->
+      <div class="a4-score-wrap" aria-hidden="true">
+        <div class="a4-score-rig" id="a4ScoreRig">
+          <img class="a4-score-base" src="assets/act4/dichterliebe-base.webp?v=20261231" alt="" loading="lazy">
+          <img class="a4-score-ipa" id="a4ScoreIpa" src="assets/act4/dichterliebe-ipa.webp?v=20261231" alt="" loading="lazy">
+          <div class="a4-score-glow" id="a4ScoreGlow"></div>
+        </div>
+      </div>
+
+      <!-- Stage 4: Macro Phonetic Structure Lens (100% Verified Classical German Vocal IPA) -->
+      <div class="a4-phono-wrap" aria-hidden="true">
+        <div class="a4-phono-card" id="a4PhonoCard">
+          <div class="a4-phono-meta">
+            <span>Schumann · Dichterliebe, Op. 48 No. 1</span>
+            <span>DE · Classical Lyric Diction</span>
+          </div>
+          <div class="a4-syllables" id="a4Syllables">
+            <div class="a4-syl" data-syl="0"><span class="w">Im</span><span class="p">[ɪm]</span></div>
+            <div class="a4-syl" data-syl="1"><span class="w">wun-</span><span class="p">[vʊn]</span></div>
+            <div class="a4-syl" data-syl="2"><span class="w">der-</span><span class="p">[dɐ]</span></div>
+            <div class="a4-syl" data-syl="3"><span class="w">schö-</span><span class="p">[ʃøː]</span></div>
+            <div class="a4-syl" data-syl="4"><span class="w">nen</span><span class="p">[nən]</span></div>
+            <div class="a4-syl" data-syl="5"><span class="w">Mo-</span><span class="p">[ˈmoː]</span></div>
+            <div class="a4-syl" data-syl="6"><span class="w">nat</span><span class="p">[nat]</span></div>
+            <div class="a4-syl" data-syl="7"><span class="w">Mai</span><span class="p">[maɪ]</span></div>
+          </div>
+          <div class="a4-phono-readout">
+            <span class="a4-phono-badge" id="a4PhonoSym">[ʃøː]</span>
+            <span class="a4-phono-note" id="a4PhonoDesc">Rounded front vowel /øː/ · sustained resonance</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="a4-scrim-top" aria-hidden="true"></div>
+      <div class="a4-scrim-bot" aria-hidden="true"></div>
+
+      <!-- Quiet Chapter Indicator + 5-Language Free Add-on Tag -->
+      <div class="a4-hud">
+        <div class="a4-chapter"><span class="no">04</span><span data-i18n="act4.kicker">發音的科學</span></div>
+        <div class="a4-lang-tag"><i aria-hidden="true"></i><span data-i18n="act4.langs">德・義・法・俄・英 五語免費加選</span></div>
+      </div>
+
+      <!-- 6 Minimalist Stage Captions -->
+      <div class="a4-caps">
+        <div class="a4-cap on" data-a4-cap="0">
+          <span class="a4-pill"><i></i><span data-i18n="act4.s1.tag">紫字・IPA 國際音標</span></span>
+          <h2 data-i18n="act4.s1.title">不是亂猜的音標。</h2>
+          <p data-i18n-rich="act4.s1.sub"><span class="ph">依古典聲樂發音學文獻轉寫，</span><span class="ph">讓每一個音都有根據。</span></p>
+        </div>
+        <div class="a4-cap" data-a4-cap="1">
+          <span class="a4-pill"><i></i><span data-i18n="act4.s2.tag">德・義・法・俄・英 五語免費</span></span>
+          <h2 data-i18n-rich="act4.s2.title"><span class="ph">每個符號，</span><span class="ph">對應一種確切的共鳴。</span></h2>
+          <p data-i18n-rich="act4.s2.sub"><span class="ph">跨語種精準驗算每一個音素，</span><span class="ph">交譜勾選不加收點數。</span></p>
+        </div>
+        <div class="a4-cap" data-a4-cap="2">
+          <span class="a4-pill"><i></i><span data-i18n="act4.s3.tag">Schumann《詩人之戀》Op. 48</span></span>
+          <h2 data-i18n-rich="act4.s3.title"><span class="ph">歌詞在哪，</span><span class="ph">音標就在正下方。</span></h2>
+          <p data-i18n-rich="act4.s3.sub"><span class="ph">逐音節緊貼原譜排齊，</span><span class="ph">視線不用在譜與字典間來回跳動。</span></p>
+        </div>
+        <div class="a4-cap" data-a4-cap="3">
+          <span class="a4-pill"><i></i><span data-i18n="act4.s4.tag">母音・子音・聲波結構</span></span>
+          <h2 data-i18n-rich="act4.s4.title"><span class="ph">母音圓潤、子音清晰，</span><span class="ph">一眼看穿結構。</span></h2>
+          <p data-i18n-rich="act4.s4.sub"><span class="ph">開口度、長短母音與雙母音層次分明，</span><span class="ph">開唱前心裡就有聲音。</span></p>
+        </div>
+        <div class="a4-cap" data-a4-cap="4">
+          <span class="a4-pill"><i></i><span data-i18n="act4.s5.tag">從讀譜到發聲</span></span>
+          <h2 data-i18n-rich="act4.s5.title"><span class="ph">看懂音標，</span><span class="ph">就能從容開口。</span></h2>
+          <p data-i18n-rich="act4.s5.sub"><span class="ph">當發音成為直覺，</span><span class="ph">外語作品也能唱得像母語一樣自然。</span></p>
+        </div>
+        <div class="a4-cap" data-a4-cap="5">
+          <span class="a4-pill"><i></i><span data-i18n="act4.s6.tag">完整 IPA 樂譜・準備就緒</span></span>
+          <h2 data-i18n-rich="act4.s6.title"><span class="ph">這份譜，</span><span class="ph">已經為你準備好發聲。</span></h2>
+          <p data-i18n-rich="act4.s6.sub"><span class="ph">準確、清晰、不遮任何音符——</span><span class="ph">接下來，看凱爺怎麼替你完成。</span></p>
+        </div>
+      </div>
+
+      <!-- 6 Minimal Progress Segments -->
+      <div class="a4-dots" id="act4Steps" role="group" aria-label="Act 4 pronunciation stages">
+        <button type="button" class="on" data-act4-jump="0.06" aria-label="Entering the World of Sound"></button>
+        <button type="button" data-act4-jump="0.22" aria-label="The Appearance of IPA"></button>
+        <button type="button" data-act4-jump="0.40" aria-label="Lyrics Meet IPA"></button>
+        <button type="button" data-act4-jump="0.58" aria-label="Understanding the Sounds"></button>
+        <button type="button" data-act4-jump="0.74" aria-label="The Singer and the Sound"></button>
+        <button type="button" data-act4-jump="0.96" aria-label="The Completed IPA Score"></button>
       </div>
     </div>
   </section>
@@ -2421,7 +2738,7 @@ fetch('content.json?v=20261231',{cache:'no-cache'}).then(function(r){return r.ok
       if(r.top<=70 && r.bottom>70){overDark=true;break;}
     }
     var qs=new URLSearchParams(location.search);
-    if(qs.get('cineP')!==null||qs.get('act2P')!==null||qs.get('act3P')!==null)overDark=true;
+    if(qs.get('cineP')!==null||qs.get('act2P')!==null||qs.get('act3P')!==null||qs.get('act4P')!==null)overDark=true;
     document.body.classList.toggle('over-cine', overDark);
 
     if(floatCta && cineTrack){
@@ -3167,6 +3484,446 @@ fetch('content.json?v=20261231',{cache:'no-cache'}).then(function(r){return r.ok
     renderAct3(act3Cur);
   }
 
+  // Act 4: Scene 04 — The Science of Pronunciation (Scroll-Driven 6-Stage Purple IPA Experience)
+  // Stage 1 (0.00-0.14): Entering the World of Sound (volumetric purple light & tranquil dust)
+  // Stage 2 (0.14-0.30): The Appearance of IPA (3D-layered authentic vocal IPA glyphs floating forward)
+  // Stage 3 (0.30-0.48): Lyrics Meet IPA (genuine Schumann Dichterliebe score + sequential purple IPA reveal)
+  // Stage 4 (0.48-0.66): Understanding the Sounds (macro phonetic lens + concentric ripple + formant soundwave)
+  // Stage 5 (0.66-0.82): The Singer and the Sound (denoised 12-frame soprano silhouette + silk IPA soundwaves)
+  // Stage 6 (0.82-1.00): The Completed IPA Score (purple light dims, glyphs & waves stop, steady centered score for Act 5)
+  var act4=document.getElementById('scienceIpa');
+  var act4Stage=document.getElementById('act4Stage');
+  var a4Canvas=document.getElementById('a4Canvas');
+  var a4Ctx=a4Canvas?a4Canvas.getContext('2d'):null;
+  var a4Vol=document.getElementById('a4Vol');
+  var a4ScoreRig=document.getElementById('a4ScoreRig'), a4ScoreIpa=document.getElementById('a4ScoreIpa'), a4ScoreGlow=document.getElementById('a4ScoreGlow');
+  var a4PhonoCard=document.getElementById('a4PhonoCard');
+  var a4SylEls=act4?[].slice.call(act4.querySelectorAll('[data-syl]')):[];
+  var a4PhonoSym=document.getElementById('a4PhonoSym'), a4PhonoDesc=document.getElementById('a4PhonoDesc');
+  var a4Caps=act4?[].slice.call(act4.querySelectorAll('[data-a4-cap]')):[];
+  var a4Btns=act4?[].slice.call(act4.querySelectorAll('[data-act4-jump]')):[];
+  var act4InView=false, act4Manual=null, act4Cur=0, act4Target=0, act4Raf=0, act4LastStage=-1, act4LastSyl=-1, act4LastLang='';
+  var a4W=0, a4H=0, a4DPR=1, a4SingerLoaded=false;
+
+  var A4_SINGER_FW=560, A4_SINGER_FH=315, A4_SINGER_FRAMES=12, A4_SINGER_COLS=3;
+  var a4SingerImg=null, a4SingerPoster=null;
+  function loadA4Singer(){
+    if(a4SingerLoaded||reduced)return;
+    a4SingerLoaded=true;
+    a4SingerPoster=new Image(); a4SingerPoster.decoding='async';
+    a4SingerPoster.onload=function(){if(act4InView||act4Manual!==null)renderAct4(act4Cur);};
+    a4SingerPoster.src='assets/act4/singer-poster.webp?v=20261231';
+    a4SingerImg=new Image(); a4SingerImg.decoding='async';
+    a4SingerImg.onload=function(){if(act4InView||act4Manual!==null)renderAct4(act4Cur);};
+    a4SingerImg.src='assets/act4/singer-s0.webp?v=20261231';
+  }
+
+  function resizeA4Canvas(){
+    if(!a4Canvas||!act4Stage)return;
+    a4W=act4Stage.clientWidth||window.innerWidth;
+    a4H=act4Stage.clientHeight||window.innerHeight;
+    a4DPR=Math.min(window.devicePixelRatio||1, a4W<=768?1.75:2);
+    a4Canvas.width=Math.round(a4W*a4DPR);
+    a4Canvas.height=Math.round(a4H*a4DPR);
+    if(a4Ctx)a4Ctx.setTransform(a4DPR,0,0,a4DPR,0,0);
+  }
+
+  // Verified classical vocal IPA inventory (DE / IT / FR / RU / EN — zero random or garbled chars)
+  var A4_GLYPHS_SRC=[
+    '/a/','/i/','/ɛ/','/øː/','/ʊ/','/ʃ/','/ɔ/','/ə/','/y/','/p/','/m/','/l/',
+    '/oː/','/aɪ/','/œ/','/ʒ/','/ɲ/','/tʃ/','/u/','/e/','/ɪ/','/ʁ/','/ɐ/','/ŋ/',
+    '/b/','/d/','/k/','/f/','/v/','/z/','/j/','/ɑ/','/æ/','/ʌ/'
+  ];
+  var A4_GLYPHS=[];
+  for(var _gi=0;_gi<A4_GLYPHS_SRC.length;_gi++){
+    var _r1=Math.sin(_gi*91.7 + 17.3)*43758.5453; _r1-=_r1|0; if(_r1<0)_r1+=1;
+    var _r2=Math.sin(_gi*213.4 + 61.9)*43758.5453; _r2-=_r2|0; if(_r2<0)_r2+=1;
+    var _r3=Math.sin(_gi*347.1 + 129.5)*43758.5453; _r3-=_r3|0; if(_r3<0)_r3+=1;
+    // Radial distribution leaving calm visual breathing room at dead center
+    var ang=(_gi/A4_GLYPHS_SRC.length)*Math.PI*2 + _r1*0.42;
+    var rad=0.14 + Math.pow(_r2, 0.72)*0.40;
+    A4_GLYPHS.push({
+      txt:A4_GLYPHS_SRC[_gi],
+      dx:Math.cos(ang)*rad,
+      dy:Math.sin(ang)*rad*0.72 - 0.04,
+      z0:0.18 + _r3*0.78,
+      baseSz:15 + _r1*26,
+      delay:_r2*0.24
+    });
+  }
+
+  // Verified phonetic anatomy for Schumann Dichterliebe Op. 48 No. 1 ("Im wunderschönen Monat Mai")
+  var A4_SYL_INFO=[
+    {sym:'[ɪm]',  tc:'短開放母音 /ɪ/ ＋ 雙唇鼻音 /m/ · 輕柔起音', sc:'短开放元音 /ɪ/ ＋ 双唇鼻音 /m/ · 轻柔起音', en:'Lax front vowel /ɪ/ + bilabial nasal /m/ · gentle onset', freq:2.2},
+    {sym:'[vʊn]', tc:'濁唇齒擦音 /v/ ＋ 短圓唇母音 /ʊ/ · 胸腔共鳴', sc:'浊唇齿擦音 /v/ ＋ 短圆唇元音 /ʊ/ · 胸腔共鸣', en:'Voiced fricative /v/ + rounded /ʊ/ · warm resonance', freq:2.6},
+    {sym:'[dɐ]',  tc:'舌尖濁塞音 /d/ ＋ 德語弱化央母音 /ɐ/ · 語尾放鬆', sc:'舌尖浊塞音 /d/ ＋ 德语弱化央元音 /ɐ/ · 语尾放松', en:'Dental /d/ + vocalized German /ɐ/ · relaxed release', freq:2.0},
+    {sym:'[ʃøː]', tc:'清齦後擦音 /ʃ/ ＋ 長前圓唇母音 /øː/ · 雙唇前聚', sc:'清龈后擦音 /ʃ/ ＋ 长前圆唇元音 /øː/ · 双唇前聚', en:'Fricative /ʃ/ + long rounded front vowel /øː/ · focused lips', freq:3.4},
+    {sym:'[nən]', tc:'鼻音 /n/ ＋ 央母音 /ə/ · 保持連音線不斷氣', sc:'鼻音 /n/ ＋ 央元音 /ə/ · 保持连音线不断气', en:'Nasal /n/ + schwa /ə/ · unbroken legato line', freq:2.3},
+    {sym:'[ˈmoː]', tc:'重音長閉圓唇母音 /oː/ · 高位置共鳴支撐', sc:'重音长闭圆唇元音 /oː/ · 高位置共鸣支撑', en:'Stressed long closed /oː/ · tall vertical space', freq:3.1},
+    {sym:'[nat]', tc:'清亮開放母音 /a/ ＋ 清晰舌尖收尾 /t/', sc:'清亮开放元音 /a/ ＋ 清晰舌尖收尾 /t/', en:'Bright open vowel /a/ + crisp dental release /t/', freq:2.8},
+    {sym:'[maɪ]', tc:'雙母音 /aɪ/ · 主母音 /a/ 延長，尾音 /ɪ/ 輕收', sc:'双元音 /aɪ/ · 主元音 /a/ 延长，尾音 /ɪ/ 轻收', en:'Diphthong /aɪ/ · sustain /a/, glide softly to /ɪ/', freq:3.6}
+  ];
+
+  // Authentic IPA glyphs gliding along Stage 5 silk acoustic wave toward the singer's lips
+  var A4_WAVE_GLYPHS=[
+    {txt:'/ɪ/',  u0:0.12, amp: 0.72, sz:20},
+    {txt:'/v/',  u0:0.26, amp:-0.65, sz:16},
+    {txt:'/øː/', u0:0.42, amp: 0.85, sz:23},
+    {txt:'/m/',  u0:0.58, amp:-0.72, sz:18},
+    {txt:'/oː/', u0:0.74, amp: 0.78, sz:21},
+    {txt:'/aɪ/', u0:0.88, amp:-0.55, sz:19}
+  ];
+
+  function drawA4Stage5(u, alpha){
+    if(!a4Ctx || alpha<=0.004)return;
+    if(!a4SingerLoaded)loadA4Singer();
+    var isMob=a4W<=640;
+
+    // 1. Backlit Soprano Silhouette on Right (scroll-synced 12-frame breath & singing lips)
+    var fIdx=Math.max(0, Math.min(A4_SINGER_FRAMES-1, Math.round(u*(A4_SINGER_FRAMES-1))));
+    var vidAR=A4_SINGER_FW/A4_SINGER_FH;
+    var vpAR=a4W/Math.max(1,a4H);
+    var dw, dh, dx, dy;
+    if(vpAR>=1.35){
+      dw=a4W; dh=a4W/vidAR;
+      if(dh<a4H){dh=a4H; dw=a4H*vidAR;}
+      dx=(a4W-dw)*0.5; dy=(a4H-dh)*0.46;
+    }else{
+      dw=a4W*1.12; dh=dw/vidAR;
+      dx=a4W-dw; dy=a4H*0.44 - dh*0.5;
+    }
+    a4Ctx.save();
+    a4Ctx.globalAlpha=alpha;
+    if(a4SingerImg && a4SingerImg.complete && a4SingerImg.naturalWidth>0){
+      var col=fIdx % A4_SINGER_COLS, row=Math.floor(fIdx/A4_SINGER_COLS);
+      a4Ctx.drawImage(a4SingerImg, col*A4_SINGER_FW, row*A4_SINGER_FH, A4_SINGER_FW, A4_SINGER_FH, dx, dy, dw, dh);
+    }else if(a4SingerPoster && a4SingerPoster.complete && a4SingerPoster.naturalWidth>0){
+      a4Ctx.drawImage(a4SingerPoster, 0, 0, A4_SINGER_FW, A4_SINGER_FH, dx, dy, dw, dh);
+    }
+    // Soft vertical edge feathers on portrait/tall screens so silhouette melts seamlessly into velvet purple
+    if(dy>1){
+      var ft=Math.min(dh*0.30, 88);
+      var gT=a4Ctx.createLinearGradient(0, dy-2, 0, dy+ft);
+      gT.addColorStop(0,'rgba(13,8,27,1)'); gT.addColorStop(0.32,'rgba(13,8,27,0.82)'); gT.addColorStop(1,'rgba(13,8,27,0)');
+      a4Ctx.fillStyle=gT; a4Ctx.fillRect(0, dy-4, a4W, ft+6);
+    }
+    if(dy+dh < a4H-1){
+      var fb=Math.min(dh*0.32, 92);
+      var gB=a4Ctx.createLinearGradient(0, dy+dh-fb, 0, dy+dh+2);
+      gB.addColorStop(0,'rgba(13,8,27,0)'); gB.addColorStop(0.68,'rgba(13,8,27,0.84)'); gB.addColorStop(1,'rgba(13,8,27,1)');
+      a4Ctx.fillStyle=gB; a4Ctx.fillRect(0, dy+dh-fb, a4W, fb+6);
+    }
+
+    // 2. Silky Translucent Silver-Lavender Acoustic Wave Ribbons flowing smoothly toward her lips
+    var lipX=dx + dw*0.535;
+    var lipY=dy + dh*0.575;
+    var startX=isMob ? 0 : Math.max(-24, dx - 10);
+    var reach=clamp01(0.26 + u*0.88);
+    var endX=startX + (lipX - startX)*reach;
+    var span=Math.max(1, endX - startX);
+    var maxAmp=Math.min(54, dh*0.125);
+
+    if(reach>0.03){
+      var ribbons=[
+        {freq:2.1, phase:0.0,  ampK:1.00, w:2.2, col:[233,213,255], a:0.78},
+        {freq:2.7, phase:1.4,  ampK:0.74, w:1.5, col:[196,181,253], a:0.56},
+        {freq:1.7, phase:2.8,  ampK:0.52, w:1.2, col:[167,139,250], a:0.42}
+      ];
+      // Soft luminous ribbon envelope fill
+      a4Ctx.beginPath();
+      for(var si=0;si<=44;si++){
+        var f=si/44;
+        var x=startX + span*f;
+        var env=Math.sin(f*Math.PI)*Math.pow(1-f*0.42, 0.7);
+        var y=lipY + Math.sin(f*Math.PI*2.2 - u*5.2)*maxAmp*env;
+        if(si===0)a4Ctx.moveTo(x,y); else a4Ctx.lineTo(x,y);
+      }
+      for(var si2=44;si2>=0;si2--){
+        var f2=si2/44;
+        var x2=startX + span*f2;
+        var env2=Math.sin(f2*Math.PI)*Math.pow(1-f2*0.42, 0.7);
+        var y2=lipY - Math.sin(f2*Math.PI*2.2 - u*5.2 + 1.1)*maxAmp*0.72*env2;
+        a4Ctx.lineTo(x2,y2);
+      }
+      a4Ctx.closePath();
+      var gFill=a4Ctx.createLinearGradient(startX, lipY, endX, lipY);
+      gFill.addColorStop(0,'rgba(139,92,246,0)');
+      gFill.addColorStop(0.45,'rgba(167,139,250,'+(0.22*alpha).toFixed(3)+')');
+      gFill.addColorStop(0.85,'rgba(233,213,255,'+(0.30*alpha).toFixed(3)+')');
+      gFill.addColorStop(1,'rgba(255,255,255,'+(0.12*alpha).toFixed(3)+')');
+      a4Ctx.fillStyle=gFill;
+      a4Ctx.fill();
+
+      // 3 silky harmonic strands
+      ribbons.forEach(function(rb){
+        a4Ctx.beginPath();
+        for(var k=0;k<=52;k++){
+          var fk=k/52;
+          var xk=startX + span*fk;
+          var envk=Math.sin(fk*Math.PI)*Math.pow(1-fk*0.35, 0.65);
+          var yk=lipY + Math.sin(fk*Math.PI*rb.freq - u*5.4 + rb.phase)*maxAmp*rb.ampK*envk;
+          if(k===0)a4Ctx.moveTo(xk, yk); else a4Ctx.lineTo(xk, yk);
+        }
+        var gr=a4Ctx.createLinearGradient(startX, lipY, endX, lipY);
+        gr.addColorStop(0,'rgba('+rb.col[0]+','+rb.col[1]+','+rb.col[2]+',0)');
+        gr.addColorStop(0.35,'rgba('+rb.col[0]+','+rb.col[1]+','+rb.col[2]+','+(rb.a*alpha).toFixed(3)+')');
+        gr.addColorStop(0.88,'rgba(255,255,255,'+(rb.a*0.95*alpha).toFixed(3)+')');
+        gr.addColorStop(1,'rgba(233,213,255,'+(rb.a*0.25*alpha).toFixed(3)+')');
+        a4Ctx.lineWidth=rb.w;
+        a4Ctx.strokeStyle=gr;
+        a4Ctx.stroke();
+      });
+
+      // Authentic IPA glyphs gliding cleanly along the wave toward her lips
+      a4Ctx.textAlign='center';
+      a4Ctx.textBaseline='middle';
+      A4_WAVE_GLYPHS.forEach(function(wg){
+        var gp=clamp01((reach - wg.u0*0.72)/0.38);
+        if(gp<=0.02)return;
+        var fx=clamp01(wg.u0*0.90 + (1-wg.u0)*0.12*u);
+        if(fx>0.94)return;
+        var gx=startX + span*fx;
+        var envg=Math.sin(fx*Math.PI);
+        var gy=lipY + Math.sin(fx*Math.PI*2.1 - u*5.2)*maxAmp*0.65*envg + wg.amp*14*envg;
+        var ga=gp*Math.sin(fx*Math.PI)*0.94*alpha;
+        var sz=Math.round((isMob?wg.sz*0.82:wg.sz)*(0.85+0.25*envg));
+        a4Ctx.font='500 '+sz+'px ui-monospace,SFMono-Regular,Menlo,monospace';
+        a4Ctx.fillStyle='rgba(245,243,255,'+ga.toFixed(3)+')';
+        a4Ctx.fillText(wg.txt, gx, gy);
+      });
+
+      // Delicate silver-violet dust motes riding the soundwave
+      for(var di=0;di<18;di++){
+        var fd=(di/18)*0.92 + 0.04;
+        var dxm=startX + span*fd;
+        var envd=Math.sin(fd*Math.PI);
+        var dym=lipY + Math.sin(fd*Math.PI*3.4 - u*6.0 + di*1.3)*maxAmp*0.95*envd;
+        var da=(0.35 + 0.55*Math.sin(u*14 + di*2.1))*envd*alpha;
+        a4Ctx.fillStyle='rgba(245,243,255,'+clamp01(da).toFixed(3)+')';
+        a4Ctx.beginPath(); a4Ctx.arc(dxm, dym, 1.1+(di%3)*0.65, 0, Math.PI*2); a4Ctx.fill();
+      }
+    }
+    a4Ctx.restore();
+  }
+
+  function renderAct4(p){
+    if(!act4||reduced)return;
+    var stage=p<0.14?0:p<0.30?1:p<0.48?2:p<0.66?3:p<0.82?4:5;
+
+    // 1. Volumetric Purple Light Atmosphere (builds in Stage 1-5, then gently dims in Stage 6 for serene Act 5 handoff)
+    var volIn=seg(p, 0.00, 0.14);
+    var volCalm=1 - seg(p, 0.87, 0.97)*0.84;
+    if(a4Vol){
+      a4Vol.style.opacity=(0.18 + 0.82*volIn*volCalm).toFixed(3);
+    }
+
+    // 2. Canvas Layer: Stage 1-2 3D IPA Glyph Space + Stage 4 Subtle Formant Wave + Stage 5 Soprano Silhouette
+    if(a4Canvas && a4Ctx){
+      if(!a4W||!a4H)resizeA4Canvas();
+      a4Ctx.setTransform(a4DPR,0,0,a4DPR,0,0);
+      a4Ctx.clearRect(0,0,a4W,a4H);
+
+      // Subtle volumetric dust motes in Stage 1-2 (completely gone by Stage 6)
+      var dustOp=(seg(p, 0.01, 0.12))*(1 - seg(p, 0.84, 0.93));
+      if(dustOp>0.005){
+        a4Ctx.save();
+        for(var mi=0;mi<24;mi++){
+          var mx=((mi*73.1 + 19)%100)/100 * a4W;
+          var my=((mi*41.7 + 11 - p*16)%100 + 100)%100 / 100 * a4H;
+          var ma=(0.12 + 0.24*Math.sin(p*18 + mi*1.7))*dustOp;
+          a4Ctx.fillStyle='rgba(233,213,255,'+clamp01(ma).toFixed(3)+')';
+          a4Ctx.beginPath(); a4Ctx.arc(mx, my, 1.0+(mi%3)*0.6, 0, Math.PI*2); a4Ctx.fill();
+        }
+        a4Ctx.restore();
+      }
+
+      // Stage 2 (0.11 -> 0.34): 3D-layered authentic IPA glyphs drifting gracefully out of depth
+      var cloudIn=seg(p, 0.10, 0.20);
+      var cloudOut=1 - seg(p, 0.28, 0.36);
+      var cloudOp=cloudIn*cloudOut;
+      // Gentle subtle echo behind Stage 4 phonetic lens, fading cleanly out before Stage 5 silhouette enters
+      var cloudEcho=seg(p, 0.48, 0.54)*(1 - seg(p, 0.63, 0.68))*0.15;
+      var glyphVis=Math.max(cloudOp, cloudEcho);
+      if(glyphVis>0.005){
+        var zoomU=clamp01((p - 0.10)/0.25);
+        var cx=a4W*0.5, cy=a4H*0.44;
+        var spanX=Math.min(a4W*0.92, 980), spanY=Math.min(a4H*0.64, 520);
+        a4Ctx.save();
+        a4Ctx.textAlign='center';
+        a4Ctx.textBaseline='middle';
+        for(var gi=0;gi<A4_GLYPHS.length;gi++){
+          var g=A4_GLYPHS[gi];
+          var gu=clamp01((zoomU - g.delay)/(1 - g.delay));
+          var z=g.z0 + gu*0.65;
+          var persp=0.55 + z*1.12;
+          var gx=cx + g.dx*spanX*persp;
+          var gy=cy + g.dy*spanY*persp;
+          var depthA=clamp01(0.24 + (z-0.2)*0.85);
+          var ga=depthA*glyphVis*clamp01(gu*2.2 + (cloudEcho>0?0.6:0));
+          if(ga<=0.015)continue;
+          var fsz=Math.max(12, Math.round(g.baseSz*(a4W<=640?0.68:0.95)*persp));
+          a4Ctx.font=(z>0.9?'500 ':'400 ')+fsz+'px ui-monospace,SFMono-Regular,Menlo,monospace';
+          var isSilver=z>0.82;
+          a4Ctx.fillStyle=isSilver
+            ? 'rgba(245,243,255,'+(ga*0.92).toFixed(3)+')'
+            : 'rgba(196,181,253,'+(ga*0.78).toFixed(3)+')';
+          a4Ctx.fillText(g.txt, gx, gy);
+        }
+        a4Ctx.restore();
+      }
+
+      // Stage 4 (0.47 -> 0.67): Subtle precision acoustic formant wave sweeping softly beneath phonetic lens
+      var wave4Op=seg(p, 0.47, 0.52)*(1 - seg(p, 0.64, 0.69));
+      if(wave4Op>0.005){
+        var w4U=clamp01((p-0.48)/(0.65-0.48));
+        var sylIdx4=Math.min(A4_SYL_INFO.length-1, Math.floor(w4U*A4_SYL_INFO.length));
+        var freq4=A4_SYL_INFO[sylIdx4].freq;
+        var baseY=a4H*(a4W<=640?0.58:0.56);
+        var amp4=Math.min(28, a4H*0.042);
+        a4Ctx.save();
+        for(var l4=0;l4<3;l4++){
+          a4Ctx.beginPath();
+          for(var s4=0;s4<=64;s4++){
+            var fx4=s4/64;
+            var x4=a4W*0.06 + a4W*0.88*fx4;
+            var env4=Math.sin(fx4*Math.PI);
+            var y4=baseY + Math.sin(fx4*Math.PI*freq4*2 - w4U*8.5 + l4*1.1)*amp4*(1-l4*0.24)*env4;
+            if(s4===0)a4Ctx.moveTo(x4, y4); else a4Ctx.lineTo(x4, y4);
+          }
+          a4Ctx.lineWidth=l4===0?2.0:1.2;
+          a4Ctx.strokeStyle=l4===0
+            ? 'rgba(233,213,255,'+(0.52*wave4Op).toFixed(3)+')'
+            : 'rgba(167,139,250,'+(0.32*wave4Op).toFixed(3)+')';
+          a4Ctx.stroke();
+        }
+        a4Ctx.restore();
+      }
+
+      // Stage 5 (0.64 -> 0.85): Soprano silhouette + silky translucent silver-lavender IPA soundwaves
+      var s5Op=seg(p, 0.64, 0.69)*(1 - seg(p, 0.80, 0.86));
+      if(s5Op>0.004){
+        var s5U=clamp01((p-0.66)/(0.81-0.66));
+        drawA4Stage5(s5U, s5Op);
+      }
+    }
+
+    // 3. Genuine Schumann Dichterliebe IPA Score (Stage 3 reveal [0.29..0.50] & Stage 6 steady Act 5 handoff [0.81..1.00])
+    var sc3Op=seg(p, 0.29, 0.35)*(1 - seg(p, 0.46, 0.51));
+    var sc6Op=seg(p, 0.81, 0.88);
+    var scVis=Math.max(sc3Op, sc6Op);
+    if(a4ScoreRig){
+      a4ScoreRig.style.opacity=scVis.toFixed(3);
+      if(p<0.65){
+        var tiltIn=1 - seg(p, 0.30, 0.44);
+        var sc3Scale=0.90 + 0.12*seg(p, 0.30, 0.46);
+        a4ScoreRig.style.transform='rotateX('+(tiltIn*10).toFixed(2)+'deg) scale('+sc3Scale.toFixed(4)+')';
+      }else{
+        // Stage 6: settles cleanly and stays rock-steady centered for Act 5 handoff
+        var settle6=seg(p, 0.82, 0.93);
+        var sc6Scale=1.06 - 0.08*settle6;
+        a4ScoreRig.style.transform='scale('+sc6Scale.toFixed(4)+')';
+      }
+    }
+    if(a4ScoreIpa){
+      // Stage 3 wipes genuine purple IPA smoothly beneath lyrics; Stage 6 holds 100% revealed
+      var ipaWipe=p>=0.65 ? 1 : seg(p, 0.34, 0.45);
+      a4ScoreIpa.style.clipPath='inset(0 '+((1-ipaWipe)*100).toFixed(2)+'% 0 0)';
+      a4ScoreIpa.style.opacity=ipaWipe>0?'1':'0';
+    }
+    if(a4ScoreGlow){
+      var glU=p<0.65 ? seg(p, 0.34, 0.45) : seg(p, 0.85, 0.92);
+      var glOp=Math.sin(glU*Math.PI)*(p<0.65?0.85:0.48);
+      a4ScoreGlow.style.opacity=glOp.toFixed(3);
+      a4ScoreGlow.style.transform='translate3d('+(-28 + glU*460).toFixed(1)+'%,0,0)';
+    }
+
+    // 4. Stage 4 Macro Phonetic Structure Lens (0.47 -> 0.68)
+    var phOp=seg(p, 0.47, 0.52)*(1 - seg(p, 0.64, 0.69));
+    if(a4PhonoCard){
+      a4PhonoCard.style.opacity=phOp.toFixed(3);
+      var phSc=0.95 + 0.05*seg(p, 0.47, 0.54);
+      var phY=(1 - seg(p, 0.47, 0.53))*16;
+      a4PhonoCard.style.transform='translate3d(0,'+phY.toFixed(1)+'px,0) scale('+phSc.toFixed(4)+')';
+      if(phOp>0.02){
+        var sylU=clamp01((p-0.50)/(0.64-0.50));
+        var sylIdx=Math.min(A4_SYL_INFO.length-1, Math.floor(sylU*A4_SYL_INFO.length));
+        var langNow=(window.MRK_LANG||document.documentElement.dataset.lang||'tc');
+        if(sylIdx!==act4LastSyl || langNow!==act4LastLang){
+          act4LastSyl=sylIdx; act4LastLang=langNow;
+          a4SylEls.forEach(function(el, i){el.classList.toggle('lit', i===sylIdx);});
+          var info=A4_SYL_INFO[sylIdx];
+          if(a4PhonoSym)a4PhonoSym.textContent=info.sym;
+          if(a4PhonoDesc)a4PhonoDesc.textContent=info[langNow]||info.tc;
+        }
+      }
+    }
+
+    // 5. Editorial Captions & 6 Minimal Progress Segments
+    if(stage!==act4LastStage){
+      act4LastStage=stage;
+      a4Caps.forEach(function(cEl, idx){cEl.classList.toggle('on', idx===stage);});
+      a4Btns.forEach(function(bEl, idx){bEl.classList.toggle('on', idx===stage);});
+    }
+  }
+
+  function readAct4P(){
+    if(!act4)return 0;
+    var r=act4.getBoundingClientRect();
+    var maxS=Math.max(1, act4.offsetHeight - window.innerHeight);
+    return clamp01(-r.top / maxS);
+  }
+  function act4Tick(){
+    if(act4Manual!==null){
+      act4Cur=act4Manual;
+    }else{
+      act4Target=readAct4P();
+      var d=act4Target-act4Cur;
+      var step=d*0.20;
+      if(step>0.052)step=0.052;
+      else if(step<-0.052)step=-0.052;
+      act4Cur+=step;
+      if(Math.abs(act4Target-act4Cur)<0.0004)act4Cur=act4Target;
+    }
+    renderAct4(act4Cur);
+    if((act4InView && Math.abs(act4Target-act4Cur)>0.0004) || act4Manual!==null){
+      act4Raf=requestAnimationFrame(act4Tick);
+    }else{
+      act4Raf=0;
+    }
+  }
+  function kickAct4(){
+    if(!act4Raf && !reduced && act4)act4Raf=requestAnimationFrame(act4Tick);
+  }
+
+  a4Btns.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      if(!act4)return;
+      var jp=parseFloat(btn.getAttribute('data-act4-jump'))||0;
+      var maxS=Math.max(1, act4.offsetHeight - window.innerHeight);
+      window.scrollTo({top:act4.offsetTop + jp*maxS, behavior:'smooth'});
+    });
+  });
+
+  resizeA4Canvas();
+  if(act4 && 'IntersectionObserver' in window){
+    new IntersectionObserver(function(es){
+      act4InView=es[0].isIntersecting;
+      if(act4InView){loadA4Singer();act4Target=readAct4P();kickAct4();}
+    },{rootMargin:'500px'}).observe(act4);
+  }
+
+  if(q2.get('act4P')!==null && act4){
+    loadA4Singer();
+    act4Manual=clamp01(parseFloat(q2.get('act4P'))||0);
+    act4Cur=act4Manual;
+    renderAct4(act4Cur);
+    document.body.classList.add('over-cine');
+  }else if(act4 && !reduced){
+    act4Target=readAct4P();
+    act4Cur=act4Target;
+    renderAct4(act4Cur);
+  }
+
   function onScroll(){
     syncChrome();
     if(act2 && !reduced && act2Manual===null){
@@ -3177,12 +3934,17 @@ fetch('content.json?v=20261231',{cache:'no-cache'}).then(function(r){return r.ok
       act3Target=readAct3P();
       if(act3InView)kickAct3();
     }
+    if(act4 && !reduced && act4Manual===null){
+      act4Target=readAct4P();
+      if(act4InView)kickAct4();
+    }
   }
   window.addEventListener('scroll', onScroll, {passive:true});
   window.addEventListener('resize', function(){
     syncChrome();
     if(act2&&!reduced){resizeA2Canvas();renderAct2(act2Manual!==null?act2Manual:readAct2P());}
     if(act3&&!reduced){resizeA3Canvas();renderAct3(act3Manual!==null?act3Manual:readAct3P());}
+    if(act4&&!reduced){resizeA4Canvas();renderAct4(act4Manual!==null?act4Manual:readAct4P());}
   });
   syncChrome();
 })();

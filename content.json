@@ -7,6 +7,7 @@
     { "id": "demo", "label": "實譜對比示範" },
     { "id": "pain", "label": "第二幕：歌者的痛點" },
     { "id": "act3", "label": "第三幕：四色系統" },
+    { "id": "act4", "label": "第四幕：發音的科學（IPA）" },
     { "id": "colors", "label": "02 四色解法" },
     { "id": "ipa", "label": "03 紫字 IPA" },
     { "id": "who", "label": "04 為誰而抄與曲目" },
@@ -526,6 +527,158 @@
       "tc": "{ph}藍字歌詞、綠字術語、紫字音標與黃字角色，{/ph}{ph}一次寫進同一份樂譜。{/ph}",
       "sc": "{ph}蓝字歌词、绿字术语、紫字音标与黄字角色，{/ph}{ph}一次写进同一份乐谱。{/ph}",
       "en": "Lyrics, terminology, IPA, and character highlights — unified cleanly on a single page."
+    },
+
+    "act4.kicker": {
+      "section": "act4",
+      "label": "第四幕章節標記",
+      "tc": "發音的科學",
+      "sc": "发音的科学",
+      "en": "The Science of Pronunciation"
+    },
+    "act4.langs": {
+      "section": "act4",
+      "label": "第四幕五語免費標示",
+      "tc": "德・義・法・俄・英 五語免費加選",
+      "sc": "德・意・法・俄・英 五语免费加选",
+      "en": "DE · IT · FR · RU · EN · Free add-on"
+    },
+    "act4.s1.tag": {
+      "section": "act4",
+      "label": "階段 1 標籤（聲音空間）",
+      "tc": "紫字・IPA 國際音標",
+      "sc": "紫字・IPA 国际音标",
+      "en": "Purple · IPA Diction"
+    },
+    "act4.s1.title": {
+      "section": "act4",
+      "label": "階段 1 標題",
+      "tc": "不是亂猜的音標。",
+      "sc": "不是乱猜的音标。",
+      "en": "Not guesswork. Phonetics."
+    },
+    "act4.s1.sub": {
+      "section": "act4",
+      "label": "階段 1 說明",
+      "rich": true,
+      "tc": "{ph}依古典聲樂發音學文獻轉寫，{/ph}{ph}讓每一個音都有根據。{/ph}",
+      "sc": "{ph}依古典声乐发音学文献转写，{/ph}{ph}让每一个音都有根据。{/ph}",
+      "en": "Grounded in classical vocal diction scholarship, so every sound is intentional."
+    },
+    "act4.s2.tag": {
+      "section": "act4",
+      "label": "階段 2 標籤（音標浮現）",
+      "tc": "德・義・法・俄・英 五語免費",
+      "sc": "德・意・法・俄・英 五语免费",
+      "en": "Five Languages · Included Free"
+    },
+    "act4.s2.title": {
+      "section": "act4",
+      "label": "階段 2 標題",
+      "rich": true,
+      "tc": "{ph}每個符號，{/ph}{ph}對應一種確切的共鳴。{/ph}",
+      "sc": "{ph}每个符号，{/ph}{ph}对应一种确切的共鸣。{/ph}",
+      "en": "One symbol. One exact resonance."
+    },
+    "act4.s2.sub": {
+      "section": "act4",
+      "label": "階段 2 說明",
+      "rich": true,
+      "tc": "{ph}跨語種精準驗算每一個音素，{/ph}{ph}交譜勾選不加收點數。{/ph}",
+      "sc": "{ph}跨语种精准验算每一个音素，{/ph}{ph}交谱勾选不加收点数。{/ph}",
+      "en": "Verified phoneme by phoneme across five vocal languages at no extra points."
+    },
+    "act4.s3.tag": {
+      "section": "act4",
+      "label": "階段 3 標籤（歌詞與音標對照）",
+      "tc": "Schumann《詩人之戀》Op. 48",
+      "sc": "Schumann《诗人之恋》Op. 48",
+      "en": "Schumann · Dichterliebe, Op. 48"
+    },
+    "act4.s3.title": {
+      "section": "act4",
+      "label": "階段 3 標題",
+      "rich": true,
+      "tc": "{ph}歌詞在哪，{/ph}{ph}音標就在正下方。{/ph}",
+      "sc": "{ph}歌词在哪，{/ph}{ph}音标就在正下方。{/ph}",
+      "en": "Directly beneath every syllable."
+    },
+    "act4.s3.sub": {
+      "section": "act4",
+      "label": "階段 3 說明",
+      "rich": true,
+      "tc": "{ph}逐音節緊貼原譜排齊，{/ph}{ph}視線不用在譜與字典間來回跳動。{/ph}",
+      "sc": "{ph}逐音节紧贴原谱排齐，{/ph}{ph}视线不用在谱与字典间来回跳动。{/ph}",
+      "en": "Locked right under the vocal line so your eyes stay with the music."
+    },
+    "act4.s4.tag": {
+      "section": "act4",
+      "label": "階段 4 標籤（發音結構）",
+      "tc": "母音・子音・聲波結構",
+      "sc": "元音・辅音・声波结构",
+      "en": "Vowels · Consonants · Formants"
+    },
+    "act4.s4.title": {
+      "section": "act4",
+      "label": "階段 4 標題",
+      "rich": true,
+      "tc": "{ph}母音圓潤、子音清晰，{/ph}{ph}一眼看穿結構。{/ph}",
+      "sc": "{ph}元音圆润、辅音清晰，{/ph}{ph}一眼看穿结构。{/ph}",
+      "en": "Vowels shaped. Consonants placed."
+    },
+    "act4.s4.sub": {
+      "section": "act4",
+      "label": "階段 4 說明",
+      "rich": true,
+      "tc": "{ph}開口度、長短母音與雙母音層次分明，{/ph}{ph}開唱前心裡就有聲音。{/ph}",
+      "sc": "{ph}开口度、长短元音与双元音层次分明，{/ph}{ph}开唱前心里就有声音。{/ph}",
+      "en": "Vowel length, rounding, and consonant release made clear before you breathe."
+    },
+    "act4.s5.tag": {
+      "section": "act4",
+      "label": "階段 5 標籤（歌者與聲音）",
+      "tc": "從讀譜到發聲",
+      "sc": "从读谱到发声",
+      "en": "From Sight to Sound"
+    },
+    "act4.s5.title": {
+      "section": "act4",
+      "label": "階段 5 標題",
+      "rich": true,
+      "tc": "{ph}看懂音標，{/ph}{ph}就能從容開口。{/ph}",
+      "sc": "{ph}看懂音标，{/ph}{ph}就能从容开口。{/ph}",
+      "en": "From sight to sound, effortlessly."
+    },
+    "act4.s5.sub": {
+      "section": "act4",
+      "label": "階段 5 說明",
+      "rich": true,
+      "tc": "{ph}當發音成為直覺，{/ph}{ph}外語作品也能唱得像母語一樣自然。{/ph}",
+      "sc": "{ph}当发音成为直觉，{/ph}{ph}外语作品也能唱得像母语一样自然。{/ph}",
+      "en": "When diction feels natural, every phrase is free for musical expression."
+    },
+    "act4.s6.tag": {
+      "section": "act4",
+      "label": "階段 6 標籤（完整 IPA 樂譜）",
+      "tc": "完整 IPA 樂譜・準備就緒",
+      "sc": "完整 IPA 乐谱・准备就绪",
+      "en": "Complete IPA Score · Ready"
+    },
+    "act4.s6.title": {
+      "section": "act4",
+      "label": "階段 6 標題",
+      "rich": true,
+      "tc": "{ph}這份譜，{/ph}{ph}已經為你準備好發聲。{/ph}",
+      "sc": "{ph}这份谱，{/ph}{ph}已经为你准备好发声。{/ph}",
+      "en": "Ready to sing, straight off the page."
+    },
+    "act4.s6.sub": {
+      "section": "act4",
+      "label": "階段 6 說明",
+      "rich": true,
+      "tc": "{ph}準確、清晰、不遮任何音符——{/ph}{ph}接下來，看凱爺怎麼替你完成。{/ph}",
+      "sc": "{ph}准确、清晰、不遮任何音符——{/ph}{ph}接下来，看凯爷怎么替你完成。{/ph}",
+      "en": "Accurate, legible, never crowding a note — ready for the next step."
     },
 
     "colors.eyebrow": {
