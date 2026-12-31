@@ -122,6 +122,60 @@ export function completionEmail(order, origin) {
   return { subject, text, html, url };
 }
 
+// 修正版通知信：已交件訂單經系統自主修正糾錯、重新上傳覆蓋後寄給客人
+// （站長 2026-12-31 明令）。語言隨訂單標注語言；繁/簡/英以外比照完成信
+// 的語言表，未備文案者用英文。
+const C = {
+  tc: { subject: n => `凱爺抄譜｜《${n}》修正版已重新上傳`,
+    hello: name => name ? `${name}，你好：` : '你好：',
+    body: n => `很抱歉，你的《${n}》上一版系統有格式錯誤。經過系統自主修正糾錯後，我們已經重新上傳了一版新的檔案。請點下面按鈕到「我的訂單」，登入同一個帳號下載修正版本。`,
+    btn: '到我的訂單下載修正版', note: '如果按鈕打不開，複製這個連結到瀏覽器：',
+    sign: '凱爺抄譜 Mr. K Scores' },
+  sc: { subject: n => `凯爷抄谱｜《${n}》修正版已重新上传`,
+    hello: name => name ? `${name}，你好：` : '你好：',
+    body: n => `很抱歉，你的《${n}》上一版系统有格式错误。经过系统自主修正纠错后，我们已经重新上传了一版新的文件。请点下面按钮到「我的订单」，登录同一个账号下载修正版本。`,
+    btn: '到我的订单下载修正版', note: '如果按钮打不开，复制这个链接到浏览器：',
+    sign: '凯爷抄谱 Mr. K Scores' },
+  en: { subject: n => `Mr. K Scores — corrected version of “${n}” uploaded`,
+    hello: name => name ? `Hello ${name},` : 'Hello,',
+    body: n => `We're sorry — the previous version of your “${n}” had a formatting error in our system. After an automatic correction, we've uploaded a new version of the file. Tap the button to open My Orders, sign in with the same account, and download the corrected version.`,
+    btn: 'Download the corrected version', note: 'Button not working? Paste this link into your browser:',
+    sign: 'Mr. K Scores' },
+};
+
+export function correctionEmail(order, origin) {
+  const t = C[emailLang(order.language)] || C.en;
+  const title = String(order.original_name || 'score').replace(/\.pdf$/i, '');
+  const url = `${String(origin).replace(/\/$/, '')}/orders/?order=${encodeURIComponent(order.id)}`;
+  const subject = t.subject(title);
+  const short = '#MRK-' + String(order.id || '').replace(/-/g, '').slice(0, 4).toUpperCase();
+  const paras = [t.hello(order.name), t.body(title), short];
+  const text = `${paras.join('\n\n')}\n\n${t.btn}：${url}\n\n${t.sign}`;
+  const html = cardEmail({
+    heading: subject, paragraphs: paras,
+    button: { label: t.btn, url },
+    note: t.note, noteUrl: url, sign: t.sign,
+    avatarUrl: `${String(origin).replace(/\/$/, '')}/assets/kaiye-avatar.gif`,
+  });
+  return { subject, text, html, url };
+}
+
+export async function sendCorrectionEmail(env, order, origin) {
+  if (!env.RESEND_API_KEY || !order?.email) return false;
+  const { subject, text, html } = correctionEmail(order, origin);
+  try {
+    const res = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        from: env.RESEND_FROM || '凱爺抄譜 Mr. K Scores <hello@mrkscores.com>',
+        to: [order.email], reply_to: 'hello@mrkscores.com', subject, text, html,
+      }),
+    });
+    return res.ok;
+  } catch { return false; }
+}
+
 // 寄完成通知信；失敗回 false（訂單狀態照常完成，不因寄信失敗卡住交付）。
 export async function sendCompletionEmail(env, order, origin) {
   if (!env.RESEND_API_KEY || !order?.email) return false;

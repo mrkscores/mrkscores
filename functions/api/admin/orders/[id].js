@@ -9,7 +9,7 @@
 // hello@mrkscores.com）；x-admin-token 對 env.ADMIN_TOKEN 為可選備援，
 // 未設 ADMIN_TOKEN 不 503。見 platform.js authorizeAdmin。
 import { json, ensureSchema, ledgerInsertStmt, authorizeAdmin } from '../../../_lib/platform.js';
-import { sendCompletionEmail } from '../../../_lib/order-email.js';
+import { sendCompletionEmail, sendCorrectionEmail } from '../../../_lib/order-email.js';
 
 const err = (status, error, message, extra = {}) =>
   json({ ok: false, error, message, ...extra }, status);
@@ -120,7 +120,19 @@ async function cancelOrder(db, id) {
   });
 }
 
+// 修正版通知信：POST {action:'notify_correction'}（或專用路由
+// /api/admin/orders/{id}/notify-correction）。寄件人 hello@mrkscores.com。
+export async function notifyCorrection(db, env, id, origin) {
+  const order = await loadOrder(db, id);
+  if (!order) return err(404, 'not_found', '找不到這筆訂單。');
+  const emailSent = await sendCorrectionEmail(env, order, origin);
+  return json({ ok: true, emailSent, order: { id: order.id, status: order.status } },
+    emailSent ? 200 : 502);
+}
+
 async function patchOrder(db, env, id, body, origin) {
+  if (body?.action === 'notify_correction')
+    return notifyCorrection(db, env, id, origin);
   if (body?.action === 'cancel' || body?.status === 'cancelled')
     return cancelOrder(db, id);
   const status = String(body?.status ?? '');
