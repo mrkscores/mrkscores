@@ -1008,6 +1008,212 @@ section.act4-track{
   .a4-caps{grid-template-columns:1fr}
 }
 
+/* ===== ACT 5: Scene 05 — From Score Upload to Performance-Ready Music ===== */
+section.act5-track{
+  position:relative;height:560svh;background:var(--brand-ink);
+  color:#FFFFFF;overflow-x:clip;
+}
+@media(max-width:768px){section.act5-track{height:480svh}}
+.act5-stage{
+  position:sticky;top:0;height:100svh;min-height:580px;width:100%;
+  overflow:hidden;background:var(--brand-ink);isolation:isolate;
+}
+/* Seamless deep-emerald Blender 3D Cycles studio backdrop */
+.a5-studio{
+  position:absolute;inset:-4%;z-index:0;pointer-events:none;
+  width:108%;height:108%;object-fit:cover;object-position:50% 62%;
+  opacity:.86;will-change:transform,opacity;
+}
+/* Seamless purple-to-emerald veil continuing Act 4's ending tone */
+.a5-purple-veil{
+  position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(ellipse 88% 78% at 50% 44%,#140D28 0%,#0D081B 68%,#061A13 100%);
+  opacity:.92;will-change:opacity;
+}
+/* Top/bottom readability scrims (behind floating device/score so white paper stays luminous) */
+.a5-scrim-top{
+  position:absolute;inset:0 0 auto 0;height:18%;z-index:3;pointer-events:none;
+  background:linear-gradient(180deg,rgba(6,26,19,.86) 0%,rgba(6,26,19,.34) 58%,transparent 100%);
+}
+.a5-scrim-bot{
+  position:absolute;inset:auto 0 0 0;height:38%;z-index:3;pointer-events:none;
+  background:linear-gradient(0deg,rgba(6,26,19,.98) 0%,rgba(6,26,19,.88) 52%,rgba(6,26,19,.24) 84%,transparent 100%);
+}
+/* Full-stage high-DPI volumetric lighting, floating score arrival & 4-color orbital FX */
+.a5-fx-canvas{
+  position:absolute;inset:0;width:100%;height:100%;display:block;
+  z-index:2;pointer-events:none;
+}
+/* Stage viewport housing the floating 3D product device/score + Mr. K companion */
+.a5-theater{
+  position:absolute;inset:0;z-index:4;pointer-events:none;
+  display:flex;align-items:center;justify-content:center;
+  padding:clamp(80px,10.5svh,98px) 24px clamp(210px,29svh,246px);
+  perspective:1400px;
+}
+.a5-rig-wrap{
+  position:relative;display:flex;align-items:center;justify-content:center;
+  max-width:100%;max-height:100%;
+}
+/* Apple-style anodized emerald-gold glass bezel morphing portrait app -> wide concert score */
+.a5-device{
+  position:relative;border-radius:20px;overflow:hidden;
+  width:320px;height:448px;max-width:calc(100vw - 32px);
+  background:#091E16;
+  border:1px solid rgba(245,196,81,.34);
+  box-shadow:
+    0 34px 90px rgba(0,0,0,.72),
+    0 10px 28px rgba(0,0,0,.48),
+    0 0 0 1px rgba(255,255,255,.08) inset,
+    0 0 46px rgba(245,196,81,.12);
+  transform-style:preserve-3d;
+  will-change:transform,opacity,width,height,border-radius,box-shadow;
+}
+.a5-device::after{
+  content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(125deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,.02) 26%,transparent 48%,rgba(245,196,81,.06) 100%);
+  mix-blend-mode:screen;
+}
+.a5-screen-canvas{
+  width:100%;height:100%;display:block;
+}
+/* 3D Mr. K Mascot Companion Medallion (never covers UI) */
+.a5-mascot{
+  position:absolute;right:calc(100% + 26px);bottom:20px;
+  width:210px;aspect-ratio:4/3;border-radius:18px;overflow:hidden;
+  background:#071C15;
+  border:1px solid rgba(245,196,81,.40);
+  box-shadow:0 24px 60px rgba(0,0,0,.64),0 0 36px rgba(245,196,81,.16);
+  opacity:0;transform:translate3d(-24px,16px,0) scale(.94);
+  will-change:transform,opacity;
+}
+.a5-mascot canvas{width:100%;height:100%;display:block}
+.a5-mascot::after{
+  content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  box-shadow:inset 0 0 28px rgba(6,26,19,.55),inset 0 1px 0 rgba(245,196,81,.32);
+}
+/* Four-color quiet accent strip floating outside right edge on desktop during Stage 02/03 */
+.a5-legend{
+  position:absolute;left:calc(100% + 26px);top:50%;transform:translate3d(16px,-50%,0);
+  display:flex;flex-direction:column;gap:12px;width:186px;
+  opacity:0;will-change:transform,opacity;
+}
+.a5-leg-item{
+  display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;
+  background:rgba(6,26,19,.74);border:1px solid rgba(255,255,255,.12);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  font-size:var(--ds-small);font-weight:500;line-height:1.35;color:rgba(255,255,255,.92);
+  white-space:nowrap;transition:border-color .35s var(--ds-ease),box-shadow .35s var(--ds-ease);
+}
+.a5-leg-item i{width:9px;height:9px;border-radius:50%;flex:none}
+.a5-leg-item.lit{border-color:rgba(245,196,81,.48);box-shadow:0 6px 20px rgba(0,0,0,.35)}
+/* Top HUD */
+.a5-hud{
+  position:absolute;inset:0 0 auto 0;z-index:6;pointer-events:none;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:clamp(68px,8.2svh,88px) clamp(16px,4vw,40px) 0;
+}
+.a5-chapter{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:var(--ds-small);font-weight:500;line-height:1.3;
+  letter-spacing:0;color:rgba(255,255,255,.86);
+}
+.a5-chapter .no{color:var(--brand-yellow);font-weight:600;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.a5-badge{
+  display:inline-flex;align-items:center;gap:8px;padding:5px 14px;border-radius:999px;
+  background:rgba(245,196,81,.12);border:1px solid rgba(245,196,81,.34);
+  font-size:var(--ds-small);font-weight:500;line-height:1.35;color:rgba(255,248,230,.94);
+  white-space:nowrap;
+}
+.a5-badge i{width:7px;height:7px;border-radius:50%;background:var(--brand-yellow);box-shadow:0 0 10px var(--brand-yellow)}
+/* Bottom editorial captions */
+.a5-caps{
+  position:absolute;left:50%;bottom:clamp(38px,4.8svh,52px);z-index:6;
+  transform:translateX(-50%);width:min(860px,calc(100% - 32px));
+  text-align:center;pointer-events:none;min-height:112px;
+}
+.a5-cap{
+  position:absolute;inset:auto 0 0;opacity:0;
+  transform:translate3d(0,14px,0);
+  transition:opacity .48s var(--ds-ease),transform .56s var(--ds-ease);
+}
+.a5-cap.active{opacity:1;transform:translate3d(0,0,0)}
+.a5-pill{
+  display:inline-flex;align-items:center;gap:8px;padding:4px 14px;border-radius:999px;
+  margin-bottom:8px;background:rgba(245,196,81,.14);border:1px solid rgba(245,196,81,.40);
+  font-size:var(--ds-small);font-weight:600;line-height:1.35;letter-spacing:.03em;
+  color:#FCE29B;
+}
+.a5-pill i{width:8px;height:8px;border-radius:50%;background:var(--brand-yellow);box-shadow:0 0 10px var(--brand-yellow)}
+.a5-cap h2{
+  margin:0;color:#FFFFFF;font-size:clamp(21px,2.55vw,31px);font-weight:600;
+  line-height:1.25;letter-spacing:-.015em;text-wrap:balance;
+  text-shadow:0 2px 20px rgba(6,26,19,.86);
+}
+.a5-cap p{
+  margin:6px auto 0;max-width:44em;color:rgba(255,255,255,.88);
+  font-size:var(--ds-body);font-weight:400;line-height:1.55;
+  text-shadow:0 1px 12px rgba(6,26,19,.86);
+}
+/* 4 Minimal Progress Segments */
+.a5-dots{
+  position:absolute;left:50%;bottom:clamp(14px,2.0svh,22px);z-index:6;
+  transform:translateX(-50%);display:flex;align-items:center;gap:10px;
+}
+.a5-dots button{
+  width:38px;height:4px;min-height:0;padding:0;border:0;border-radius:999px;
+  background:rgba(255,255,255,.24);position:relative;cursor:pointer;
+  transition:background .35s var(--ds-ease),width .35s var(--ds-ease);
+}
+.a5-dots button::before{content:"";position:absolute;inset:-14px -4px}
+.a5-dots button.done{background:rgba(245,196,81,.56)}
+.a5-dots button.on{width:54px;background:var(--brand-yellow)}
+/* Static reduced-motion gallery (hidden when motion active) */
+.a5-static-grid{display:none}
+/* Responsive layout rules */
+@media(max-width:1080px){
+  .a5-legend{display:none}
+  .a5-mascot{width:168px;right:calc(100% + 18px)}
+}
+@media(max-width:768px){
+  .a5-hud{padding:62px 16px 0}
+  .a5-badge{display:none}
+  .a5-theater{padding:clamp(84px,11svh,104px) 16px clamp(216px,29svh,248px)}
+  .a5-caps{bottom:42px;min-height:112px}
+  .a5-cap h2{font-size:clamp(20px,5.2vw,25px)}
+  .a5-cap p{font-size:16px}
+  .a5-dots button{width:28px}
+  .a5-dots button.on{width:42px}
+}
+@media(max-width:767px){
+  .a5-mascot{
+    position:absolute;right:0;top:-66px;bottom:auto;left:auto;
+    width:56px;height:56px;aspect-ratio:1;border-radius:50%;
+    transform:translate3d(0,-4px,0) scale(.94);z-index:7;
+  }
+}
+@media(max-width:359px),(max-height:670px){
+  .a5-mascot{display:none}
+  .a5-theater{padding:72px 12px 212px}
+  .a5-caps{bottom:36px;min-height:106px}
+  .a5-pill{margin-bottom:6px;padding:4px 12px}
+}
+/* Reduced-motion graceful 4-stage authentic static presentation */
+@media(prefers-reduced-motion:reduce){
+  section.act5-track{height:auto}
+  .act5-stage{position:relative;height:auto;min-height:0;padding:56px var(--ds-s4);display:flex;flex-direction:column;align-items:center;gap:24px}
+  .a5-studio,.a5-purple-veil,.a5-fx-canvas,.a5-scrim-top,.a5-scrim-bot,.a5-theater,.a5-dots,.a5-caps{display:none}
+  .a5-hud{position:static;padding:0;width:100%;max-width:920px;justify-content:center}
+  .a5-static-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;width:100%;max-width:920px}
+  .a5-static-card{background:rgba(255,255,255,.04);border:1px solid rgba(245,196,81,.24);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px;text-align:left}
+  .a5-static-card img{width:100%;height:260px;object-fit:contain;border-radius:12px;background:#081D15}
+  .a5-static-card h3{margin:0;font-size:var(--ds-h4);font-weight:600;color:#FFFFFF;line-height:1.35}
+  .a5-static-card p{margin:0;font-size:var(--ds-body);color:rgba(255,255,255,.86);line-height:1.55}
+}
+@media(prefers-reduced-motion:reduce) and (max-width:640px){
+  .a5-static-grid{grid-template-columns:1fr}
+}
+
 /* ===== Persistent Floating Desktop CTA (never obstructs mobile viewports) ===== */
 .float-cta{
   position:fixed;right:24px;bottom:24px;z-index:55;
@@ -1682,6 +1888,109 @@ html.lang-switching .fxr{transition:none!important}
         <button type="button" data-act4-jump="0.58" aria-label="Understanding the Sounds"></button>
         <button type="button" data-act4-jump="0.74" aria-label="The Singer and the Sound"></button>
         <button type="button" data-act4-jump="0.96" aria-label="The Completed IPA Score"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ACT 5: Scene 05 — From Score Upload to Performance-Ready Music ===== -->
+  <section class="act5-track" id="workflowFilm" data-dark-act="5" aria-label="從上傳到開唱 — 四步完成交譜">
+    <div class="act5-stage" id="act5Stage">
+      <!-- Physically-lit Blender 3D Cycles emerald-and-gold architectural studio backdrop -->
+      <img class="a5-studio" id="a5StudioBg" src="assets/act5/studio-backdrop.webp?v=20261231" alt="" loading="lazy" aria-hidden="true">
+      <!-- Seamless deep-purple dissolve veil continuing Act 4's final atmosphere -->
+      <div class="a5-purple-veil" id="a5PurpleVeil" aria-hidden="true"></div>
+      <!-- Full-stage high-DPI volumetric lighting, floating score arrival & 4-color orbital particles -->
+      <canvas class="a5-fx-canvas" id="a5FxCanvas" aria-hidden="true"></canvas>
+
+      <!-- Floating 3D Cinematic Stage: Real Product Recordings + 3D Mr. K Companion -->
+      <div class="a5-theater" aria-hidden="true">
+        <div class="a5-rig-wrap" id="a5RigWrap">
+          <!-- Recognizable 3D Mr. K Mascot Companion (never obscures UI) -->
+          <div class="a5-mascot" id="a5Mascot">
+            <canvas id="a5MascotCanvas" width="320" height="240"></canvas>
+          </div>
+          <!-- Apple-style Anodized Emerald-Gold Glass Bezel (morphs Portrait App -> Wide Completed Score) -->
+          <div class="a5-device" id="a5Device">
+            <canvas class="a5-screen-canvas" id="a5ScreenCanvas" width="600" height="840"></canvas>
+          </div>
+          <!-- Subtle Four-Color Functional Accent Strip (Desktop Stage 02/03) -->
+          <div class="a5-legend" id="a5Legend">
+            <div class="a5-leg-item" data-a5-leg="0"><i style="background:#3B82F6;box-shadow:0 0 10px rgba(59,130,246,.8)"></i><span data-i18n="colors.blue.h3">歌詞翻譯</span></div>
+            <div class="a5-leg-item" data-a5-leg="1"><i style="background:#10B981;box-shadow:0 0 10px rgba(16,185,129,.8)"></i><span data-i18n="colors.green.h3">術語翻譯</span></div>
+            <div class="a5-leg-item" data-a5-leg="2"><i style="background:#8B5CF6;box-shadow:0 0 10px rgba(139,92,246,.8)"></i><span data-i18n="colors.purple.h3">IPA 國際音標</span></div>
+            <div class="a5-leg-item" data-a5-leg="3"><i style="background:#F5C451;box-shadow:0 0 10px rgba(245,196,81,.8)"></i><span data-i18n="colors.yellow.h3">角色高光</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Readability scrims -->
+      <div class="a5-scrim-top" aria-hidden="true"></div>
+      <div class="a5-scrim-bot" aria-hidden="true"></div>
+
+      <!-- Minimal Top HUD -->
+      <div class="a5-hud">
+        <div class="a5-chapter"><span class="no">05</span><span data-i18n="act5.kicker">從上傳到開唱</span></div>
+        <div class="a5-badge"><i aria-hidden="true"></i><span data-i18n="act5.badge">真實產品操作・四步完成</span></div>
+      </div>
+
+      <!-- Editorial 4-Stage Captions -->
+      <div class="a5-caps">
+        <div class="a5-cap active" data-a5-cap="0">
+          <span class="a5-pill"><i></i><span data-i18n="act5.s1.tag">01 — 上傳你的樂譜</span></span>
+          <h2 data-i18n="act5.s1.title">從你熱愛的樂譜開始。</h2>
+          <p data-i18n-rich="act5.s1.sub"><span class="ph">選一份 PDF 放進來，</span><span class="ph">系統立刻自動清點頁數與歌詞音軌。</span></p>
+        </div>
+        <div class="a5-cap" data-a5-cap="1">
+          <span class="a5-pill"><i></i><span data-i18n="act5.s2.tag">02 — 選擇你的標注</span></span>
+          <h2 data-i18n-rich="act5.s2.title"><span class="ph">只勾練唱真正需要的細節。</span></h2>
+          <p data-i18n-rich="act5.s2.sub"><span class="ph">十一種母語翻譯、免費紫色 IPA、角色高光與交付格式，</span><span class="ph">一頁選完。</span></p>
+        </div>
+        <div class="a5-cap" data-a5-cap="2">
+          <span class="a5-pill"><i></i><span data-i18n="act5.s3.tag">03 — 交給凱爺開抄</span></span>
+          <h2 data-i18n-rich="act5.s3.title"><span class="ph">每一個細節，</span><span class="ph">為你精準驗算。</span></h2>
+          <p data-i18n-rich="act5.s3.sub"><span class="ph">全程加密、自動化處理，</span><span class="ph">一般歌曲 15 分鐘內完成並寄信通知。</span></p>
+        </div>
+        <div class="a5-cap" data-a5-cap="3">
+          <span class="a5-pill"><i></i><span data-i18n="act5.s4.tag">04 — 你的樂譜準備好了</span></span>
+          <h2 data-i18n-rich="act5.s4.title"><span class="ph">更清晰、更好練、</span><span class="ph">唱得更從容。</span></h2>
+          <p data-i18n-rich="act5.s4.sub"><span class="ph">四色標注直接貼齊原譜音符，</span><span class="ph">打開就能站上台練唱。</span></p>
+        </div>
+      </div>
+
+      <!-- 4 Minimal Progress Segments -->
+      <div class="a5-dots" id="act5Steps" role="group" aria-label="Act 5 workflow stages">
+        <button type="button" class="on" data-act5-jump="0.14" aria-label="01 — Upload Your Score"></button>
+        <button type="button" data-act5-jump="0.38" aria-label="02 — Choose Your Annotations"></button>
+        <button type="button" data-act5-jump="0.62" aria-label="03 — Let Mr. K Work"></button>
+        <button type="button" data-act5-jump="0.88" aria-label="04 — Your Score Is Ready"></button>
+      </div>
+
+      <!-- Prefers-Reduced-Motion Static 4-Stage Authentic Gallery -->
+      <div class="a5-static-grid">
+        <article class="a5-static-card">
+          <span class="a5-pill"><i></i><span data-i18n="act5.s1.tag">01 — 上傳你的樂譜</span></span>
+          <img src="assets/act5/s1-poster.webp?v=20261231" alt="01 — Upload Your Score" loading="lazy">
+          <h3 data-i18n="act5.s1.title">從你熱愛的樂譜開始。</h3>
+          <p data-i18n-rich="act5.s1.sub"><span class="ph">選一份 PDF 放進來，</span><span class="ph">系統立刻自動清點頁數與歌詞音軌。</span></p>
+        </article>
+        <article class="a5-static-card">
+          <span class="a5-pill"><i></i><span data-i18n="act5.s2.tag">02 — 選擇你的標注</span></span>
+          <img src="assets/act5/s2-poster.webp?v=20261231" alt="02 — Choose Your Annotations" loading="lazy">
+          <h3 data-i18n-rich="act5.s2.title"><span class="ph">只勾練唱真正需要的細節。</span></h3>
+          <p data-i18n-rich="act5.s2.sub"><span class="ph">十一種母語翻譯、免費紫色 IPA、角色高光與交付格式，</span><span class="ph">一頁選完。</span></p>
+        </article>
+        <article class="a5-static-card">
+          <span class="a5-pill"><i></i><span data-i18n="act5.s3.tag">03 — 交給凱爺開抄</span></span>
+          <img src="assets/act5/s3-poster.webp?v=20261231" alt="03 — Let Mr. K Work" loading="lazy">
+          <h3 data-i18n-rich="act5.s3.title"><span class="ph">每一個細節，</span><span class="ph">為你精準驗算。</span></h3>
+          <p data-i18n-rich="act5.s3.sub"><span class="ph">全程加密、自動化處理，</span><span class="ph">一般歌曲 15 分鐘內完成並寄信通知。</span></p>
+        </article>
+        <article class="a5-static-card">
+          <span class="a5-pill"><i></i><span data-i18n="act5.s4.tag">04 — 你的樂譜準備好了</span></span>
+          <img src="assets/act5/s4-poster.webp?v=20261231" alt="04 — Your Score Is Ready" loading="lazy">
+          <h3 data-i18n-rich="act5.s4.title"><span class="ph">更清晰、更好練、</span><span class="ph">唱得更從容。</span></h3>
+          <p data-i18n-rich="act5.s4.sub"><span class="ph">四色標注直接貼齊原譜音符，</span><span class="ph">打開就能站上台練唱。</span></p>
+        </article>
       </div>
     </div>
   </section>
@@ -2709,7 +3018,7 @@ fetch('content.json?v=20261231',{cache:'no-cache'}).then(function(r){return r.ok
       if(r.top<=70 && r.bottom>70){overDark=true;break;}
     }
     var qs=new URLSearchParams(location.search);
-    if(qs.get('cineP')!==null||qs.get('act2P')!==null||qs.get('act3P')!==null||qs.get('act4P')!==null)overDark=true;
+    if(qs.get('cineP')!==null||qs.get('act2P')!==null||qs.get('act3P')!==null||qs.get('act4P')!==null||qs.get('act5P')!==null)overDark=true;
     document.body.classList.toggle('over-cine', overDark);
 
     if(floatCta && cineTrack){
@@ -3758,6 +4067,419 @@ fetch('content.json?v=20261231',{cache:'no-cache'}).then(function(r){return r.ok
     renderAct4(act4Cur);
   }
 
+  // ===== ACT 5: Scene 05 — From Score Upload to Performance-Ready Music =====
+  // 4-Stage Real-Recording Scroll Choreography + Blender 3D Studio + 3D Mr. K Companion
+  // Stage 01 (0.00-0.26): Upload Your Score (s1, 6 real frames + floating score arrival + purple->emerald dissolve)
+  // Stage 02 (0.26-0.50): Choose Your Annotations (s2, 12 real frames + 4-color orbital accents)
+  // Stage 03 (0.50-0.73): Let Mr. K Work (s3, 9 real frames privacy-masked + 3D Mr. K fountain-pen cameo + gold/4-color streams)
+  // Stage 04 (0.73-1.00): Your Score Is Ready (bezel morphs portrait->landscape + s4, 18 real Caro mio ben frames -> serene hold 0.92-1.00)
+  var act5=document.getElementById('workflowFilm');
+  var act5Stage=document.getElementById('act5Stage');
+  var a5StudioBg=document.getElementById('a5StudioBg');
+  var a5PurpleVeil=document.getElementById('a5PurpleVeil');
+  var a5FxCanvas=document.getElementById('a5FxCanvas');
+  var a5FxCtx=a5FxCanvas?a5FxCanvas.getContext('2d'):null;
+  var a5Device=document.getElementById('a5Device');
+  var a5ScreenCanvas=document.getElementById('a5ScreenCanvas');
+  var a5ScreenCtx=a5ScreenCanvas?a5ScreenCanvas.getContext('2d'):null;
+  var a5Mascot=document.getElementById('a5Mascot');
+  var a5MascotCanvas=document.getElementById('a5MascotCanvas');
+  var a5MascotCtx=a5MascotCanvas?a5MascotCanvas.getContext('2d'):null;
+  var a5Legend=document.getElementById('a5Legend');
+  var a5LegItems=act5?[].slice.call(act5.querySelectorAll('[data-a5-leg]')):[];
+  var a5Caps=act5?[].slice.call(act5.querySelectorAll('[data-a5-cap]')):[];
+  var a5Btns=act5?[].slice.call(act5.querySelectorAll('[data-act5-jump]')):[];
+  var act5InView=false, act5Manual=null, act5Cur=0, act5Target=0, act5Raf=0, act5LastStage=-1;
+  var a5W=0, a5H=0, a5DPR=1, a5Loaded=false;
+  var a5SizeP={w:320,h:448}, a5SizeL={w:640,h:435};
+
+  var A5_VER='?v=20261231';
+  var A5_CLIPS={
+    s1:{prefix:'s1', fw:600, fh:840, frames:6,  cols:3, per:6, sheets:[], poster:null},
+    s2:{prefix:'s2', fw:600, fh:840, frames:12, cols:3, per:6, sheets:[], poster:null},
+    s3:{prefix:'s3', fw:600, fh:840, frames:9,  cols:3, per:6, sheets:[], poster:null},
+    s4:{prefix:'s4', fw:760, fh:516, frames:18, cols:2, per:6, sheets:[], poster:null}
+  };
+  var a5MrkImg=null;
+
+  // Deterministic ambient gold & 4-color studio dust seeds (no random jitter when scrubbing!)
+  var A5_COLORS=['#3B82F6','#10B981','#8B5CF6','#F5C451'];
+  var A5_PARTICLES=[];
+  for(var a5i=0;a5i<36;a5i++){
+    var ph=((a5i*0.61803398875)%1);
+    A5_PARTICLES.push({
+      ang:a5i*(Math.PI*2/36)*1.37,
+      rad:0.30 + ((a5i*37)%100)/100*0.24,
+      spd:0.75 + ((a5i*19)%100)/100*1.15,
+      size:1.3 + ((a5i*29)%100)/100*2.1,
+      col:a5i%3===0 ? '#F5C451' : A5_COLORS[a5i%4],
+      phase:ph
+    });
+  }
+
+  function loadAct5Assets(){
+    if(a5Loaded)return;
+    a5Loaded=true;
+    ['s1','s2','s3','s4'].forEach(function(key){
+      var c=A5_CLIPS[key];
+      var pImg=new Image();
+      pImg.decoding='async';
+      pImg.onload=function(){if(act5InView||act5Manual!==null)renderAct5(act5Cur);};
+      pImg.src='assets/act5/'+c.prefix+'-poster.webp'+A5_VER;
+      c.poster=pImg;
+      var sc=Math.ceil(c.frames/c.per);
+      for(var s=0;s<sc;s++){
+        (function(clip,idx){
+          var im=new Image();
+          im.decoding='async';
+          im.onload=function(){if(act5InView||act5Manual!==null)renderAct5(act5Cur);};
+          im.src='assets/act5/'+clip.prefix+'-s'+idx+'.webp'+A5_VER;
+          clip.sheets[idx]=im;
+        })(c,s);
+      }
+    });
+    a5MrkImg=new Image();
+    a5MrkImg.decoding='async';
+    a5MrkImg.onload=function(){if(act5InView||act5Manual!==null)renderAct5(act5Cur);};
+    a5MrkImg.src='assets/act5/mrk-cameo.webp'+A5_VER;
+  }
+
+  function drawA5ClipFrame(ctx, clip, u, cw, ch, alpha){
+    if(alpha<=0.004)return;
+    var fi=Math.max(0, Math.min(clip.frames-1, Math.round(clamp01(u)*(clip.frames-1))));
+    var si=Math.floor(fi/clip.per), lf=fi-si*clip.per;
+    var col=lf%clip.cols, row=Math.floor(lf/clip.cols);
+    var sh=clip.sheets[si];
+    ctx.save();
+    ctx.globalAlpha=alpha;
+    ctx.imageSmoothingEnabled=true;
+    ctx.imageSmoothingQuality='high';
+    if(sh && sh.complete && sh.naturalWidth>0){
+      ctx.drawImage(sh, col*clip.fw, row*clip.fh, clip.fw, clip.fh, 0, 0, cw, ch);
+    }else if(clip.poster && clip.poster.complete && clip.poster.naturalWidth>0){
+      ctx.drawImage(clip.poster, 0, 0, cw, ch);
+    }
+    ctx.restore();
+  }
+
+  function drawA5MascotFrame(u){
+    if(!a5MascotCtx||!a5MrkImg||!a5MrkImg.complete||!a5MrkImg.naturalWidth)return;
+    var fi=Math.max(0, Math.min(5, Math.round(clamp01(u)*5)));
+    var col=fi%3, row=Math.floor(fi/3);
+    a5MascotCtx.clearRect(0,0,320,240);
+    a5MascotCtx.imageSmoothingEnabled=true;
+    a5MascotCtx.imageSmoothingQuality='high';
+    a5MascotCtx.drawImage(a5MrkImg, col*320, row*240, 320, 240, 0, 0, 320, 240);
+  }
+
+  function resizeA5Canvas(){
+    if(!a5FxCanvas||!act5Stage)return;
+    a5W=act5Stage.clientWidth||window.innerWidth;
+    a5H=act5Stage.clientHeight||window.innerHeight;
+    a5DPR=Math.min(window.devicePixelRatio||1, 2);
+    a5FxCanvas.width=Math.round(a5W*a5DPR);
+    a5FxCanvas.height=Math.round(a5H*a5DPR);
+    // Compute exact safe Portrait (600x840) & Landscape (760x516) bezel bounds
+    var isMob=a5W<=768;
+    var topPad=isMob?90:92;
+    var botPad=isMob?238:246;
+    var availH=Math.max(200, a5H - topPad - botPad);
+    var availW=Math.max(220, a5W - (isMob?28:96));
+    // Portrait ratio 600/840 = 0.7143
+    var pH=Math.min(availH, isMob?410:480);
+    var pW=Math.round(pH*(600/840));
+    if(pW>availW){pW=Math.round(availW);pH=Math.round(pW*(840/600));}
+    a5SizeP={w:pW, h:pH};
+    // Landscape ratio 760/516 = 1.4729
+    var lW=Math.min(availW, isMob?Math.min(a5W-24,540):690);
+    var lH=Math.round(lW*(516/760));
+    if(lH>availH){lH=Math.round(availH);lW=Math.round(lH*(760/516));}
+    a5SizeL={w:lW, h:lH};
+  }
+
+  function renderAct5(p){
+    if(!act5||reduced)return;
+    p=clamp01(p);
+    if(!a5W||!a5H)resizeA5Canvas();
+
+    // 1) Seamless Act 4 -> Act 5 Purple-to-Emerald dissolve (0.00 -> 0.11)
+    var purpleA=1 - seg(p, 0.00, 0.11);
+    if(a5PurpleVeil)a5PurpleVeil.style.opacity=(0.90*purpleA).toFixed(3);
+
+    // 2) Blender 3D Studio slow dolly + quiet calm at Stage 04 hold (0.92 -> 1.00)
+    var quietOut=seg(p, 0.91, 1.00);
+    if(a5StudioBg){
+      var bgScale=1.06 - 0.05*p;
+      var bgY=14 - 22*p;
+      a5StudioBg.style.transform='translate3d(0,'+bgY.toFixed(1)+'px,0) scale('+bgScale.toFixed(4)+')';
+      a5StudioBg.style.opacity=(0.86 - 0.32*quietOut).toFixed(3);
+    }
+
+    // 3) Morph bezel smoothly from Portrait App (Stages 01-03) -> Wide Concert Score (Stage 04)
+    var morph=seg(p, 0.70, 0.77);
+    var curW=Math.round(a5SizeP.w + (a5SizeL.w - a5SizeP.w)*morph);
+    var curH=Math.round(a5SizeP.h + (a5SizeL.h - a5SizeP.h)*morph);
+
+    // Refined Apple-keynote 3D camera poise (subtle, restrained, zero jitter)
+    var enter=seg(p, 0.00, 0.10);
+    var rotX=(1-enter)*7 + (1-morph)*Math.sin(p*Math.PI*3)*1.4;
+    var rotY=0;
+    if(p<0.26)rotY=-4.5 + 3.0*seg(p,0.00,0.26);
+    else if(p<0.50)rotY=-1.5 + 4.2*seg(p,0.26,0.50);
+    else if(p<0.73)rotY=2.7 - 3.9*seg(p,0.50,0.73);
+    else rotY=-1.2*(1-morph);
+    var dScale=0.92 + 0.08*enter + 0.02*morph - 0.015*quietOut;
+    var dY=(1-enter)*22 - 4*morph;
+
+    if(a5Device){
+      a5Device.style.width=curW+'px';
+      a5Device.style.height=curH+'px';
+      a5Device.style.borderRadius=(20 - 6*morph).toFixed(1)+'px';
+      a5Device.style.transform='translate3d(0,'+dY.toFixed(1)+'px,0) rotateX('+rotX.toFixed(2)+'deg) rotateY('+rotY.toFixed(2)+'deg) scale('+dScale.toFixed(4)+')';
+      var glowA=0.14 + 0.12*Math.sin(seg(p,0.50,0.72)*Math.PI) - 0.06*quietOut;
+      a5Device.style.boxShadow='0 34px 90px rgba(0,0,0,.72), 0 10px 28px rgba(0,0,0,.48), 0 0 0 1px rgba(255,255,255,.08) inset, 0 0 '+(48-16*quietOut).toFixed(0)+'px rgba(245,196,81,'+Math.max(0.06,glowA).toFixed(3)+')';
+    }
+
+    // 4) Draw real product screen recordings onto #a5ScreenCanvas
+    if(a5ScreenCanvas && a5ScreenCtx){
+      var targetCW=morph>0.5?760:600;
+      var targetCH=morph>0.5?516:840;
+      if(a5ScreenCanvas.width!==targetCW || a5ScreenCanvas.height!==targetCH){
+        a5ScreenCanvas.width=targetCW;
+        a5ScreenCanvas.height=targetCH;
+      }
+      a5ScreenCtx.clearRect(0,0,targetCW,targetCH);
+      a5ScreenCtx.fillStyle='#091E16';
+      a5ScreenCtx.fillRect(0,0,targetCW,targetCH);
+
+      var b12=seg(p, 0.24, 0.29);
+      var b23=seg(p, 0.48, 0.53);
+      var b34=seg(p, 0.70, 0.76);
+
+      var w1=1-b12;
+      var w2=b12*(1-b23);
+      var w3=b23*(1-b34);
+      var w4=b34;
+
+      if(w1>0.004)drawA5ClipFrame(a5ScreenCtx, A5_CLIPS.s1, (p-0.04)/0.20, targetCW, targetCH, w1);
+      if(w2>0.004)drawA5ClipFrame(a5ScreenCtx, A5_CLIPS.s2, (p-0.27)/0.21, targetCW, targetCH, w2);
+      if(w3>0.004)drawA5ClipFrame(a5ScreenCtx, A5_CLIPS.s3, (p-0.51)/0.20, targetCW, targetCH, w3);
+      if(w4>0.004)drawA5ClipFrame(a5ScreenCtx, A5_CLIPS.s4, (p-0.75)/0.18, targetCW, targetCH, w4);
+    }
+
+    // 5) 3D Mr. K Mascot Companion Cameo (subtle guide in Stage 01, co-starring pen craft in Stage 03, recedes cleanly to 0 in Stage 04)
+    if(a5Mascot){
+      var mExit=1 - seg(p,0.69,0.75);
+      var m1=seg(p,0.06,0.14)*(1-0.72*seg(p,0.23,0.31));
+      var m3=seg(p,0.49,0.56);
+      var mAlpha=Math.max(m1*0.86, m3)*mExit;
+      var mScale=0.94 + 0.08*m3*mExit + 0.02*m1*mExit;
+      var mX=-22*(1-mAlpha);
+      var mY=12*(1-mAlpha);
+      a5Mascot.style.opacity=mAlpha.toFixed(3);
+      a5Mascot.style.transform='translate3d('+mX.toFixed(1)+'px,'+mY.toFixed(1)+'px,0) scale('+mScale.toFixed(4)+')';
+      if(mAlpha>0.02){
+        var mrkU=p<0.45 ? seg(p,0.06,0.24)*0.36 : seg(p,0.50,0.72);
+        drawA5MascotFrame(mrkU);
+      }
+    }
+
+    // 6) Right-hand 4-Color Functional Accent Legend (Desktop Stage 02 & 03, recedes cleanly for Stage 04)
+    if(a5Legend){
+      var legIn=seg(p,0.27,0.33)*(1-seg(p,0.69,0.75));
+      a5Legend.style.opacity=legIn.toFixed(3);
+      a5Legend.style.transform='translate3d('+(18*(1-legIn)).toFixed(1)+'px,-50%,0)';
+      var activeCol=p<0.50 ? Math.min(3, Math.floor(clamp01((p-0.27)/0.21)*4)) : -1;
+      a5LegItems.forEach(function(el,idx){
+        el.classList.toggle('lit', (p>=0.50 && p<0.73) || idx===activeCol);
+      });
+    }
+
+    // 7) Full-Stage High-DPI Atmospheric FX Canvas (volumetric glow, Stage 01 score arrival, 4-color orbital filaments -> ZERO at 0.92..1.00)
+    if(a5FxCtx){
+      a5FxCtx.save();
+      a5FxCtx.setTransform(a5DPR,0,0,a5DPR,0,0);
+      a5FxCtx.clearRect(0,0,a5W,a5H);
+      var cx=a5W*0.5;
+      var cy=a5H*0.44;
+      var fxFade=1 - seg(p, 0.85, 0.92);
+
+      // Soft volumetric studio keylight behind the floating bezel
+      if(fxFade>0.01){
+        var keyR=Math.max(a5W,a5H)*0.42;
+        var g=a5FxCtx.createRadialGradient(cx, cy, 12, cx, cy, keyR);
+        var goldBoost=0.14 + 0.10*seg(p,0.48,0.62)*(1-seg(p,0.72,0.86));
+        g.addColorStop(0, 'rgba(245,196,81,'+(goldBoost*fxFade).toFixed(3)+')');
+        g.addColorStop(0.45, 'rgba(16,185,129,'+(0.08*fxFade).toFixed(3)+')');
+        g.addColorStop(1, 'rgba(6,26,19,0)');
+        a5FxCtx.fillStyle=g;
+        a5FxCtx.fillRect(0,0,a5W,a5H);
+      }
+
+      // Stage 01: Elegant miniature engraved score-sheet gliding from upper-left into upload zone (p = 0.02..0.15)
+      var flyU=clamp01((p-0.02)/0.13);
+      if(flyU>0 && flyU<1){
+        var fe=easeIO(flyU);
+        var cardA=Math.sin(fe*Math.PI);
+        var sx=cx - Math.min(a5W*0.36, 360)*(1-fe);
+        var sy=cy - 140*(1-fe) - Math.sin(fe*Math.PI)*36;
+        var sw=Math.round((1-0.25*fe)*116);
+        var sh=Math.round(sw*1.32);
+        a5FxCtx.save();
+        a5FxCtx.translate(sx, sy);
+        a5FxCtx.rotate(-0.22*(1-fe));
+        a5FxCtx.globalAlpha=cardA*0.86;
+        // Luminous golden aura
+        var sg=a5FxCtx.createRadialGradient(0,0,8,0,0,sw*0.95);
+        sg.addColorStop(0,'rgba(245,196,81,0.34)');
+        sg.addColorStop(1,'rgba(245,196,81,0)');
+        a5FxCtx.fillStyle=sg;
+        a5FxCtx.beginPath();a5FxCtx.arc(0,0,sw*0.95,0,Math.PI*2);a5FxCtx.fill();
+        // Translucent ivory sheet with engraved 5-line staves
+        a5FxCtx.fillStyle='rgba(252,248,238,0.92)';
+        a5FxCtx.strokeStyle='rgba(245,196,81,0.85)';
+        a5FxCtx.lineWidth=1.4;
+        a5FxCtx.beginPath();
+        if(a5FxCtx.roundRect)a5FxCtx.roundRect(-sw/2,-sh/2,sw,sh,8);
+        else a5FxCtx.rect(-sw/2,-sh/2,sw,sh);
+        a5FxCtx.fill();a5FxCtx.stroke();
+        a5FxCtx.strokeStyle='rgba(6,26,19,0.28)';
+        a5FxCtx.lineWidth=0.9;
+        for(var st=0;st<4;st++){
+          var baseY=-sh*0.30 + st*(sh*0.20);
+          for(var ln=0;ln<5;ln++){
+            a5FxCtx.beginPath();
+            a5FxCtx.moveTo(-sw*0.36, baseY+ln*2.6);
+            a5FxCtx.lineTo(sw*0.36, baseY+ln*2.6);
+            a5FxCtx.stroke();
+          }
+        }
+        a5FxCtx.restore();
+      }
+
+      // Stage 02 & 03: Subtle 4-Color Orbital Filaments framing outer perimeter (NEVER crossing UI)
+      var orbIn=seg(p,0.26,0.33)*(1-seg(p,0.72,0.82));
+      if(orbIn>0.01){
+        var rx=curW*0.64 + 34;
+        var ry=curH*0.56 + 22;
+        for(var k=0;k<4;k++){
+          var baseAng=p*Math.PI*3.4 + k*(Math.PI/2);
+          a5FxCtx.save();
+          a5FxCtx.strokeStyle=A5_COLORS[k];
+          a5FxCtx.lineWidth=k===3?2.0:1.6;
+          a5FxCtx.globalAlpha=orbIn*(p>=0.50?0.52:0.32);
+          a5FxCtx.shadowColor=A5_COLORS[k];
+          a5FxCtx.shadowBlur=14;
+          a5FxCtx.beginPath();
+          for(var segI=0;segI<=24;segI++){
+            var a=baseAng - segI*0.032;
+            var px=cx + Math.cos(a)*rx;
+            var py=cy + Math.sin(a)*ry;
+            if(segI===0)a5FxCtx.moveTo(px,py);
+            else a5FxCtx.lineTo(px,py);
+          }
+          a5FxCtx.stroke();
+          a5FxCtx.restore();
+        }
+      }
+
+      // Restrained studio gold & 4-color embers (active in Stages 01-03, cleanly fade to 0 by p=0.92)
+      var pAmp=(0.35*seg(p,0.04,0.12) + 0.65*seg(p,0.48,0.58)*(1-seg(p,0.71,0.84)))*fxFade;
+      if(pAmp>0.01){
+        var rxP=Math.max(curW*0.56, 170);
+        var ryP=Math.max(curH*0.52, 180);
+        for(var pi=0;pi<A5_PARTICLES.length;pi++){
+          var pt=A5_PARTICLES[pi];
+          var ang=pt.ang + p*Math.PI*2.8*pt.spd;
+          var dist=1.06 + pt.rad;
+          var px=cx + Math.cos(ang)*rxP*dist;
+          var py=cy + Math.sin(ang)*ryP*dist*0.86;
+          var tw=0.45 + 0.55*Math.sin((p*9 + pt.phase)*Math.PI*2);
+          a5FxCtx.save();
+          a5FxCtx.globalAlpha=pAmp*tw*0.72;
+          a5FxCtx.fillStyle=pt.col;
+          a5FxCtx.shadowColor=pt.col;
+          a5FxCtx.shadowBlur=8;
+          a5FxCtx.beginPath();
+          a5FxCtx.arc(px, py, pt.size, 0, Math.PI*2);
+          a5FxCtx.fill();
+          a5FxCtx.restore();
+        }
+      }
+
+      a5FxCtx.restore();
+    }
+
+    // 8) 4-Stage Editorial Caption & Progress Bar Sync
+    var stage=p<0.26?0:p<0.50?1:p<0.73?2:3;
+    if(stage!==act5LastStage){
+      act5LastStage=stage;
+      a5Caps.forEach(function(el,idx){el.classList.toggle('active',idx===stage);});
+      a5Btns.forEach(function(b,idx){
+        b.classList.toggle('on', idx===stage);
+        b.classList.toggle('done', idx<stage);
+      });
+    }
+  }
+
+  function readAct5P(){
+    if(!act5)return 0;
+    var r=act5.getBoundingClientRect();
+    var maxS=Math.max(1, act5.offsetHeight - window.innerHeight);
+    return clamp01(-r.top / maxS);
+  }
+  function act5Tick(){
+    if(act5Manual!==null){
+      act5Cur=act5Manual;
+    }else{
+      act5Target=readAct5P();
+      var d=act5Target-act5Cur;
+      var step=d*0.20;
+      if(step>0.052)step=0.052;
+      else if(step<-0.052)step=-0.052;
+      act5Cur+=step;
+      if(Math.abs(act5Target-act5Cur)<0.0004)act5Cur=act5Target;
+    }
+    renderAct5(act5Cur);
+    if((act5InView && Math.abs(act5Target-act5Cur)>0.0004) || act5Manual!==null){
+      act5Raf=requestAnimationFrame(act5Tick);
+    }else{
+      act5Raf=0;
+    }
+  }
+  function kickAct5(){
+    if(!act5Raf && !reduced && act5)act5Raf=requestAnimationFrame(act5Tick);
+  }
+
+  a5Btns.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      if(!act5)return;
+      var jp=parseFloat(btn.getAttribute('data-act5-jump'))||0;
+      var maxS=Math.max(1, act5.offsetHeight - window.innerHeight);
+      window.scrollTo({top:act5.offsetTop + jp*maxS, behavior:'smooth'});
+    });
+  });
+
+  resizeA5Canvas();
+  if(act5 && 'IntersectionObserver' in window){
+    new IntersectionObserver(function(es){
+      act5InView=es[0].isIntersecting;
+      if(act5InView){loadAct5Assets();act5Target=readAct5P();kickAct5();}
+    },{rootMargin:'600px'}).observe(act5);
+  }
+
+  if(q2.get('act5P')!==null && act5){
+    loadAct5Assets();
+    act5Manual=clamp01(parseFloat(q2.get('act5P'))||0);
+    act5Cur=act5Manual;
+    renderAct5(act5Cur);
+    document.body.classList.add('over-cine');
+  }else if(act5 && !reduced){
+    act5Target=readAct5P();
+    act5Cur=act5Target;
+    renderAct5(act5Cur);
+  }
+
   function onScroll(){
     syncChrome();
     if(act2 && !reduced && act2Manual===null){
@@ -3772,6 +4494,10 @@ fetch('content.json?v=20261231',{cache:'no-cache'}).then(function(r){return r.ok
       act4Target=readAct4P();
       if(act4InView)kickAct4();
     }
+    if(act5 && !reduced && act5Manual===null){
+      act5Target=readAct5P();
+      if(act5InView)kickAct5();
+    }
   }
   window.addEventListener('scroll', onScroll, {passive:true});
   window.addEventListener('resize', function(){
@@ -3779,6 +4505,7 @@ fetch('content.json?v=20261231',{cache:'no-cache'}).then(function(r){return r.ok
     if(act2&&!reduced){resizeA2Canvas();renderAct2(act2Manual!==null?act2Manual:readAct2P());}
     if(act3&&!reduced){resizeA3Canvas();renderAct3(act3Manual!==null?act3Manual:readAct3P());}
     if(act4&&!reduced){resizeA4Canvas();renderAct4(act4Manual!==null?act4Manual:readAct4P());}
+    if(act5&&!reduced){resizeA5Canvas();renderAct5(act5Manual!==null?act5Manual:readAct5P());}
   });
   syncChrome();
 })();

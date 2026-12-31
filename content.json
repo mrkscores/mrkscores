@@ -1,25 +1,86 @@
 {
   "version": 2,
   "sections": [
-    { "id": "meta", "label": "頁面標題與 SEO" },
-    { "id": "nav", "label": "頂部導覽列" },
-    { "id": "hero", "label": "第一幕：四色誕生" },
-    { "id": "demo", "label": "實譜對比示範" },
-    { "id": "pain", "label": "第二幕：歌者的痛點" },
-    { "id": "act3", "label": "第三幕：四色系統" },
-    { "id": "act4", "label": "第四幕：發音的科學（IPA）" },
-    { "id": "colors", "label": "02 四色解法" },
-    { "id": "ipa", "label": "03 紫字 IPA" },
-    { "id": "who", "label": "04 為誰而抄與曲目" },
-    { "id": "stats", "label": "05 凱爺的書桌（數據）" },
-    { "id": "about", "label": "06 認識凱爺與品牌" },
-    { "id": "founder", "label": "07 創辦人介紹" },
-    { "id": "formats", "label": "08 三種格式與計價" },
-    { "id": "steps", "label": "09 交譜四步" },
-    { "id": "pricing", "label": "10 定價與 K 點" },
-    { "id": "privacy", "label": "11 隱私承諾" },
-    { "id": "faq", "label": "12 常見問題" },
-    { "id": "final", "label": "13 結尾行動與頁尾" }
+    {
+      "id": "meta",
+      "label": "頁面標題與 SEO"
+    },
+    {
+      "id": "nav",
+      "label": "頂部導覽列"
+    },
+    {
+      "id": "hero",
+      "label": "第一幕：四色誕生"
+    },
+    {
+      "id": "demo",
+      "label": "實譜對比示範"
+    },
+    {
+      "id": "pain",
+      "label": "第二幕：歌者的痛點"
+    },
+    {
+      "id": "act3",
+      "label": "第三幕：四色系統"
+    },
+    {
+      "id": "act4",
+      "label": "第四幕：發音的科學（IPA）"
+    },
+    {
+      "id": "act5",
+      "label": "第五幕：從上傳到開唱（實機流程）"
+    },
+    {
+      "id": "colors",
+      "label": "02 四色解法"
+    },
+    {
+      "id": "ipa",
+      "label": "03 紫字 IPA"
+    },
+    {
+      "id": "who",
+      "label": "04 為誰而抄與曲目"
+    },
+    {
+      "id": "stats",
+      "label": "05 凱爺的書桌（數據）"
+    },
+    {
+      "id": "about",
+      "label": "06 認識凱爺與品牌"
+    },
+    {
+      "id": "founder",
+      "label": "07 創辦人介紹"
+    },
+    {
+      "id": "formats",
+      "label": "08 三種格式與計價"
+    },
+    {
+      "id": "steps",
+      "label": "09 交譜四步"
+    },
+    {
+      "id": "pricing",
+      "label": "10 定價與 K 點"
+    },
+    {
+      "id": "privacy",
+      "label": "11 隱私承諾"
+    },
+    {
+      "id": "faq",
+      "label": "12 常見問題"
+    },
+    {
+      "id": "final",
+      "label": "13 結尾行動與頁尾"
+    }
   ],
   "items": {
     "meta.title": {
@@ -36,7 +97,6 @@
       "sc": "专为歌手打造的声乐标注服务：蓝字逐句译歌词、绿字译术语、紫字 IPA 音标免费加选、黄字角色高光。支持 PDF、forScore、GoodNotes。",
       "en": "Vocal score annotation made for singers: blue phrase-by-phrase lyrics, green tempo and expression markings, free purple IPA under every syllable, and yellow role highlights. PDF, forScore, and GoodNotes."
     },
-
     "nav.brand": {
       "section": "nav",
       "label": "品牌名稱",
@@ -100,7 +160,6 @@
       "sc": "我的账号",
       "en": "My account"
     },
-
     "hero.slogan": {
       "section": "hero",
       "label": "品牌標語",
@@ -263,7 +322,6 @@
       "sc": "{ph}注册送 10 点{/ph} · {ph}点数不过期{/ph} · {ph}一般歌曲 15 分钟内交件{/ph}",
       "en": "10 free points on sign-up · Points never expire · Most songs back in 15 min"
     },
-
     "demo.legendBlue": {
       "section": "demo",
       "label": "實譜圖例：藍字",
@@ -296,7 +354,6 @@
       "sc": "{y}黄字{/y} 角色高光",
       "en": "{y}Yellow{/y} Role"
     },
-
     "act2.kicker": {
       "section": "pain",
       "label": "第二幕章節標記",
@@ -304,13 +361,55 @@
       "sc": "谱面之下",
       "en": "Beneath the notes"
     },
-    "act2.ch1.k": { "section": "pain", "label": "場景 2 難題 1 標籤", "tc": "外語歌詞", "sc": "外语歌词", "en": "Foreign lyric" },
-    "act2.ch1.v": { "section": "pain", "label": "場景 2 難題 1 範例", "tc": "Im wunderschönen Monat Mai…", "sc": "Im wunderschönen Monat Mai…", "en": "Im wunderschönen Monat Mai…" },
-    "act2.ch2.k": { "section": "pain", "label": "場景 2 難題 2 標籤", "tc": "音樂術語", "sc": "音乐术语", "en": "Score marking" },
-    "act2.ch2.v": { "section": "pain", "label": "場景 2 難題 2 範例", "tc": "Langsam, zart · con grazia", "sc": "Langsam, zart · con grazia", "en": "Langsam, zart · con grazia" },
-    "act2.ch3.k": { "section": "pain", "label": "場景 2 難題 3 標籤", "tc": "發音細節", "sc": "发音细节", "en": "Diction" },
-    "act2.ch3.v": { "section": "pain", "label": "場景 2 難題 3 範例", "tc": "/ɪm ˈvʊndɐˌʃøːnən ˈmoːnat maɪ/", "sc": "/ɪm ˈvʊndɐˌʃøːnən ˈmoːnat maɪ/", "en": "/ɪm ˈvʊndɐˌʃøːnən ˈmoːnat maɪ/" },
-    "act2.ch4.k": { "section": "pain", "label": "場景 2 難題 4 標籤", "tc": "戲劇詮釋", "sc": "戏剧诠释", "en": "Dramatic phrase" },
+    "act2.ch1.k": {
+      "section": "pain",
+      "label": "場景 2 難題 1 標籤",
+      "tc": "外語歌詞",
+      "sc": "外语歌词",
+      "en": "Foreign lyric"
+    },
+    "act2.ch1.v": {
+      "section": "pain",
+      "label": "場景 2 難題 1 範例",
+      "tc": "Im wunderschönen Monat Mai…",
+      "sc": "Im wunderschönen Monat Mai…",
+      "en": "Im wunderschönen Monat Mai…"
+    },
+    "act2.ch2.k": {
+      "section": "pain",
+      "label": "場景 2 難題 2 標籤",
+      "tc": "音樂術語",
+      "sc": "音乐术语",
+      "en": "Score marking"
+    },
+    "act2.ch2.v": {
+      "section": "pain",
+      "label": "場景 2 難題 2 範例",
+      "tc": "Langsam, zart · con grazia",
+      "sc": "Langsam, zart · con grazia",
+      "en": "Langsam, zart · con grazia"
+    },
+    "act2.ch3.k": {
+      "section": "pain",
+      "label": "場景 2 難題 3 標籤",
+      "tc": "發音細節",
+      "sc": "发音细节",
+      "en": "Diction"
+    },
+    "act2.ch3.v": {
+      "section": "pain",
+      "label": "場景 2 難題 3 範例",
+      "tc": "/ɪm ˈvʊndɐˌʃøːnən ˈmoːnat maɪ/",
+      "sc": "/ɪm ˈvʊndɐˌʃøːnən ˈmoːnat maɪ/",
+      "en": "/ɪm ˈvʊndɐˌʃøːnən ˈmoːnat maɪ/"
+    },
+    "act2.ch4.k": {
+      "section": "pain",
+      "label": "場景 2 難題 4 標籤",
+      "tc": "戲劇詮釋",
+      "sc": "戏剧诠释",
+      "en": "Dramatic phrase"
+    },
     "act2.ch4.v": {
       "section": "pain",
       "label": "場景 2 難題 4 範例",
@@ -391,7 +490,6 @@
       "sc": "让歌者，把时间真正留给音乐。",
       "en": "Everything you need to sing — brought together where your eyes already are."
     },
-
     "act3.kicker": {
       "section": "act3",
       "label": "第三幕章節標記",
@@ -528,7 +626,6 @@
       "sc": "{ph}蓝字歌词、绿字术语、紫字音标与黄字角色，{/ph}{ph}一次写进同一份乐谱。{/ph}",
       "en": "Lyrics, terminology, IPA, and character highlights — unified cleanly on a single page."
     },
-
     "act4.kicker": {
       "section": "act4",
       "label": "第四幕章節標記",
@@ -680,7 +777,111 @@
       "sc": "{ph}准确、清晰、不遮任何音符——{/ph}{ph}接下来，看凯爷怎么替你完成。{/ph}",
       "en": "Accurate, legible, never crowding a note — ready for the next step."
     },
-
+    "act5.kicker": {
+      "section": "act5",
+      "label": "第五幕章節標記",
+      "tc": "從上傳到開唱",
+      "sc": "从上传到开唱",
+      "en": "From Score to Stage"
+    },
+    "act5.badge": {
+      "section": "act5",
+      "label": "第五幕頂部標籤",
+      "tc": "真實產品操作・四步完成",
+      "sc": "真实产品操作・四步完成",
+      "en": "Real Workflow · 4 Simple Steps"
+    },
+    "act5.s1.tag": {
+      "section": "act5",
+      "label": "階段 1 標記",
+      "tc": "01 — 上傳你的樂譜",
+      "sc": "01 — 上传你的乐谱",
+      "en": "01 — Upload Your Score"
+    },
+    "act5.s1.title": {
+      "section": "act5",
+      "label": "階段 1 標題",
+      "tc": "從你熱愛的樂譜開始。",
+      "sc": "从你热爱的乐谱开始。",
+      "en": "Start with the music you love."
+    },
+    "act5.s1.sub": {
+      "section": "act5",
+      "label": "階段 1 說明",
+      "rich": true,
+      "tc": "{ph}選一份 PDF 放進來，{/ph}{ph}系統立刻自動清點頁數與歌詞音軌。{/ph}",
+      "sc": "{ph}选一份 PDF 放进来，{/ph}{ph}系统立刻自动清点页数与歌词音轨。{/ph}",
+      "en": "Drop in any PDF score — pages and vocal lines are counted automatically."
+    },
+    "act5.s2.tag": {
+      "section": "act5",
+      "label": "階段 2 標記",
+      "tc": "02 — 選擇你的標注",
+      "sc": "02 — 选择你的标注",
+      "en": "02 — Choose Your Annotations"
+    },
+    "act5.s2.title": {
+      "section": "act5",
+      "label": "階段 2 標題",
+      "rich": true,
+      "tc": "{ph}只勾練唱真正需要的細節。{/ph}",
+      "sc": "{ph}只勾练唱真正需要的细节。{/ph}",
+      "en": "Select the details that matter to your practice."
+    },
+    "act5.s2.sub": {
+      "section": "act5",
+      "label": "階段 2 說明",
+      "rich": true,
+      "tc": "{ph}十一種母語翻譯、免費紫色 IPA、角色高光與交付格式，{/ph}{ph}一頁選完。{/ph}",
+      "sc": "{ph}十一种母语翻译、免费紫色 IPA、角色高光与交付格式，{/ph}{ph}一页选完。{/ph}",
+      "en": "Eleven languages, complimentary purple IPA, role highlights, and your preferred format — all on one screen."
+    },
+    "act5.s3.tag": {
+      "section": "act5",
+      "label": "階段 3 標記",
+      "tc": "03 — 交給凱爺開抄",
+      "sc": "03 — 交给凯爷开抄",
+      "en": "03 — Let Mr. K Work"
+    },
+    "act5.s3.title": {
+      "section": "act5",
+      "label": "階段 3 標題",
+      "rich": true,
+      "tc": "{ph}每一個細節，{/ph}{ph}為你精準驗算。{/ph}",
+      "sc": "{ph}每一个细节，{/ph}{ph}为你精准验算。{/ph}",
+      "en": "Every detail, carefully annotated."
+    },
+    "act5.s3.sub": {
+      "section": "act5",
+      "label": "階段 3 說明",
+      "rich": true,
+      "tc": "{ph}全程加密、自動化處理，{/ph}{ph}一般歌曲 15 分鐘內完成並寄信通知。{/ph}",
+      "sc": "{ph}全程加密、自动化处理，{/ph}{ph}一般歌曲 15 分钟内完成并寄信通知。{/ph}",
+      "en": "Encrypted end to end and fully automated — standard songs are delivered within 15 minutes."
+    },
+    "act5.s4.tag": {
+      "section": "act5",
+      "label": "階段 4 標記",
+      "tc": "04 — 你的樂譜準備好了",
+      "sc": "04 — 你的乐谱准备好了",
+      "en": "04 — Your Score Is Ready"
+    },
+    "act5.s4.title": {
+      "section": "act5",
+      "label": "階段 4 標題",
+      "rich": true,
+      "tc": "{ph}更清晰、更好練、{/ph}{ph}唱得更從容。{/ph}",
+      "sc": "{ph}更清晰、更好练、{/ph}{ph}唱得更从容。{/ph}",
+      "en": "More clarity. Better preparation. Better performance."
+    },
+    "act5.s4.sub": {
+      "section": "act5",
+      "label": "階段 4 說明",
+      "rich": true,
+      "tc": "{ph}四色標注直接貼齊原譜音符，{/ph}{ph}打開就能站上台練唱。{/ph}",
+      "sc": "{ph}四色标注直接贴齐原谱音符，{/ph}{ph}打开就能站上台练唱。{/ph}",
+      "en": "Four-color annotations aligned directly onto your original score — ready for the stage."
+    },
     "colors.eyebrow": {
       "section": "colors",
       "label": "四色區眉標",
@@ -703,9 +904,27 @@
       "sc": "蓝绿抄在乐句上方，紫字紧贴歌词下方，黄字标出你的乐句，不挡任何音符。",
       "en": "Blue and green sit above the staff, purple IPA tucks beneath each syllable, and yellow lights up your part — never covering a note."
     },
-    "colors.blue.glyph": { "section": "colors", "label": "藍卡大字", "tc": "藍", "sc": "蓝", "en": "Blue" },
-    "colors.blue.demo": { "section": "colors", "label": "藍卡示範譯詞", "tc": "我心中不再感到", "sc": "我心中不再感到", "en": "No longer in my heart" },
-    "colors.blue.h3": { "section": "colors", "label": "藍卡標題", "tc": "歌詞翻譯", "sc": "歌词翻译", "en": "Lyric translation" },
+    "colors.blue.glyph": {
+      "section": "colors",
+      "label": "藍卡大字",
+      "tc": "藍",
+      "sc": "蓝",
+      "en": "Blue"
+    },
+    "colors.blue.demo": {
+      "section": "colors",
+      "label": "藍卡示範譯詞",
+      "tc": "我心中不再感到",
+      "sc": "我心中不再感到",
+      "en": "No longer in my heart"
+    },
+    "colors.blue.h3": {
+      "section": "colors",
+      "label": "藍卡標題",
+      "tc": "歌詞翻譯",
+      "sc": "歌词翻译",
+      "en": "Lyric translation"
+    },
     "colors.blue.p": {
       "section": "colors",
       "label": "藍卡說明",
@@ -714,8 +933,20 @@
       "sc": "{ph}你唱的每一句，{/ph}{ph}意思都在。{/ph}",
       "en": "Every phrase you sing, clear at a glance."
     },
-    "colors.green.glyph": { "section": "colors", "label": "綠卡大字", "tc": "綠", "sc": "绿", "en": "Green" },
-    "colors.green.h3": { "section": "colors", "label": "綠卡標題", "tc": "術語翻譯", "sc": "术语翻译", "en": "Musical markings" },
+    "colors.green.glyph": {
+      "section": "colors",
+      "label": "綠卡大字",
+      "tc": "綠",
+      "sc": "绿",
+      "en": "Green"
+    },
+    "colors.green.h3": {
+      "section": "colors",
+      "label": "綠卡標題",
+      "tc": "術語翻譯",
+      "sc": "术语翻译",
+      "en": "Musical markings"
+    },
     "colors.green.p": {
       "section": "colors",
       "label": "綠卡說明",
@@ -724,8 +955,20 @@
       "sc": "{ph}速度、表情，{/ph}{ph}一眼看懂。{/ph}",
       "en": "Tempo and expression, never guessed."
     },
-    "colors.purple.glyph": { "section": "colors", "label": "紫卡大字", "tc": "紫", "sc": "紫", "en": "IPA" },
-    "colors.purple.h3": { "section": "colors", "label": "紫卡標題", "tc": "IPA 國際音標", "sc": "IPA 国际音标", "en": "IPA diction" },
+    "colors.purple.glyph": {
+      "section": "colors",
+      "label": "紫卡大字",
+      "tc": "紫",
+      "sc": "紫",
+      "en": "IPA"
+    },
+    "colors.purple.h3": {
+      "section": "colors",
+      "label": "紫卡標題",
+      "tc": "IPA 國際音標",
+      "sc": "IPA 国际音标",
+      "en": "IPA diction"
+    },
     "colors.purple.p": {
       "section": "colors",
       "label": "紫卡說明",
@@ -734,9 +977,27 @@
       "sc": "{ph}逐音节对齐，{/ph}{ph}照着念就准。{/ph}",
       "en": "Syllable by syllable, ready to sing."
     },
-    "colors.yellow.glyph": { "section": "colors", "label": "黃卡大字", "tc": "黃", "sc": "黄", "en": "Role" },
-    "colors.yellow.demo": { "section": "colors", "label": "黃卡示範字", "tc": "你要唱的這一句", "sc": "你要唱的这一句", "en": "Your line, right here" },
-    "colors.yellow.h3": { "section": "colors", "label": "黃卡標題", "tc": "角色高光", "sc": "角色高光", "en": "Role highlight" },
+    "colors.yellow.glyph": {
+      "section": "colors",
+      "label": "黃卡大字",
+      "tc": "黃",
+      "sc": "黄",
+      "en": "Role"
+    },
+    "colors.yellow.demo": {
+      "section": "colors",
+      "label": "黃卡示範字",
+      "tc": "你要唱的這一句",
+      "sc": "你要唱的这一句",
+      "en": "Your line, right here"
+    },
+    "colors.yellow.h3": {
+      "section": "colors",
+      "label": "黃卡標題",
+      "tc": "角色高光",
+      "sc": "角色高光",
+      "en": "Role highlight"
+    },
     "colors.yellow.p": {
       "section": "colors",
       "label": "黃卡說明",
@@ -745,7 +1006,6 @@
       "sc": "{ph}你要唱的乐句，{/ph}{ph}一眼找到。{/ph}",
       "en": "Spot your entrance the instant you turn."
     },
-
     "ipa.eyebrow": {
       "section": "ipa",
       "label": "IPA 區眉標",
@@ -761,7 +1021,13 @@
       "sc": "{ph}依古典声乐文献，{/ph}{br}{ph}逐音节精准验算。{/ph}",
       "en": "Classical vocal diction,{br}verified syllable by syllable."
     },
-    "ipa.p1.b": { "section": "ipa", "label": "IPA 賣點 1 標題", "tc": "權威文獻為本", "sc": "权威文献为本", "en": "Grounded in diction literature" },
+    "ipa.p1.b": {
+      "section": "ipa",
+      "label": "IPA 賣點 1 標題",
+      "tc": "權威文獻為本",
+      "sc": "权威文献为本",
+      "en": "Grounded in diction literature"
+    },
     "ipa.p1.s": {
       "section": "ipa",
       "label": "IPA 賣點 1 說明",
@@ -769,7 +1035,13 @@
       "sc": "德文、意大利文、法文依 David Adams《A Handbook of Diction for Singers》转写；俄文与英文（美式）各有专门声乐发音文献依据，完整书单见下方常见问题。",
       "en": "German, Italian, and French follow David Adams’s A Handbook of Diction for Singers; Russian and American English follow dedicated vocal diction references — see the full bibliography in the FAQ below."
     },
-    "ipa.p2.b": { "section": "ipa", "label": "IPA 賣點 2 標題", "tc": "逐音節精準驗算", "sc": "逐音节精准验算", "en": "Precision-verified placement" },
+    "ipa.p2.b": {
+      "section": "ipa",
+      "label": "IPA 賣點 2 標題",
+      "tc": "逐音節精準驗算",
+      "sc": "逐音节精准验算",
+      "en": "Precision-verified placement"
+    },
     "ipa.p2.s": {
       "section": "ipa",
       "label": "IPA 賣點 2 說明",
@@ -777,7 +1049,13 @@
       "sc": "每个音标紧贴对应音节正下方，交付前经过精准验算，唱到哪里、眼睛跟到哪里。",
       "en": "Each symbol sits directly beneath its syllable and is verified before delivery, so your eyes stay right on the music."
     },
-    "ipa.p3.b": { "section": "ipa", "label": "IPA 賣點 3 標題", "tc": "五語免費加選", "sc": "五语免费加选", "en": "Five languages, free add-on" },
+    "ipa.p3.b": {
+      "section": "ipa",
+      "label": "IPA 賣點 3 標題",
+      "tc": "五語免費加選",
+      "sc": "五语免费加选",
+      "en": "Five languages, free add-on"
+    },
     "ipa.p3.s": {
       "section": "ipa",
       "label": "IPA 賣點 3 說明",
@@ -792,8 +1070,20 @@
       "sc": "勾选角色高光时，紫字 IPA 只标你的角色；未勾选时，全角色皆标。",
       "en": "With role highlight selected, IPA appears only on your part; otherwise, every vocal line gets it."
     },
-    "ipa.cardLab": { "section": "ipa", "label": "IPA 示範卡眉標", "tc": "紫字 IPA・逐音節對齊", "sc": "紫字 IPA・逐音节对齐", "en": "Purple IPA · Syllable alignment" },
-    "ipa.cardTr": { "section": "ipa", "label": "IPA 示範卡譯詞", "tc": "不好意思", "sc": "不好意思", "en": "Excuse me" },
+    "ipa.cardLab": {
+      "section": "ipa",
+      "label": "IPA 示範卡眉標",
+      "tc": "紫字 IPA・逐音節對齊",
+      "sc": "紫字 IPA・逐音节对齐",
+      "en": "Purple IPA · Syllable alignment"
+    },
+    "ipa.cardTr": {
+      "section": "ipa",
+      "label": "IPA 示範卡譯詞",
+      "tc": "不好意思",
+      "sc": "不好意思",
+      "en": "Excuse me"
+    },
     "ipa.cardNote": {
       "section": "ipa",
       "label": "IPA 示範卡說明",
@@ -801,30 +1091,160 @@
       "sc": "蓝字翻译在上方，原文在中间，紫字 IPA 紧贴每个音节正下方。",
       "en": "Blue translation sits above, the original text in the middle, and purple IPA directly under each syllable."
     },
-
-    "who.eyebrow": { "section": "who", "label": "對象區眉標", "tc": "為誰而抄", "sc": "为谁而抄", "en": "Built for" },
-    "who.h2": { "section": "who", "label": "對象區標題", "tc": "為歌手而抄。", "sc": "为歌手而抄。", "en": "Made for singers." },
-    "who.sub": { "section": "who", "label": "對象區副標", "tc": "有歌詞的譜，就是凱爺的主場。", "sc": "有歌词的谱，就是凯爷的主场。", "en": "Any vocal score belongs on Mr. K’s desk." },
-    "who.c1.h3": { "section": "who", "label": "對象 1 標題", "tc": "歌手", "sc": "歌手", "en": "Singers" },
-    "who.c1.p": { "section": "who", "label": "對象 1 說明", "tc": "唱之前，先看懂。", "sc": "唱之前，先看懂。", "en": "Know the text before you sing a note." },
-    "who.c2.h3": { "section": "who", "label": "對象 2 標題", "tc": "老師・伴奏", "sc": "老师・伴奏", "en": "Teachers & coaches" },
-    "who.c2.p": { "section": "who", "label": "對象 2 說明", "tc": "課堂時間，花在音樂上。", "sc": "课堂时间，花在音乐上。", "en": "Keep lesson time for music, not translating." },
-    "who.c3.h3": { "section": "who", "label": "對象 3 標題", "tc": "器樂朋友", "sc": "器乐朋友", "en": "Instrumentalists" },
-    "who.c3.p": { "section": "who", "label": "對象 3 說明", "tc": "沒有歌詞？術語一樣抄。", "sc": "没有歌词？术语一样抄。", "en": "No lyrics? Every marking is still translated." },
-    "scores.h2": { "section": "who", "label": "曲目區標題", "tc": "什麼譜都能交。", "sc": "什么谱都能交。", "en": "From arias to full operas." },
-    "scores.sub": { "section": "who", "label": "曲目區副標", "tc": "一首詠嘆調，到整部歌劇。", "sc": "一首咏叹调，到整部歌剧。", "en": "One song or a 400-page vocal score." },
-    "scores.c1": { "section": "who", "label": "曲目類型 1", "tc": "歌劇詠嘆調", "sc": "歌剧咏叹调", "en": "Opera arias" },
-    "scores.c2": { "section": "who", "label": "曲目類型 2", "tc": "藝術歌曲", "sc": "艺术歌曲", "en": "Art songs" },
-    "scores.c3": { "section": "who", "label": "曲目類型 3", "tc": "整套歌曲集", "sc": "整套歌曲集", "en": "Song cycles" },
-    "scores.c4": { "section": "who", "label": "曲目類型 4", "tc": "整部歌劇", "sc": "整部歌剧", "en": "Full operas" },
-
-    "stats.eyebrow": { "section": "stats", "label": "書桌數據區眉標", "tc": "凱爺的書桌", "sc": "凯爷的书桌", "en": "At Mr. K’s desk" },
-    "stats.h2": { "section": "stats", "label": "書桌數據區標題", "tc": "每一天，凱爺…", "sc": "每一天，凯爷…", "en": "Day after day…" },
-    "stats.sub": { "section": "stats", "label": "書桌數據區副標", "tc": "還在書桌前，一份一份把譜標好。", "sc": "还在书桌前，一份一份把谱标好。", "en": "Still at the desk, score after score." },
-    "stats.scoresLab": { "section": "stats", "label": "數據卡 1 標籤", "tc": "已抄樂譜", "sc": "已抄乐谱", "en": "Scores copied" },
-    "stats.scoresUnit": { "section": "stats", "label": "數據卡 1 單位", "tc": "份樂譜", "sc": "份乐谱", "en": "scores" },
-    "stats.singersLab": { "section": "stats", "label": "數據卡 2 標籤", "tc": "服務歌手", "sc": "服务歌手", "en": "Singers served" },
-    "stats.singersUnit": { "section": "stats", "label": "數據卡 2 單位", "tc": "位歌手", "sc": "位歌手", "en": "singers" },
+    "who.eyebrow": {
+      "section": "who",
+      "label": "對象區眉標",
+      "tc": "為誰而抄",
+      "sc": "为谁而抄",
+      "en": "Built for"
+    },
+    "who.h2": {
+      "section": "who",
+      "label": "對象區標題",
+      "tc": "為歌手而抄。",
+      "sc": "为歌手而抄。",
+      "en": "Made for singers."
+    },
+    "who.sub": {
+      "section": "who",
+      "label": "對象區副標",
+      "tc": "有歌詞的譜，就是凱爺的主場。",
+      "sc": "有歌词的谱，就是凯爷的主场。",
+      "en": "Any vocal score belongs on Mr. K’s desk."
+    },
+    "who.c1.h3": {
+      "section": "who",
+      "label": "對象 1 標題",
+      "tc": "歌手",
+      "sc": "歌手",
+      "en": "Singers"
+    },
+    "who.c1.p": {
+      "section": "who",
+      "label": "對象 1 說明",
+      "tc": "唱之前，先看懂。",
+      "sc": "唱之前，先看懂。",
+      "en": "Know the text before you sing a note."
+    },
+    "who.c2.h3": {
+      "section": "who",
+      "label": "對象 2 標題",
+      "tc": "老師・伴奏",
+      "sc": "老师・伴奏",
+      "en": "Teachers & coaches"
+    },
+    "who.c2.p": {
+      "section": "who",
+      "label": "對象 2 說明",
+      "tc": "課堂時間，花在音樂上。",
+      "sc": "课堂时间，花在音乐上。",
+      "en": "Keep lesson time for music, not translating."
+    },
+    "who.c3.h3": {
+      "section": "who",
+      "label": "對象 3 標題",
+      "tc": "器樂朋友",
+      "sc": "器乐朋友",
+      "en": "Instrumentalists"
+    },
+    "who.c3.p": {
+      "section": "who",
+      "label": "對象 3 說明",
+      "tc": "沒有歌詞？術語一樣抄。",
+      "sc": "没有歌词？术语一样抄。",
+      "en": "No lyrics? Every marking is still translated."
+    },
+    "scores.h2": {
+      "section": "who",
+      "label": "曲目區標題",
+      "tc": "什麼譜都能交。",
+      "sc": "什么谱都能交。",
+      "en": "From arias to full operas."
+    },
+    "scores.sub": {
+      "section": "who",
+      "label": "曲目區副標",
+      "tc": "一首詠嘆調，到整部歌劇。",
+      "sc": "一首咏叹调，到整部歌剧。",
+      "en": "One song or a 400-page vocal score."
+    },
+    "scores.c1": {
+      "section": "who",
+      "label": "曲目類型 1",
+      "tc": "歌劇詠嘆調",
+      "sc": "歌剧咏叹调",
+      "en": "Opera arias"
+    },
+    "scores.c2": {
+      "section": "who",
+      "label": "曲目類型 2",
+      "tc": "藝術歌曲",
+      "sc": "艺术歌曲",
+      "en": "Art songs"
+    },
+    "scores.c3": {
+      "section": "who",
+      "label": "曲目類型 3",
+      "tc": "整套歌曲集",
+      "sc": "整套歌曲集",
+      "en": "Song cycles"
+    },
+    "scores.c4": {
+      "section": "who",
+      "label": "曲目類型 4",
+      "tc": "整部歌劇",
+      "sc": "整部歌剧",
+      "en": "Full operas"
+    },
+    "stats.eyebrow": {
+      "section": "stats",
+      "label": "書桌數據區眉標",
+      "tc": "凱爺的書桌",
+      "sc": "凯爷的书桌",
+      "en": "At Mr. K’s desk"
+    },
+    "stats.h2": {
+      "section": "stats",
+      "label": "書桌數據區標題",
+      "tc": "每一天，凱爺…",
+      "sc": "每一天，凯爷…",
+      "en": "Day after day…"
+    },
+    "stats.sub": {
+      "section": "stats",
+      "label": "書桌數據區副標",
+      "tc": "還在書桌前，一份一份把譜標好。",
+      "sc": "还在书桌前，一份一份把谱标好。",
+      "en": "Still at the desk, score after score."
+    },
+    "stats.scoresLab": {
+      "section": "stats",
+      "label": "數據卡 1 標籤",
+      "tc": "已抄樂譜",
+      "sc": "已抄乐谱",
+      "en": "Scores copied"
+    },
+    "stats.scoresUnit": {
+      "section": "stats",
+      "label": "數據卡 1 單位",
+      "tc": "份樂譜",
+      "sc": "份乐谱",
+      "en": "scores"
+    },
+    "stats.singersLab": {
+      "section": "stats",
+      "label": "數據卡 2 標籤",
+      "tc": "服務歌手",
+      "sc": "服务歌手",
+      "en": "Singers served"
+    },
+    "stats.singersUnit": {
+      "section": "stats",
+      "label": "數據卡 2 單位",
+      "tc": "位歌手",
+      "sc": "位歌手",
+      "en": "singers"
+    },
     "stats.story": {
       "section": "stats",
       "label": "數據卡故事句",
@@ -832,10 +1252,27 @@
       "sc": "Johann Peter Kellner（1705–1772），巴哈的学生与抄谱员。三百年后，凯爷的精神延续在这里，专为歌手把谱标好。",
       "en": "Johann Peter Kellner (1705–1772), Bach’s student and copyist. Three centuries later, Mr. K carries that craft forward for singers."
     },
-    "stats.btn": { "section": "stats", "label": "認識凱爺按鈕", "tc": "認識凱爺 →", "sc": "认识凯爷 →", "en": "Meet Mr. K →" },
-
-    "about.eyebrow": { "section": "about", "label": "認識凱爺眉標", "tc": "認識凱爺", "sc": "认识凯爷", "en": "Meet Mr. K" },
-    "about.capT": { "section": "about", "label": "凱爺大圖主標", "tc": "巴哈的抄譜員。", "sc": "巴哈的抄谱员。", "en": "Bach’s copyist." },
+    "stats.btn": {
+      "section": "stats",
+      "label": "認識凱爺按鈕",
+      "tc": "認識凱爺 →",
+      "sc": "认识凯爷 →",
+      "en": "Meet Mr. K →"
+    },
+    "about.eyebrow": {
+      "section": "about",
+      "label": "認識凱爺眉標",
+      "tc": "認識凱爺",
+      "sc": "认识凯爷",
+      "en": "Meet Mr. K"
+    },
+    "about.capT": {
+      "section": "about",
+      "label": "凱爺大圖主標",
+      "tc": "巴哈的抄譜員。",
+      "sc": "巴哈的抄谱员。",
+      "en": "Bach’s copyist."
+    },
     "about.capS": {
       "section": "about",
       "label": "凱爺大圖副標",
@@ -843,10 +1280,34 @@
       "sc": "三百年后，还在抄。Johann Peter Kellner（1705–1772）",
       "en": "Still at the desk three centuries later. Johann Peter Kellner (1705–1772)"
     },
-    "about.cBlue": { "section": "about", "label": "品牌四色：藍", "tc": "翻譯藍", "sc": "翻译蓝", "en": "Lyric Blue" },
-    "about.cGreen": { "section": "about", "label": "品牌四色：綠", "tc": "術語綠", "sc": "术语绿", "en": "Marking Green" },
-    "about.cYellow": { "section": "about", "label": "品牌四色：黃", "tc": "高光黃", "sc": "高光黄", "en": "Role Yellow" },
-    "about.cPurple": { "section": "about", "label": "品牌四色：紫", "tc": "音標紫", "sc": "音标紫", "en": "IPA Purple" },
+    "about.cBlue": {
+      "section": "about",
+      "label": "品牌四色：藍",
+      "tc": "翻譯藍",
+      "sc": "翻译蓝",
+      "en": "Lyric Blue"
+    },
+    "about.cGreen": {
+      "section": "about",
+      "label": "品牌四色：綠",
+      "tc": "術語綠",
+      "sc": "术语绿",
+      "en": "Marking Green"
+    },
+    "about.cYellow": {
+      "section": "about",
+      "label": "品牌四色：黃",
+      "tc": "高光黃",
+      "sc": "高光黄",
+      "en": "Role Yellow"
+    },
+    "about.cPurple": {
+      "section": "about",
+      "label": "品牌四色：紫",
+      "tc": "音標紫",
+      "sc": "音标紫",
+      "en": "IPA Purple"
+    },
     "about.brandNote": {
       "section": "about",
       "label": "品牌四色一句話",
@@ -854,7 +1315,13 @@
       "sc": "一个音符，一个 K。四种颜色，就是凯爷抄进你谱里的四件事。",
       "en": "One note, one K. Four colors for the four layers Mr. K writes into your score."
     },
-    "about.moreBtn": { "section": "about", "label": "打開故事卡按鈕", "tc": "認識凱爺", "sc": "认识凯爷", "en": "Read Mr. K’s story" },
+    "about.moreBtn": {
+      "section": "about",
+      "label": "打開故事卡按鈕",
+      "tc": "認識凱爺",
+      "sc": "认识凯爷",
+      "en": "Read Mr. K’s story"
+    },
     "about.sheetH3": {
       "section": "about",
       "label": "故事卡標題",
@@ -905,9 +1372,20 @@
       "sc": "你负责唱。剩下的，交给凯爷。",
       "en": "You sing. Mr. K handles the rest."
     },
-    "about.sheetCloseAria": { "section": "about", "label": "關閉故事卡無障礙標籤", "tc": "關閉", "sc": "关闭", "en": "Close" },
-
-    "founder.eyebrow": { "section": "founder", "label": "創辦人眉標", "tc": "創辦人・凱爺背後的人", "sc": "创始人・凯爷背后的人", "en": "Founder · The singer behind Mr. K" },
+    "about.sheetCloseAria": {
+      "section": "about",
+      "label": "關閉故事卡無障礙標籤",
+      "tc": "關閉",
+      "sc": "关闭",
+      "en": "Close"
+    },
+    "founder.eyebrow": {
+      "section": "founder",
+      "label": "創辦人眉標",
+      "tc": "創辦人・凱爺背後的人",
+      "sc": "创始人・凯爷背后的人",
+      "en": "Founder · The singer behind Mr. K"
+    },
     "founder.h2": {
       "section": "founder",
       "label": "創辦人大標題",
@@ -916,12 +1394,48 @@
       "sc": "{ph}凯爷，是被一个男中音{/ph}{br}{ph}逼出来的。{/ph}",
       "en": "Mr. K was born because a baritone{br}got tired of doing this by hand."
     },
-    "founder.sub": { "section": "founder", "label": "創辦人副標", "tc": "因為他自己，也查字典查到半夜過。", "sc": "因为他自己，也查字典查到半夜过。", "en": "He spent his own share of late nights buried in dictionaries." },
-    "founder.name": { "section": "founder", "label": "創辦人姓名", "tc": "陳亭屹 Ting-Yi Chen", "sc": "陈亭屹 Ting-Yi Chen", "en": "Ting-Yi Chen" },
-    "founder.role": { "section": "founder", "label": "創辦人頭銜", "tc": "台灣男中音・凱爺抄譜創辦人", "sc": "台湾男中音・凯爷抄谱创始人", "en": "Taiwanese Baritone · Founder, Mr. K Scores" },
-    "founder.cred1": { "section": "founder", "label": "學歷 1", "tc": "MSU 聲樂表演 DMA", "sc": "MSU 声乐表演 DMA", "en": "DMA Candidate, MSU" },
-    "founder.cred2": { "section": "founder", "label": "學歷 2", "tc": "國立清華大學學士", "sc": "国立清华大学学士", "en": "BM, National Tsing Hua Univ." },
-    "founder.cred3": { "section": "founder", "label": "學歷 3", "tc": "曼尼斯音樂學院碩士", "sc": "曼尼斯音乐学院硕士", "en": "MM, Mannes School of Music" },
+    "founder.sub": {
+      "section": "founder",
+      "label": "創辦人副標",
+      "tc": "因為他自己，也查字典查到半夜過。",
+      "sc": "因为他自己，也查字典查到半夜过。",
+      "en": "He spent his own share of late nights buried in dictionaries."
+    },
+    "founder.name": {
+      "section": "founder",
+      "label": "創辦人姓名",
+      "tc": "陳亭屹 Ting-Yi Chen",
+      "sc": "陈亭屹 Ting-Yi Chen",
+      "en": "Ting-Yi Chen"
+    },
+    "founder.role": {
+      "section": "founder",
+      "label": "創辦人頭銜",
+      "tc": "台灣男中音・凱爺抄譜創辦人",
+      "sc": "台湾男中音・凯爷抄谱创始人",
+      "en": "Taiwanese Baritone · Founder, Mr. K Scores"
+    },
+    "founder.cred1": {
+      "section": "founder",
+      "label": "學歷 1",
+      "tc": "MSU 聲樂表演 DMA",
+      "sc": "MSU 声乐表演 DMA",
+      "en": "DMA Candidate, MSU"
+    },
+    "founder.cred2": {
+      "section": "founder",
+      "label": "學歷 2",
+      "tc": "國立清華大學學士",
+      "sc": "国立清华大学学士",
+      "en": "BM, National Tsing Hua Univ."
+    },
+    "founder.cred3": {
+      "section": "founder",
+      "label": "學歷 3",
+      "tc": "曼尼斯音樂學院碩士",
+      "sc": "曼尼斯音乐学院硕士",
+      "en": "MM, Mannes School of Music"
+    },
     "founder.p1": {
       "section": "founder",
       "label": "創辦人段落 1",
@@ -950,10 +1464,27 @@
       "sc": "2028 年春天，我将回到国立清华大学任教。在那之前，先让凯爷陪你把每一首唱懂。",
       "en": "In spring 2028, I’ll return to teach at National Tsing Hua University. Until then, let Mr. K help you know every piece you sing."
     },
-    "founder.quote": { "section": "founder", "label": "創辦人引言", "tc": "「你負責唱。剩下的，交給凱爺。」", "sc": "「你负责唱。剩下的，交给凯爷。」", "en": "“You sing. Mr. K handles the rest.”" },
-    "founder.sig": { "section": "founder", "label": "創辦人署名", "tc": "—— 陳亭屹，凱爺抄譜創辦人", "sc": "—— 陈亭屹，凯爷抄谱创始人", "en": "— Ting-Yi Chen, Founder of Mr. K Scores" },
-
-    "formats.eyebrow": { "section": "formats", "label": "格式區眉標", "tc": "三種格式", "sc": "三种格式", "en": "Three formats" },
+    "founder.quote": {
+      "section": "founder",
+      "label": "創辦人引言",
+      "tc": "「你負責唱。剩下的，交給凱爺。」",
+      "sc": "「你负责唱。剩下的，交给凯爷。」",
+      "en": "“You sing. Mr. K handles the rest.”"
+    },
+    "founder.sig": {
+      "section": "founder",
+      "label": "創辦人署名",
+      "tc": "—— 陳亭屹，凱爺抄譜創辦人",
+      "sc": "—— 陈亭屹，凯爷抄谱创始人",
+      "en": "— Ting-Yi Chen, Founder of Mr. K Scores"
+    },
+    "formats.eyebrow": {
+      "section": "formats",
+      "label": "格式區眉標",
+      "tc": "三種格式",
+      "sc": "三种格式",
+      "en": "Three formats"
+    },
     "formats.h2": {
       "section": "formats",
       "label": "格式區大標題",
@@ -969,8 +1500,20 @@
       "sc": "1 点抄 1 页 PDF；PDF＋forScore 或 PDF＋GoodNotes 为 ×1.25，三版全要 ×1.40，总点五舍六入。",
       "en": "1 point per PDF page. PDF + forScore or PDF + GoodNotes is ×1.25; all three together is ×1.40, rounded in your favor."
     },
-    "formats.fsBadge": { "section": "formats", "label": "forScore 徽章", "tc": "iPad 讀譜首選 · ×1.25（含 PDF）", "sc": "iPad 读谱首选 · ×1.25（含 PDF）", "en": "iPad favorite · ×1.25 (incl. PDF)" },
-    "formats.fsH3": { "section": "formats", "label": "forScore 標題", "tc": "forScore 原生", "sc": "forScore 原生", "en": "Native forScore" },
+    "formats.fsBadge": {
+      "section": "formats",
+      "label": "forScore 徽章",
+      "tc": "iPad 讀譜首選 · ×1.25（含 PDF）",
+      "sc": "iPad 读谱首选 · ×1.25（含 PDF）",
+      "en": "iPad favorite · ×1.25 (incl. PDF)"
+    },
+    "formats.fsH3": {
+      "section": "formats",
+      "label": "forScore 標題",
+      "tc": "forScore 原生",
+      "sc": "forScore 原生",
+      "en": "Native forScore"
+    },
     "formats.fsP": {
       "section": "formats",
       "label": "forScore 說明",
@@ -978,8 +1521,20 @@
       "sc": "蓝字、绿字、紫字都是原生可编辑对象，点选就能改字、拖动、删除；角色高光也能擦除或改色。",
       "en": "Every blue, green, and purple annotation is a native editable object — tap to edit, move, or delete, and adjust or erase role highlights anytime."
     },
-    "formats.pdfBadge": { "section": "formats", "label": "PDF 倍率標籤", "tc": "基礎版 · ×1.00", "sc": "基础版 · ×1.00", "en": "Standard · ×1.00" },
-    "formats.pdfH3": { "section": "formats", "label": "PDF 標題", "tc": "萬用 PDF", "sc": "万用 PDF", "en": "Universal PDF" },
+    "formats.pdfBadge": {
+      "section": "formats",
+      "label": "PDF 倍率標籤",
+      "tc": "基礎版 · ×1.00",
+      "sc": "基础版 · ×1.00",
+      "en": "Standard · ×1.00"
+    },
+    "formats.pdfH3": {
+      "section": "formats",
+      "label": "PDF 標題",
+      "tc": "萬用 PDF",
+      "sc": "万用 PDF",
+      "en": "Universal PDF"
+    },
     "formats.pdfP": {
       "section": "formats",
       "label": "PDF 說明",
@@ -987,8 +1542,20 @@
       "sc": "定版成品，任何设备打开就能唱，打印、演出当天都稳妥。",
       "en": "Print-ready and rock solid on any device — open it on stage or print straight from the file."
     },
-    "formats.gnBadge": { "section": "formats", "label": "GoodNotes 倍率標籤", "tc": "可編輯版 · ×1.25（含 PDF）", "sc": "可编辑版 · ×1.25（含 PDF）", "en": "Editable · ×1.25 (incl. PDF)" },
-    "formats.gnH3": { "section": "formats", "label": "GoodNotes 標題", "tc": "GoodNotes 編輯版", "sc": "GoodNotes 编辑版", "en": "Editable GoodNotes" },
+    "formats.gnBadge": {
+      "section": "formats",
+      "label": "GoodNotes 倍率標籤",
+      "tc": "可編輯版 · ×1.25（含 PDF）",
+      "sc": "可编辑版 · ×1.25（含 PDF）",
+      "en": "Editable · ×1.25 (incl. PDF)"
+    },
+    "formats.gnH3": {
+      "section": "formats",
+      "label": "GoodNotes 標題",
+      "tc": "GoodNotes 編輯版",
+      "sc": "GoodNotes 编辑版",
+      "en": "Editable GoodNotes"
+    },
     "formats.gnP": {
       "section": "formats",
       "label": "GoodNotes 說明",
@@ -996,10 +1563,34 @@
       "sc": "蓝字、绿字、紫字都是可编辑文本框，点选、拖动、改字，你的手写笔记照常叠在上面。",
       "en": "Native editable text boxes for blue, green, and purple annotations — move or tweak freely while your pencil notes stay right on top."
     },
-    "formats.fBlue": { "section": "formats", "label": "格式功能列：藍", "tc": "藍字歌詞翻譯", "sc": "蓝字歌词翻译", "en": "Blue lyric translation" },
-    "formats.fGreen": { "section": "formats", "label": "格式功能列：綠", "tc": "綠字術語翻譯", "sc": "绿字术语翻译", "en": "Green musical markings" },
-    "formats.fPurple": { "section": "formats", "label": "格式功能列：紫", "tc": "紫字 IPA 音標", "sc": "紫字 IPA 音标", "en": "Purple IPA diction" },
-    "formats.fYellow": { "section": "formats", "label": "格式功能列：黃", "tc": "黃字角色高光", "sc": "黄字角色高光", "en": "Yellow role highlight" },
+    "formats.fBlue": {
+      "section": "formats",
+      "label": "格式功能列：藍",
+      "tc": "藍字歌詞翻譯",
+      "sc": "蓝字歌词翻译",
+      "en": "Blue lyric translation"
+    },
+    "formats.fGreen": {
+      "section": "formats",
+      "label": "格式功能列：綠",
+      "tc": "綠字術語翻譯",
+      "sc": "绿字术语翻译",
+      "en": "Green musical markings"
+    },
+    "formats.fPurple": {
+      "section": "formats",
+      "label": "格式功能列：紫",
+      "tc": "紫字 IPA 音標",
+      "sc": "紫字 IPA 音标",
+      "en": "Purple IPA diction"
+    },
+    "formats.fYellow": {
+      "section": "formats",
+      "label": "格式功能列：黃",
+      "tc": "黃字角色高光",
+      "sc": "黄字角色高光",
+      "en": "Yellow role highlight"
+    },
     "formats.priceStrip": {
       "section": "formats",
       "label": "格式區計價說明條",
@@ -1008,10 +1599,27 @@
       "sc": "{strong}计价透明：{/strong}1 点＝抄 1 页 PDF（×1.00）；PDF＋forScore 或 PDF＋GoodNotes 总点 ×1.25；三版全要（PDF＋forScore＋GoodNotes）总点 ×1.40，皆采五舍六入、不出现小数点。蓝字、绿字、紫字 IPA、黄字角色高光全含，不另外收点。",
       "en": "{strong}Transparent pricing:{/strong} 1 point = 1 PDF page (×1.00). PDF + forScore or PDF + GoodNotes is ×1.25; all three formats together is ×1.40, rounded to whole points in your favor. Blue lyrics, green markings, purple IPA, and yellow role highlight are all included at zero extra points."
     },
-    "formats.ctaPrimary": { "section": "formats", "label": "格式區主按鈕", "tc": "上傳樂譜，挑選格式 →", "sc": "上传乐谱，挑选格式 →", "en": "Upload your score →" },
-    "formats.ctaGhost": { "section": "formats", "label": "格式區次連結", "tc": "查看實譜對比", "sc": "查看实谱对比", "en": "Compare real scores" },
-
-    "steps.eyebrow": { "section": "steps", "label": "流程區眉標", "tc": "交譜流程", "sc": "交谱流程", "en": "How it works" },
+    "formats.ctaPrimary": {
+      "section": "formats",
+      "label": "格式區主按鈕",
+      "tc": "上傳樂譜，挑選格式 →",
+      "sc": "上传乐谱，挑选格式 →",
+      "en": "Upload your score →"
+    },
+    "formats.ctaGhost": {
+      "section": "formats",
+      "label": "格式區次連結",
+      "tc": "查看實譜對比",
+      "sc": "查看实谱对比",
+      "en": "Compare real scores"
+    },
+    "steps.eyebrow": {
+      "section": "steps",
+      "label": "流程區眉標",
+      "tc": "交譜流程",
+      "sc": "交谱流程",
+      "en": "How it works"
+    },
     "steps.h2": {
       "section": "steps",
       "label": "流程區大標題",
@@ -1020,18 +1628,83 @@
       "sc": "{ph}四步，{/ph}{ph}拿到成品。{/ph}",
       "en": "Four steps to a finished score."
     },
-    "steps.sub": { "section": "steps", "label": "流程區副標", "tc": "交譜、選語言、精準驗算、收到成品。", "sc": "交谱、选语言、精准验算、收到成品。", "en": "Upload, choose your options, let Mr. K annotate, and download." },
-    "steps.s1.h3": { "section": "steps", "label": "步驟 1 標題", "tc": "交譜", "sc": "交谱", "en": "Upload" },
-    "steps.s1.p": { "section": "steps", "label": "步驟 1 說明", "tc": "上傳你的 PDF。", "sc": "上传你的 PDF。", "en": "Drop in your score PDF." },
-    "steps.s2.h3": { "section": "steps", "label": "步驟 2 標題", "tc": "選語言", "sc": "选语言", "en": "Choose" },
-    "steps.s2.p": { "section": "steps", "label": "步驟 2 說明", "tc": "抄成你的母語，免費加選 IPA。", "sc": "抄成你的母语，免费加选 IPA。", "en": "Pick your language and free IPA." },
-    "steps.s3.h3": { "section": "steps", "label": "步驟 3 標題", "tc": "凱爺開抄", "sc": "凯爷开抄", "en": "Mr. K copies" },
-    "steps.s3.p": { "section": "steps", "label": "步驟 3 說明", "tc": "自動化標注、精準驗算。", "sc": "自动化标注、精准验算。", "en": "Automated & precision-verified." },
-    "steps.s4.h3": { "section": "steps", "label": "步驟 4 標題", "tc": "收到成品", "sc": "收到成品", "en": "Download" },
-    "steps.s4.p": { "section": "steps", "label": "步驟 4 說明", "tc": "一般歌曲 15 分鐘內交件。", "sc": "一般歌曲 15 分钟内交件。", "en": "Most songs back within 15 min." },
-    "steps.cta": { "section": "steps", "label": "流程區主按鈕", "tc": "交譜給凱爺 →", "sc": "交谱给凯爷 →", "en": "Send your score →" },
-
-    "pricing.eyebrow": { "section": "pricing", "label": "定價區眉標", "tc": "定價・K 點", "sc": "定价・K 点", "en": "Pricing · K Points" },
+    "steps.sub": {
+      "section": "steps",
+      "label": "流程區副標",
+      "tc": "交譜、選語言、精準驗算、收到成品。",
+      "sc": "交谱、选语言、精准验算、收到成品。",
+      "en": "Upload, choose your options, let Mr. K annotate, and download."
+    },
+    "steps.s1.h3": {
+      "section": "steps",
+      "label": "步驟 1 標題",
+      "tc": "交譜",
+      "sc": "交谱",
+      "en": "Upload"
+    },
+    "steps.s1.p": {
+      "section": "steps",
+      "label": "步驟 1 說明",
+      "tc": "上傳你的 PDF。",
+      "sc": "上传你的 PDF。",
+      "en": "Drop in your score PDF."
+    },
+    "steps.s2.h3": {
+      "section": "steps",
+      "label": "步驟 2 標題",
+      "tc": "選語言",
+      "sc": "选语言",
+      "en": "Choose"
+    },
+    "steps.s2.p": {
+      "section": "steps",
+      "label": "步驟 2 說明",
+      "tc": "抄成你的母語，免費加選 IPA。",
+      "sc": "抄成你的母语，免费加选 IPA。",
+      "en": "Pick your language and free IPA."
+    },
+    "steps.s3.h3": {
+      "section": "steps",
+      "label": "步驟 3 標題",
+      "tc": "凱爺開抄",
+      "sc": "凯爷开抄",
+      "en": "Mr. K copies"
+    },
+    "steps.s3.p": {
+      "section": "steps",
+      "label": "步驟 3 說明",
+      "tc": "自動化標注、精準驗算。",
+      "sc": "自动化标注、精准验算。",
+      "en": "Automated & precision-verified."
+    },
+    "steps.s4.h3": {
+      "section": "steps",
+      "label": "步驟 4 標題",
+      "tc": "收到成品",
+      "sc": "收到成品",
+      "en": "Download"
+    },
+    "steps.s4.p": {
+      "section": "steps",
+      "label": "步驟 4 說明",
+      "tc": "一般歌曲 15 分鐘內交件。",
+      "sc": "一般歌曲 15 分钟内交件。",
+      "en": "Most songs back within 15 min."
+    },
+    "steps.cta": {
+      "section": "steps",
+      "label": "流程區主按鈕",
+      "tc": "交譜給凱爺 →",
+      "sc": "交谱给凯爷 →",
+      "en": "Send your score →"
+    },
+    "pricing.eyebrow": {
+      "section": "pricing",
+      "label": "定價區眉標",
+      "tc": "定價・K 點",
+      "sc": "定价・K 点",
+      "en": "Pricing · K Points"
+    },
     "pricing.h2": {
       "section": "pricing",
       "label": "定價區大標題",
@@ -1040,27 +1713,153 @@
       "sc": "{ph}先免费试，{/ph}{br}{ph}合用再买点。{/ph}",
       "en": "Try free first.{br}Buy points only when you’re ready."
     },
-    "pricing.sub": { "section": "pricing", "label": "定價區副標", "tc": "註冊就送 10 點，夠抄十頁 PDF。點數不過期，慢慢用。", "sc": "注册就送 10 点，够抄十页 PDF。点数不过期，慢慢用。", "en": "Every new account starts with 10 free points — ten PDF pages on us. Points never expire." },
-    "pricing.free1": { "section": "pricing", "label": "免費福利 1", "tc": "註冊送 10 點", "sc": "注册送 10 点", "en": "10 free points on sign-up" },
-    "pricing.free2": { "section": "pricing", "label": "免費福利 2", "tc": "邀請雙方各 +5 點（上限 5 次）", "sc": "邀请双方各 +5 点（上限 5 次）", "en": "Invite a friend: +5 each (up to 5)" },
-    "pricing.free3": { "section": "pricing", "label": "免費福利 3", "tc": "點數不過期", "sc": "点数不过期", "en": "Points never expire" },
-    "pricing.rec": { "section": "pricing", "label": "推薦徽章", "tc": "推薦", "sc": "推荐", "en": "Most popular" },
-    "pricing.p10.pts": { "section": "pricing", "label": "10 點方案名", "tc": "10 K 點", "sc": "10 K 点", "en": "10 K Points" },
-    "pricing.p10.per": { "section": "pricing", "label": "10 點單價", "tc": "每點 US$0.95", "sc": "每点 US$0.95", "en": "US$0.95 / point" },
-    "pricing.p10.for": { "section": "pricing", "label": "10 點適用場景", "tc": "適合先試一首詠嘆調，看看凱爺抄得合不合你的譜架。", "sc": "适合先试一首咏叹调，看看凯爷抄得合不合你的谱架。", "en": "Great for trying a single aria and seeing how it looks on your stand." },
-    "pricing.p30.pts": { "section": "pricing", "label": "30 點方案名", "tc": "30 K 點", "sc": "30 K 点", "en": "30 K Points" },
-    "pricing.p30.per": { "section": "pricing", "label": "30 點單價", "tc": "每點 US$0.85", "sc": "每点 US$0.85", "en": "US$0.85 / point" },
-    "pricing.p30.for": { "section": "pricing", "label": "30 點適用場景", "tc": "一套藝術歌曲剛好，整組一次抄完。", "sc": "一套艺术歌曲刚好，整组一次抄完。", "en": "Just right for a full art-song cycle, done in one go." },
-    "pricing.p50.pts": { "section": "pricing", "label": "50 點方案名", "tc": "50 K 點", "sc": "50 K 点", "en": "50 K Points" },
-    "pricing.p50.per": { "section": "pricing", "label": "50 點單價", "tc": "每點 US$0.75", "sc": "每点 US$0.75", "en": "US$0.75 / point" },
-    "pricing.p50.for": { "section": "pricing", "label": "50 點適用場景", "tc": "常用曲目一次備齊，排練季不用臨時買點。", "sc": "常用曲目一次备齐，排练季不用临时买点。", "en": "Stock up for audition and rehearsal season without topping up mid-week." },
-    "pricing.p100.pts": { "section": "pricing", "label": "100 點方案名", "tc": "100 K 點", "sc": "100 K 点", "en": "100 K Points" },
-    "pricing.p100.per": { "section": "pricing", "label": "100 點單價", "tc": "每點 US$0.70", "sc": "每点 US$0.70", "en": "US$0.70 / point" },
-    "pricing.p100.for": { "section": "pricing", "label": "100 點適用場景", "tc": "一學期的譜都交給凱爺，每點最划算。", "sc": "一学期的谱都交给凯爷，每点最划算。", "en": "Best per-point rate — built for a full semester or opera role." },
-    "pricing.feat1": { "section": "pricing", "label": "方案共同項目 1", "tc": "藍、綠、紫、黃四色全含，不加點", "sc": "蓝、绿、紫、黄四色全含，不加点", "en": "All four colors included, zero add-on fee" },
-    "pricing.feat2": { "section": "pricing", "label": "方案共同項目 2", "tc": "PDF、forScore、GoodNotes 三格式", "sc": "PDF、forScore、GoodNotes 三格式", "en": "PDF, forScore, and GoodNotes" },
-    "pricing.feat3": { "section": "pricing", "label": "方案共同項目 3", "tc": "點數不過期", "sc": "点数不过期", "en": "Points never expire" },
-    "pricing.buyCta": { "section": "pricing", "label": "方案按鈕", "tc": "買這檔 →", "sc": "买这档 →", "en": "Choose pack →" },
+    "pricing.sub": {
+      "section": "pricing",
+      "label": "定價區副標",
+      "tc": "註冊就送 10 點，夠抄十頁 PDF。點數不過期，慢慢用。",
+      "sc": "注册就送 10 点，够抄十页 PDF。点数不过期，慢慢用。",
+      "en": "Every new account starts with 10 free points — ten PDF pages on us. Points never expire."
+    },
+    "pricing.free1": {
+      "section": "pricing",
+      "label": "免費福利 1",
+      "tc": "註冊送 10 點",
+      "sc": "注册送 10 点",
+      "en": "10 free points on sign-up"
+    },
+    "pricing.free2": {
+      "section": "pricing",
+      "label": "免費福利 2",
+      "tc": "邀請雙方各 +5 點（上限 5 次）",
+      "sc": "邀请双方各 +5 点（上限 5 次）",
+      "en": "Invite a friend: +5 each (up to 5)"
+    },
+    "pricing.free3": {
+      "section": "pricing",
+      "label": "免費福利 3",
+      "tc": "點數不過期",
+      "sc": "点数不过期",
+      "en": "Points never expire"
+    },
+    "pricing.rec": {
+      "section": "pricing",
+      "label": "推薦徽章",
+      "tc": "推薦",
+      "sc": "推荐",
+      "en": "Most popular"
+    },
+    "pricing.p10.pts": {
+      "section": "pricing",
+      "label": "10 點方案名",
+      "tc": "10 K 點",
+      "sc": "10 K 点",
+      "en": "10 K Points"
+    },
+    "pricing.p10.per": {
+      "section": "pricing",
+      "label": "10 點單價",
+      "tc": "每點 US$0.95",
+      "sc": "每点 US$0.95",
+      "en": "US$0.95 / point"
+    },
+    "pricing.p10.for": {
+      "section": "pricing",
+      "label": "10 點適用場景",
+      "tc": "適合先試一首詠嘆調，看看凱爺抄得合不合你的譜架。",
+      "sc": "适合先试一首咏叹调，看看凯爷抄得合不合你的谱架。",
+      "en": "Great for trying a single aria and seeing how it looks on your stand."
+    },
+    "pricing.p30.pts": {
+      "section": "pricing",
+      "label": "30 點方案名",
+      "tc": "30 K 點",
+      "sc": "30 K 点",
+      "en": "30 K Points"
+    },
+    "pricing.p30.per": {
+      "section": "pricing",
+      "label": "30 點單價",
+      "tc": "每點 US$0.85",
+      "sc": "每点 US$0.85",
+      "en": "US$0.85 / point"
+    },
+    "pricing.p30.for": {
+      "section": "pricing",
+      "label": "30 點適用場景",
+      "tc": "一套藝術歌曲剛好，整組一次抄完。",
+      "sc": "一套艺术歌曲刚好，整组一次抄完。",
+      "en": "Just right for a full art-song cycle, done in one go."
+    },
+    "pricing.p50.pts": {
+      "section": "pricing",
+      "label": "50 點方案名",
+      "tc": "50 K 點",
+      "sc": "50 K 点",
+      "en": "50 K Points"
+    },
+    "pricing.p50.per": {
+      "section": "pricing",
+      "label": "50 點單價",
+      "tc": "每點 US$0.75",
+      "sc": "每点 US$0.75",
+      "en": "US$0.75 / point"
+    },
+    "pricing.p50.for": {
+      "section": "pricing",
+      "label": "50 點適用場景",
+      "tc": "常用曲目一次備齊，排練季不用臨時買點。",
+      "sc": "常用曲目一次备齐，排练季不用临时买点。",
+      "en": "Stock up for audition and rehearsal season without topping up mid-week."
+    },
+    "pricing.p100.pts": {
+      "section": "pricing",
+      "label": "100 點方案名",
+      "tc": "100 K 點",
+      "sc": "100 K 点",
+      "en": "100 K Points"
+    },
+    "pricing.p100.per": {
+      "section": "pricing",
+      "label": "100 點單價",
+      "tc": "每點 US$0.70",
+      "sc": "每点 US$0.70",
+      "en": "US$0.70 / point"
+    },
+    "pricing.p100.for": {
+      "section": "pricing",
+      "label": "100 點適用場景",
+      "tc": "一學期的譜都交給凱爺，每點最划算。",
+      "sc": "一学期的谱都交给凯爷，每点最划算。",
+      "en": "Best per-point rate — built for a full semester or opera role."
+    },
+    "pricing.feat1": {
+      "section": "pricing",
+      "label": "方案共同項目 1",
+      "tc": "藍、綠、紫、黃四色全含，不加點",
+      "sc": "蓝、绿、紫、黄四色全含，不加点",
+      "en": "All four colors included, zero add-on fee"
+    },
+    "pricing.feat2": {
+      "section": "pricing",
+      "label": "方案共同項目 2",
+      "tc": "PDF、forScore、GoodNotes 三格式",
+      "sc": "PDF、forScore、GoodNotes 三格式",
+      "en": "PDF, forScore, and GoodNotes"
+    },
+    "pricing.feat3": {
+      "section": "pricing",
+      "label": "方案共同項目 3",
+      "tc": "點數不過期",
+      "sc": "点数不过期",
+      "en": "Points never expire"
+    },
+    "pricing.buyCta": {
+      "section": "pricing",
+      "label": "方案按鈕",
+      "tc": "買這檔 →",
+      "sc": "买这档 →",
+      "en": "Choose pack →"
+    },
     "pricing.noteA": {
       "section": "pricing",
       "label": "計價方式附註（10-A）",
@@ -1077,11 +1876,34 @@
       "sc": "{strong}交件承诺：{/strong}一般歌曲 15 分钟内交件；整部歌剧等大谱依页数另计。遇系统维护顺延，最迟 6 小时内交件。",
       "en": "{strong}Turnaround:{/strong} Most songs are delivered within 15 minutes; full operas and large scores scale by page count. During system maintenance, delivery is within 6 hours at the latest."
     },
-    "pricing.ctaTry": { "section": "pricing", "label": "定價區主按鈕", "tc": "先用免費 10 點交譜 →", "sc": "先用免费 10 点交谱 →", "en": "Try with 10 free points →" },
-    "pricing.ctaBuy": { "section": "pricing", "label": "定價區次連結", "tc": "前往買點", "sc": "前往买点", "en": "Buy points" },
-
-    "privacy.eyebrow": { "section": "privacy", "label": "隱私區眉標", "tc": "隱私承諾", "sc": "隐私承诺", "en": "Privacy" },
-    "privacy.h2": { "section": "privacy", "label": "隱私區大標題", "tc": "你的譜，只屬於你。", "sc": "你的谱，只属于你。", "en": "Your score stays yours." },
+    "pricing.ctaTry": {
+      "section": "pricing",
+      "label": "定價區主按鈕",
+      "tc": "先用免費 10 點交譜 →",
+      "sc": "先用免费 10 点交谱 →",
+      "en": "Try with 10 free points →"
+    },
+    "pricing.ctaBuy": {
+      "section": "pricing",
+      "label": "定價區次連結",
+      "tc": "前往買點",
+      "sc": "前往买点",
+      "en": "Buy points"
+    },
+    "privacy.eyebrow": {
+      "section": "privacy",
+      "label": "隱私區眉標",
+      "tc": "隱私承諾",
+      "sc": "隐私承诺",
+      "en": "Privacy"
+    },
+    "privacy.h2": {
+      "section": "privacy",
+      "label": "隱私區大標題",
+      "tc": "你的譜，只屬於你。",
+      "sc": "你的谱，只属于你。",
+      "en": "Your score stays yours."
+    },
     "privacy.sub": {
       "section": "privacy",
       "label": "隱私區副標",
@@ -1090,47 +1912,265 @@
       "sc": "{ph}全程加密、自动化处理，{/ph}{ph}不经真人逐份翻阅——{/ph}{ph}你的隐私，凯爷守好。{/ph}",
       "en": "Encrypted end to end and processed automatically — never leafed through by human hands."
     },
-    "privacy.p1.mark": { "section": "privacy", "label": "隱私 1 圓章", "tc": "密", "sc": "密", "en": "TLS" },
-    "privacy.p1.h3": { "section": "privacy", "label": "隱私 1 標題", "tc": "全程加密", "sc": "全程加密", "en": "Encrypted end to end" },
-    "privacy.p1.p": { "section": "privacy", "label": "隱私 1 說明", "tc": "上傳、下載到儲存，全程加密傳輸，檔案加密保存。", "sc": "上传、下载到储存，全程加密传输，文件加密保存。", "en": "Encrypted in transit and encrypted at rest from upload to download." },
-    "privacy.p2.mark": { "section": "privacy", "label": "隱私 2 圓章", "tc": "自", "sc": "自", "en": "Auto" },
-    "privacy.p2.h3": { "section": "privacy", "label": "隱私 2 標題", "tc": "自動化處理", "sc": "自动化处理", "en": "Automated processing" },
-    "privacy.p2.p": { "section": "privacy", "label": "隱私 2 說明", "tc": "不經真人逐份翻閱。你的譜，不會被別人看見。", "sc": "不经真人逐份翻阅。你的谱，不会被别人看见。", "en": "Never leafed through page by page by a person. Nobody else sees your score." },
-    "privacy.p3.mark": { "section": "privacy", "label": "隱私 3 圓章", "tc": "信", "sc": "信", "en": "Mail" },
-    "privacy.p3.h3": { "section": "privacy", "label": "隱私 3 標題", "tc": "Resend 寄信", "sc": "Resend 寄信", "en": "Resend email" },
-    "privacy.p3.p": { "section": "privacy", "label": "隱私 3 說明", "tc": "驗證碼與完成通知，由 Resend 提供技術服務，安全送達。", "sc": "验证码与完成通知，由 Resend 提供技术服务，安全送达。", "en": "Login codes and delivery notices are sent securely through Resend." },
-    "privacy.p4.mark": { "section": "privacy", "label": "隱私 4 圓章", "tc": "付", "sc": "付", "en": "Pay" },
-    "privacy.p4.h3": { "section": "privacy", "label": "隱私 4 標題", "tc": "Stripe 付款", "sc": "Stripe 付款", "en": "Stripe payments" },
-    "privacy.p4.p": { "section": "privacy", "label": "隱私 4 說明", "tc": "付款由 Stripe 安全處理，本站不經手、也不儲存你的卡號。", "sc": "付款由 Stripe 安全处理，本站不经手、也不储存你的卡号。", "en": "Handled securely by Stripe. We never touch or store your card details." },
-
-    "faq.eyebrow": { "section": "faq", "label": "FAQ 眉標", "tc": "常見問題", "sc": "常见问题", "en": "FAQ" },
-    "faq.h2": { "section": "faq", "label": "FAQ 大標題", "tc": "問凱爺。", "sc": "问凯爷。", "en": "Questions, answered." },
-    "faq.sub": { "section": "faq", "label": "FAQ 副標", "tc": "五個最常被問的問題，一次講清楚。", "sc": "五个最常被问的问题，一次讲清楚。", "en": "Five common questions, answered straight." },
-    "faq.q1.q": { "section": "faq", "label": "FAQ 1 問題", "tc": "字會擋住音符嗎？", "sc": "字会挡住音符吗？", "en": "Will the annotations cover any notes?" },
-    "faq.q1.a1": { "section": "faq", "label": "FAQ 1 首句", "tc": "不會。一個音符都不會被蓋住。", "sc": "不会。一个音符都不会被盖住。", "en": "No — not a single note is covered." },
-    "faq.q1.a2": { "section": "faq", "label": "FAQ 1 段落 2", "tc": "藍字翻譯就寫在你唱的那一句正上方，緊貼原句，眼睛一瞥就對得上。", "sc": "蓝字翻译就写在你唱的那一句正上方，紧贴原句，眼睛一瞥就对得上。", "en": "Blue translations sit right above the vocal phrase you’re singing, so your eyes track both at once." },
-    "faq.q1.a3": { "section": "faq", "label": "FAQ 1 段落 3", "tc": "綠字術語貼在原標記旁邊——意思就在記號旁邊，不用翻字典、不用猜。", "sc": "绿字术语贴在原标记旁边——意思就在记号旁边，不用翻字典、不用猜。", "en": "Green translations sit right next to the original tempo and expression marks — no dictionary, no guessing." },
-    "faq.q1.a4": { "section": "faq", "label": "FAQ 1 段落 4", "tc": "紫字 IPA 音標寫在歌詞正下方，唱到哪、念到哪，一樣繞開所有記號，絕不擋譜。", "sc": "紫字 IPA 音标写在歌词正下方，唱到哪、念到哪，一样绕开所有记号，绝不挡谱。", "en": "Purple IPA sits directly below each lyric syllable and steers clear of every musical marking." },
-    "faq.q1.a5": { "section": "faq", "label": "FAQ 1 段落 5", "tc": "音符、歌詞、力度記號、你自己的手寫筆記，每一條都繞開。樂句再擠，也絕不擋住你的譜。", "sc": "音符、歌词、力度记号、你自己的手写笔记，每一条都绕开。乐句再挤，也绝不挡住你的谱。", "en": "Notes, lyrics, dynamics, and your own markings are all respected — even on dense pages." },
-    "faq.q1.a6": { "section": "faq", "label": "FAQ 1 段落 6", "tc": "交付前，每份樂譜皆經過精準驗算，逐頁確認無遺漏、不遮擋——讓你排練與演出都順暢。", "sc": "交付前，每份乐谱皆经过精准验算，逐页确认无遗漏、不遮挡——让你排练与演出都顺畅。", "en": "Before delivery, every score goes through precision verification page by page so rehearsal and performance run smoothly." },
-
-    "faq.q2.q": { "section": "faq", "label": "FAQ 2 問題", "tc": "是逐字直譯嗎？", "sc": "是逐字直译吗？", "en": "Is it a stiff word-for-word translation?" },
-    "faq.q2.a1": { "section": "faq", "label": "FAQ 2 首句", "tc": "不是，凱爺譯的是合理通順的語義，不是照字典硬翻。", "sc": "不是，凯爷译的是合理通顺的语义，不是照字典硬翻。", "en": "No — Mr. K translates the real dramatic meaning, not dictionary glosses." },
-    "faq.q2.a2": { "section": "faq", "label": "FAQ 2 段落 2", "tc": "每一首先對照原劇本與詩文，弄清這一句在上下文裡真正說什麼，再用你選的語言，逐句寫成自然好懂的話。", "sc": "每一首先对照原剧本与诗文，弄清这一句在上下文里真正说什么，再用你选的语言，逐句写成自然好懂的话。", "en": "Every line is read in the context of the full poem or libretto, then rendered into natural, idiomatic phrasing in the language you choose." },
-    "faq.q2.a3": { "section": "faq", "label": "FAQ 2 段落 3", "tc": "詩人省略的主詞與連接詞會補齊；古字、雙關、文化典故，用小字附註。", "sc": "诗人省略的主词与连接词会补齐；古字、双关、文化典故，用小字附注。", "en": "Implied subjects are restored where needed, and archaic idioms or literary allusions get brief notes." },
-    "faq.q2.a4": { "section": "faq", "label": "FAQ 2 段落 4", "tc": "重複的樂句每次重新標注；宣敘調裡誰對誰說話，也看得出來。", "sc": "重复的乐句每次重新标注；宣叙调里谁对谁说话，也看得出来。", "en": "Repeated phrases are annotated each time they return, and recitatives stay clear on who is speaking to whom." },
-    "faq.q2.a5": { "section": "faq", "label": "FAQ 2 段落 5", "tc": "目標只有一個：你唱到那一句時，心裡想的畫面和角色一樣。", "sc": "目标只有一个：你唱到那一句时，心里想的画面和角色一样。", "en": "One goal: when you sing a line, you see the exact image your character sees." },
-
-    "faq.q3.q": { "section": "faq", "label": "FAQ 3 問題", "tc": "forScore／GoodNotes 能改字嗎？", "sc": "forScore／GoodNotes 能改字吗？", "en": "Can I edit the text in forScore or GoodNotes?" },
-    "faq.q3.a1": { "section": "faq", "label": "FAQ 3 首句", "tc": "能。而且是真正的原生文字，不是貼上去的圖片。", "sc": "能。而且是真正的原生文字，不是贴上去的图片。", "en": "Yes — genuine native text boxes, never flattened images." },
-    "faq.q3.a2": { "section": "faq", "label": "FAQ 3 段落 2", "tc": "forScore（.4sc）與 GoodNotes 版裡，每一條藍字、綠字、紫字都是獨立的可編輯文字框：點選就能改字、拖動位置、調整大小，不想要的整條刪掉也行。", "sc": "forScore（.4sc）与 GoodNotes 版里，每一条蓝字、绿字、紫字都是独立的可编辑文本框：点选就能改字、拖动位置、调整大小，不想要的整条删掉也行。", "en": "In both forScore (.4sc) and GoodNotes, every blue, green, and purple annotation is an independent text object — tap to edit wording, move, resize, or delete." },
-    "faq.q3.a3": { "section": "faq", "label": "FAQ 3 段落 3", "tc": "你的手寫筆記、畫線、呼吸記號照常疊在上面，互不干擾。角色高光在 forScore 裡也可以擦除或改色。", "sc": "你的手写笔记、画线、呼吸记号照常叠在上面，互不干扰。角色高光在 forScore 里也可以擦除或改色。", "en": "Your pencil markings, breath marks, and bowings layer right on top. Role highlights in forScore can also be erased or recolored." },
-    "faq.q3.a4": { "section": "faq", "label": "FAQ 3 段落 4", "tc": "PDF 版則是定版，適合列印與演出當天使用。", "sc": "PDF 版则是定版，适合打印与演出当天使用。", "en": "The PDF version is locked and print-ready — ideal for paper copies and performance day." },
-    "faq.q3.a5": { "section": "faq", "label": "FAQ 3 段落 5", "tc": "三種格式都在 iPad 上實測過，匯入就能用。", "sc": "三种格式都在 iPad 上实测过，导入就能用。", "en": "All three formats are tested on iPad and ready the moment you import them." },
-
-    "faq.q4.q": { "section": "faq", "label": "FAQ 4 問題", "tc": "紫字 IPA 準嗎？要加錢嗎？", "sc": "紫字 IPA 准吗？要加钱吗？", "en": "How accurate is the purple IPA — and does it cost extra?" },
-    "faq.q4.a1": { "section": "faq", "label": "FAQ 4 首句", "tc": "不加錢。交譜時勾選就好，同價、不加點。", "sc": "不加钱。交谱时勾选就好，同价、不加点。", "en": "Zero extra points — just check the option when you order." },
-    "faq.q4.a2": { "section": "faq", "label": "FAQ 4 段落 2", "tc": "藍字翻譯和綠字術語是每一份的標配；紫字 IPA 是免費加選，逐音節寫在歌詞正下方，照著念就不會念錯。目前支援德文、義大利文、法文、俄文、英文（美式）五種歌詞語言。", "sc": "蓝字翻译和绿字术语是每一份的标配；紫字 IPA 是免费加选，逐音节写在歌词正下方，照着念就不会念错。目前支持德文、意大利文、法文、俄文、英文（美式）五种歌词语言。", "en": "Blue lyrics and green markings come standard on every score. Purple IPA is a free add-on placed beneath each syllable for German, Italian, French, Russian, and American English." },
+    "privacy.p1.mark": {
+      "section": "privacy",
+      "label": "隱私 1 圓章",
+      "tc": "密",
+      "sc": "密",
+      "en": "TLS"
+    },
+    "privacy.p1.h3": {
+      "section": "privacy",
+      "label": "隱私 1 標題",
+      "tc": "全程加密",
+      "sc": "全程加密",
+      "en": "Encrypted end to end"
+    },
+    "privacy.p1.p": {
+      "section": "privacy",
+      "label": "隱私 1 說明",
+      "tc": "上傳、下載到儲存，全程加密傳輸，檔案加密保存。",
+      "sc": "上传、下载到储存，全程加密传输，文件加密保存。",
+      "en": "Encrypted in transit and encrypted at rest from upload to download."
+    },
+    "privacy.p2.mark": {
+      "section": "privacy",
+      "label": "隱私 2 圓章",
+      "tc": "自",
+      "sc": "自",
+      "en": "Auto"
+    },
+    "privacy.p2.h3": {
+      "section": "privacy",
+      "label": "隱私 2 標題",
+      "tc": "自動化處理",
+      "sc": "自动化处理",
+      "en": "Automated processing"
+    },
+    "privacy.p2.p": {
+      "section": "privacy",
+      "label": "隱私 2 說明",
+      "tc": "不經真人逐份翻閱。你的譜，不會被別人看見。",
+      "sc": "不经真人逐份翻阅。你的谱，不会被别人看见。",
+      "en": "Never leafed through page by page by a person. Nobody else sees your score."
+    },
+    "privacy.p3.mark": {
+      "section": "privacy",
+      "label": "隱私 3 圓章",
+      "tc": "信",
+      "sc": "信",
+      "en": "Mail"
+    },
+    "privacy.p3.h3": {
+      "section": "privacy",
+      "label": "隱私 3 標題",
+      "tc": "Resend 寄信",
+      "sc": "Resend 寄信",
+      "en": "Resend email"
+    },
+    "privacy.p3.p": {
+      "section": "privacy",
+      "label": "隱私 3 說明",
+      "tc": "驗證碼與完成通知，由 Resend 提供技術服務，安全送達。",
+      "sc": "验证码与完成通知，由 Resend 提供技术服务，安全送达。",
+      "en": "Login codes and delivery notices are sent securely through Resend."
+    },
+    "privacy.p4.mark": {
+      "section": "privacy",
+      "label": "隱私 4 圓章",
+      "tc": "付",
+      "sc": "付",
+      "en": "Pay"
+    },
+    "privacy.p4.h3": {
+      "section": "privacy",
+      "label": "隱私 4 標題",
+      "tc": "Stripe 付款",
+      "sc": "Stripe 付款",
+      "en": "Stripe payments"
+    },
+    "privacy.p4.p": {
+      "section": "privacy",
+      "label": "隱私 4 說明",
+      "tc": "付款由 Stripe 安全處理，本站不經手、也不儲存你的卡號。",
+      "sc": "付款由 Stripe 安全处理，本站不经手、也不储存你的卡号。",
+      "en": "Handled securely by Stripe. We never touch or store your card details."
+    },
+    "faq.eyebrow": {
+      "section": "faq",
+      "label": "FAQ 眉標",
+      "tc": "常見問題",
+      "sc": "常见问题",
+      "en": "FAQ"
+    },
+    "faq.h2": {
+      "section": "faq",
+      "label": "FAQ 大標題",
+      "tc": "問凱爺。",
+      "sc": "问凯爷。",
+      "en": "Questions, answered."
+    },
+    "faq.sub": {
+      "section": "faq",
+      "label": "FAQ 副標",
+      "tc": "五個最常被問的問題，一次講清楚。",
+      "sc": "五个最常被问的问题，一次讲清楚。",
+      "en": "Five common questions, answered straight."
+    },
+    "faq.q1.q": {
+      "section": "faq",
+      "label": "FAQ 1 問題",
+      "tc": "字會擋住音符嗎？",
+      "sc": "字会挡住音符吗？",
+      "en": "Will the annotations cover any notes?"
+    },
+    "faq.q1.a1": {
+      "section": "faq",
+      "label": "FAQ 1 首句",
+      "tc": "不會。一個音符都不會被蓋住。",
+      "sc": "不会。一个音符都不会被盖住。",
+      "en": "No — not a single note is covered."
+    },
+    "faq.q1.a2": {
+      "section": "faq",
+      "label": "FAQ 1 段落 2",
+      "tc": "藍字翻譯就寫在你唱的那一句正上方，緊貼原句，眼睛一瞥就對得上。",
+      "sc": "蓝字翻译就写在你唱的那一句正上方，紧贴原句，眼睛一瞥就对得上。",
+      "en": "Blue translations sit right above the vocal phrase you’re singing, so your eyes track both at once."
+    },
+    "faq.q1.a3": {
+      "section": "faq",
+      "label": "FAQ 1 段落 3",
+      "tc": "綠字術語貼在原標記旁邊——意思就在記號旁邊，不用翻字典、不用猜。",
+      "sc": "绿字术语贴在原标记旁边——意思就在记号旁边，不用翻字典、不用猜。",
+      "en": "Green translations sit right next to the original tempo and expression marks — no dictionary, no guessing."
+    },
+    "faq.q1.a4": {
+      "section": "faq",
+      "label": "FAQ 1 段落 4",
+      "tc": "紫字 IPA 音標寫在歌詞正下方，唱到哪、念到哪，一樣繞開所有記號，絕不擋譜。",
+      "sc": "紫字 IPA 音标写在歌词正下方，唱到哪、念到哪，一样绕开所有记号，绝不挡谱。",
+      "en": "Purple IPA sits directly below each lyric syllable and steers clear of every musical marking."
+    },
+    "faq.q1.a5": {
+      "section": "faq",
+      "label": "FAQ 1 段落 5",
+      "tc": "音符、歌詞、力度記號、你自己的手寫筆記，每一條都繞開。樂句再擠，也絕不擋住你的譜。",
+      "sc": "音符、歌词、力度记号、你自己的手写笔记，每一条都绕开。乐句再挤，也绝不挡住你的谱。",
+      "en": "Notes, lyrics, dynamics, and your own markings are all respected — even on dense pages."
+    },
+    "faq.q1.a6": {
+      "section": "faq",
+      "label": "FAQ 1 段落 6",
+      "tc": "交付前，每份樂譜皆經過精準驗算，逐頁確認無遺漏、不遮擋——讓你排練與演出都順暢。",
+      "sc": "交付前，每份乐谱皆经过精准验算，逐页确认无遗漏、不遮挡——让你排练与演出都顺畅。",
+      "en": "Before delivery, every score goes through precision verification page by page so rehearsal and performance run smoothly."
+    },
+    "faq.q2.q": {
+      "section": "faq",
+      "label": "FAQ 2 問題",
+      "tc": "是逐字直譯嗎？",
+      "sc": "是逐字直译吗？",
+      "en": "Is it a stiff word-for-word translation?"
+    },
+    "faq.q2.a1": {
+      "section": "faq",
+      "label": "FAQ 2 首句",
+      "tc": "不是，凱爺譯的是合理通順的語義，不是照字典硬翻。",
+      "sc": "不是，凯爷译的是合理通顺的语义，不是照字典硬翻。",
+      "en": "No — Mr. K translates the real dramatic meaning, not dictionary glosses."
+    },
+    "faq.q2.a2": {
+      "section": "faq",
+      "label": "FAQ 2 段落 2",
+      "tc": "每一首先對照原劇本與詩文，弄清這一句在上下文裡真正說什麼，再用你選的語言，逐句寫成自然好懂的話。",
+      "sc": "每一首先对照原剧本与诗文，弄清这一句在上下文里真正说什么，再用你选的语言，逐句写成自然好懂的话。",
+      "en": "Every line is read in the context of the full poem or libretto, then rendered into natural, idiomatic phrasing in the language you choose."
+    },
+    "faq.q2.a3": {
+      "section": "faq",
+      "label": "FAQ 2 段落 3",
+      "tc": "詩人省略的主詞與連接詞會補齊；古字、雙關、文化典故，用小字附註。",
+      "sc": "诗人省略的主词与连接词会补齐；古字、双关、文化典故，用小字附注。",
+      "en": "Implied subjects are restored where needed, and archaic idioms or literary allusions get brief notes."
+    },
+    "faq.q2.a4": {
+      "section": "faq",
+      "label": "FAQ 2 段落 4",
+      "tc": "重複的樂句每次重新標注；宣敘調裡誰對誰說話，也看得出來。",
+      "sc": "重复的乐句每次重新标注；宣叙调里谁对谁说话，也看得出来。",
+      "en": "Repeated phrases are annotated each time they return, and recitatives stay clear on who is speaking to whom."
+    },
+    "faq.q2.a5": {
+      "section": "faq",
+      "label": "FAQ 2 段落 5",
+      "tc": "目標只有一個：你唱到那一句時，心裡想的畫面和角色一樣。",
+      "sc": "目标只有一个：你唱到那一句时，心里想的画面和角色一样。",
+      "en": "One goal: when you sing a line, you see the exact image your character sees."
+    },
+    "faq.q3.q": {
+      "section": "faq",
+      "label": "FAQ 3 問題",
+      "tc": "forScore／GoodNotes 能改字嗎？",
+      "sc": "forScore／GoodNotes 能改字吗？",
+      "en": "Can I edit the text in forScore or GoodNotes?"
+    },
+    "faq.q3.a1": {
+      "section": "faq",
+      "label": "FAQ 3 首句",
+      "tc": "能。而且是真正的原生文字，不是貼上去的圖片。",
+      "sc": "能。而且是真正的原生文字，不是贴上去的图片。",
+      "en": "Yes — genuine native text boxes, never flattened images."
+    },
+    "faq.q3.a2": {
+      "section": "faq",
+      "label": "FAQ 3 段落 2",
+      "tc": "forScore（.4sc）與 GoodNotes 版裡，每一條藍字、綠字、紫字都是獨立的可編輯文字框：點選就能改字、拖動位置、調整大小，不想要的整條刪掉也行。",
+      "sc": "forScore（.4sc）与 GoodNotes 版里，每一条蓝字、绿字、紫字都是独立的可编辑文本框：点选就能改字、拖动位置、调整大小，不想要的整条删掉也行。",
+      "en": "In both forScore (.4sc) and GoodNotes, every blue, green, and purple annotation is an independent text object — tap to edit wording, move, resize, or delete."
+    },
+    "faq.q3.a3": {
+      "section": "faq",
+      "label": "FAQ 3 段落 3",
+      "tc": "你的手寫筆記、畫線、呼吸記號照常疊在上面，互不干擾。角色高光在 forScore 裡也可以擦除或改色。",
+      "sc": "你的手写笔记、画线、呼吸记号照常叠在上面，互不干扰。角色高光在 forScore 里也可以擦除或改色。",
+      "en": "Your pencil markings, breath marks, and bowings layer right on top. Role highlights in forScore can also be erased or recolored."
+    },
+    "faq.q3.a4": {
+      "section": "faq",
+      "label": "FAQ 3 段落 4",
+      "tc": "PDF 版則是定版，適合列印與演出當天使用。",
+      "sc": "PDF 版则是定版，适合打印与演出当天使用。",
+      "en": "The PDF version is locked and print-ready — ideal for paper copies and performance day."
+    },
+    "faq.q3.a5": {
+      "section": "faq",
+      "label": "FAQ 3 段落 5",
+      "tc": "三種格式都在 iPad 上實測過，匯入就能用。",
+      "sc": "三种格式都在 iPad 上实测过，导入就能用。",
+      "en": "All three formats are tested on iPad and ready the moment you import them."
+    },
+    "faq.q4.q": {
+      "section": "faq",
+      "label": "FAQ 4 問題",
+      "tc": "紫字 IPA 準嗎？要加錢嗎？",
+      "sc": "紫字 IPA 准吗？要加钱吗？",
+      "en": "How accurate is the purple IPA — and does it cost extra?"
+    },
+    "faq.q4.a1": {
+      "section": "faq",
+      "label": "FAQ 4 首句",
+      "tc": "不加錢。交譜時勾選就好，同價、不加點。",
+      "sc": "不加钱。交谱时勾选就好，同价、不加点。",
+      "en": "Zero extra points — just check the option when you order."
+    },
+    "faq.q4.a2": {
+      "section": "faq",
+      "label": "FAQ 4 段落 2",
+      "tc": "藍字翻譯和綠字術語是每一份的標配；紫字 IPA 是免費加選，逐音節寫在歌詞正下方，照著念就不會念錯。目前支援德文、義大利文、法文、俄文、英文（美式）五種歌詞語言。",
+      "sc": "蓝字翻译和绿字术语是每一份的标配；紫字 IPA 是免费加选，逐音节写在歌词正下方，照着念就不会念错。目前支持德文、意大利文、法文、俄文、英文（美式）五种歌词语言。",
+      "en": "Blue lyrics and green markings come standard on every score. Purple IPA is a free add-on placed beneath each syllable for German, Italian, French, Russian, and American English."
+    },
     "faq.q4.a3": {
       "section": "faq",
       "label": "FAQ 4 段落 3（保留書單，移除方法描述）",
@@ -1138,17 +2178,69 @@
       "sc": "每种语言都有严谨的声乐发音文献依据并经精准验算：意大利文、德文、法文依 David Adams《A Handbook of Diction for Singers》；英文依美式标准，以 Kathryn LaBouff《Singing and Communicating in English》（Oxford University Press）为主，并参考 Amanda Johnston《English and German Diction for Singers》与 Madeleine Marshall《The Singer's Manual of English Diction》；俄文依现代文学标准。是字典式 IPA，不是随手拼读。",
       "en": "Every language is grounded in standard vocal diction literature and precision-verified: Italian, German, and French follow David Adams’s A Handbook of Diction for Singers; American English follows Kathryn LaBouff’s Singing and Communicating in English (Oxford University Press), alongside Amanda Johnston’s English and German Diction for Singers and Madeleine Marshall’s The Singer’s Manual of English Diction; Russian follows modern literary diction. True dictionary-grade IPA, not rough phonetics."
     },
-    "faq.q4.a4": { "section": "faq", "label": "FAQ 4 段落 4", "tc": "選了角色高光，IPA 只寫你的角色；沒選，全角色都寫。在 forScore／GoodNotes 裡，紫字一樣是可編輯的原生文字框。", "sc": "选了角色高光，IPA 只写你的角色；没选，全角色都写。在 forScore／GoodNotes 里，紫字一样是可编辑的原生文本框。", "en": "With role highlight on, IPA appears only on your part; otherwise every vocal line gets it. In forScore and GoodNotes, purple IPA is also a native editable text box." },
-
-    "faq.q5.q": { "section": "faq", "label": "FAQ 5 問題", "tc": "我的譜會被留下來嗎？", "sc": "我的谱会被留下来吗？", "en": "What happens to the score I upload?" },
-    "faq.q5.a1": { "section": "faq", "label": "FAQ 5 首句", "tc": "只為完成你的訂單，不作其他用途。", "sc": "只为完成你的订单，不作其他用途。", "en": "Used only to fulfill your order — nothing else." },
-    "faq.q5.a2": { "section": "faq", "label": "FAQ 5 段落 2", "tc": "你的譜與訂單資料不會分享、不會出售，也不會拿去做別的事。原譜與成品全程加密、自動化處理，不經真人逐份翻閱。", "sc": "你的谱与订单资料不会分享、不会出售，也不会拿去做别的事。原谱与成品全程加密、自动化处理，不经真人逐份翻阅。", "en": "Your scores and order details are never shared, sold, or reused. Original and finished files are encrypted end to end and processed automatically — never leafed through by human hands." },
-    "faq.q5.a3": { "section": "faq", "label": "FAQ 5 段落 3", "tc": "上傳與下載全程加密傳輸，檔案加密儲存——從你交譜到取回成品，都走安全連線。", "sc": "上传与下载全程加密传输，文件加密储存——从你交谱到取回成品，都走安全连接。", "en": "Uploads and downloads travel over encrypted connections, and files are stored encrypted from submission to delivery." },
-    "faq.q5.a4": { "section": "faq", "label": "FAQ 5 段落 4", "tc": "成品只留在你自己的帳號「我的訂單」裡，登入本人才能下載，隨時可以重新下載。", "sc": "成品只留在你自己的账号「我的订单」里，登录本人才能下载，随时可以重新下载。", "en": "Finished scores live only inside My Orders in your own account — downloadable only by you when signed in." },
-    "faq.q5.a5": { "section": "faq", "label": "FAQ 5 段落 5", "tc": "想刪除的話，隨時到「我的訂單」自己刪：原譜與成品一併移除，刪後不可復原。也可以到客服專區留言，客服會在一個工作日內刪掉並回覆確認。", "sc": "想删除的话，随时到「我的订单」自己删：原谱与成品一并移除，删后不可复原。也可以到客服专区留言，客服会在一个工作日内删掉并回复确认。", "en": "Delete anytime in My Orders to permanently remove both original and finished files, or message Support and we’ll remove them within one business day." },
-    "faq.q5.a6": { "section": "faq", "label": "FAQ 5 段落 6", "tc": "付款由 Stripe 安全處理，本站不經手、也不儲存你的卡號。", "sc": "付款由 Stripe 安全处理，本站不经手、也不储存你的卡号。", "en": "Payments are processed securely by Stripe — we never handle or store your card number." },
-
-    "final.eyebrow": { "section": "final", "label": "結尾眉標", "tc": "準備好下一首了嗎", "sc": "准备好下一首了吗", "en": "Ready for your next piece?" },
+    "faq.q4.a4": {
+      "section": "faq",
+      "label": "FAQ 4 段落 4",
+      "tc": "選了角色高光，IPA 只寫你的角色；沒選，全角色都寫。在 forScore／GoodNotes 裡，紫字一樣是可編輯的原生文字框。",
+      "sc": "选了角色高光，IPA 只写你的角色；没选，全角色都写。在 forScore／GoodNotes 里，紫字一样是可编辑的原生文本框。",
+      "en": "With role highlight on, IPA appears only on your part; otherwise every vocal line gets it. In forScore and GoodNotes, purple IPA is also a native editable text box."
+    },
+    "faq.q5.q": {
+      "section": "faq",
+      "label": "FAQ 5 問題",
+      "tc": "我的譜會被留下來嗎？",
+      "sc": "我的谱会被留下来吗？",
+      "en": "What happens to the score I upload?"
+    },
+    "faq.q5.a1": {
+      "section": "faq",
+      "label": "FAQ 5 首句",
+      "tc": "只為完成你的訂單，不作其他用途。",
+      "sc": "只为完成你的订单，不作其他用途。",
+      "en": "Used only to fulfill your order — nothing else."
+    },
+    "faq.q5.a2": {
+      "section": "faq",
+      "label": "FAQ 5 段落 2",
+      "tc": "你的譜與訂單資料不會分享、不會出售，也不會拿去做別的事。原譜與成品全程加密、自動化處理，不經真人逐份翻閱。",
+      "sc": "你的谱与订单资料不会分享、不会出售，也不会拿去做别的事。原谱与成品全程加密、自动化处理，不经真人逐份翻阅。",
+      "en": "Your scores and order details are never shared, sold, or reused. Original and finished files are encrypted end to end and processed automatically — never leafed through by human hands."
+    },
+    "faq.q5.a3": {
+      "section": "faq",
+      "label": "FAQ 5 段落 3",
+      "tc": "上傳與下載全程加密傳輸，檔案加密儲存——從你交譜到取回成品，都走安全連線。",
+      "sc": "上传与下载全程加密传输，文件加密储存——从你交谱到取回成品，都走安全连接。",
+      "en": "Uploads and downloads travel over encrypted connections, and files are stored encrypted from submission to delivery."
+    },
+    "faq.q5.a4": {
+      "section": "faq",
+      "label": "FAQ 5 段落 4",
+      "tc": "成品只留在你自己的帳號「我的訂單」裡，登入本人才能下載，隨時可以重新下載。",
+      "sc": "成品只留在你自己的账号「我的订单」里，登录本人才能下载，随时可以重新下载。",
+      "en": "Finished scores live only inside My Orders in your own account — downloadable only by you when signed in."
+    },
+    "faq.q5.a5": {
+      "section": "faq",
+      "label": "FAQ 5 段落 5",
+      "tc": "想刪除的話，隨時到「我的訂單」自己刪：原譜與成品一併移除，刪後不可復原。也可以到客服專區留言，客服會在一個工作日內刪掉並回覆確認。",
+      "sc": "想删除的话，随时到「我的订单」自己删：原谱与成品一并移除，删后不可复原。也可以到客服专区留言，客服会在一个工作日内删掉并回复确认。",
+      "en": "Delete anytime in My Orders to permanently remove both original and finished files, or message Support and we’ll remove them within one business day."
+    },
+    "faq.q5.a6": {
+      "section": "faq",
+      "label": "FAQ 5 段落 6",
+      "tc": "付款由 Stripe 安全處理，本站不經手、也不儲存你的卡號。",
+      "sc": "付款由 Stripe 安全处理，本站不经手、也不储存你的卡号。",
+      "en": "Payments are processed securely by Stripe — we never handle or store your card number."
+    },
+    "final.eyebrow": {
+      "section": "final",
+      "label": "結尾眉標",
+      "tc": "準備好下一首了嗎",
+      "sc": "准备好下一首了吗",
+      "en": "Ready for your next piece?"
+    },
     "final.h2": {
       "section": "final",
       "label": "結尾大標題",
@@ -1157,10 +2249,34 @@
       "sc": "{ph}下一首新曲目，{/ph}{br}{ph}交给凯爷就好。{/ph}",
       "en": "Your next piece,{br}handed off in a minute."
     },
-    "final.say": { "section": "final", "label": "結尾標語", "tc": "你負責唱。剩下的，交給凱爺。", "sc": "你负责唱。剩下的，交给凯爷。", "en": "You sing. Mr. K handles the rest." },
-    "final.cta": { "section": "final", "label": "結尾按鈕", "tc": "交譜給凱爺 →", "sc": "交谱给凯爷 →", "en": "Send your score →" },
-    "footer.brandSub": { "section": "final", "label": "頁尾中文品牌名", "tc": "凱爺抄譜", "sc": "凯爷抄谱", "en": "Vocal Score Annotation" },
-    "footer.supportBtn": { "section": "final", "label": "頁尾客服按鈕", "tc": "客服專區", "sc": "客服专区", "en": "Support" },
+    "final.say": {
+      "section": "final",
+      "label": "結尾標語",
+      "tc": "你負責唱。剩下的，交給凱爺。",
+      "sc": "你负责唱。剩下的，交给凯爷。",
+      "en": "You sing. Mr. K handles the rest."
+    },
+    "final.cta": {
+      "section": "final",
+      "label": "結尾按鈕",
+      "tc": "交譜給凱爺 →",
+      "sc": "交谱给凯爷 →",
+      "en": "Send your score →"
+    },
+    "footer.brandSub": {
+      "section": "final",
+      "label": "頁尾中文品牌名",
+      "tc": "凱爺抄譜",
+      "sc": "凯爷抄谱",
+      "en": "Vocal Score Annotation"
+    },
+    "footer.supportBtn": {
+      "section": "final",
+      "label": "頁尾客服按鈕",
+      "tc": "客服專區",
+      "sc": "客服专区",
+      "en": "Support"
+    },
     "footer.supportNote": {
       "section": "final",
       "label": "頁尾客服說明",
@@ -1169,8 +2285,20 @@
       "sc": "{ph}付款或订单有任何疑虑，{/ph}{br}{ph}写给凯爷，客服一个工作日内回复。{/ph}",
       "en": "Questions about payment or an order?{br}Write to Support — we reply within one business day."
     },
-    "footer.terms": { "section": "final", "label": "頁尾：服務條款", "tc": "服務條款", "sc": "服务条款", "en": "Terms of Service" },
-    "footer.privacy": { "section": "final", "label": "頁尾：隱私政策", "tc": "隱私政策", "sc": "隐私政策", "en": "Privacy Policy" },
+    "footer.terms": {
+      "section": "final",
+      "label": "頁尾：服務條款",
+      "tc": "服務條款",
+      "sc": "服务条款",
+      "en": "Terms of Service"
+    },
+    "footer.privacy": {
+      "section": "final",
+      "label": "頁尾：隱私政策",
+      "tc": "隱私政策",
+      "sc": "隐私政策",
+      "en": "Privacy Policy"
+    },
     "footer.copy": {
       "section": "final",
       "label": "頁尾版權聲明",
