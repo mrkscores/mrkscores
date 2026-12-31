@@ -1973,25 +1973,25 @@ html.lang-switching .fxr{transition:none!important}
       <div class="a5-static-grid">
         <article class="a5-static-card">
           <span class="a5-pill"><i></i><span data-i18n="act5.s1.tag">01 — 上傳你的樂譜</span></span>
-          <img src="assets/act5/s1-poster.webp?v=20261231" alt="01 — Upload Your Score" loading="lazy">
+          <img data-a5-poster="s1" src="assets/act5/s1-poster.webp?v=20261231d" alt="01 — Upload Your Score" loading="lazy">
           <h3 data-i18n="act5.s1.title">從你熱愛的樂譜開始。</h3>
           <p data-i18n-rich="act5.s1.sub"><span class="ph">選一份 PDF 放進來，</span><span class="ph">系統立刻自動清點頁數與歌詞音軌。</span></p>
         </article>
         <article class="a5-static-card">
           <span class="a5-pill"><i></i><span data-i18n="act5.s2.tag">02 — 選擇你的標注</span></span>
-          <img src="assets/act5/s2-poster.webp?v=20261231" alt="02 — Choose Your Annotations" loading="lazy">
+          <img data-a5-poster="s2" src="assets/act5/s2-poster.webp?v=20261231d" alt="02 — Choose Your Annotations" loading="lazy">
           <h3 data-i18n-rich="act5.s2.title"><span class="ph">只勾練唱真正需要的細節。</span></h3>
           <p data-i18n-rich="act5.s2.sub"><span class="ph">十一種母語翻譯、免費紫色 IPA、角色高光與交付格式，</span><span class="ph">一頁選完。</span></p>
         </article>
         <article class="a5-static-card">
           <span class="a5-pill"><i></i><span data-i18n="act5.s3.tag">03 — 交給凱爺開抄</span></span>
-          <img src="assets/act5/s3-poster.webp?v=20261231" alt="03 — Let Mr. K Work" loading="lazy">
+          <img data-a5-poster="s3" src="assets/act5/s3-poster.webp?v=20261231d" alt="03 — Let Mr. K Work" loading="lazy">
           <h3 data-i18n-rich="act5.s3.title"><span class="ph">每一個細節，</span><span class="ph">為你精準驗算。</span></h3>
           <p data-i18n-rich="act5.s3.sub"><span class="ph">全程加密、自動化處理，</span><span class="ph">一般歌曲 15 分鐘內完成並寄信通知。</span></p>
         </article>
         <article class="a5-static-card">
           <span class="a5-pill"><i></i><span data-i18n="act5.s4.tag">04 — 你的樂譜準備好了</span></span>
-          <img src="assets/act5/s4-poster.webp?v=20261231" alt="04 — Your Score Is Ready" loading="lazy">
+          <img data-a5-poster="s4" src="assets/act5/s4-poster.webp?v=20261231d" alt="04 — Your Score Is Ready" loading="lazy">
           <h3 data-i18n-rich="act5.s4.title"><span class="ph">更清晰、更好練、</span><span class="ph">唱得更從容。</span></h3>
           <p data-i18n-rich="act5.s4.sub"><span class="ph">四色標注直接貼齊原譜音符，</span><span class="ph">打開就能站上台練唱。</span></p>
         </article>
@@ -2582,6 +2582,13 @@ function applyLang(lang,persist,anchorEl){
     var next='assets/'+img.getAttribute('data-score')+'-'+lang+'-1.webp?v=20261228c';
     if(img.getAttribute('src')!==next){img.style.opacity='0.3';img.onload=function(){img.style.opacity='1';};img.src=next;}
   });
+  // Update Scene 05 reduced-motion static posters & live scroll video bank for tc/sc/en
+  var a5Dir=lang==='tc'?'assets/act5/':'assets/act5/'+lang+'/';
+  document.querySelectorAll('img[data-a5-poster]').forEach(function(img){
+    var next=a5Dir+img.getAttribute('data-a5-poster')+'-poster.webp?v=20261231d';
+    if(img.getAttribute('src')!==next)img.src=next;
+  });
+  if(window.syncAct5Lang)window.syncAct5Lang(lang);
 
   if(window.refreshDynamicUI)window.refreshDynamicUI();
   document.documentElement.classList.remove('i18n-pending');
@@ -4099,17 +4106,28 @@ fetch('content.json?v=20261231',{cache:'no-cache'}).then(function(r){return r.ok
   var a5Caps=act5?[].slice.call(act5.querySelectorAll('[data-a5-cap]')):[];
   var a5Btns=act5?[].slice.call(act5.querySelectorAll('[data-act5-jump]')):[];
   var act5InView=false, act5Manual=null, act5Cur=0, act5Target=0, act5Raf=0, act5LastStage=-1;
-  var a5W=0, a5H=0, a5DPR=1, a5Loaded=false;
+  var a5W=0, a5H=0, a5DPR=1;
   var a5SizeP={w:320,h:448}, a5SizeL={w:640,h:435};
   var a5LastAppKey='', a5LastScoreFi=-1, a5LastMrkFi=-1, a5LastFxClean=false;
 
-  var A5_VER='?v=20261231c';
-  var A5_CLIPS={
-    s1:{prefix:'s1', fw:600, fh:840, frames:6,  cols:3, per:6, sheets:[], poster:null},
-    s2:{prefix:'s2', fw:600, fh:840, frames:12, cols:3, per:6, sheets:[], poster:null},
-    s3:{prefix:'s3', fw:600, fh:840, frames:9,  cols:3, per:6, sheets:[], poster:null},
-    s4:{prefix:'s4', fw:760, fh:516, frames:30, cols:2, per:6, sheets:[], poster:null}
-  };
+  var A5_VER='?v=20261231d';
+  function getAct5Lang(){
+    var l=(typeof currentLang==='string'&&currentLang)?currentLang:({ 'zh-Hans':'sc', 'en':'en' }[document.documentElement.lang]||'tc');
+    return (l==='sc'||l==='en')?l:'tc';
+  }
+  function makeAct5Bank(lang){
+    return {
+      lang:lang, loaded:false,
+      dir:lang==='tc'?'assets/act5/':'assets/act5/'+lang+'/',
+      s1:{prefix:'s1', fw:600, fh:840, frames:6,  cols:3, per:6, sheets:[], poster:null},
+      s2:{prefix:'s2', fw:600, fh:840, frames:12, cols:3, per:6, sheets:[], poster:null},
+      s3:{prefix:'s3', fw:600, fh:840, frames:9,  cols:3, per:6, sheets:[], poster:null},
+      s4:{prefix:'s4', fw:760, fh:516, frames:30, cols:2, per:6, sheets:[], poster:null}
+    };
+  }
+  var A5_BANKS={tc:makeAct5Bank('tc'), sc:makeAct5Bank('sc'), en:makeAct5Bank('en')};
+  var a5Lang=getAct5Lang();
+  var A5_CLIPS=A5_BANKS[a5Lang];
   var a5MrkImg=null;
 
   // Deterministic ambient gold & 4-color studio dust seeds (calm, slow-drifting)
@@ -4134,32 +4152,50 @@ fetch('content.json?v=20261231',{cache:'no-cache'}).then(function(r){return r.ok
     a5LastFxClean=false;
   }
 
-  function loadAct5Assets(){
-    if(a5Loaded)return;
-    a5Loaded=true;
-    ['s1','s2','s3','s4'].forEach(function(key){
-      var c=A5_CLIPS[key];
-      var pImg=new Image();
-      pImg.decoding='async';
-      pImg.onload=function(){invalidateA5Cache();if(act5InView||act5Manual!==null)renderAct5(act5Cur);};
-      pImg.src='assets/act5/'+c.prefix+'-poster.webp'+A5_VER;
-      c.poster=pImg;
-      var sc=Math.ceil(c.frames/c.per);
-      for(var s=0;s<sc;s++){
-        (function(clip,idx){
-          var im=new Image();
-          im.decoding='async';
-          im.onload=function(){invalidateA5Cache();if(act5InView||act5Manual!==null)renderAct5(act5Cur);};
-          im.src='assets/act5/'+clip.prefix+'-s'+idx+'.webp'+A5_VER;
-          clip.sheets[idx]=im;
-        })(c,s);
-      }
-    });
-    a5MrkImg=new Image();
-    a5MrkImg.decoding='async';
-    a5MrkImg.onload=function(){a5LastMrkFi=-1;if(act5InView||act5Manual!==null)renderAct5(act5Cur);};
-    a5MrkImg.src='assets/act5/mrk-cameo.webp'+A5_VER;
+  function loadAct5Assets(lang){
+    var l=(lang==='sc'||lang==='en'||lang==='tc')?lang:getAct5Lang();
+    a5Lang=l;
+    A5_CLIPS=A5_BANKS[l];
+    var bank=A5_BANKS[l];
+    if(!bank.loaded){
+      bank.loaded=true;
+      ['s1','s2','s3','s4'].forEach(function(key){
+        var c=bank[key];
+        var pImg=new Image();
+        pImg.decoding='async';
+        pImg.onload=function(){if(a5Lang===l){invalidateA5Cache();if(act5InView||act5Manual!==null)renderAct5(act5Cur);}};
+        pImg.src=bank.dir+c.prefix+'-poster.webp'+A5_VER;
+        c.poster=pImg;
+        var sc=Math.ceil(c.frames/c.per);
+        for(var s=0;s<sc;s++){
+          (function(clip,idx){
+            var im=new Image();
+            im.decoding='async';
+            im.onload=function(){if(a5Lang===l){invalidateA5Cache();if(act5InView||act5Manual!==null)renderAct5(act5Cur);}};
+            im.src=bank.dir+clip.prefix+'-s'+idx+'.webp'+A5_VER;
+            clip.sheets[idx]=im;
+          })(c,s);
+        }
+      });
+    }
+    if(!a5MrkImg){
+      a5MrkImg=new Image();
+      a5MrkImg.decoding='async';
+      a5MrkImg.onload=function(){a5LastMrkFi=-1;if(act5InView||act5Manual!==null)renderAct5(act5Cur);};
+      a5MrkImg.src='assets/act5/mrk-cameo.webp'+A5_VER;
+    }
   }
+
+  window.syncAct5Lang=function(lang){
+    var l=(lang==='sc'||lang==='en')?lang:'tc';
+    a5Lang=l;
+    A5_CLIPS=A5_BANKS[l];
+    invalidateA5Cache();
+    if(act5InView||act5Manual!==null){
+      loadAct5Assets(l);
+      renderAct5(act5Cur);
+    }
+  };
 
   function drawA5ClipFi(ctx, clip, fi, cw, ch, alpha){
     if(alpha<=0.004)return;
