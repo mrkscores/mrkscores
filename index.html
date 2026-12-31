@@ -3418,17 +3418,23 @@ fetch('content.json?v=20261231',{cache:'no-cache'}).then(function(r){return r.ok
   var act4InView=false, act4Manual=null, act4Cur=0, act4Target=0, act4Raf=0, act4LastStage=-1, act4LastSyl=-1, act4LastLang='';
   var a4W=0, a4H=0, a4DPR=1, a4SingerLoaded=false;
 
-  var A4_SINGER_FW=560, A4_SINGER_FH=315, A4_SINGER_FRAMES=12, A4_SINGER_COLS=3;
-  var a4SingerImg=null, a4SingerPoster=null;
+  var A4_SINGER_FW=640, A4_SINGER_FH=354, A4_SINGER_FRAMES=17, A4_SINGER_COLS=3, A4_SINGER_PER=9;
+  var a4SingerSheets=[], a4SingerPoster=null;
   function loadA4Singer(){
     if(a4SingerLoaded||reduced)return;
     a4SingerLoaded=true;
     a4SingerPoster=new Image(); a4SingerPoster.decoding='async';
     a4SingerPoster.onload=function(){if(act4InView||act4Manual!==null)renderAct4(act4Cur);};
-    a4SingerPoster.src='assets/act4/singer-poster.webp?v=20261231';
-    a4SingerImg=new Image(); a4SingerImg.decoding='async';
-    a4SingerImg.onload=function(){if(act4InView||act4Manual!==null)renderAct4(act4Cur);};
-    a4SingerImg.src='assets/act4/singer-s0.webp?v=20261231';
+    a4SingerPoster.src='assets/act4/singer-poster.webp?v=20261231b';
+    var sc=Math.ceil(A4_SINGER_FRAMES/A4_SINGER_PER);
+    for(var si=0;si<sc;si++){
+      (function(idx){
+        var im=new Image(); im.decoding='async';
+        im.onload=function(){if(act4InView||act4Manual!==null)renderAct4(act4Cur);};
+        im.src='assets/act4/singer-s'+idx+'.webp?v=20261231b';
+        a4SingerSheets[idx]=im;
+      })(si);
+    }
   }
 
   function resizeA4Canvas(){
@@ -3477,144 +3483,59 @@ fetch('content.json?v=20261231',{cache:'no-cache'}).then(function(r){return r.ok
     {sym:'[maɪ]', tc:'雙母音 /aɪ/ · 主母音 /a/ 延長，尾音 /ɪ/ 輕收', sc:'双元音 /aɪ/ · 主元音 /a/ 延长，尾音 /ɪ/ 轻收', en:'Diphthong /aɪ/ · sustain /a/, glide softly to /ɪ/', freq:3.6}
   ];
 
-  // Authentic IPA glyphs gliding along Stage 5 silk acoustic wave toward the singer's lips
-  var A4_WAVE_GLYPHS=[
-    {txt:'/ɪ/',  u0:0.12, amp: 0.72, sz:20},
-    {txt:'/v/',  u0:0.26, amp:-0.65, sz:16},
-    {txt:'/øː/', u0:0.42, amp: 0.85, sz:23},
-    {txt:'/m/',  u0:0.58, amp:-0.72, sz:18},
-    {txt:'/oː/', u0:0.74, amp: 0.78, sz:21},
-    {txt:'/aɪ/', u0:0.88, amp:-0.55, sz:19}
-  ];
-
   function drawA4Stage5(u, alpha){
     if(!a4Ctx || alpha<=0.004)return;
     if(!a4SingerLoaded)loadA4Singer();
-    var isMob=a4W<=640;
 
-    // 1. Backlit Soprano Silhouette on Right (scroll-synced 12-frame breath & singing lips)
     var fIdx=Math.max(0, Math.min(A4_SINGER_FRAMES-1, Math.round(u*(A4_SINGER_FRAMES-1))));
+    var sheetIdx=Math.floor(fIdx/A4_SINGER_PER);
+    var im=a4SingerSheets[sheetIdx];
     var vidAR=A4_SINGER_FW/A4_SINGER_FH;
     var vpAR=a4W/Math.max(1,a4H);
     var dw, dh, dx, dy;
-    if(vpAR>=1.35){
+    if(vpAR>=1.55 && vpAR<=1.95){
       dw=a4W; dh=a4W/vidAR;
       if(dh<a4H){dh=a4H; dw=a4H*vidAR;}
       dx=(a4W-dw)*0.5; dy=(a4H-dh)*0.46;
+    }else if(vpAR>1.95){
+      dh=a4H; dw=a4H*vidAR;
+      dx=(a4W-dw)*0.5; dy=0;
     }else{
-      dw=a4W*1.12; dh=dw/vidAR;
-      dx=a4W-dw; dy=a4H*0.44 - dh*0.5;
+      // Portrait iPad & Mobile: 100% horizontal visibility so both singing soprano & full IPA wave stay uncropped
+      dw=a4W; dh=a4W/vidAR;
+      dx=0; dy=a4H*0.44 - dh*0.5;
     }
+
     a4Ctx.save();
     a4Ctx.globalAlpha=alpha;
-    if(a4SingerImg && a4SingerImg.complete && a4SingerImg.naturalWidth>0){
-      var col=fIdx % A4_SINGER_COLS, row=Math.floor(fIdx/A4_SINGER_COLS);
-      a4Ctx.drawImage(a4SingerImg, col*A4_SINGER_FW, row*A4_SINGER_FH, A4_SINGER_FW, A4_SINGER_FH, dx, dy, dw, dh);
+    if(im && im.complete && im.naturalWidth>0){
+      var loc=fIdx - sheetIdx*A4_SINGER_PER;
+      var col=loc % A4_SINGER_COLS, row=Math.floor(loc/A4_SINGER_COLS);
+      a4Ctx.drawImage(im, col*A4_SINGER_FW, row*A4_SINGER_FH, A4_SINGER_FW, A4_SINGER_FH, dx, dy, dw, dh);
     }else if(a4SingerPoster && a4SingerPoster.complete && a4SingerPoster.naturalWidth>0){
       a4Ctx.drawImage(a4SingerPoster, 0, 0, A4_SINGER_FW, A4_SINGER_FH, dx, dy, dw, dh);
     }
-    // Soft vertical edge feathers on portrait/tall screens so silhouette melts seamlessly into velvet purple
+    // Soft edge feathers so the live-action clip melts seamlessly into Act 4's deep velvet purple
     if(dy>1){
-      var ft=Math.min(dh*0.30, 88);
+      var ft=Math.min(dh*0.26, 78);
       var gT=a4Ctx.createLinearGradient(0, dy-2, 0, dy+ft);
-      gT.addColorStop(0,'rgba(13,8,27,1)'); gT.addColorStop(0.32,'rgba(13,8,27,0.82)'); gT.addColorStop(1,'rgba(13,8,27,0)');
+      gT.addColorStop(0,'rgba(13,8,27,1)'); gT.addColorStop(0.30,'rgba(13,8,27,0.80)'); gT.addColorStop(1,'rgba(13,8,27,0)');
       a4Ctx.fillStyle=gT; a4Ctx.fillRect(0, dy-4, a4W, ft+6);
     }
     if(dy+dh < a4H-1){
-      var fb=Math.min(dh*0.32, 92);
+      var fb=Math.min(dh*0.28, 84);
       var gB=a4Ctx.createLinearGradient(0, dy+dh-fb, 0, dy+dh+2);
-      gB.addColorStop(0,'rgba(13,8,27,0)'); gB.addColorStop(0.68,'rgba(13,8,27,0.84)'); gB.addColorStop(1,'rgba(13,8,27,1)');
+      gB.addColorStop(0,'rgba(13,8,27,0)'); gB.addColorStop(0.70,'rgba(13,8,27,0.82)'); gB.addColorStop(1,'rgba(13,8,27,1)');
       a4Ctx.fillStyle=gB; a4Ctx.fillRect(0, dy+dh-fb, a4W, fb+6);
     }
-
-    // 2. Silky Translucent Silver-Lavender Acoustic Wave Ribbons flowing smoothly toward her lips
-    var lipX=dx + dw*0.535;
-    var lipY=dy + dh*0.575;
-    var startX=isMob ? 0 : Math.max(-24, dx - 10);
-    var reach=clamp01(0.26 + u*0.88);
-    var endX=startX + (lipX - startX)*reach;
-    var span=Math.max(1, endX - startX);
-    var maxAmp=Math.min(54, dh*0.125);
-
-    if(reach>0.03){
-      var ribbons=[
-        {freq:2.1, phase:0.0,  ampK:1.00, w:2.2, col:[233,213,255], a:0.78},
-        {freq:2.7, phase:1.4,  ampK:0.74, w:1.5, col:[196,181,253], a:0.56},
-        {freq:1.7, phase:2.8,  ampK:0.52, w:1.2, col:[167,139,250], a:0.42}
-      ];
-      // Soft luminous ribbon envelope fill
-      a4Ctx.beginPath();
-      for(var si=0;si<=44;si++){
-        var f=si/44;
-        var x=startX + span*f;
-        var env=Math.sin(f*Math.PI)*Math.pow(1-f*0.42, 0.7);
-        var y=lipY + Math.sin(f*Math.PI*2.2 - u*5.2)*maxAmp*env;
-        if(si===0)a4Ctx.moveTo(x,y); else a4Ctx.lineTo(x,y);
-      }
-      for(var si2=44;si2>=0;si2--){
-        var f2=si2/44;
-        var x2=startX + span*f2;
-        var env2=Math.sin(f2*Math.PI)*Math.pow(1-f2*0.42, 0.7);
-        var y2=lipY - Math.sin(f2*Math.PI*2.2 - u*5.2 + 1.1)*maxAmp*0.72*env2;
-        a4Ctx.lineTo(x2,y2);
-      }
-      a4Ctx.closePath();
-      var gFill=a4Ctx.createLinearGradient(startX, lipY, endX, lipY);
-      gFill.addColorStop(0,'rgba(139,92,246,0)');
-      gFill.addColorStop(0.45,'rgba(167,139,250,'+(0.22*alpha).toFixed(3)+')');
-      gFill.addColorStop(0.85,'rgba(233,213,255,'+(0.30*alpha).toFixed(3)+')');
-      gFill.addColorStop(1,'rgba(255,255,255,'+(0.12*alpha).toFixed(3)+')');
-      a4Ctx.fillStyle=gFill;
-      a4Ctx.fill();
-
-      // 3 silky harmonic strands
-      ribbons.forEach(function(rb){
-        a4Ctx.beginPath();
-        for(var k=0;k<=52;k++){
-          var fk=k/52;
-          var xk=startX + span*fk;
-          var envk=Math.sin(fk*Math.PI)*Math.pow(1-fk*0.35, 0.65);
-          var yk=lipY + Math.sin(fk*Math.PI*rb.freq - u*5.4 + rb.phase)*maxAmp*rb.ampK*envk;
-          if(k===0)a4Ctx.moveTo(xk, yk); else a4Ctx.lineTo(xk, yk);
-        }
-        var gr=a4Ctx.createLinearGradient(startX, lipY, endX, lipY);
-        gr.addColorStop(0,'rgba('+rb.col[0]+','+rb.col[1]+','+rb.col[2]+',0)');
-        gr.addColorStop(0.35,'rgba('+rb.col[0]+','+rb.col[1]+','+rb.col[2]+','+(rb.a*alpha).toFixed(3)+')');
-        gr.addColorStop(0.88,'rgba(255,255,255,'+(rb.a*0.95*alpha).toFixed(3)+')');
-        gr.addColorStop(1,'rgba(233,213,255,'+(rb.a*0.25*alpha).toFixed(3)+')');
-        a4Ctx.lineWidth=rb.w;
-        a4Ctx.strokeStyle=gr;
-        a4Ctx.stroke();
-      });
-
-      // Authentic IPA glyphs gliding cleanly along the wave toward her lips
-      a4Ctx.textAlign='center';
-      a4Ctx.textBaseline='middle';
-      A4_WAVE_GLYPHS.forEach(function(wg){
-        var gp=clamp01((reach - wg.u0*0.72)/0.38);
-        if(gp<=0.02)return;
-        var fx=clamp01(wg.u0*0.90 + (1-wg.u0)*0.12*u);
-        if(fx>0.94)return;
-        var gx=startX + span*fx;
-        var envg=Math.sin(fx*Math.PI);
-        var gy=lipY + Math.sin(fx*Math.PI*2.1 - u*5.2)*maxAmp*0.65*envg + wg.amp*14*envg;
-        var ga=gp*Math.sin(fx*Math.PI)*0.94*alpha;
-        var sz=Math.round((isMob?wg.sz*0.82:wg.sz)*(0.85+0.25*envg));
-        a4Ctx.font='500 '+sz+'px ui-monospace,SFMono-Regular,Menlo,monospace';
-        a4Ctx.fillStyle='rgba(245,243,255,'+ga.toFixed(3)+')';
-        a4Ctx.fillText(wg.txt, gx, gy);
-      });
-
-      // Delicate silver-violet dust motes riding the soundwave
-      for(var di=0;di<18;di++){
-        var fd=(di/18)*0.92 + 0.04;
-        var dxm=startX + span*fd;
-        var envd=Math.sin(fd*Math.PI);
-        var dym=lipY + Math.sin(fd*Math.PI*3.4 - u*6.0 + di*1.3)*maxAmp*0.95*envd;
-        var da=(0.35 + 0.55*Math.sin(u*14 + di*2.1))*envd*alpha;
-        a4Ctx.fillStyle='rgba(245,243,255,'+clamp01(da).toFixed(3)+')';
-        a4Ctx.beginPath(); a4Ctx.arc(dxm, dym, 1.1+(di%3)*0.65, 0, Math.PI*2); a4Ctx.fill();
-      }
+    if(dx>1){
+      var fs=Math.min(dw*0.09, 64);
+      var gL=a4Ctx.createLinearGradient(dx, 0, dx+fs, 0);
+      gL.addColorStop(0,'rgba(13,8,27,1)'); gL.addColorStop(1,'rgba(13,8,27,0)');
+      a4Ctx.fillStyle=gL; a4Ctx.fillRect(dx-1, 0, fs+2, a4H);
+      var gR=a4Ctx.createLinearGradient(dx+dw-fs, 0, dx+dw, 0);
+      gR.addColorStop(0,'rgba(13,8,27,0)'); gR.addColorStop(1,'rgba(13,8,27,1)');
+      a4Ctx.fillStyle=gR; a4Ctx.fillRect(dx+dw-fs, 0, fs+2, a4H);
     }
     a4Ctx.restore();
   }
