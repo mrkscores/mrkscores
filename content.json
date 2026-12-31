@@ -303,134 +303,98 @@
 
     "act2.kicker": {
       "section": "pain",
-      "label": "第二幕眉標",
-      "tc": "歌者的日常",
-      "sc": "歌者的日常",
-      "en": "Every singer’s routine"
+      "label": "第二幕章節標記",
+      "tc": "譜面之下",
+      "sc": "谱面之下",
+      "en": "Beneath the notes"
     },
-    "act2.theme": {
+    "act2.ch1.k": { "section": "pain", "label": "場景 2 難題 1 標籤", "tc": "外語歌詞", "sc": "外语歌词", "en": "Foreign lyric" },
+    "act2.ch1.v": { "section": "pain", "label": "場景 2 難題 1 範例", "tc": "Im wunderschönen Monat Mai…", "sc": "Im wunderschönen Monat Mai…", "en": "Im wunderschönen Monat Mai…" },
+    "act2.ch2.k": { "section": "pain", "label": "場景 2 難題 2 標籤", "tc": "音樂術語", "sc": "音乐术语", "en": "Score marking" },
+    "act2.ch2.v": { "section": "pain", "label": "場景 2 難題 2 範例", "tc": "Langsam, zart · con grazia", "sc": "Langsam, zart · con grazia", "en": "Langsam, zart · con grazia" },
+    "act2.ch3.k": { "section": "pain", "label": "場景 2 難題 3 標籤", "tc": "發音細節", "sc": "发音细节", "en": "Diction" },
+    "act2.ch3.v": { "section": "pain", "label": "場景 2 難題 3 範例", "tc": "/ɪm ˈvʊndɐˌʃøːnən ˈmoːnat maɪ/", "sc": "/ɪm ˈvʊndɐˌʃøːnən ˈmoːnat maɪ/", "en": "/ɪm ˈvʊndɐˌʃøːnən ˈmoːnat maɪ/" },
+    "act2.ch4.k": { "section": "pain", "label": "場景 2 難題 4 標籤", "tc": "戲劇詮釋", "sc": "戏剧诠释", "en": "Dramatic phrase" },
+    "act2.ch4.v": {
       "section": "pain",
-      "label": "第二幕主題句",
-      "tc": "你是不是也曾經這樣？",
-      "sc": "你是不是也曾经这样？",
-      "en": "Does this feel familiar?"
-    },
-    "act2.s1.clockNote": {
-      "section": "pain",
-      "label": "場景 1 時鐘註記",
-      "tc": "歌還沒練，字典翻了一整晚",
-      "sc": "歌还没练，字典翻了一整晚",
-      "en": "Hours of lookups, not a note sung yet"
-    },
-    "act2.s1.cue": {
-      "section": "pain",
-      "label": "藍字功能提示",
-      "tc": "藍字・歌詞翻譯",
-      "sc": "蓝字・歌词翻译",
-      "en": "Blue · Lyric translation"
+      "label": "場景 2 難題 4 範例",
+      "tc": "這一句的張力，該從哪裡呼吸？",
+      "sc": "这一句的张力，该从哪里呼吸？",
+      "en": "Where does the phrase breathe and release?"
     },
     "act2.s1.title": {
       "section": "pain",
-      "label": "場景 1 標題",
-      "tc": "一首歌，查字典查到半夜。",
-      "sc": "一首歌，查字典查到半夜。",
-      "en": "Up past midnight with a dictionary."
+      "label": "場景 1 標題（譜面之美）",
+      "tc": "每一頁樂譜，都美得令人著迷。",
+      "sc": "每一页乐谱，都美得令人着迷。",
+      "en": "Every engraved page is a work of art."
     },
     "act2.s1.sub": {
       "section": "pain",
       "label": "場景 1 說明",
-      "tc": "桌上堆滿樂譜、字典與筆記，翻了半天還沒唱出第一個音。",
-      "sc": "桌上堆满乐谱、字典与笔记，翻了半天还没唱出第一个音。",
-      "en": "A desk buried in scores and lexicons before you even warm up."
-    },
-    "act2.s2.redNote": {
-      "section": "pain",
-      "label": "場景 2 老師紅字批註",
-      "tc": "這裡唱錯了",
-      "sc": "这里唱错了",
-      "en": "Wrong vowel here"
-    },
-    "act2.s2.cuePurple": {
-      "section": "pain",
-      "label": "紫字功能提示",
-      "tc": "紫字・IPA 音標",
-      "sc": "紫字・IPA 音标",
-      "en": "Purple · IPA diction"
-    },
-    "act2.s2.cueGreen": {
-      "section": "pain",
-      "label": "綠字功能提示",
-      "tc": "綠字・音樂術語",
-      "sc": "绿字・音乐术语",
-      "en": "Green · Musical markings"
+      "tc": "但湊近細看，真正要讀懂的遠不只音符。",
+      "sc": "但凑近细看，真正要读懂的远不只音符。",
+      "en": "Look closer, and the notes are only the beginning."
     },
     "act2.s2.title": {
       "section": "pain",
-      "label": "場景 2 標題",
-      "tc": "發音、術語，每一個細節都不能忽略。",
-      "sc": "发音、术语，每一个细节都不能忽略。",
-      "en": "Diction and markings — every detail counts."
+      "label": "場景 2 標題（難題重重）",
+      "tc": "一句樂句，四道難題。",
+      "sc": "一句乐句，四道难题。",
+      "en": "One vocal line. Four layers to decode."
     },
     "act2.s2.sub": {
       "section": "pain",
       "label": "場景 2 說明",
-      "tc": "課堂上老師一筆紅字圈出來，又得回頭重查母音、術語與詞意。",
-      "sc": "课堂上老师一笔红字圈出来，又得回头重查元音、术语与词意。",
-      "en": "One red circle in your coaching session sends you back to re-check every cue."
-    },
-    "act2.s3.standTitle": {
-      "section": "pain",
-      "label": "場景 3 排練卡片標題",
-      "tc": "全團已就定位",
-      "sc": "全团已就定位",
-      "en": "Ensemble ready on bar 42"
-    },
-    "act2.s3.standSub": {
-      "section": "pain",
-      "label": "場景 3 排練卡片說明",
-      "tc": "指揮已舉手起拍，你還在翻頁找進場點。",
-      "sc": "指挥已举手起拍，你还在翻页找进场点。",
-      "en": "The baton is up while you’re still hunting for your entrance."
-    },
-    "act2.s3.cue": {
-      "section": "pain",
-      "label": "黃字功能提示",
-      "tc": "黃字・角色高光",
-      "sc": "黄字・角色高光",
-      "en": "Yellow · Role highlight"
+      "tc": "外語歌詞、術語、發音與戲劇詮釋，每一步都得停下來查。",
+      "sc": "外语歌词、术语、发音与戏剧诠释，每一步都得停下来查。",
+      "en": "Foreign text, markings, diction, and dramatic nuance — each pauses the music."
     },
     "act2.s3.title": {
       "section": "pain",
-      "label": "場景 3 標題",
-      "tc": "排練時，大家都在等你找譜。",
-      "sc": "排练时，大家都在等你找谱。",
-      "en": "The whole room waits while you find your page."
+      "label": "場景 3 標題（支離破碎的準備流程）",
+      "tc": "一份譜，翻開五份資料。",
+      "sc": "一份谱，翻开五份资料。",
+      "en": "One score. Five separate references."
     },
     "act2.s3.sub": {
       "section": "pain",
       "label": "場景 3 說明",
-      "tc": "整部歌劇幾百頁，分場排練一喊起拍，找不到自己那一行。",
-      "sc": "整部歌剧几百页，分场排练一喊起拍，找不到自己那一行。",
-      "en": "Hundreds of opera pages — and seconds to spot your line on the stand."
+      "rich": true,
+      "tc": "{ph}字典、譯文、術語書、音標表與筆記，{/ph}{ph}全散在桌面上。{/ph}",
+      "sc": "{ph}字典、译文、术语书、音标表与笔记，{/ph}{ph}全散在桌面上。{/ph}",
+      "en": "Dictionaries, translations, glossaries, IPA guides, and notes crowding every corner."
     },
     "act2.s4.title": {
       "section": "pain",
-      "label": "場景 4 總結標題",
-      "tc": "這些，凱爺一次抄好。",
-      "sc": "这些，凯爷一次抄好。",
-      "en": "Mr. K marks it all — in one pass."
+      "label": "場景 4 標題（停頓時刻）",
+      "tc": "音樂就在眼前，線索卻散落各處。",
+      "sc": "音乐就在眼前，线索却散落各处。",
+      "en": "The music is right here. The answers are everywhere else."
     },
     "act2.s4.sub": {
       "section": "pain",
-      "label": "場景 4 總結說明",
-      "tc": "把繁瑣的樂譜研究交給凱爺，把更多時間留給音樂。",
-      "sc": "把繁琐的乐谱研究交给凯爷，把更多时间留给音乐。",
-      "en": "Leave the prep work to Mr. K, and save your time for the music."
+      "label": "場景 4 說明",
+      "rich": true,
+      "tc": "{ph}還沒唱出第一個音，{/ph}{ph}專注力已經耗在翻找資料上。{/ph}",
+      "sc": "{ph}还没唱出第一个音，{/ph}{ph}专注力已经耗在翻找资料上。{/ph}",
+      "en": "Before you sing a single phrase, the desk has already taken your focus."
     },
-    "act2.step1": { "section": "pain", "label": "第二幕進度鈕 1", "tc": "02:47", "sc": "02:47", "en": "02:47" },
-    "act2.step2": { "section": "pain", "label": "第二幕進度鈕 2", "tc": "紅字", "sc": "红字", "en": "Red marks" },
-    "act2.step3": { "section": "pain", "label": "第二幕進度鈕 3", "tc": "排練", "sc": "排练", "en": "Rehearsal" },
-    "act2.step4": { "section": "pain", "label": "第二幕進度鈕 4", "tc": "抄好", "sc": "抄好", "en": "All marked" },
+    "act2.s5.title": {
+      "section": "pain",
+      "label": "場景 5 標題（留白提問）",
+      "rich": true,
+      "tc": "{ph}如果這一切，{/ph}{br}{ph}都已經在譜上了呢？{/ph}",
+      "sc": "{ph}如果这一切，{/ph}{br}{ph}都已经在这页谱上了呢？{/ph}",
+      "en": "What if it all lived on the page?"
+    },
+    "act2.s5.sub": {
+      "section": "pain",
+      "label": "場景 5 說明",
+      "tc": "讓歌者，把時間真正留給音樂。",
+      "sc": "让歌者，把时间真正留给音乐。",
+      "en": "Everything you need to sing — brought together where your eyes already are."
+    },
 
     "colors.eyebrow": {
       "section": "colors",

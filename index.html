@@ -379,217 +379,214 @@ section.cine-track{position:relative;height:660svh;padding:0!important;margin:0;
   .legend{margin-left:0;width:100%}
 }
 
-/* ===== Act 2: Cinematic Singer Pain Showcase (Scroll-Driven, 3 Scenes + Convergence) ===== */
+/* ===== ACT 2: 5-Scene Cinematic Sequence (Apple Minimalist Brand Film) ===== */
 section.act2-track{
-  position:relative;height:360svh;padding:0!important;margin:0;
+  position:relative;height:520svh;padding:0!important;margin:0;
   background:var(--brand-ink);color:var(--on-dark);
 }
-@media(max-width:768px){section.act2-track{height:290svh}}
+@media(max-width:768px){section.act2-track{height:430svh}}
 .act2-stage{
-  position:sticky;top:0;height:100svh;min-height:580px;width:100%;overflow:hidden;
+  position:sticky;top:0;height:100svh;min-height:560px;width:100%;overflow:hidden;
   background:var(--brand-ink);isolation:isolate;
-  display:flex;flex-direction:column;align-items:center;justify-content:space-between;
-  padding:72px var(--ds-s5) max(24px,env(safe-area-inset-bottom,24px));
 }
-.act2-glow{
-  position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;
-  will-change:opacity;transition:opacity 180ms linear;
+/* Full-bleed Cinema Film Layers */
+.a2-layer{
+  position:absolute;inset:0;z-index:1;opacity:0;pointer-events:none;
+  will-change:opacity,transform;overflow:hidden;background:var(--brand-ink);
 }
-.act2-glow-blue{background:radial-gradient(ellipse 72% 58% at 50% 42%,rgba(59,130,246,.22),transparent 66%),linear-gradient(90deg,rgba(59,130,246,.16) 0%,transparent 22%,transparent 78%,rgba(59,130,246,.16) 100%)}
-.act2-glow-pg{background:radial-gradient(ellipse 56% 52% at 24% 44%,rgba(139,92,246,.22),transparent 62%),radial-gradient(ellipse 56% 52% at 76% 44%,rgba(16,185,129,.20),transparent 62%)}
-.act2-glow-yellow{background:radial-gradient(ellipse 70% 56% at 50% 44%,rgba(245,196,81,.20),transparent 66%),linear-gradient(90deg,rgba(245,196,81,.14) 0%,transparent 20%,transparent 80%,rgba(245,196,81,.14) 100%)}
-.act2-glow-all{background:radial-gradient(ellipse 46% 46% at 22% 36%,rgba(59,130,246,.20),transparent 62%),radial-gradient(ellipse 46% 46% at 78% 36%,rgba(16,185,129,.18),transparent 62%),radial-gradient(ellipse 46% 46% at 26% 68%,rgba(139,92,246,.18),transparent 62%),radial-gradient(ellipse 46% 46% at 74% 68%,rgba(245,196,81,.18),transparent 62%)}
+.a2-photo{
+  width:100%;height:100%;object-fit:cover;object-position:center center;display:block;
+  will-change:transform;transform-origin:50% 48%;
+}
+.a2-photo-piano{transform-origin:56% 46%}
+.a2-photo-study{object-position:60% 35%;transform-origin:58% 42%}
+.a2-photo-pause{object-position:52% 38%;transform-origin:50% 42%}
+.a2-vignette-focus{
+  position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 56% 52% at 50% 44%, transparent 32%, rgba(4,16,12,.78) 100%);
+  opacity:0;will-change:opacity;
+}
 
-.act2-head{
-  position:relative;z-index:4;width:min(760px,100%);text-align:center;
-  display:flex;flex-direction:column;align-items:center;gap:8px;flex:none;
+/* Scene 2 understated challenge cues in clean left negative space */
+.a2-challenges{
+  position:absolute;left:clamp(24px,6vw,88px);top:clamp(108px,18svh,164px);z-index:5;
+  width:min(360px,calc(100% - 48px));display:flex;flex-direction:column;gap:14px;
+  pointer-events:none;
 }
-.act2-kicker{
-  display:inline-flex;align-items:center;gap:8px;padding:4px 14px 4px 6px;border-radius:999px;
-  background:var(--brand-ink-2);border:1px solid rgba(245,196,81,.44);
-  color:var(--brand-yellow);font-size:var(--ds-small);font-weight:500;line-height:1.4;
+.a2-ch{
+  padding-left:14px;border-left:2px solid rgba(245,196,81,.55);
+  opacity:0;transform:translate3d(-12px,0,0);will-change:opacity,transform;
 }
-.act2-kicker .no{
+.a2-ch small{
+  display:block;font-size:var(--ds-small);font-weight:500;line-height:1.35;
+  color:var(--brand-yellow);margin-bottom:2px;
+}
+.a2-ch span{
+  display:block;font-size:var(--ds-body);font-weight:400;line-height:1.45;
+  color:#FFFFFF;
+}
+
+/* Scene 3 & Scene 5: Continuous Overhead Dark Emerald Desk + Genuine Open Score + 5 Reference Sources */
+.a2-desk-bg{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;
+  will-change:opacity,transform;
+}
+.a2-desk-silence{
+  position:absolute;inset:0;background:radial-gradient(ellipse 52% 48% at 50% 42%, rgba(16,86,62,.16), var(--brand-ink) 74%);
+  opacity:0;pointer-events:none;will-change:opacity;
+}
+.a2-desk-world{
+  position:absolute;inset:0;display:grid;place-items:center;
+  padding:72px 24px 168px;will-change:transform;
+}
+.a2-desk-rig{
+  position:relative;width:min(960px,100%);height:min(460px,56svh);
+  display:grid;place-items:center;
+}
+/* Real Open 2-Page Classical Vocal Score anchored at center */
+.a2-book{
+  position:relative;z-index:4;
+  width:min(430px,58vw);aspect-ratio:1.46/1;border-radius:8px;overflow:hidden;
+  display:grid;grid-template-columns:1fr 1fr;background:#F4EDE1;
+  box-shadow:0 24px 56px rgba(0,0,0,.62), 0 0 0 1px rgba(245,196,81,.22);
+  will-change:transform,box-shadow;
+}
+.a2-book img{
+  width:100%;height:100%;object-fit:cover;object-position:top center;display:block;
+  filter:sepia(.16) contrast(1.04) brightness(.95);
+}
+.a2-book::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(20,16,12,.08) 0%,transparent 8%,transparent 45%,rgba(20,16,12,.26) 50%,transparent 55%,transparent 92%,rgba(20,16,12,.10) 100%);
+}
+/* 5 Separate Print-Editorial Reference Materials crowding around the score (zero third-party logos) */
+.a2-ref{
+  position:absolute;z-index:2;width:clamp(176px,22vw,236px);
+  background:#F3ECE0;color:#1C1917;border-radius:6px;padding:12px 14px;
+  border:1px solid rgba(28,25,23,.14);
+  box-shadow:0 16px 36px rgba(0,0,0,.52);
+  text-align:left;opacity:0;will-change:transform,opacity;
+}
+.a2-ref-head{
+  font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.04em;
+  text-transform:uppercase;color:#57534E;border-bottom:1px solid rgba(28,25,23,.14);
+  padding-bottom:4px;margin-bottom:6px;display:flex;justify-content:space-between;
+}
+.a2-ref-body{font-size:13px;line-height:1.45;color:#1C1917}
+.a2-ref-body em{font-style:italic;color:#44403C}
+.a2-ref-body b{font-weight:600;color:#1C1917}
+.a2-ref-ipa{font-family:var(--mono);font-size:12px;color:#4C1D95;line-height:1.5}
+
+.a2-ref-1{left:2%;top:4%}     /* Dictionary */
+.a2-ref-2{left:50%;top:-4%;margin-left:-112px;z-index:1} /* Musical terminology */
+.a2-ref-3{right:2%;top:6%}    /* Lyric translation */
+.a2-ref-4{left:4%;bottom:2%}  /* IPA reference */
+.a2-ref-5{right:4%;bottom:0%} /* Dramatic notes */
+
+/* Cinematic Top & Bottom Scrims for WCAG AA Legibility */
+.a2-scrim-top{
+  position:absolute;left:0;right:0;top:0;height:120px;z-index:6;pointer-events:none;
+  background:linear-gradient(180deg,rgba(6,26,19,.82) 0%,rgba(6,26,19,.24) 60%,transparent 100%);
+}
+.a2-scrim-bot{
+  position:absolute;left:0;right:0;bottom:0;height:44%;z-index:6;pointer-events:none;
+  background:linear-gradient(0deg,rgba(6,26,19,.98) 0%,rgba(6,26,19,.86) 44%,rgba(6,26,19,.42) 74%,transparent 100%);
+}
+
+/* Minimal Chapter Indicator */
+.a2-hud{
+  position:absolute;left:0;right:0;top:72px;z-index:7;
+  max-width:1120px;margin:0 auto;padding:0 var(--ds-s5);
+  display:flex;align-items:center;justify-content:space-between;pointer-events:none;
+}
+.a2-chapter{
+  display:inline-flex;align-items:center;gap:8px;padding:4px 12px 4px 6px;border-radius:999px;
+  background:rgba(6,26,19,.86);border:1px solid rgba(245,196,81,.36);
+  color:var(--brand-yellow);font-size:var(--ds-small);font-weight:500;line-height:1.35;
+}
+.a2-chapter .no{
   background:var(--brand-yellow);color:var(--brand-ink);border-radius:999px;
   padding:2px 8px;font-family:var(--mono);font-size:var(--ds-caption);font-weight:600;line-height:1.3;
 }
-.act2-lead{
-  margin:0;color:#FFFFFF;font-size:var(--ds-h3);font-weight:600;line-height:1.3;
-}
 
-.act2-viewport{
-  position:relative;z-index:3;width:min(820px,100%);flex:1 1 auto;min-height:0;
-  display:grid;place-items:center;margin:12px 0;
+/* Scene Captions (Apple minimalist: 1 headline + 1 quiet sub-line) */
+.a2-caps{
+  position:absolute;left:50%;bottom:clamp(68px,10svh,96px);transform:translateX(-50%);
+  width:min(680px,calc(100% - 32px));z-index:7;text-align:center;pointer-events:none;
+  min-height:108px;
 }
-.act2-scene{
-  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
-  opacity:0;transform:translate3d(0,24px,0) scale(.97);pointer-events:none;
-  will-change:transform,opacity;
+.a2-cap{
+  position:absolute;left:0;right:0;bottom:0;opacity:0;transform:translate3d(0,16px,0);
+  transition:opacity 320ms var(--ds-ease),transform 320ms var(--ds-ease);
 }
-.act2-scene.on{pointer-events:auto}
+.a2-cap.on{opacity:1;transform:none}
+.a2-cap h2{
+  margin:0 0 8px;color:#FFFFFF;font-size:var(--ds-h2);font-weight:600;line-height:1.25;
+}
+.a2-cap p{
+  margin:0 auto;max-width:540px;color:var(--on-dark-muted);font-size:var(--ds-body);line-height:1.6;
+}
+.a2-cap[data-a2-cap="4"] h2{font-size:var(--ds-h1)}
 
-/* Scene Visual Frame (consistent Apple-grade dark card with color-reactive edge beam) */
-.act2-frame{
-  position:relative;width:min(680px,100%);border-radius:20px;overflow:hidden;
-  background:#0A2219;border:1px solid rgba(255,255,255,.16);
-  box-shadow:0 24px 60px rgba(0,0,0,.48);
-  padding:24px;display:flex;flex-direction:column;gap:16px;
+/* 5 Minimal Progress Segments (matching Act 1) */
+.a2-dots{
+  position:absolute;left:50%;bottom:max(20px,env(safe-area-inset-bottom,20px));transform:translateX(-50%);
+  z-index:8;display:flex;align-items:center;gap:8px;
 }
-.act2-frame::after{
-  content:"";position:absolute;inset:0;border-radius:20px;pointer-events:none;
-  border:2px solid var(--edge-c,transparent);opacity:var(--edge-o,0);
-  transition:opacity 180ms linear;
+.a2-dots button{
+  width:28px;height:8px;min-height:24px;padding:8px 0;border:0;background:transparent;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
 }
-.act2-frame.edge-dual::after{
-  border-color:transparent;
-  background:linear-gradient(120deg,rgba(139,92,246,.92),rgba(16,185,129,.92)) border-box;
-  -webkit-mask:linear-gradient(#fff 0 0) padding-box,linear-gradient(#fff 0 0);
-  -webkit-mask-composite:xor;mask-composite:exclude;
+.a2-dots button::before{
+  content:"";display:block;width:100%;height:4px;border-radius:999px;
+  background:rgba(255,255,255,.28);transition:background var(--ds-dur) var(--ds-ease),transform var(--ds-dur) var(--ds-ease);
 }
-.act2-frame.edge-four::after{
-  border-color:transparent;
-  background:linear-gradient(120deg,#3B82F6 0%,#10B981 34%,#8B5CF6 68%,#F5C451 100%) border-box;
-  -webkit-mask:linear-gradient(#fff 0 0) padding-box,linear-gradient(#fff 0 0);
-  -webkit-mask-composite:xor;mask-composite:exclude;
-}
-
-/* Scene 1: Midnight 02:47 Desk */
-.s1-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:20px;align-items:center}
-.s1-clock-box{
-  background:#061A13;border:1px solid rgba(59,130,246,.32);border-radius:16px;
-  padding:20px 16px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;
-}
-.s1-clock-tag{
-  display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:999px;white-space:nowrap;
-  background:rgba(59,130,246,.18);color:#93C5FD;font-family:var(--mono);font-size:var(--ds-caption);font-weight:600;
-}
-.s1-clock{
-  font-family:var(--mono);font-size:clamp(40px,6vw,56px);font-weight:600;line-height:1.05;
-  color:#FFFFFF;font-variant-numeric:tabular-nums;
-}
-.s1-clock-sub{font-size:var(--ds-small);color:var(--on-dark-muted);line-height:1.4}
-.s1-desk{display:flex;flex-direction:column;gap:10px;min-width:0}
-.s1-score-peek{
-  position:relative;height:84px;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.16);background:#FFFFFF;
-}
-.s1-score-peek img{width:100%;height:100%;object-fit:cover;object-position:50% 24%;display:block;opacity:.92}
-.s1-dict-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.s1-dict{
-  background:#061A13;border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:10px 12px;
-  display:flex;align-items:center;justify-content:space-between;gap:8px;
-}
-.s1-dict b{color:#FFFFFF;font-size:var(--ds-small);font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.s1-dict span{color:var(--brand-yellow);font-size:var(--ds-small);font-weight:600;flex:none}
-
-/* Scene 2: Teacher's Red Markings on Real Score */
-.s2-score{
-  position:relative;width:100%;aspect-ratio:1600/740;border-radius:12px;overflow:hidden;
-  background:#FFFFFF;border:1px solid rgba(255,255,255,.18);
-}
-.s2-score img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block}
-.s2-red-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.s2-red-note{
-  position:absolute;right:12px;top:12px;display:inline-flex;align-items:center;gap:6px;
-  background:#FEF2F2;color:#B91C1C;border:1.5px solid #DC2626;border-radius:999px;
-  padding:4px 12px;font-size:var(--ds-small);font-weight:600;line-height:1.35;
-  box-shadow:0 8px 20px rgba(0,0,0,.28);
-}
-.s2-red-note i{width:8px;height:8px;border-radius:50%;background:#DC2626;flex:none}
-
-/* Scene 3: Rehearsal Stand & Page Turning */
-.s3-stage{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:center}
-.s3-pages{position:relative;height:196px;display:grid;place-items:center}
-.s3-sheet{
-  position:absolute;width:82%;height:176px;border-radius:12px;overflow:hidden;
-  background:#FFFFFF;border:1px solid rgba(255,255,255,.2);box-shadow:0 12px 28px rgba(0,0,0,.38);
-}
-.s3-sheet.back-2{transform:translate3d(-14px,-8px,0) rotate(-4deg);opacity:.48}
-.s3-sheet.back-1{transform:translate3d(12px,-4px,0) rotate(3deg);opacity:.72}
-.s3-sheet.front{transform:translate3d(0,4px,0);z-index:2}
-.s3-sheet img{width:100%;height:100%;object-fit:cover;object-position:50% 34%;display:block}
-.s3-hl-bar{
-  position:absolute;left:10%;right:10%;top:54%;height:20px;border-radius:6px;
-  background:rgba(245,196,81,.52);border:1.5px solid #F5C451;
-  opacity:var(--hl-o,0);transform:scaleX(var(--hl-s,0.35));transform-origin:left center;
-  transition:opacity 180ms linear,transform 220ms var(--ds-ease);
-}
-.s3-meta{display:flex;flex-direction:column;gap:12px;text-align:left}
-.s3-pg{
-  display:inline-flex;align-items:center;gap:8px;align-self:flex-start;
-  background:#061A13;border:1px solid rgba(245,196,81,.44);border-radius:999px;
-  padding:4px 12px;font-family:var(--mono);font-size:var(--ds-small);font-weight:600;color:var(--brand-yellow);
-}
-.s3-cue-box{
-  background:#061A13;border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 14px;
-  display:flex;flex-direction:column;gap:6px;
-}
-.s3-cue-box b{color:#FFFFFF;font-size:var(--ds-body);font-weight:600;line-height:1.35}
-.s3-cue-box span{color:var(--on-dark-muted);font-size:var(--ds-small);line-height:1.45}
-
-/* Scene 4: Four-Color Convergence on Real Annotated Score */
-.s4-score{
-  position:relative;width:100%;aspect-ratio:1600/860;border-radius:12px;overflow:hidden;
-  background:#FFFFFF;border:1px solid rgba(245,196,81,.36);
-}
-.s4-score img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.s4-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
-
-/* Color cue pill bar inside each scene frame */
-.act2-cues{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
-.act2-cue-pill{
-  display:inline-flex;align-items:center;gap:8px;padding:4px 12px;border-radius:999px;
-  background:#061A13;border:1.5px solid var(--cc);color:#FFFFFF;
-  font-size:var(--ds-small);font-weight:500;line-height:1.35;
-}
-.act2-cue-pill i{width:8px;height:8px;border-radius:50%;background:var(--cc);flex:none}
-
-/* Scene Caption (Apple clean: 1 headline + 1 concise subline) */
-.act2-copy{text-align:center;width:min(640px,100%)}
-.act2-copy h2{margin:0 0 8px;color:#FFFFFF;font-size:var(--ds-h2);font-weight:600;line-height:1.25}
-.act2-copy p{margin:0 auto;max-width:520px;color:var(--on-dark-muted);font-size:var(--ds-body);line-height:1.6}
-
-/* Bottom Scene Step Nav */
-.act2-steps{
-  position:relative;z-index:4;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;
-}
-.act2-step-btn{
-  border:1px solid rgba(255,255,255,.22);background:var(--brand-ink-2);color:var(--on-dark-muted);
-  border-radius:999px;padding:6px 14px;min-height:36px;font-size:var(--ds-small);font-weight:500;line-height:1.3;
-  display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
-  transition:background var(--ds-dur) var(--ds-ease),border-color var(--ds-dur) var(--ds-ease),color var(--ds-dur) var(--ds-ease);
-}
-.act2-step-btn i{width:8px;height:8px;border-radius:50%;background:var(--sc,var(--brand-yellow));flex:none}
-.act2-step-btn.on{background:#12382B;border-color:var(--sc,var(--brand-yellow));color:#FFFFFF}
+.a2-dots button.on::before{background:var(--brand-yellow);transform:scaleY(1.35)}
 
 @media(max-width:768px){
-  .act2-stage{padding:64px var(--ds-s4) max(16px,env(safe-area-inset-bottom,16px))}
-  .act2-frame{padding:16px;gap:12px;border-radius:16px}
-  .s1-grid,.s3-stage{grid-template-columns:1fr;gap:12px}
-  .s1-clock-box{padding:12px 14px;gap:4px}
-  .s1-clock{font-size:34px}
-  .s1-score-peek{height:64px}
-  .s3-pages{height:140px}
-  .s3-sheet{height:126px}
-  .act2-copy h2{font-size:var(--ds-h3)}
-  .act2-step-btn{padding:4px 10px;min-height:32px;font-size:var(--ds-small)}
+  .a2-hud{top:62px;padding:0 var(--ds-s4)}
+  .a2-photo-study{object-position:42% 22%}
+  .a2-photo-pause{object-position:50% 32%}
+  .a2-challenges{
+    left:16px;right:16px;top:auto;bottom:192px;width:auto;gap:6px;
+    background:rgba(6,26,19,.78);border:1px solid rgba(255,255,255,.10);border-radius:14px;padding:10px 12px;
+    display:grid;grid-template-columns:1fr 1fr;
+  }
+  .a2-ch{padding-left:8px}
+  .a2-ch small{font-size:12px}
+  .a2-ch span{font-size:13px;line-height:1.35}
+  .a2-desk-world{padding:64px 12px 176px}
+  .a2-desk-rig{height:min(380px,52svh)}
+  .a2-book{width:min(286px,80vw)}
+  .a2-ref{width:148px;padding:8px 10px}
+  .a2-ref-head{font-size:10px;margin-bottom:4px}
+  .a2-ref-body,.a2-ref-ipa{font-size:11px;line-height:1.35}
+  .a2-ref-1{left:0;top:0}
+  .a2-ref-2{display:none}
+  .a2-ref-3{right:0;top:2%}
+  .a2-ref-4{left:0;bottom:0}
+  .a2-ref-5{right:0;bottom:0}
+  .a2-caps{bottom:64px;min-height:96px}
+  .a2-cap h2{font-size:var(--ds-h3)}
+  .a2-cap[data-a2-cap="4"] h2{font-size:var(--ds-h2)}
 }
 @media(max-width:359px),(max-height:670px){
-  .act2-head{gap:4px}
-  .act2-lead{font-size:var(--ds-h4)}
-  .act2-frame{padding:12px;gap:10px}
-  .s1-dict-row{grid-template-columns:1fr}
-  .s3-pages{height:112px}
-  .s3-sheet{height:100px}
+  .a2-ref{width:132px;padding:6px 8px}
+  .a2-book{width:248px}
+  .a2-caps{bottom:54px}
 }
-/* Reduced-motion static fallback for Act 2 */
+/* Reduced-motion graceful static storyboard */
 @media(prefers-reduced-motion:reduce){
   section.act2-track{height:auto}
-  .act2-stage{position:relative;height:auto;min-height:0;gap:24px;padding:48px var(--ds-s4)}
-  .act2-viewport{display:flex;flex-direction:column;gap:24px;margin:0}
-  .act2-scene{position:static;opacity:1!important;transform:none!important;pointer-events:auto!important;width:100%}
-  .act2-frame::after{opacity:.85!important}
-  .s3-hl-bar{opacity:1!important;transform:scaleX(1)!important}
-  .act2-steps,.act2-glow{display:none}
+  .act2-stage{position:relative;height:auto;min-height:0;padding:48px var(--ds-s4);display:flex;flex-direction:column;gap:24px}
+  .a2-layer{position:relative;inset:auto;opacity:1!important;border-radius:16px;aspect-ratio:16/9;overflow:hidden}
+  .a2-layer[data-a2-layer="desk"] .a2-desk-world{padding:16px}
+  .a2-ref{opacity:1!important;transform:none!important}
+  .a2-challenges{position:static;margin:12px 0;width:100%;background:none;padding:0}
+  .a2-ch{opacity:1!important;transform:none!important}
+  .a2-caps{position:static;transform:none;width:100%;min-height:0;display:flex;flex-direction:column;gap:16px}
+  .a2-cap{position:static;opacity:1!important;transform:none!important}
+  .a2-scrim-top,.a2-scrim-bot,.a2-dots,.a2-hud,.a2-vignette-focus{display:none}
 }
 
 /* ===== Persistent Floating Desktop CTA (never obstructs mobile viewports) ===== */
@@ -1003,128 +1000,104 @@ html.lang-switching .fxr{transition:none!important}
     </div>
   </section>
 
-  <!-- ===== ACT 2: Singer's Everyday Pain (Cinematic Scroll-Driven 3 Scenes + 4-Color Convergence) ===== -->
-  <section class="act2-track" id="pain" data-dark-act="2" aria-label="歌者的痛點">
+  <!-- ===== ACT 2: 5-Scene Cinematic Sequence (Beauty -> Complexity -> Fragmented Desk -> Pause -> The Question) ===== -->
+  <section class="act2-track" id="pain" data-dark-act="2" aria-label="歌者的日常與痛點">
     <div class="act2-stage" id="act2Stage">
-      <div class="act2-glow act2-glow-blue" id="act2GlowBlue" aria-hidden="true"></div>
-      <div class="act2-glow act2-glow-pg" id="act2GlowPg" aria-hidden="true"></div>
-      <div class="act2-glow act2-glow-yellow" id="act2GlowYellow" aria-hidden="true"></div>
-      <div class="act2-glow act2-glow-all" id="act2GlowAll" aria-hidden="true"></div>
-
-      <div class="act2-head">
-        <div class="act2-kicker"><span class="no">02</span><span data-i18n="act2.kicker">歌者的日常</span></div>
-        <div class="act2-lead" data-i18n="act2.theme">你是不是也曾經這樣？</div>
+      <!-- Scene 1: Real Engraved Schumann Score on Dark Ebony Piano -->
+      <div class="a2-layer" data-a2-layer="piano" id="a2Piano">
+        <img class="a2-photo a2-photo-piano" id="a2PianoImg" src="assets/act2/piano-score.webp?v=20261230" alt="" loading="lazy">
       </div>
 
-      <div class="act2-viewport">
-        <!-- Scene 1: Midnight 02:47 -> Blue edge light -->
-        <article class="act2-scene" data-scene="0">
-          <div class="act2-frame" id="act2Frame0" style="--edge-c:#3B82F6">
-            <div class="s1-grid">
-              <div class="s1-clock-box">
-                <span class="s1-clock-tag">AM · LATE NIGHT</span>
-                <div class="s1-clock" aria-label="02:47">02:47</div>
-                <span class="s1-clock-sub" data-i18n="act2.s1.clockNote">歌還沒練，字典翻了一整晚</span>
-              </div>
-              <div class="s1-desk">
-                <div class="s1-score-peek"><img src="assets/score-orig-1.webp?v=20261228c" alt="" loading="lazy"></div>
-                <div class="s1-dict-row">
-                  <div class="s1-dict"><b>Sehnsucht</b><span>?</span></div>
-                  <div class="s1-dict"><b>Verklärung</b><span>?</span></div>
-                </div>
-              </div>
-            </div>
-            <div class="act2-cues">
-              <span class="act2-cue-pill" style="--cc:#3B82F6"><i></i><span data-i18n="act2.s1.cue">藍字・歌詞翻譯</span></span>
-            </div>
-          </div>
-          <div class="act2-copy">
-            <h2 data-i18n="act2.s1.title">一首歌，查字典查到半夜。</h2>
-            <p data-i18n="act2.s1.sub">桌上堆滿樂譜、字典與筆記，翻了半天還沒唱出第一個音。</p>
-          </div>
-        </article>
-
-        <!-- Scene 2: Teacher's Red Marks -> Purple + Green dual edge light -->
-        <article class="act2-scene" data-scene="1">
-          <div class="act2-frame edge-dual" id="act2Frame1">
-            <div class="s2-score">
-              <img src="assets/trav-scroll-orig.webp?v=20261229b" alt="" loading="lazy">
-              <svg class="s2-red-svg" viewBox="0 0 800 370" preserveAspectRatio="none" aria-hidden="true">
-                <ellipse cx="366" cy="70" rx="126" ry="30" fill="none" stroke="#DC2626" stroke-width="4" stroke-dasharray="10 6" opacity=".88"/>
-                <path d="M210 264 Q 340 252 490 266" fill="none" stroke="#DC2626" stroke-width="4" stroke-linecap="round" opacity=".86"/>
-              </svg>
-              <span class="s2-red-note"><i></i><span data-i18n="act2.s2.redNote">這裡唱錯了</span></span>
-            </div>
-            <div class="act2-cues">
-              <span class="act2-cue-pill" style="--cc:#8B5CF6"><i></i><span data-i18n="act2.s2.cuePurple">紫字・IPA 音標</span></span>
-              <span class="act2-cue-pill" style="--cc:#10B981"><i></i><span data-i18n="act2.s2.cueGreen">綠字・音樂術語</span></span>
-            </div>
-          </div>
-          <div class="act2-copy">
-            <h2 data-i18n="act2.s2.title">發音、術語，每一個細節都不能忽略。</h2>
-            <p data-i18n="act2.s2.sub">課堂上老師一筆紅字圈出來，又得回頭重查母音、術語與詞意。</p>
-          </div>
-        </article>
-
-        <!-- Scene 3: Rehearsal Stand -> Yellow edge light -->
-        <article class="act2-scene" data-scene="2">
-          <div class="act2-frame" id="act2Frame2" style="--edge-c:#F5C451">
-            <div class="s3-stage">
-              <div class="s3-pages" aria-hidden="true">
-                <div class="s3-sheet back-2"><img src="assets/score3-orig-1.webp?v=20261228c" alt="" loading="lazy"></div>
-                <div class="s3-sheet back-1"><img src="assets/score3-orig-1.webp?v=20261228c" alt="" loading="lazy"></div>
-                <div class="s3-sheet front">
-                  <img src="assets/score3-orig-1.webp?v=20261228c" alt="" loading="lazy">
-                  <div class="s3-hl-bar" id="act2HlBar"></div>
-                </div>
-              </div>
-              <div class="s3-meta">
-                <span class="s3-pg">p. 187 / 453</span>
-                <div class="s3-cue-box">
-                  <b data-i18n="act2.s3.standTitle">全團已就定位</b>
-                  <span data-i18n="act2.s3.standSub">指揮已舉手起拍，你還在翻頁找進場點。</span>
-                </div>
-              </div>
-            </div>
-            <div class="act2-cues">
-              <span class="act2-cue-pill" style="--cc:#F5C451"><i></i><span data-i18n="act2.s3.cue">黃字・角色高光</span></span>
-            </div>
-          </div>
-          <div class="act2-copy">
-            <h2 data-i18n="act2.s3.title">排練時，大家都在等你找譜。</h2>
-            <p data-i18n="act2.s3.sub">整部歌劇幾百頁，分場排練一喊起拍，找不到自己那一行。</p>
-          </div>
-        </article>
-
-        <!-- Scene 4: Four Colors Converge on Real Score -->
-        <article class="act2-scene" data-scene="3">
-          <div class="act2-frame edge-four" id="act2Frame3">
-            <div class="s4-score">
-              <img src="assets/trav-scroll-orig.webp?v=20261229b" alt="" loading="lazy">
-              <img data-hs-layer="yellow" src="assets/trav-scroll-tc-yellow.webp?v=20261229b" alt="" loading="lazy">
-              <img data-hs-layer="blue" src="assets/trav-scroll-tc-blue.webp?v=20261229b" alt="" loading="lazy">
-              <img data-hs-layer="green" src="assets/trav-scroll-tc-green.webp?v=20261229b" alt="" loading="lazy">
-              <img data-hs-layer="purple" src="assets/trav-scroll-tc-purple.webp?v=20261229b" alt="" loading="lazy">
-            </div>
-            <div class="s4-chips">
-              <span class="act2-cue-pill" style="--cc:#3B82F6"><i></i><span data-i18n="act2.s1.cue">藍字・歌詞翻譯</span></span>
-              <span class="act2-cue-pill" style="--cc:#10B981"><i></i><span data-i18n="act2.s2.cueGreen">綠字・音樂術語</span></span>
-              <span class="act2-cue-pill" style="--cc:#8B5CF6"><i></i><span data-i18n="act2.s2.cuePurple">紫字・IPA 音標</span></span>
-              <span class="act2-cue-pill" style="--cc:#F5C451"><i></i><span data-i18n="act2.s3.cue">黃字・角色高光</span></span>
-            </div>
-          </div>
-          <div class="act2-copy">
-            <h2 data-i18n="act2.s4.title">這些，凱爺一次抄好。</h2>
-            <p data-i18n="act2.s4.sub">把繁瑣的樂譜研究交給凱爺，把更多時間留給音樂。</p>
-          </div>
-        </article>
+      <!-- Scene 2: Singer Studying Under Warm Architectural Lamp -->
+      <div class="a2-layer" data-a2-layer="study" id="a2Study">
+        <img class="a2-photo a2-photo-study" id="a2StudyImg" src="assets/act2/singer-study.webp?v=20261230" alt="" loading="lazy">
+        <div class="a2-challenges" id="a2Challenges">
+          <div class="a2-ch" data-a2-ch="0"><small data-i18n="act2.ch1.k">外語歌詞</small><span data-i18n="act2.ch1.v">Im wunderschönen Monat Mai…</span></div>
+          <div class="a2-ch" data-a2-ch="1"><small data-i18n="act2.ch2.k">音樂術語</small><span data-i18n="act2.ch2.v">Langsam, zart · con grazia</span></div>
+          <div class="a2-ch" data-a2-ch="2"><small data-i18n="act2.ch3.k">發音細節</small><span data-i18n="act2.ch3.v">/ɪm ˈvʊndɐˌʃøːnən ˈmoːnat maɪ/</span></div>
+          <div class="a2-ch" data-a2-ch="3"><small data-i18n="act2.ch4.k">戲劇詮釋</small><span data-i18n="act2.ch4.v">這一句的張力，該從哪裡呼吸？</span></div>
+        </div>
       </div>
 
-      <div class="act2-steps" id="act2Steps" role="group" aria-label="Act 2 scenes">
-        <button type="button" class="act2-step-btn on" data-act2-jump="0.08" style="--sc:#3B82F6"><i></i><span data-i18n="act2.step1">02:47</span></button>
-        <button type="button" class="act2-step-btn" data-act2-jump="0.40" style="--sc:#8B5CF6"><i></i><span data-i18n="act2.step2">紅字</span></button>
-        <button type="button" class="act2-step-btn" data-act2-jump="0.68" style="--sc:#F5C451"><i></i><span data-i18n="act2.step3">排練</span></button>
-        <button type="button" class="act2-step-btn" data-act2-jump="0.92" style="--sc:#10B981"><i></i><span data-i18n="act2.step4">抄好</span></button>
+      <!-- Scene 3 (Fragmented Desk) & Scene 5 (Visual Silence Pull-Back) -->
+      <div class="a2-layer" data-a2-layer="desk" id="a2Desk">
+        <img class="a2-desk-bg" id="a2DeskBg" src="assets/act2/desk-bg.webp?v=20261230" alt="" loading="lazy">
+        <div class="a2-desk-silence" id="a2DeskSilence" aria-hidden="true"></div>
+        <div class="a2-desk-world" id="a2DeskWorld" aria-hidden="true">
+          <div class="a2-desk-rig">
+            <div class="a2-ref a2-ref-1" id="a2Ref0">
+              <div class="a2-ref-head"><span>LEXICON</span><span>p. 412</span></div>
+              <div class="a2-ref-body"><b>Sehnsucht</b> <em>n.</em><br>longing, yearning<br><b>Knospen</b> <em>pl.</em> buds</div>
+            </div>
+            <div class="a2-ref a2-ref-2" id="a2Ref1">
+              <div class="a2-ref-head"><span>TERMINOLOGY</span><span>IT / DE</span></div>
+              <div class="a2-ref-body"><b>Langsam, zart</b><br>slowly, tenderly<br><em>ritardando · dolce</em></div>
+            </div>
+            <div class="a2-ref a2-ref-3" id="a2Ref2">
+              <div class="a2-ref-head"><span>TRANSLATION</span><span>Op. 48</span></div>
+              <div class="a2-ref-body">In the wonderfully lovely month of May, when all the buds were bursting…</div>
+            </div>
+            <div class="a2-ref a2-ref-4" id="a2Ref3">
+              <div class="a2-ref-head"><span>IPA DICTION</span><span>DE</span></div>
+              <div class="a2-ref-ipa">[ɪm ˈvʊn.dɐ.ʃøː.nən]<br>[ˈmoː.nat maɪ]<br>[als ˈa.lə ˈknɔs.pən]</div>
+            </div>
+            <div class="a2-ref a2-ref-5" id="a2Ref4">
+              <div class="a2-ref-head"><span>DRAMATIC NOTES</span><span>ACT I</span></div>
+              <div class="a2-ref-body"><em>Intimate, suspended</em> — let the unresolved dominant carry the longing.</div>
+            </div>
+            <div class="a2-book" id="a2Book">
+              <img src="assets/score-orig-1.webp?v=20261228c" alt="" loading="lazy">
+              <img src="assets/score-orig-2.webp?v=20261228c" alt="" loading="lazy">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scene 4: Quiet Moment of Frustration Under Focused Warm Lamp -->
+      <div class="a2-layer" data-a2-layer="pause" id="a2Pause">
+        <img class="a2-photo a2-photo-pause" id="a2PauseImg" src="assets/act2/singer-pause.webp?v=20261230" alt="" loading="lazy">
+        <div class="a2-vignette-focus" id="a2PauseVig" aria-hidden="true"></div>
+      </div>
+
+      <div class="a2-scrim-top" aria-hidden="true"></div>
+      <div class="a2-scrim-bot" aria-hidden="true"></div>
+
+      <!-- Quiet Chapter Indicator -->
+      <div class="a2-hud">
+        <div class="a2-chapter"><span class="no">02</span><span data-i18n="act2.kicker">譜面之下</span></div>
+      </div>
+
+      <!-- 5 Understated Editorial Captions -->
+      <div class="a2-caps">
+        <div class="a2-cap on" data-a2-cap="0">
+          <h2 data-i18n="act2.s1.title">每一頁樂譜，都美得令人著迷。</h2>
+          <p data-i18n="act2.s1.sub">但湊近細看，真正要讀懂的遠不只音符。</p>
+        </div>
+        <div class="a2-cap" data-a2-cap="1">
+          <h2 data-i18n="act2.s2.title">一句樂句，四道難題。</h2>
+          <p data-i18n="act2.s2.sub">外語歌詞、術語、發音與戲劇詮釋，每一步都得停下來查。</p>
+        </div>
+        <div class="a2-cap" data-a2-cap="2">
+          <h2 data-i18n="act2.s3.title">一份譜，翻開五份資料。</h2>
+          <p data-i18n-rich="act2.s3.sub"><span class="ph">字典、譯文、術語書、音標表與筆記，</span><span class="ph">全散在桌面上。</span></p>
+        </div>
+        <div class="a2-cap" data-a2-cap="3">
+          <h2 data-i18n="act2.s4.title">音樂就在眼前，線索卻散落各處。</h2>
+          <p data-i18n-rich="act2.s4.sub"><span class="ph">還沒唱出第一個音，</span><span class="ph">專注力已經耗在翻找資料上。</span></p>
+        </div>
+        <div class="a2-cap" data-a2-cap="4">
+          <h2 data-i18n-rich="act2.s5.title"><span class="ph">如果這一切，</span><br><span class="ph">都已經在譜上了呢？</span></h2>
+          <p data-i18n="act2.s5.sub">讓歌者，把時間真正留給音樂。</p>
+        </div>
+      </div>
+
+      <!-- 5 Minimal Progress Segments -->
+      <div class="a2-dots" id="act2Steps" role="group" aria-label="Act 2 scenes">
+        <button type="button" class="on" data-act2-jump="0.06" aria-label="The Beauty of the Score"></button>
+        <button type="button" data-act2-jump="0.30" aria-label="Too Much to Understand"></button>
+        <button type="button" data-act2-jump="0.54" aria-label="The Fragmented Workflow"></button>
+        <button type="button" data-act2-jump="0.74" aria-label="The Moment of Frustration"></button>
+        <button type="button" data-act2-jump="0.95" aria-label="The Question"></button>
       </div>
     </div>
   </section>
@@ -1742,7 +1715,7 @@ document.querySelectorAll('.lang-switch button').forEach(function(btn){
   });
 })();
 
-fetch('content.json?v=20261230b',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).then(function(c){
+fetch('content.json?v=20261230c',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).then(function(c){
   if(c&&c.items){COPY_ITEMS=c.items;}
   applyLang(currentLang);
 }).catch(function(){applyLang(currentLang);});
@@ -2223,71 +2196,106 @@ fetch('content.json?v=20261230b',{cache:'no-cache'}).then(function(r){return r.o
     }
   }
 
-  // Act 2: 3 Pain Scenes (02:47, Teacher Red Marks, Rehearsal) + 4-Color Convergence
+  // Act 2: 5-Scene Apple Minimalist Brand Film Sequence
+  // Scene 0 (0.00-0.21): Beauty of the Score (ebony piano slow push-in)
+  // Scene 1 (0.19-0.41): Too Much to Understand (singer study + 4 understated cues)
+  // Scene 2 (0.39-0.65): Fragmented Workflow (overhead desk, 5 references crowding around real score)
+  // Scene 3 (0.63-0.82): Moment of Frustration (singer quiet pause under focused warm lamp)
+  // Scene 4 (0.80-1.00): The Question (pull-back, scattered items quiet down, illuminated score in deep emerald silence)
   var act2=document.getElementById('pain');
-  var scenes=act2?[].slice.call(act2.querySelectorAll('.act2-scene')):[];
+  var elPiano=document.getElementById('a2Piano'), imgPiano=document.getElementById('a2PianoImg');
+  var elStudy=document.getElementById('a2Study'), imgStudy=document.getElementById('a2StudyImg');
+  var elDesk=document.getElementById('a2Desk'), imgDeskBg=document.getElementById('a2DeskBg'), elDeskSil=document.getElementById('a2DeskSilence'), elDeskWorld=document.getElementById('a2DeskWorld');
+  var elPause=document.getElementById('a2Pause'), imgPause=document.getElementById('a2PauseImg'), elPauseVig=document.getElementById('a2PauseVig');
+  var chEls=act2?[].slice.call(act2.querySelectorAll('[data-a2-ch]')):[];
+  var refEls=[0,1,2,3,4].map(function(i){return document.getElementById('a2Ref'+i);});
+  var capEls=act2?[].slice.call(act2.querySelectorAll('[data-a2-cap]')):[];
   var stepBtns=act2?[].slice.call(act2.querySelectorAll('[data-act2-jump]')):[];
-  var glows={
-    blue:document.getElementById('act2GlowBlue'),
-    pg:document.getElementById('act2GlowPg'),
-    yellow:document.getElementById('act2GlowYellow'),
-    all:document.getElementById('act2GlowAll')
-  };
-  var frames=[
-    document.getElementById('act2Frame0'),
-    document.getElementById('act2Frame1'),
-    document.getElementById('act2Frame2'),
-    document.getElementById('act2Frame3')
-  ];
-  var hlBar=document.getElementById('act2HlBar');
   var act2InView=true, act2Manual=null, act2Cur=0, act2Target=0, act2Raf=0;
 
-  // Scene windows [inStart, inEnd, outStart, outEnd]
-  var WINS=[
-    [0.00, 0.04, 0.24, 0.30], // Scene 0: 02:47
-    [0.27, 0.34, 0.52, 0.58], // Scene 1: Teacher's red marks
-    [0.55, 0.62, 0.78, 0.84], // Scene 2: Rehearsal stand
-    [0.81, 0.88, 1.00, 1.05]  // Scene 3: Four colors converge
+  // Offscreen entry vectors [dx, dy, baseRot] for the 5 reference books crowding the desk
+  var REF_CFG=[
+    [-64, -44, -5.5], // Top-Left Lexicon
+    [  0, -56,  1.2], // Top-Center Terminology
+    [ 64, -40,  4.8], // Top-Right Translation
+    [-60,  46,  3.8], // Bottom-Left IPA
+    [ 60,  48, -3.5]  // Bottom-Right Dramatic Notes
   ];
 
   function renderAct2(p){
-    if(!act2||!scenes.length||reduced)return;
-    var activeIdx=p<0.28?0:p<0.56?1:p<0.82?2:3;
+    if(!act2||reduced)return;
+    var activeIdx=p<0.21?0:p<0.41?1:p<0.65?2:p<0.82?3:4;
 
-    scenes.forEach(function(sc, idx){
-      var w=WINS[idx];
-      var enter=idx===0 ? 1 : seg(p, w[0], w[1]);
-      var exit=idx===3 ? 0 : seg(p, w[2], w[3]);
-      var op=clamp01(enter*(1-exit));
-      var ty=(1-enter)*28 - exit*22;
-      var scVal=0.96 + 0.04*enter - 0.02*exit;
-      sc.style.opacity=op.toFixed(3);
-      sc.style.transform='translate3d(0,'+ty.toFixed(1)+'px,0) scale('+scVal.toFixed(4)+')';
-      sc.classList.toggle('on', idx===activeIdx);
-
-      // Edge light builds up in second half of each scene
-      if(frames[idx]){
-        var edgeStart=w[0]+(w[2]-w[0])*0.30;
-        var edgeEnd=w[0]+(w[2]-w[0])*0.68;
-        var edgeVal=idx===3 ? seg(p,0.82,0.92) : seg(p, edgeStart, edgeEnd)*(1-exit);
-        frames[idx].style.setProperty('--edge-o', clamp01(edgeVal).toFixed(3));
-      }
-    });
-
-    // Ambient scene color washes
-    if(glows.blue)glows.blue.style.opacity=(seg(p,0.06,0.18)*(1-seg(p,0.24,0.32))).toFixed(3);
-    if(glows.pg)glows.pg.style.opacity=(seg(p,0.34,0.46)*(1-seg(p,0.52,0.60))).toFixed(3);
-    if(glows.yellow)glows.yellow.style.opacity=(seg(p,0.60,0.72)*(1-seg(p,0.78,0.85))).toFixed(3);
-    if(glows.all)glows.all.style.opacity=seg(p,0.82,0.92).toFixed(3);
-
-    // Rehearsal yellow highlight sweep in Scene 3
-    if(hlBar){
-      var hlp=seg(p,0.62,0.75);
-      hlBar.style.setProperty('--hl-o', hlp.toFixed(3));
-      hlBar.style.setProperty('--hl-s', (0.25+0.75*hlp).toFixed(3));
+    // 1. Piano Score (Scene 1: 0.00 -> 0.23)
+    var pOp=1 - seg(p, 0.18, 0.24);
+    if(elPiano)elPiano.style.opacity=pOp.toFixed(3);
+    if(imgPiano){
+      var ps=1.00 + 0.14*seg(p, 0.00, 0.22);
+      imgPiano.style.transform='scale('+ps.toFixed(4)+')';
     }
 
-    stepBtns.forEach(function(b,i){b.classList.toggle('on', i===activeIdx);});
+    // 2. Singer Studying (Scene 2: 0.18 -> 0.43)
+    var sOp=seg(p, 0.18, 0.24)*(1 - seg(p, 0.38, 0.44));
+    if(elStudy)elStudy.style.opacity=sOp.toFixed(3);
+    if(imgStudy){
+      var ss=1.00 + 0.07*seg(p, 0.19, 0.41);
+      imgStudy.style.transform='scale('+ss.toFixed(4)+')';
+    }
+    chEls.forEach(function(el, i){
+      var a=0.22 + i*0.036, b=a+0.045;
+      var u=seg(p, a, b)*(1 - seg(p, 0.37, 0.42));
+      el.style.opacity=u.toFixed(3);
+      el.style.transform='translate3d('+(-12*(1-u)).toFixed(1)+'px,0,0)';
+    });
+
+    // 3. Overhead Desk (active in BOTH Scene 3 [0.38..0.67] AND Scene 5 [0.79..1.00])
+    var desk3Op=seg(p, 0.38, 0.44)*(1 - seg(p, 0.62, 0.68));
+    var desk5Op=seg(p, 0.79, 0.85);
+    var deskOp=Math.max(desk3Op, desk5Op);
+    if(elDesk)elDesk.style.opacity=deskOp.toFixed(3);
+
+    // Silence veil & camera pull-back during Scene 5
+    var pullBack=seg(p, 0.80, 0.96);
+    if(elDeskSil)elDeskSil.style.opacity=(pullBack*0.88).toFixed(3);
+    if(imgDeskBg){
+      var dBgOp=1 - pullBack*0.58;
+      var dBgSc=1.04 - pullBack*0.08;
+      imgDeskBg.style.opacity=dBgOp.toFixed(3);
+      imgDeskBg.style.transform='scale('+dBgSc.toFixed(4)+')';
+    }
+    if(elDeskWorld){
+      var rigSc=p<0.70 ? (0.96 + 0.06*seg(p, 0.40, 0.62)) : (1.02 - 0.14*pullBack);
+      elDeskWorld.style.transform='scale('+rigSc.toFixed(4)+')';
+    }
+
+    // 5 Reference Sheets glide in smoothly in Scene 3, then quietly recede into shadow in Scene 5
+    refEls.forEach(function(ref, idx){
+      if(!ref)return;
+      var cfg=REF_CFG[idx];
+      var enterA=0.41 + idx*0.032, enterB=enterA+0.07;
+      var inU=seg(p, enterA, enterB);
+      var quietU=seg(p, 0.79, 0.92);
+      var op=p<0.70 ? inU : (0.92 - 0.86*quietU);
+      var dx=p<0.70 ? cfg[0]*(1-inU) : cfg[0]*0.65*quietU;
+      var dy=p<0.70 ? cfg[1]*(1-inU) : cfg[1]*0.65*quietU;
+      ref.style.opacity=clamp01(op).toFixed(3);
+      ref.style.transform='translate3d('+dx.toFixed(1)+'px,'+dy.toFixed(1)+'px,0) rotate('+cfg[2]+'deg)';
+    });
+
+    // 4. Singer Moment of Pause / Frustration (Scene 4: 0.62 -> 0.85)
+    var paOp=seg(p, 0.62, 0.68)*(1 - seg(p, 0.79, 0.85));
+    if(elPause)elPause.style.opacity=paOp.toFixed(3);
+    if(imgPause){
+      var pas=1.00 + 0.06*seg(p, 0.63, 0.82);
+      imgPause.style.transform='scale('+pas.toFixed(4)+')';
+    }
+    if(elPauseVig){
+      elPauseVig.style.opacity=(seg(p, 0.66, 0.78)*paOp).toFixed(3);
+    }
+
+    // 5. Captions & 5 Minimal Progress Segments
+    capEls.forEach(function(c, i){c.classList.toggle('on', i===activeIdx);});
+    stepBtns.forEach(function(b, i){b.classList.toggle('on', i===activeIdx);});
   }
 
   function readAct2P(){
@@ -2304,7 +2312,7 @@ fetch('content.json?v=20261230b',{cache:'no-cache'}).then(function(r){return r.o
       act2Target=readAct2P();
       var d=act2Target-act2Cur;
       if(Math.abs(d)>0.28)act2Cur=act2Target;
-      else act2Cur+=d*0.20;
+      else act2Cur+=d*0.18;
       if(Math.abs(act2Target-act2Cur)<0.0005)act2Cur=act2Target;
     }
     renderAct2(act2Cur);
@@ -2339,6 +2347,7 @@ fetch('content.json?v=20261230b',{cache:'no-cache'}).then(function(r){return r.o
     act2Manual=clamp01(parseFloat(q2.get('act2P'))||0);
     act2Cur=act2Manual;
     renderAct2(act2Cur);
+    document.body.classList.add('over-cine');
   }else if(act2 && !reduced){
     act2Target=readAct2P();
     act2Cur=act2Target;
