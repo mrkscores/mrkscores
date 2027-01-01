@@ -1608,13 +1608,30 @@ html[lang="en"] .a7-name{letter-spacing:.06em}
 
 /* Scene 3: Editorial Biography Reading Viewport */
 .a7-scene.a7-scene-bio{
-  justify-content:flex-start;padding:112px clamp(20px,5vw,48px) 40px;text-align:left;
+  justify-content:flex-start;padding:112px clamp(20px,5vw,48px) 28px;text-align:left;gap:14px;
 }
 .a7-bio-viewport{
-  position:relative;width:100%;max-width:680px;height:100%;overflow:hidden;
+  position:relative;width:100%;max-width:680px;flex:1 1 auto;min-height:0;overflow:hidden;
   -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 10%,#000 88%,transparent 100%);
   mask-image:linear-gradient(180deg,transparent 0%,#000 10%,#000 88%,transparent 100%);
 }
+.a7-ig-wrap{
+  flex:0 0 auto;display:flex;justify-content:center;align-items:center;
+  width:100%;max-width:680px;padding-top:4px;
+}
+.a7-ig-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  min-height:44px;padding:0 22px;border-radius:999px;
+  background:rgba(255,255,255,.82);border:1px solid rgba(122,89,16,.34);
+  color:#061A13;text-decoration:none;font-size:15px;font-weight:500;line-height:1.3;
+  box-shadow:0 6px 20px rgba(6,26,19,.07);
+  pointer-events:none;
+  transition:background .22s ease,color .22s ease,border-color .22s ease,transform .22s ease;
+}
+.a7-scene-bio.active .a7-ig-btn,.a7-static .a7-ig-btn{pointer-events:auto}
+.a7-ig-btn:hover{background:#061A13;border-color:#061A13;color:#FFFFFF;transform:translateY(-1px)}
+.a7-ig-btn:focus-visible{outline:2px solid #7A5910;outline-offset:3px}
+.a7-ig-btn svg{flex:0 0 auto}
 .a7-bio-scroll{
   position:relative;width:100%;padding:28px 4px 64px;
   display:flex;flex-direction:column;gap:20px;
@@ -2803,7 +2820,7 @@ html.lang-switching .fxr{transition:none!important}
 
       <!-- Subtle Chapter HUD -->
       <div class="a6-hud" aria-hidden="true">
-        <span class="a6-kicker"><span class="dot"></span><span data-i18n="act6.kicker">06 · 每一點的價值</span></span>
+        <span class="a6-kicker"><span class="dot"></span><span data-i18n="act6.kicker">06 · 計價方式</span></span>
       </div>
 
       <!-- 5 Pure-GPU Scroll-Driven Editorial Scenes -->
@@ -3034,6 +3051,13 @@ html.lang-switching .fxr{transition:none!important}
               </div>
             </div>
           </div>
+          <div class="a7-ig-wrap">
+            <a class="a7-ig-btn" href="https://www.instagram.com/yee.music?hvrq=MWE1cGdmOXBrYnZsaw%3D%3D&amp;utm_source=qr" target="_blank" rel="noopener noreferrer">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+              <span data-i18n="act7.igBtn">追蹤創辦人 Instagram · @yee.music</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
         </div>
       </div>
 
@@ -3069,6 +3093,13 @@ html.lang-switching .fxr{transition:none!important}
             <div class="a7-sig">
               <span class="a7-sig-name" data-i18n="act7.sigName">TING-YI CHEN</span>
               <span class="a7-sig-role" data-i18n="act7.sigRole">Founder of Mr. K Scores</span>
+            </div>
+            <div class="a7-ig-wrap" style="justify-content:flex-start;padding-top:10px">
+              <a class="a7-ig-btn" href="https://www.instagram.com/yee.music?hvrq=MWE1cGdmOXBrYnZsaw%3D%3D&amp;utm_source=qr" target="_blank" rel="noopener noreferrer">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                <span data-i18n="act7.igBtn">追蹤創辦人 Instagram · @yee.music</span>
+                <span aria-hidden="true">↗</span>
+              </a>
             </div>
           </div>
         </div>
@@ -5711,6 +5742,7 @@ fetch('content.json?v=20261231',{cache:'no-cache'}).then(function(r){return r.ok
     if(a7S3 && a7BioScroll){
       var op3=seg(p,0.56,0.62);
       a7S3.style.opacity=op3.toFixed(3);
+      a7S3.classList.toggle('active', op3>0.45);
       var yStart=a7BoxH*0.94;
       var yTop=Math.max(18, a7BoxH*0.12);
       var yEnd=Math.min(yTop, a7BoxH - a7ScrollH - Math.max(36, a7BoxH*0.14));

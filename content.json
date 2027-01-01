@@ -905,9 +905,9 @@
     "act6.kicker": {
       "section": "act6",
       "label": "第六幕章節標記",
-      "tc": "06 · 每一點的價值",
-      "sc": "06 · 每一点的价值",
-      "en": "06 · The Value of Every Point"
+      "tc": "06 · 計價方式",
+      "sc": "06 · 计价方式",
+      "en": "06 · Pricing"
     },
     "act6.title": {
       "section": "act6",
@@ -3214,6 +3214,13 @@
       "tc": "交譜給凱爺 ↗",
       "sc": "交谱给凯爷 ↗",
       "en": "Start Preparing Your Score ↗"
+    },
+    "act7.igBtn": {
+      "section": "act7",
+      "label": "創辦人 Instagram 連結按鈕",
+      "tc": "追蹤創辦人 Instagram · @yee.music",
+      "sc": "关注创始人 Instagram · @yee.music",
+      "en": "Follow @yee.music on Instagram"
     }
   }
 }
