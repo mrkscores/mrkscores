@@ -1715,7 +1715,7 @@
       "label": "收尾主標",
       "tc": "還有其他問題嗎？",
       "sc": "还有其他问题吗？",
-      "en": "STILL HAVE QUESTIONS?"
+      "en": "Still have questions?"
     },
     "act9.close.sub": {
       "section": "act9",
@@ -3168,6 +3168,27 @@
       "tc": "付款由 Stripe 安全處理，本站不儲存你的卡號",
       "sc": "付款由 Stripe 安全处理，本站不储存你的卡号",
       "en": "Payments are processed securely by Stripe. We never store your card number."
+    },
+    "act9.title": {
+      "section": "act9",
+      "label": "第九幕主標",
+      "tc": "有問？有答。",
+      "sc": "有问？有答。",
+      "en": "Questions? Answers."
+    },
+    "act9.expandAll": {
+      "section": "act9",
+      "label": "全部展開",
+      "tc": "全部展開",
+      "sc": "全部展开",
+      "en": "Expand all"
+    },
+    "act9.collapseAll": {
+      "section": "act9",
+      "label": "全部收合",
+      "tc": "全部收合",
+      "sc": "全部收起",
+      "en": "Collapse all"
     }
   }
 }

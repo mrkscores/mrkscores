@@ -1817,205 +1817,79 @@ html[lang="en"] .a8-title{letter-spacing:-.015em}
   .a8-scene{position:relative;inset:auto;padding:0;opacity:1!important;transform:none!important;pointer-events:auto!important;text-align:left;align-items:flex-start}
 }
 
-/* ===== Act 9: Scene 09 — FAQ (Pearl White / Warm Ivory, Pure-Typography Sticky 4-Scene Interactive Accordion) ===== */
-section.act9-track{
-  position:relative;width:100%;height:460svh;padding:0!important;margin:0;
-  background:#FAF8F3;color:#1A1D1C;
-  border-top:1px solid rgba(122,89,16,.14);
+/* ===== Act 9: Scene 09 — FAQ (Open Apple-style editorial list: 有問？有答。) ===== */
+section.act9-open{
+  position:relative;width:100%;margin:0;
+  background:#F5F5F7;color:#1D1D1F;
+  padding:clamp(72px,11vw,140px) clamp(24px,6vw,72px) clamp(80px,10vw,128px)!important;
 }
-@media(max-width:768px){section.act9-track{height:480svh}}
-.act9-stage{
-  position:sticky;top:0;width:100%;height:100svh;overflow:hidden;
-  background:radial-gradient(ellipse 88% 72% at 50% 24%,#FDFBF7 0%,#F8F5EE 60%,#F2EDE3 100%);
-  isolation:isolate;
+.a9-wrap{max-width:980px;margin:0 auto}
+.a9-title{
+  margin:0;font-size:clamp(32px,5.2vw,56px);font-weight:600;line-height:1.14;color:#1D1D1F;letter-spacing:0;
 }
-.a9-hud{
-  position:absolute;top:0;left:0;right:0;z-index:12;
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
-  padding:74px clamp(16px,3.6vw,44px) 0;pointer-events:none;
+html[lang="en"] .a9-title{letter-spacing:-.02em}
+.a9-tools{display:flex;justify-content:flex-end;margin:clamp(36px,5vw,56px) 0 clamp(20px,3vw,32px)}
+.a9-all{
+  display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 2px;
+  background:none;border:0;cursor:pointer;font-family:inherit;
+  font-size:16px;font-weight:400;line-height:1.5;color:#0066CC;
 }
-.a9-kicker{
-  display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;
-  background:rgba(255,253,249,.88);border:1px solid rgba(122,89,16,.20);
-  font-size:14px;font-weight:500;line-height:1.3;color:#2A2E2C;
-  box-shadow:0 4px 16px rgba(26,29,28,.04);
-}
-.a9-kicker .dot{width:7px;height:7px;border-radius:50%;background:#B68928}
+.a9-all:hover span{text-decoration:underline;text-underline-offset:3px}
+.a9-all:focus-visible{outline:2px solid #0066CC;outline-offset:3px;border-radius:4px}
+.a9-all svg{transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.a9-all .a9-all-close{display:none}
+.a9-all[aria-expanded="true"] .a9-all-open{display:none}
+.a9-all[aria-expanded="true"] .a9-all-close{display:inline}
+.a9-all[aria-expanded="true"] svg{transform:rotate(180deg)}
 
-.a9-dots{
-  position:absolute;right:clamp(14px,2.2vw,28px);top:50%;transform:translate3d(0,-50%,0);
-  z-index:14;display:flex;flex-direction:column;gap:10px;
-}
-.a9-dots button{
-  width:10px;height:10px;padding:0;border-radius:50%;cursor:pointer;
-  border:1px solid rgba(122,89,16,.44);background:rgba(26,29,28,.12);
-  transition:transform .25s ease,background .25s ease,border-color .25s ease;
-}
-.a9-dots button[aria-current="step"]{
-  background:#7A5910;border-color:#7A5910;transform:scale(1.35);
-}
-
-.a9-layers{
-  position:absolute;inset:0;z-index:8;pointer-events:none;
-}
-.a9-scene{
-  position:absolute;inset:0;
-  display:flex;align-items:center;justify-content:center;
-  padding:110px clamp(20px,6vw,72px) 40px;
-  opacity:0;pointer-events:none;
-  will-change:transform,opacity;
-}
-.a9-scene.active{pointer-events:auto}
-.a9-scene-in{
-  width:100%;max-width:820px;margin:0 auto;text-align:left;
-  display:flex;flex-direction:column;max-height:100%;
-}
-.a9-head{
-  margin-bottom:22px;flex:0 0 auto;
-}
-.a9-cat-en{
-  display:block;font-size:14px;font-weight:600;line-height:1.35;
-  letter-spacing:.16em;color:#7A5910;text-transform:uppercase;margin-bottom:6px;
-}
-.a9-cat-title{
-  margin:0;font-size:clamp(26px,3.6vw,40px);font-weight:600;line-height:1.2;
-  color:#1A1D1C;letter-spacing:0;
-}
-html[lang="en"] .a9-cat-title{letter-spacing:-.015em}
-
-/* Minimal Editorial Accordion List */
-.a9-list{
-  border-top:1px solid rgba(26,29,28,.13);
-  overflow-y:auto;overscroll-behavior:contain;
-  padding-right:4px;
-}
-.a9-item{
-  border-bottom:1px solid rgba(26,29,28,.13);
-  transition:background .25s ease;
-}
-/* Subtle visual distinction for Q01 (Native Editable Text) without turning into an ad card */
-.a9-item.featured{
-  border-left:2px solid #B68928;
-  padding-left:18px;
-  background:rgba(182,137,40,.045);
-}
+.a9-list{border-top:0}
+.a9-item{border-bottom:1px solid #D2D2D7}
 .a9-q-btn{
-  width:100%;background:none;border:0;padding:18px 4px 18px 0;margin:0;
-  display:flex;align-items:flex-start;justify-content:space-between;gap:16px;
-  text-align:left;cursor:pointer;font-family:inherit;color:#1A1D1C;
+  width:100%;background:none;border:0;margin:0;cursor:pointer;font-family:inherit;color:#1D1D1F;
+  padding:clamp(24px,3vw,32px) 0;
+  display:flex;align-items:flex-start;justify-content:space-between;gap:24px;text-align:left;
 }
-.a9-q-btn:focus-visible{
-  outline:2px solid #7A5910;outline-offset:2px;border-radius:6px;
-}
-.a9-q-main{
-  display:flex;align-items:baseline;gap:14px;min-width:0;flex:1;
-}
-.a9-num{
-  font-size:14px;font-weight:600;line-height:1.4;letter-spacing:.06em;
-  color:#7A5910;font-variant-numeric:tabular-nums;flex:0 0 auto;
-}
-.a9-q-wrap{display:flex;flex-direction:column;gap:6px;min-width:0}
-.a9-q-text{
-  font-size:clamp(17px,1.75vw,20px);font-weight:500;line-height:1.42;color:#1A1D1C;
-}
-.a9-item.featured .a9-q-text{font-weight:600}
+.a9-q-btn:focus-visible{outline:2px solid #0066CC;outline-offset:2px;border-radius:6px}
+.a9-q-main{display:flex;min-width:0;flex:1}
+.a9-q-wrap{display:flex;flex-direction:column;gap:8px;min-width:0}
+.a9-q-text{font-size:clamp(19px,2.2vw,24px);font-weight:600;line-height:1.42;color:#1D1D1F}
 .a9-featured-pill{
-  display:inline-flex;align-items:center;align-self:flex-start;
-  padding:2px 10px;border-radius:999px;
-  background:rgba(182,137,40,.13);border:1px solid rgba(122,89,16,.28);
-  font-size:14px;font-weight:500;line-height:1.35;color:#6D4E0D;
+  display:inline-flex;align-self:flex-start;padding:2px 10px;border-radius:999px;
+  background:rgba(122,89,16,.08);border:1px solid rgba(122,89,16,.22);
+  font-size:14px;font-weight:500;line-height:1.4;color:#6D4E0D;
 }
-.a9-plus{
-  position:relative;width:20px;height:20px;flex:0 0 20px;margin-top:4px;
+.a9-chev{
+  flex:0 0 24px;width:24px;height:24px;margin-top:4px;color:#6E6E73;
+  display:inline-flex;align-items:center;justify-content:center;
+  transition:transform .35s cubic-bezier(.22,1,.36,1),color .2s ease;
 }
-.a9-plus::before,.a9-plus::after{
-  content:"";position:absolute;left:50%;top:50%;background:#7A5910;border-radius:2px;
-  transition:transform .28s cubic-bezier(.22,1,.36,1),opacity .22s ease;
-}
-.a9-plus::before{width:14px;height:1.5px;transform:translate(-50%,-50%)}
-.a9-plus::after{width:1.5px;height:14px;transform:translate(-50%,-50%)}
-.a9-q-btn[aria-expanded="true"] .a9-plus::after{
-  transform:translate(-50%,-50%) rotate(90deg);opacity:0;
-}
-
-/* Smooth Grid-Row Accordion Expansion */
+.a9-q-btn:hover .a9-chev{color:#1D1D1F}
+.a9-q-btn[aria-expanded="true"] .a9-chev{transform:rotate(180deg)}
 .a9-ans-wrap{
   display:grid;grid-template-rows:0fr;opacity:0;
-  transition:grid-template-rows .32s cubic-bezier(.22,1,.36,1),opacity .26s ease;
+  transition:grid-template-rows .4s cubic-bezier(.22,1,.36,1),opacity .3s ease;
 }
-.a9-item.open .a9-ans-wrap{
-  grid-template-rows:1fr;opacity:1;
-}
+.a9-item.open .a9-ans-wrap{grid-template-rows:1fr;opacity:1}
 .a9-ans-inner{overflow:hidden}
-.a9-ans{
-  padding:0 24px 20px 36px;
-  display:flex;flex-direction:column;gap:10px;
-}
-.a9-ans p{
-  margin:0;font-size:16px;font-weight:400;line-height:1.68;color:#3A413E;
-}
-.a9-ans ul{
-  margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;
-}
-.a9-ans li{
-  position:relative;padding-left:18px;
-  font-size:16px;font-weight:400;line-height:1.62;color:#2E3532;
-}
-.a9-ans li::before{
-  content:"—";position:absolute;left:0;top:0;color:#9A7422;
-}
+.a9-ans{padding:0 48px clamp(24px,3vw,32px) 0;display:flex;flex-direction:column;gap:12px;max-width:820px}
+.a9-ans p{margin:0;font-size:17px;font-weight:400;line-height:1.65;color:#424245}
+.a9-ans ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.a9-ans li{position:relative;padding-left:18px;font-size:17px;font-weight:400;line-height:1.6;color:#424245}
+.a9-ans li::before{content:"•";position:absolute;left:2px;top:0;color:#86868B}
 
-/* Closing Composition (STILL HAVE QUESTIONS?) */
-.a9-close{
-  text-align:center;align-items:center;
+.a9-close{text-align:center;margin-top:clamp(72px,9vw,112px)}
+.a9-close-title{margin:0 0 10px;font-size:clamp(24px,3.2vw,32px);font-weight:600;line-height:1.25;color:#1D1D1F}
+.a9-close-sub{margin:0 0 20px;font-size:17px;font-weight:400;line-height:1.6;color:#424245}
+.a9-close-links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 32px}
+.a9-link{display:inline-flex;align-items:center;min-height:44px;font-size:17px;font-weight:400;line-height:1.5;color:#0066CC;text-decoration:none}
+.a9-link:hover{text-decoration:underline;text-underline-offset:3px}
+.a9-link:focus-visible{outline:2px solid #0066CC;outline-offset:3px;border-radius:4px}
+@media(max-width:600px){
+  .a9-q-btn{gap:16px}
+  .a9-ans{padding-right:8px}
 }
-.a9-close-title{
-  margin:0 0 14px;font-size:clamp(28px,4.2vw,48px);font-weight:600;line-height:1.18;
-  color:#1A1D1C;letter-spacing:0;text-wrap:balance;
-}
-html[lang="en"] .a9-close-title{letter-spacing:.02em}
-.a9-close-sub{
-  margin:0 0 32px;font-size:clamp(17px,1.9vw,21px);font-weight:400;line-height:1.6;
-  color:#3A413E;
-}
-.a9-close-links{
-  display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 36px;
-}
-.a9-link{
-  display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:4px 2px;
-  font-size:17px;font-weight:500;line-height:1.4;color:#6D4E0D;
-  text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;
-  transition:color .2s ease;
-}
-.a9-link:hover{color:#3F2B04}
-.a9-link:focus-visible{outline:2px solid #7A5910;outline-offset:4px;border-radius:4px}
-
-@media(max-width:768px){
-  .a9-hud{padding:64px 16px 0}
-  .a9-dots{display:none}
-  .a9-scene{padding:100px 18px 28px}
-  .a9-head{margin-bottom:14px}
-  .a9-item.featured{padding-left:12px}
-  .a9-q-btn{padding:14px 2px 14px 0;gap:12px}
-  .a9-q-main{gap:10px}
-  .a9-ans{padding:0 4px 16px 26px}
-}
-@media(max-width:359px),(max-height:670px){
-  .a9-scene{padding:92px 14px 20px}
-  .a9-cat-title{font-size:23px}
-  .a9-q-btn{padding:12px 2px 12px 0}
-  .a9-q-text{font-size:16px}
-  .a9-ans{padding:0 2px 14px 22px}
-}
-/* Prefers-Reduced-Motion: clean static stacked FAQ with working accordions */
 @media(prefers-reduced-motion:reduce){
-  section.act9-track{height:auto}
-  .act9-stage{position:relative;height:auto;overflow:visible;padding:72px clamp(20px,5vw,48px) 84px}
-  .a9-hud{position:relative;padding:0;margin:0 auto 28px;max-width:820px}
-  .a9-dots{display:none}
-  .a9-layers{position:relative;display:flex;flex-direction:column;gap:56px;max-width:820px;margin:0 auto;pointer-events:auto}
-  .a9-scene{position:relative;inset:auto;padding:0;opacity:1!important;transform:none!important;pointer-events:auto!important}
-  .a9-list{overflow:visible}
+  .a9-ans-wrap,.a9-chev,.a9-all svg{transition:none}
 }
 
 /* ===== Persistent Floating Desktop CTA (never obstructs mobile viewports) ===== */
@@ -3166,33 +3040,27 @@ html.lang-switching .fxr{transition:none!important}
     </div>
   </section>
 
-  <!-- ===== Act 9: Scene 09 — Frequently Asked Questions (Pure-Typography Sticky 4-Scene Interactive Accordion) ===== -->
-  <section class="act9-track" id="faq" aria-label="常見問題 — FAQ">
-    <div class="act9-stage" id="act9Stage">
-      <div class="a9-hud" aria-hidden="true">
-        <span class="a9-kicker"><span class="dot"></span><span data-i18n="act9.kicker">09 · 常見問題</span></span>
+  <!-- ===== Act 9: Scene 09 — FAQ (Open Apple-style editorial list, no scroll controller) ===== -->
+  <section class="act9-open" id="faq" aria-labelledby="a9Title">
+    <div class="a9-wrap">
+      <h2 class="a9-title" id="a9Title" data-i18n="act9.title">有問？有答。</h2>
+      <div class="a9-tools">
+        <button type="button" class="a9-all" id="a9All" aria-expanded="false" aria-controls="a9List">
+          <span class="a9-all-open" data-i18n="act9.expandAll">全部展開</span><span class="a9-all-close" data-i18n="act9.collapseAll">全部收合</span>
+          <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4.5 7.5 10 13l5.5-5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
       </div>
-
-      <div class="a9-layers" id="a9Layers">
-        <!-- Scene 1: FILES & EDITING (01–03) -->
-        <div class="a9-scene" id="a9Scene0" data-a9-scene="0">
-          <div class="a9-scene-in">
-            <header class="a9-head">
-              <span class="a9-cat-en" data-i18n="act9.s1.en">FILES &amp; EDITING</span>
-              <h2 class="a9-cat-title" data-i18n="act9.s1.title">檔案與編輯</h2>
-            </header>
-            <div class="a9-list" data-a9-group="1">
+      <div class="a9-list" id="a9List">
               <!-- Q01 (Subtle Champagne-Gold Feature Emphasis: Native Editable Text) -->
-              <div class="a9-item featured">
+              <div class="a9-item">
                 <button type="button" class="a9-q-btn" aria-expanded="false" aria-controls="a9Ans01" id="a9Btn01">
                   <span class="a9-q-main">
-                    <span class="a9-num">01</span>
                     <span class="a9-q-wrap">
                       <span class="a9-featured-pill" data-i18n="act9.q01.badge">原生可編輯文字</span>
                       <span class="a9-q-text" data-i18n="act9.q01.q">forScore 和 GoodNotes 裡的標註可以自行編輯嗎？</span>
                     </span>
                   </span>
-                  <span class="a9-plus" aria-hidden="true"></span>
+                  <span class="a9-chev" aria-hidden="true"><svg viewBox="0 0 20 20" width="20" height="20"><path d="M4.5 7.5 10 13l5.5-5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
                 </button>
                 <div class="a9-ans-wrap" id="a9Ans01" role="region" aria-labelledby="a9Btn01">
                   <div class="a9-ans-inner">
@@ -3214,10 +3082,9 @@ html.lang-switching .fxr{transition:none!important}
               <div class="a9-item">
                 <button type="button" class="a9-q-btn" aria-expanded="false" aria-controls="a9Ans02" id="a9Btn02">
                   <span class="a9-q-main">
-                    <span class="a9-num">02</span>
                     <span class="a9-q-text" data-i18n="act9.q02.q">我原本的手寫筆記和記號會被蓋掉嗎？</span>
                   </span>
-                  <span class="a9-plus" aria-hidden="true"></span>
+                  <span class="a9-chev" aria-hidden="true"><svg viewBox="0 0 20 20" width="20" height="20"><path d="M4.5 7.5 10 13l5.5-5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
                 </button>
                 <div class="a9-ans-wrap" id="a9Ans02" role="region" aria-labelledby="a9Btn02">
                   <div class="a9-ans-inner">
@@ -3232,10 +3099,9 @@ html.lang-switching .fxr{transition:none!important}
               <div class="a9-item">
                 <button type="button" class="a9-q-btn" aria-expanded="false" aria-controls="a9Ans03" id="a9Btn03">
                   <span class="a9-q-main">
-                    <span class="a9-num">03</span>
                     <span class="a9-q-text" data-i18n="act9.q03.q">PDF、forScore、GoodNotes 三種格式該怎麼選？</span>
                   </span>
-                  <span class="a9-plus" aria-hidden="true"></span>
+                  <span class="a9-chev" aria-hidden="true"><svg viewBox="0 0 20 20" width="20" height="20"><path d="M4.5 7.5 10 13l5.5-5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
                 </button>
                 <div class="a9-ans-wrap" id="a9Ans03" role="region" aria-labelledby="a9Btn03">
                   <div class="a9-ans-inner">
@@ -3250,26 +3116,14 @@ html.lang-switching .fxr{transition:none!important}
                   </div>
                 </div>
               </div>
-            </div>
-          </div>
-        </div>
 
-        <!-- Scene 2: USING THE SERVICE (04–07) -->
-        <div class="a9-scene" id="a9Scene1" data-a9-scene="1">
-          <div class="a9-scene-in">
-            <header class="a9-head">
-              <span class="a9-cat-en" data-i18n="act9.s2.en">USING THE SERVICE</span>
-              <h2 class="a9-cat-title" data-i18n="act9.s2.title">點數與使用方式</h2>
-            </header>
-            <div class="a9-list" data-a9-group="2">
               <!-- Q04 -->
               <div class="a9-item">
                 <button type="button" class="a9-q-btn" aria-expanded="false" aria-controls="a9Ans04" id="a9Btn04">
                   <span class="a9-q-main">
-                    <span class="a9-num">04</span>
                     <span class="a9-q-text" data-i18n="act9.q04.q">如果有些標註我想微調，可以自己修改嗎？</span>
                   </span>
-                  <span class="a9-plus" aria-hidden="true"></span>
+                  <span class="a9-chev" aria-hidden="true"><svg viewBox="0 0 20 20" width="20" height="20"><path d="M4.5 7.5 10 13l5.5-5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
                 </button>
                 <div class="a9-ans-wrap" id="a9Ans04" role="region" aria-labelledby="a9Btn04">
                   <div class="a9-ans-inner">
@@ -3284,10 +3138,9 @@ html.lang-switching .fxr{transition:none!important}
               <div class="a9-item">
                 <button type="button" class="a9-q-btn" aria-expanded="false" aria-controls="a9Ans05" id="a9Btn05">
                   <span class="a9-q-main">
-                    <span class="a9-num">05</span>
                     <span class="a9-q-text" data-i18n="act9.q05.q">我可以只選自己需要的標註項目嗎？</span>
                   </span>
-                  <span class="a9-plus" aria-hidden="true"></span>
+                  <span class="a9-chev" aria-hidden="true"><svg viewBox="0 0 20 20" width="20" height="20"><path d="M4.5 7.5 10 13l5.5-5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
                 </button>
                 <div class="a9-ans-wrap" id="a9Ans05" role="region" aria-labelledby="a9Btn05">
                   <div class="a9-ans-inner">
@@ -3302,10 +3155,9 @@ html.lang-switching .fxr{transition:none!important}
               <div class="a9-item">
                 <button type="button" class="a9-q-btn" aria-expanded="false" aria-controls="a9Ans06" id="a9Btn06">
                   <span class="a9-q-main">
-                    <span class="a9-num">06</span>
                     <span class="a9-q-text" data-i18n="act9.q06.q">一次上傳多頁樂譜時，點數是怎麼計算的？</span>
                   </span>
-                  <span class="a9-plus" aria-hidden="true"></span>
+                  <span class="a9-chev" aria-hidden="true"><svg viewBox="0 0 20 20" width="20" height="20"><path d="M4.5 7.5 10 13l5.5-5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
                 </button>
                 <div class="a9-ans-wrap" id="a9Ans06" role="region" aria-labelledby="a9Btn06">
                   <div class="a9-ans-inner">
@@ -3320,10 +3172,9 @@ html.lang-switching .fxr{transition:none!important}
               <div class="a9-item">
                 <button type="button" class="a9-q-btn" aria-expanded="false" aria-controls="a9Ans07" id="a9Btn07">
                   <span class="a9-q-main">
-                    <span class="a9-num">07</span>
                     <span class="a9-q-text" data-i18n="act9.q07.q">購買的點數會有使用期限嗎？</span>
                   </span>
-                  <span class="a9-plus" aria-hidden="true"></span>
+                  <span class="a9-chev" aria-hidden="true"><svg viewBox="0 0 20 20" width="20" height="20"><path d="M4.5 7.5 10 13l5.5-5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
                 </button>
                 <div class="a9-ans-wrap" id="a9Ans07" role="region" aria-labelledby="a9Btn07">
                   <div class="a9-ans-inner">
@@ -3333,26 +3184,14 @@ html.lang-switching .fxr{transition:none!important}
                   </div>
                 </div>
               </div>
-            </div>
-          </div>
-        </div>
 
-        <!-- Scene 3: PRIVACY & SUPPORT (08–10) -->
-        <div class="a9-scene" id="a9Scene2" data-a9-scene="2">
-          <div class="a9-scene-in">
-            <header class="a9-head">
-              <span class="a9-cat-en" data-i18n="act9.s3.en">PRIVACY &amp; SUPPORT</span>
-              <h2 class="a9-cat-title" data-i18n="act9.s3.title">隱私與客戶支援</h2>
-            </header>
-            <div class="a9-list" data-a9-group="3">
               <!-- Q08 -->
               <div class="a9-item">
                 <button type="button" class="a9-q-btn" aria-expanded="false" aria-controls="a9Ans08" id="a9Btn08">
                   <span class="a9-q-main">
-                    <span class="a9-num">08</span>
                     <span class="a9-q-text" data-i18n="act9.q08.q">別人會看到我上傳的樂譜嗎？</span>
                   </span>
-                  <span class="a9-plus" aria-hidden="true"></span>
+                  <span class="a9-chev" aria-hidden="true"><svg viewBox="0 0 20 20" width="20" height="20"><path d="M4.5 7.5 10 13l5.5-5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
                 </button>
                 <div class="a9-ans-wrap" id="a9Ans08" role="region" aria-labelledby="a9Btn08">
                   <div class="a9-ans-inner">
@@ -3374,10 +3213,9 @@ html.lang-switching .fxr{transition:none!important}
               <div class="a9-item">
                 <button type="button" class="a9-q-btn" aria-expanded="false" aria-controls="a9Ans09" id="a9Btn09">
                   <span class="a9-q-main">
-                    <span class="a9-num">09</span>
                     <span class="a9-q-text" data-i18n="act9.q09.q">手機、iPad 或電腦都可以正常使用嗎？</span>
                   </span>
-                  <span class="a9-plus" aria-hidden="true"></span>
+                  <span class="a9-chev" aria-hidden="true"><svg viewBox="0 0 20 20" width="20" height="20"><path d="M4.5 7.5 10 13l5.5-5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
                 </button>
                 <div class="a9-ans-wrap" id="a9Ans09" role="region" aria-labelledby="a9Btn09">
                   <div class="a9-ans-inner">
@@ -3392,10 +3230,9 @@ html.lang-switching .fxr{transition:none!important}
               <div class="a9-item">
                 <button type="button" class="a9-q-btn" aria-expanded="false" aria-controls="a9Ans10" id="a9Btn10">
                   <span class="a9-q-main">
-                    <span class="a9-num">10</span>
                     <span class="a9-q-text" data-i18n="act9.q10.q">使用過程中遇到問題該怎麼聯絡？</span>
                   </span>
-                  <span class="a9-plus" aria-hidden="true"></span>
+                  <span class="a9-chev" aria-hidden="true"><svg viewBox="0 0 20 20" width="20" height="20"><path d="M4.5 7.5 10 13l5.5-5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
                 </button>
                 <div class="a9-ans-wrap" id="a9Ans10" role="region" aria-labelledby="a9Btn10">
                   <div class="a9-ans-inner">
@@ -3405,30 +3242,14 @@ html.lang-switching .fxr{transition:none!important}
                   </div>
                 </div>
               </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Scene 4: Closing Composition (STILL HAVE QUESTIONS?) -->
-        <div class="a9-scene" id="a9Scene3" data-a9-scene="3">
-          <div class="a9-scene-in a9-close">
-            <span class="a9-cat-en">STILL HAVE QUESTIONS?</span>
-            <h2 class="a9-close-title" data-i18n="act9.close.title">還有其他問題嗎？</h2>
-            <p class="a9-close-sub" data-i18n="act9.close.sub">我們很樂意為你解答。</p>
-            <div class="a9-close-links">
-              <a class="a9-link" href="support/" data-i18n="act9.close.support">前往客服專區 →</a>
-              <a class="a9-link" href="mailto:hello@mrkscores.com" data-i18n="act9.close.email">寄信給我們 →</a>
-            </div>
-          </div>
-        </div>
       </div>
-
-      <!-- 4 Minimal Progress Dots -->
-      <div class="a9-dots" role="tablist" aria-label="常見問題章節進度">
-        <button type="button" data-act9-jump="0.09" aria-label="檔案與編輯 (01–03)" aria-current="step"></button>
-        <button type="button" data-act9-jump="0.39" aria-label="點數與使用方式 (04–07)"></button>
-        <button type="button" data-act9-jump="0.69" aria-label="隱私與客戶支援 (08–10)"></button>
-        <button type="button" data-act9-jump="0.93" aria-label="還有其他問題"></button>
+      <div class="a9-close">
+        <h3 class="a9-close-title" data-i18n="act9.close.title">還有其他問題嗎？</h3>
+        <p class="a9-close-sub" data-i18n="act9.close.sub">我們很樂意為你解答。</p>
+        <div class="a9-close-links">
+          <a class="a9-link" href="support/" data-i18n="act9.close.support">前往客服專區 →</a>
+          <a class="a9-link" href="mailto:hello@mrkscores.com" data-i18n="act9.close.email">寄信給我們 →</a>
+        </div>
       </div>
     </div>
   </section>
@@ -5952,113 +5773,36 @@ fetch('content.json?v=20261231',{cache:'no-cache'}).then(function(r){return r.ok
     renderAct8(act8Cur);
   }
 
-  // ===== Act 9: Scene 09 — FAQ (Pure-Typography Sticky 4-Scene Interactive Accordion) =====
+  // ===== Act 9: Scene 09 — FAQ (Open Apple-style list; independent toggles + 全部展開) =====
   var act9=document.getElementById('faq');
-  var a9Scenes=act9?[].slice.call(act9.querySelectorAll('[data-a9-scene]')):[];
-  var a9Btns=act9?[].slice.call(act9.querySelectorAll('[data-act9-jump]')):[];
-  var act9InView=false, act9Manual=null, act9Cur=0, act9Target=0, act9Raf=0;
-  // [inStart, inEnd, outStart, outEnd] for 3 FAQ groups + Closing composition
-  var A9_WIN=[
-    [0.00, 0.05, 0.24, 0.30], // Scene 1: FILES & EDITING (01–03)
-    [0.28, 0.34, 0.54, 0.60], // Scene 2: USING THE SERVICE (04–07)
-    [0.58, 0.64, 0.80, 0.86], // Scene 3: PRIVACY & SUPPORT (08–10)
-    [0.84, 0.90, 1.10, 1.20]  // Scene 4: Closing — STILL HAVE QUESTIONS? (holds calmly to 1.00)
-  ];
-
-  // Single-open-per-scene Accordion interaction (works identically in scroll mode & reduced-motion mode)
   if(act9){
-    act9.querySelectorAll('.a9-q-btn').forEach(function(btn){
-      btn.addEventListener('click',function(){
-        var item=btn.closest('.a9-item');
-        var list=btn.closest('.a9-list');
-        if(!item||!list)return;
-        var willOpen=!item.classList.contains('open');
-        list.querySelectorAll('.a9-item.open').forEach(function(other){
-          if(other!==item){
-            other.classList.remove('open');
-            var ob=other.querySelector('.a9-q-btn');
-            if(ob)ob.setAttribute('aria-expanded','false');
-          }
-        });
-        item.classList.toggle('open', willOpen);
-        btn.setAttribute('aria-expanded', willOpen?'true':'false');
+    var a9Items=[].slice.call(act9.querySelectorAll('.a9-item'));
+    var a9All=document.getElementById('a9All');
+    function a9Set(item,open){
+      item.classList.toggle('open',open);
+      var b=item.querySelector('.a9-q-btn');
+      if(b)b.setAttribute('aria-expanded',open?'true':'false');
+    }
+    function a9SyncAll(){
+      if(!a9All)return;
+      var allOpen=a9Items.every(function(it){return it.classList.contains('open');});
+      a9All.setAttribute('aria-expanded',allOpen?'true':'false');
+    }
+    a9Items.forEach(function(item){
+      var b=item.querySelector('.a9-q-btn');
+      if(!b)return;
+      b.addEventListener('click',function(){
+        a9Set(item,!item.classList.contains('open'));
+        a9SyncAll();
       });
     });
-  }
-
-  function renderAct9(p){
-    if(!act9||reduced)return;
-    p=clamp01(p);
-    var vh=window.innerHeight||720;
-    for(var i=0;i<a9Scenes.length;i++){
-      var w=A9_WIN[i];
-      var inU=i===0 ? (0.50 + 0.50*seg(p, w[0], w[1])) : seg(p, w[0], w[1]);
-      var outU=i===3 ? 0 : seg(p, w[2], w[3]);
-      var op=inU*(1-outU);
-      var y=i===0
-        ? ((1-seg(p, w[0], w[1]))*0.08 - outU*0.28)*vh
-        : ((1-inU)*0.36 - outU*0.28)*vh;
-      var el=a9Scenes[i];
-      el.style.opacity=op.toFixed(3);
-      el.style.transform='translate3d(0,'+y.toFixed(1)+'px,0)';
-      el.classList.toggle('active', op>0.45);
+    if(a9All){
+      a9All.addEventListener('click',function(){
+        var open=a9All.getAttribute('aria-expanded')!=='true';
+        a9Items.forEach(function(it){a9Set(it,open);});
+        a9SyncAll();
+      });
     }
-    var active=p<0.29?0:p<0.59?1:p<0.85?2:3;
-    a9Btns.forEach(function(b,idx){
-      if(idx===active)b.setAttribute('aria-current','step');
-      else b.removeAttribute('aria-current');
-    });
-  }
-
-  function readAct9P(){
-    if(!act9)return 0;
-    var r=act9.getBoundingClientRect();
-    var total=Math.max(1, act9.offsetHeight - window.innerHeight);
-    return clamp01(-r.top / total);
-  }
-  function act9Tick(){
-    act9Raf=0;
-    if(act9Manual!==null){renderAct9(act9Manual);return;}
-    var diff=act9Target-act9Cur;
-    if(Math.abs(diff)<0.0005){
-      act9Cur=act9Target;
-      renderAct9(act9Cur);
-      return;
-    }
-    var step=diff*0.24;
-    if(Math.abs(step)>0.065)step=(step>0?1:-1)*0.065;
-    act9Cur+=step;
-    renderAct9(act9Cur);
-    act9Raf=requestAnimationFrame(act9Tick);
-  }
-  function kickAct9(){
-    if(!act9Raf && !reduced && act9)act9Raf=requestAnimationFrame(act9Tick);
-  }
-
-  a9Btns.forEach(function(btn){
-    btn.addEventListener('click',function(){
-      if(!act9)return;
-      var jp=parseFloat(btn.getAttribute('data-act9-jump'))||0;
-      var maxS=Math.max(1, act9.offsetHeight - window.innerHeight);
-      window.scrollTo({top:act9.offsetTop + jp*maxS, behavior:'smooth'});
-    });
-  });
-
-  if(act9 && 'IntersectionObserver' in window){
-    new IntersectionObserver(function(es){
-      act9InView=es[0].isIntersecting;
-      if(act9InView){act9Target=readAct9P();kickAct9();}
-    },{rootMargin:'600px'}).observe(act9);
-  }
-
-  if(q2.get('act9P')!==null && act9){
-    act9Manual=clamp01(parseFloat(q2.get('act9P'))||0);
-    act9Cur=act9Manual;
-    renderAct9(act9Cur);
-  }else if(act9 && !reduced){
-    act9Target=readAct9P();
-    act9Cur=act9Target;
-    renderAct9(act9Cur);
   }
 
   function onScroll(){
@@ -6091,10 +5835,6 @@ fetch('content.json?v=20261231',{cache:'no-cache'}).then(function(r){return r.ok
       act8Target=readAct8P();
       if(act8InView)kickAct8();
     }
-    if(act9 && !reduced && act9Manual===null){
-      act9Target=readAct9P();
-      if(act9InView)kickAct9();
-    }
   }
   window.addEventListener('scroll', onScroll, {passive:true});
   window.addEventListener('resize', function(){
@@ -6106,7 +5846,6 @@ fetch('content.json?v=20261231',{cache:'no-cache'}).then(function(r){return r.ok
     if(act6&&!reduced){resizeA6Canvas();renderAct6(act6Manual!==null?act6Manual:readAct6P());}
     if(act7&&!reduced){measureAct7Bio();renderAct7(act7Manual!==null?act7Manual:readAct7P());}
     if(act8&&!reduced){renderAct8(act8Manual!==null?act8Manual:readAct8P());}
-    if(act9&&!reduced){renderAct9(act9Manual!==null?act9Manual:readAct9P());}
   });
   syncChrome();
 })();
