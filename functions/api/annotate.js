@@ -11,7 +11,7 @@
 //   1. R2 binding FONTS 的 NotoSansSC-Regular.ttf / NotoSansTC-Regular.ttf（建議）
 //   2. 靜態資產 /assets/fonts/NotoSans{SC,TC}-Regular.ttf
 //   3. env FONT_SC_URL / FONT_TC_URL
-// 水印：靜態資產 /assets/watermark-mrk.png（37% alpha 已烘入 PNG）
+// 水印：靜態資產 /assets/watermark-mrk.png?v=2（37% alpha 已烘入 PNG）
 
 import { PDFLib, fontkit } from '../_lib/vendor.js';
 import { annotatePdf } from '../_lib/annotate-core.js';
@@ -88,7 +88,7 @@ export async function onRequestPost({ request, env }) {
 
   let watermarkBytes = null;
   if (body.watermark !== false && env.ASSETS) {
-    const res = await env.ASSETS.fetch(new URL('/assets/watermark-mrk.png', request.url));
+    const res = await env.ASSETS.fetch(new URL('/assets/watermark-mrk.png?v=2', request.url));
     if (res.ok) watermarkBytes = new Uint8Array(await res.arrayBuffer());
   }
   try {
