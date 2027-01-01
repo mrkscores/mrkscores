@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
+<meta name="theme-color" id="metaThemeColor" content="#061A13">
 <link rel="icon" type="image/svg+xml" href="assets/brand/mrk-mark.svg?v=20261230">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/brand/favicon-192.png?v=20261230">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/brand/apple-touch-icon.png?v=20261230">
@@ -3993,6 +3994,8 @@ fetch('content.json?v=20261231',{cache:'no-cache'}).then(function(r){return r.ok
   var cineTrack=document.getElementById('cineTrack');
   var finalSec=document.getElementById('act10')||document.querySelector('.final');
   var floatCta=document.getElementById('floatCta');
+  var metaTheme=document.getElementById('metaThemeColor');
+  var lastThemeDark=null;
 
   function clamp01(v){return v<0?0:v>1?1:v;}
   function easeIO(u){u=clamp01(u);return u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;}
@@ -4007,6 +4010,12 @@ fetch('content.json?v=20261231',{cache:'no-cache'}).then(function(r){return r.ok
     var qs=new URLSearchParams(location.search);
     if(qs.get('cineP')!==null||qs.get('act2P')!==null||qs.get('act3P')!==null||qs.get('act4P')!==null||qs.get('act5P')!==null||qs.get('act6P')!==null||qs.get('act7P')!==null||qs.get('act10P')!==null)overDark=true;
     document.body.classList.toggle('over-cine', overDark);
+    if(overDark!==lastThemeDark){
+      lastThemeDark=overDark;
+      var tc=overDark?'#061A13':'#FFFFFF';
+      if(metaTheme)metaTheme.setAttribute('content', tc);
+      document.documentElement.style.backgroundColor=tc;
+    }
 
     if(floatCta && cineTrack){
       var cr=cineTrack.getBoundingClientRect();
