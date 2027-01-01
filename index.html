@@ -4013,8 +4013,13 @@ fetch('content.json?v=20261231',{cache:'no-cache'}).then(function(r){return r.ok
     if(overDark!==lastThemeDark){
       lastThemeDark=overDark;
       var tc=overDark?'#061A13':'#FFFFFF';
-      if(metaTheme)metaTheme.setAttribute('content', tc);
+      if(metaTheme && metaTheme.parentNode)metaTheme.parentNode.removeChild(metaTheme);
+      var nm=document.createElement('meta');
+      nm.name='theme-color';nm.id='metaThemeColor';nm.content=tc;
+      document.head.appendChild(nm);
+      metaTheme=nm;
       document.documentElement.style.backgroundColor=tc;
+      document.body.style.backgroundColor=tc;
     }
 
     if(floatCta && cineTrack){
