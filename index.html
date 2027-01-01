@@ -1684,6 +1684,138 @@ html[lang="en"] .a7-name{letter-spacing:.06em}
   .a7-static-bio p.a7-bio-turn{color:#F7D46F;font-weight:500}
 }
 
+/* ===== Act 8: Scene 08 — Privacy & Trust (Pearl White / Soft Ivory, Fixed 2/3 Looping Video + 1/3 Bottom Caption Stage) ===== */
+section.act8-track{
+  position:relative;width:100%;height:600svh;padding:0!important;margin:0;
+  background:#F7F5F0;color:#1A1D1C;
+  border-top:1px solid rgba(122,89,16,.14);
+}
+@media(max-width:768px){section.act8-track{height:580svh}}
+.act8-stage{
+  position:sticky;top:0;width:100%;height:100svh;overflow:hidden;
+  display:flex;flex-direction:column;
+  background:radial-gradient(ellipse 90% 70% at 50% 34%,#FAF8F4 0%,#F2EFE8 58%,#EBE6DD 100%);
+  isolation:isolate;
+}
+/* Subtle top chapter pill in frosted pearl */
+.a8-hud{
+  position:absolute;top:0;left:0;right:0;z-index:12;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:74px clamp(16px,3.6vw,44px) 0;pointer-events:none;
+}
+.a8-kicker{
+  display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;
+  background:rgba(250,248,244,.86);border:1px solid rgba(122,89,16,.20);
+  font-size:14px;font-weight:500;line-height:1.3;color:#2A2E2C;
+  box-shadow:0 4px 16px rgba(26,29,28,.05);
+}
+.a8-kicker .dot{width:7px;height:7px;border-radius:50%;background:#B68928}
+
+/* Upper two-thirds: fixed, continuously looping pearl-white HTML5 video (independent of scroll) */
+.a8-media-zone{
+  position:relative;flex:0 0 67svh;height:67svh;width:100%;
+  display:flex;align-items:center;justify-content:center;
+  padding:76px clamp(18px,4vw,56px) 10px;overflow:hidden;z-index:2;
+}
+.a8-video-shell{
+  position:relative;height:100%;max-height:100%;aspect-ratio:16 / 9;max-width:100%;
+  border-radius:18px;overflow:hidden;
+  background:#E8E3DA;
+  border:1px solid rgba(152,142,126,.28);
+  box-shadow:0 24px 64px rgba(34,30,24,.09),0 2px 10px rgba(34,30,24,.04);
+}
+.a8-video{
+  width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block;
+}
+.a8-poster-static{
+  display:none;width:100%;height:100%;object-fit:cover;display:none;
+}
+
+/* Lower one-third: strictly <= 33svh dedicated editorial caption zone */
+.a8-text-zone{
+  position:relative;flex:0 0 33svh;height:33svh;max-height:33svh;width:100%;
+  overflow:hidden;z-index:6;
+  background:linear-gradient(180deg,rgba(247,245,240,0) 0%,rgba(247,245,240,.90) 16%,#F7F5F0 100%);
+}
+.a8-scene{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:12px clamp(20px,6vw,72px) max(18px,env(safe-area-inset-bottom));
+  text-align:center;opacity:0;pointer-events:none;
+  will-change:transform,opacity;
+}
+.a8-scene.interactive{pointer-events:auto}
+.a8-tag{
+  margin:0 0 8px;font-size:14px;font-weight:600;line-height:1.35;
+  color:#7A5910;letter-spacing:0;
+}
+html[lang="en"] .a8-tag{letter-spacing:.16em;text-transform:uppercase}
+.a8-title{
+  margin:0 0 8px;font-size:clamp(22px,3vw,36px);font-weight:600;line-height:1.22;
+  color:#1A1D1C;letter-spacing:0;text-wrap:balance;max-width:28ch;
+}
+html[lang="en"] .a8-title{letter-spacing:-.015em}
+.a8-body{
+  margin:0;font-size:clamp(16px,1.45vw,18px);font-weight:400;line-height:1.58;
+  color:#3A413E;max-width:44ch;text-wrap:balance;
+}
+.a8-policy-link{
+  display:inline-flex;align-items:center;gap:6px;margin-top:8px;min-height:44px;padding:0 4px;
+  font-size:16px;font-weight:500;line-height:1.4;color:#6D4E0D;
+  text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;
+}
+.a8-policy-link:hover{color:#4D3607}
+
+/* Right-side minimal 6-dot progress indicator (frosted silver + champagne gold) */
+.a8-dots{
+  position:absolute;right:clamp(14px,2.2vw,28px);top:50%;transform:translate3d(0,-50%,0);
+  z-index:14;display:flex;flex-direction:column;gap:10px;
+}
+.a8-dots button{
+  width:10px;height:10px;padding:0;border-radius:50%;cursor:pointer;
+  border:1px solid rgba(122,89,16,.44);background:rgba(26,29,28,.12);
+  transition:transform .25s ease,background .25s ease,border-color .25s ease;
+}
+.a8-dots button[aria-current="step"]{
+  background:#7A5910;border-color:#7A5910;transform:scale(1.35);
+}
+
+@media(max-width:768px){
+  .a8-hud{padding:64px 16px 0}
+  .a8-dots{display:none}
+  .a8-media-zone{flex:0 0 66svh;height:66svh;padding:64px 0 0}
+  .a8-video-shell{width:100%;height:100%;aspect-ratio:auto;border-radius:0;border:0;box-shadow:none}
+  .a8-media-zone::after{
+    content:"";position:absolute;left:0;right:0;bottom:0;height:44px;pointer-events:none;
+    background:linear-gradient(180deg,rgba(247,245,240,0) 0%,#F7F5F0 100%);
+  }
+  .a8-text-zone{flex:0 0 34svh;height:34svh;max-height:34svh}
+  .a8-scene{padding:10px 20px max(16px,env(safe-area-inset-bottom))}
+  .a8-title{font-size:clamp(21px,5.8vw,28px);margin-bottom:6px}
+  .a8-body{font-size:16px;line-height:1.52}
+}
+@media(max-width:359px),(max-height:670px){
+  .a8-scene{padding:6px 14px max(10px,env(safe-area-inset-bottom))}
+  .a8-tag{margin-bottom:4px}
+  .a8-title{font-size:20px;margin-bottom:4px}
+  .a8-body{font-size:16px;line-height:1.48}
+  .a8-policy-link{margin-top:2px;min-height:38px}
+}
+/* Prefers-Reduced-Motion: calm static pearl-white editorial stack with poster */
+@media(prefers-reduced-motion:reduce){
+  section.act8-track{height:auto}
+  .act8-stage{position:relative;height:auto;overflow:visible;padding:72px clamp(20px,5vw,48px) 84px;gap:28px;align-items:center}
+  .a8-hud{position:relative;padding:0;max-width:860px;width:100%}
+  .a8-dots{display:none}
+  .a8-media-zone{flex:none;height:auto;padding:0;width:100%;max-width:860px}
+  .a8-media-zone::after{display:none}
+  .a8-video-shell{width:100%;height:auto;aspect-ratio:16 / 9;border-radius:16px;border:1px solid rgba(152,142,126,.28)}
+  .a8-video{display:none}
+  .a8-poster-static{display:block}
+  .a8-text-zone{flex:none;height:auto;max-height:none;overflow:visible;background:none;width:100%;max-width:720px;display:flex;flex-direction:column;gap:32px;padding-top:12px}
+  .a8-scene{position:relative;inset:auto;padding:0;opacity:1!important;transform:none!important;pointer-events:auto!important;text-align:left;align-items:flex-start}
+}
+
 /* ===== Persistent Floating Desktop CTA (never obstructs mobile viewports) ===== */
 .float-cta{
   position:fixed;right:24px;bottom:24px;z-index:55;
@@ -2753,6 +2885,81 @@ html.lang-switching .fxr{transition:none!important}
             </div>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Act 8: Scene 08 — Privacy & Trust (Pearl White / Soft Ivory, Fixed Looping Video + Bottom 1/3 Captions) ===== -->
+  <section class="act8-track" id="privacyTrust" aria-label="隱私與信任 — 你的樂譜，只屬於你">
+    <div class="act8-stage" id="act8Stage">
+      <div class="a8-hud" aria-hidden="true">
+        <span class="a8-kicker"><span class="dot"></span><span data-i18n="act8.kicker">08 · 隱私與信任</span></span>
+      </div>
+
+      <!-- Upper two-thirds: fixed, continuously looping original HTML5 video (independent of scroll) -->
+      <div class="a8-media-zone">
+        <div class="a8-video-shell">
+          <video class="a8-video" id="a8Video" autoplay muted loop playsinline preload="auto" poster="assets/act8/privacy-poster.webp?v=20261231" disablepictureinpicture aria-hidden="true">
+            <source src="assets/act8/privacy-loop.mp4?v=20261231" type="video/mp4">
+          </video>
+          <img class="a8-poster-static" src="assets/act8/privacy-poster.webp?v=20261231" width="1280" height="720" alt="" loading="lazy" aria-hidden="true">
+        </div>
+      </div>
+
+      <!-- Lower one-third (max 33svh): 6 scroll-driven bottom-to-top editorial privacy beats -->
+      <div class="a8-text-zone" id="a8TextZone">
+        <!-- Beat 0: Opening -->
+        <div class="a8-scene" id="a8Scene0" data-a8-scene="0">
+          <span class="a8-tag" data-i18n="act8.s0.tag">YOUR MUSIC STAYS YOURS</span>
+          <h2 class="a8-title" data-i18n="act8.s0.title">你的樂譜，只屬於你。</h2>
+          <p class="a8-body" data-i18n="act8.s0.body">每一份樂譜都值得最安靜的守護。</p>
+        </div>
+
+        <!-- Beat 1: 密 — Encrypted -->
+        <div class="a8-scene" id="a8Scene1" data-a8-scene="1">
+          <span class="a8-tag" data-i18n="act8.s1.tag">01 · 密</span>
+          <h3 class="a8-title" data-i18n="act8.s1.title">全程加密保護</h3>
+          <p class="a8-body" data-i18n="act8.s1.body">從上傳到下載，樂譜皆透過加密通道傳輸與存放。</p>
+        </div>
+
+        <!-- Beat 2: 自 — Automated -->
+        <div class="a8-scene" id="a8Scene2" data-a8-scene="2">
+          <span class="a8-tag" data-i18n="act8.s2.tag">02 · 自</span>
+          <h3 class="a8-title" data-i18n="act8.s2.title">純自動化處理</h3>
+          <p class="a8-body" data-i18n="act8.s2.body">系統自動完成標註，流程不經人工逐份翻閱。</p>
+        </div>
+
+        <!-- Beat 3: 控 — Control -->
+        <div class="a8-scene" id="a8Scene3" data-a8-scene="3">
+          <span class="a8-tag" data-i18n="act8.s3.tag">03 · 控</span>
+          <h3 class="a8-title" data-i18n="act8.s3.title">樂譜自主權</h3>
+          <p class="a8-body" data-i18n="act8.s3.body">你的樂譜，你決定去留。完成下載後，可隨時從系統刪除。</p>
+        </div>
+
+        <!-- Beat 4: 付 — Stripe Payment -->
+        <div class="a8-scene" id="a8Scene4" data-a8-scene="4">
+          <span class="a8-tag" data-i18n="act8.s4.tag">04 · 付</span>
+          <h3 class="a8-title" data-i18n="act8.s4.title">國際金流結帳</h3>
+          <p class="a8-body" data-i18n="act8.s4.body">交易交由 Stripe 處理，本站不經手也不儲存卡號。</p>
+        </div>
+
+        <!-- Beat 5: Closing + Real Privacy Policy Link -->
+        <div class="a8-scene" id="a8Scene5" data-a8-scene="5">
+          <span class="a8-tag" data-i18n="act8.s5.tag">PEACE OF MIND</span>
+          <h3 class="a8-title" data-i18n="act8.s5.title">你的音樂。你的作品。你的掌控。</h3>
+          <p class="a8-body" data-i18n="act8.s5.body">多一分安心，讓你全心投入音樂本身。</p>
+          <a class="a8-policy-link" href="privacy/" data-i18n="act8.s5.link">閱讀完整隱私政策 →</a>
+        </div>
+      </div>
+
+      <!-- 6 Minimal Progress Dots -->
+      <div class="a8-dots" role="tablist" aria-label="隱私與信任章節進度">
+        <button type="button" data-act8-jump="0.06" aria-label="你的樂譜，只屬於你" aria-current="step"></button>
+        <button type="button" data-act8-jump="0.24" aria-label="01 · 密 全程加密保護"></button>
+        <button type="button" data-act8-jump="0.41" aria-label="02 · 自 純自動化處理"></button>
+        <button type="button" data-act8-jump="0.58" aria-label="03 · 控 樂譜自主權"></button>
+        <button type="button" data-act8-jump="0.75" aria-label="04 · 付 國際金流結帳"></button>
+        <button type="button" data-act8-jump="0.93" aria-label="隱私與掌控"></button>
       </div>
     </div>
   </section>
@@ -5582,6 +5789,108 @@ fetch('content.json?v=20261231',{cache:'no-cache'}).then(function(r){return r.ok
     renderAct7(act7Cur);
   }
 
+  // ===== Act 8: Scene 08 — Privacy & Trust (Fixed Independent Looping Video + 6 Bottom-1/3 Scroll Beats) =====
+  var act8=document.getElementById('privacyTrust');
+  var a8Video=document.getElementById('a8Video');
+  var a8Scenes=act8?[].slice.call(act8.querySelectorAll('[data-a8-scene]')):[];
+  var a8Btns=act8?[].slice.call(act8.querySelectorAll('[data-act8-jump]')):[];
+  var act8InView=false, act8Manual=null, act8Cur=0, act8Target=0, act8Raf=0;
+  // [inStart, inEnd, outStart, outEnd] for 6 calm editorial beats inside the bottom 1/3 caption zone
+  var A8_WIN=[
+    [0.00, 0.04, 0.13, 0.18], // 0: Opening — YOUR MUSIC STAYS YOURS.
+    [0.16, 0.22, 0.30, 0.35], // 1: 01 · 密 — Encrypted
+    [0.33, 0.39, 0.47, 0.52], // 2: 02 · 自 — Automated
+    [0.50, 0.56, 0.64, 0.69], // 3: 03 · 控 — Control
+    [0.67, 0.73, 0.81, 0.86], // 4: 04 · 付 — Stripe Payment
+    [0.84, 0.90, 1.10, 1.20]  // 5: Closing + Privacy Policy link (holds calmly to 1.00)
+  ];
+
+  function renderAct8(p){
+    if(!act8||reduced)return;
+    p=clamp01(p);
+    var zoneH=Math.max(180, (window.innerHeight||720)*0.33);
+    for(var i=0;i<a8Scenes.length;i++){
+      var w=A8_WIN[i];
+      var inU=i===0 ? (0.55 + 0.45*seg(p, w[0], w[1])) : seg(p, w[0], w[1]);
+      var outU=i===5 ? 0 : seg(p, w[2], w[3]);
+      var op=inU*(1-outU);
+      var y=i===0
+        ? ((1-seg(p, w[0], w[1]))*22 - outU*zoneH*0.32)
+        : ((1-inU)*zoneH*0.44 - outU*zoneH*0.32);
+      var el=a8Scenes[i];
+      el.style.opacity=op.toFixed(3);
+      el.style.transform='translate3d(0,'+y.toFixed(1)+'px,0)';
+      if(i===5)el.classList.toggle('interactive', op>0.4);
+    }
+    var active=p<0.17?0:p<0.34?1:p<0.51?2:p<0.68?3:p<0.85?4:5;
+    a8Btns.forEach(function(b,idx){
+      if(idx===active)b.setAttribute('aria-current','step');
+      else b.removeAttribute('aria-current');
+    });
+  }
+
+  function readAct8P(){
+    if(!act8)return 0;
+    var r=act8.getBoundingClientRect();
+    var total=Math.max(1, act8.offsetHeight - window.innerHeight);
+    return clamp01(-r.top / total);
+  }
+  function act8Tick(){
+    act8Raf=0;
+    if(act8Manual!==null){renderAct8(act8Manual);return;}
+    var diff=act8Target-act8Cur;
+    if(Math.abs(diff)<0.0005){
+      act8Cur=act8Target;
+      renderAct8(act8Cur);
+      return;
+    }
+    var step=diff*0.24;
+    if(Math.abs(step)>0.065)step=(step>0?1:-1)*0.065;
+    act8Cur+=step;
+    renderAct8(act8Cur);
+    act8Raf=requestAnimationFrame(act8Tick);
+  }
+  function kickAct8(){
+    if(!act8Raf && !reduced && act8)act8Raf=requestAnimationFrame(act8Tick);
+  }
+
+  a8Btns.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      if(!act8)return;
+      var jp=parseFloat(btn.getAttribute('data-act8-jump'))||0;
+      var maxS=Math.max(1, act8.offsetHeight - window.innerHeight);
+      window.scrollTo({top:act8.offsetTop + jp*maxS, behavior:'smooth'});
+    });
+  });
+
+  if(a8Video && reduced){
+    try{a8Video.pause();}catch(e){}
+  }
+
+  if(act8 && 'IntersectionObserver' in window){
+    new IntersectionObserver(function(es){
+      act8InView=es[0].isIntersecting;
+      if(act8InView){
+        if(a8Video && !reduced && a8Video.paused){
+          var pr=a8Video.play();
+          if(pr && pr.catch)pr.catch(function(){});
+        }
+        act8Target=readAct8P();
+        kickAct8();
+      }
+    },{rootMargin:'600px'}).observe(act8);
+  }
+
+  if(q2.get('act8P')!==null && act8){
+    act8Manual=clamp01(parseFloat(q2.get('act8P'))||0);
+    act8Cur=act8Manual;
+    renderAct8(act8Cur);
+  }else if(act8 && !reduced){
+    act8Target=readAct8P();
+    act8Cur=act8Target;
+    renderAct8(act8Cur);
+  }
+
   function onScroll(){
     syncChrome();
     if(act2 && !reduced && act2Manual===null){
@@ -5608,6 +5917,10 @@ fetch('content.json?v=20261231',{cache:'no-cache'}).then(function(r){return r.ok
       act7Target=readAct7P();
       if(act7InView)kickAct7();
     }
+    if(act8 && !reduced && act8Manual===null){
+      act8Target=readAct8P();
+      if(act8InView)kickAct8();
+    }
   }
   window.addEventListener('scroll', onScroll, {passive:true});
   window.addEventListener('resize', function(){
@@ -5618,6 +5931,7 @@ fetch('content.json?v=20261231',{cache:'no-cache'}).then(function(r){return r.ok
     if(act5&&!reduced){resizeA5Canvas();renderAct5(act5Manual!==null?act5Manual:readAct5P());}
     if(act6&&!reduced){resizeA6Canvas();renderAct6(act6Manual!==null?act6Manual:readAct6P());}
     if(act7&&!reduced){measureAct7Bio();renderAct7(act7Manual!==null?act7Manual:readAct7P());}
+    if(act8&&!reduced){renderAct8(act8Manual!==null?act8Manual:readAct8P());}
   });
   syncChrome();
 })();

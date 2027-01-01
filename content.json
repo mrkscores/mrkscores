@@ -42,6 +42,10 @@
       "label": "第七幕：幕後創辦人（陳亭屹）"
     },
     {
+      "id": "act8",
+      "label": "第八幕：隱私與信任（你的樂譜，只屬於你）"
+    },
+    {
       "id": "colors",
       "label": "02 四色解法"
     },
@@ -1274,6 +1278,146 @@
       "tc": "Mr. K Scores 創辦人陳亭屹（Ting-Yi Chen）肖像",
       "sc": "Mr. K Scores 创始人陈亭屹（Ting-Yi Chen）肖像",
       "en": "Portrait of Ting-Yi Chen, Founder of Mr. K Scores"
+    },
+    "act8.kicker": {
+      "section": "act8",
+      "label": "第八幕章節標記",
+      "tc": "08 · 隱私與信任",
+      "sc": "08 · 隐私与信任",
+      "en": "08 · Privacy & Trust"
+    },
+    "act8.s0.tag": {
+      "section": "act8",
+      "label": "開場小標",
+      "tc": "YOUR MUSIC STAYS YOURS",
+      "sc": "YOUR MUSIC STAYS YOURS",
+      "en": "PRIVACY & TRUST"
+    },
+    "act8.s0.title": {
+      "section": "act8",
+      "label": "開場主標",
+      "tc": "你的樂譜，只屬於你。",
+      "sc": "你的乐谱，只属于你。",
+      "en": "YOUR MUSIC STAYS YOURS."
+    },
+    "act8.s0.body": {
+      "section": "act8",
+      "label": "開場說明",
+      "tc": "每一份樂譜都值得最安靜的守護。",
+      "sc": "每一份乐谱都值得最安静的守护。",
+      "en": "Your scores are personal. Your work deserves respect."
+    },
+    "act8.s1.tag": {
+      "section": "act8",
+      "label": "第 1 景單字標記",
+      "tc": "01 · 密",
+      "sc": "01 · 密",
+      "en": "01 · ENCRYPTED"
+    },
+    "act8.s1.title": {
+      "section": "act8",
+      "label": "第 1 景標題",
+      "tc": "全程加密保護",
+      "sc": "全程加密保护",
+      "en": "Protected at every step."
+    },
+    "act8.s1.body": {
+      "section": "act8",
+      "label": "第 1 景說明",
+      "tc": "從上傳到下載，樂譜皆透過加密通道傳輸與存放。",
+      "sc": "从上传到下载，乐谱皆通过加密通道传输与存放。",
+      "en": "From upload to download, your scores travel through encrypted channels and are stored encrypted."
+    },
+    "act8.s2.tag": {
+      "section": "act8",
+      "label": "第 2 景單字標記",
+      "tc": "02 · 自",
+      "sc": "02 · 自",
+      "en": "02 · AUTOMATED"
+    },
+    "act8.s2.title": {
+      "section": "act8",
+      "label": "第 2 景標題",
+      "tc": "純自動化處理",
+      "sc": "纯自动化处理",
+      "en": "Private by automation."
+    },
+    "act8.s2.body": {
+      "section": "act8",
+      "label": "第 2 景說明",
+      "tc": "系統自動完成標註，流程不經人工逐份翻閱。",
+      "sc": "系统自动完成标注，流程不经人工逐份翻阅。",
+      "en": "Your scores are annotated automatically from start to finish—never read or browsed by hand."
+    },
+    "act8.s3.tag": {
+      "section": "act8",
+      "label": "第 3 景單字標記",
+      "tc": "03 · 控",
+      "sc": "03 · 控",
+      "en": "03 · CONTROL"
+    },
+    "act8.s3.title": {
+      "section": "act8",
+      "label": "第 3 景標題",
+      "tc": "樂譜自主權",
+      "sc": "乐谱自主权",
+      "en": "Yours to keep. Yours to erase."
+    },
+    "act8.s3.body": {
+      "section": "act8",
+      "label": "第 3 景說明",
+      "tc": "你的樂譜，你決定去留。完成下載後，可隨時從系統刪除。",
+      "sc": "你的乐谱，你决定去留。完成下载后，可随时从系统删除。",
+      "en": "You decide how long your music stays. Once downloaded, delete your files from the system anytime."
+    },
+    "act8.s4.tag": {
+      "section": "act8",
+      "label": "第 4 景單字標記",
+      "tc": "04 · 付",
+      "sc": "04 · 付",
+      "en": "04 · PAYMENT"
+    },
+    "act8.s4.title": {
+      "section": "act8",
+      "label": "第 4 景標題",
+      "tc": "國際金流結帳",
+      "sc": "国际金流结账",
+      "en": "Secured by Stripe."
+    },
+    "act8.s4.body": {
+      "section": "act8",
+      "label": "第 4 景說明",
+      "tc": "交易交由 Stripe 處理，本站不經手也不儲存卡號。",
+      "sc": "交易交由 Stripe 处理，本站不经手也不储存卡号。",
+      "en": "Every payment is processed directly through Stripe. We never handle or store your card details."
+    },
+    "act8.s5.tag": {
+      "section": "act8",
+      "label": "收束小標",
+      "tc": "PEACE OF MIND",
+      "sc": "PEACE OF MIND",
+      "en": "PEACE OF MIND"
+    },
+    "act8.s5.title": {
+      "section": "act8",
+      "label": "收束主標",
+      "tc": "你的音樂。你的作品。你的掌控。",
+      "sc": "你的音乐。你的作品。你的掌控。",
+      "en": "YOUR MUSIC. YOUR WORK. YOUR CONTROL."
+    },
+    "act8.s5.body": {
+      "section": "act8",
+      "label": "收束說明",
+      "tc": "多一分安心，讓你全心投入音樂本身。",
+      "sc": "多一分安心，让你全心投入音乐本身。",
+      "en": "Quiet peace of mind, so you can focus on the music."
+    },
+    "act8.s5.link": {
+      "section": "act8",
+      "label": "隱私政策連結文字",
+      "tc": "閱讀完整隱私政策 →",
+      "sc": "阅读完整隐私政策 →",
+      "en": "Read our Privacy Policy →"
     },
     "colors.eyebrow": {
       "section": "colors",
