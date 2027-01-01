@@ -220,7 +220,7 @@ $("genBtn").addEventListener("click",async()=>{
   const[{PDFLib,fontkit},{annotateAllFormats},wm,subsetFont]=await Promise.all([
    import("../assets/admin-tools/vendor.js"),
    import("../assets/admin-tools/formats-core.js"),
-   fetch("../assets/admin-tools/watermark-mrk.png").then(r=>r.arrayBuffer()),
+   fetch("../assets/admin-tools/watermark-mrk.png?v=2").then(r=>r.arrayBuffer()),
    // 字型子集 WASM 只在生成時 lazy-load；載入失敗不擋生成，
    // annotate-core 會 fallback 全字型嵌入並在報告標示（絕不掉字）
    (async()=>{try{
