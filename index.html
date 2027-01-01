@@ -1896,8 +1896,20 @@ html[lang="en"] .a9-title{letter-spacing:-.02em}
 
 /* ===== Act 10: Scene 10 — Brand Finale Animation × Final CTA × Seamless Footer Bridge ===== */
 .a10-top-bridge{
-  height:clamp(56px,7vh,88px);width:100%;
-  background:linear-gradient(to bottom,#F5F5F7 0%,#D5DAD8 28%,#546960 62%,#0E261D 86%,#061A13 100%);
+  height:clamp(180px,28vh,300px);width:100%;
+  background:linear-gradient(to bottom,
+    #F5F5F7 0%,
+    #F2F3F4 12%,
+    #E6EAE8 24%,
+    #CFD7D3 36%,
+    #AEBDB6 47%,
+    #82988E 58%,
+    #536E63 69%,
+    #2C463C 79%,
+    #142C23 88%,
+    #091E16 95%,
+    #061A13 100%
+  );
 }
 section.act10-track{
   position:relative;width:100%;height:340svh;padding:0!important;margin:0;
@@ -1959,8 +1971,12 @@ html[lang="en"] .a10-h2{letter-spacing:-.018em}
 }
 .a10-btn:focus-visible{outline:2px solid #F5C451;outline-offset:4px}
 
-/* Seamless deep-emerald extension from Scene 10 into Footer */
-.foot-wrap{background:#061A13;color:#D4E0DA}
+/* Seamless deep-emerald extension from Scene 10 into Footer (compact spacing below CTA) */
+.foot-wrap{
+  position:relative;z-index:4;
+  background:#061A13;color:#D4E0DA;
+  margin-top:calc(-1 * clamp(92px,17svh,160px));
+}
 
 @media(max-width:768px){
   .a10-film-box{width:min(96vw,640px)}
@@ -1978,12 +1994,13 @@ html[lang="en"] .a10-h2{letter-spacing:-.018em}
   .act10-stage{
     position:relative;height:auto;min-height:0;overflow:visible;
     flex-direction:column;gap:24px;
-    padding:clamp(68px,9vw,108px) clamp(20px,5vw,48px) clamp(56px,7vw,88px);
+    padding:clamp(68px,9vw,108px) clamp(20px,5vw,48px) clamp(40px,5vw,64px);
   }
   .a10-film-box{transform:none!important}
   .a10-canvas{display:none}
   .a10-poster{display:block}
   .a10-cta-block{position:relative;top:auto;opacity:1!important;transform:none!important;pointer-events:auto!important;padding:0}
+  .foot-wrap{margin-top:0}
 }
 
 /* ===== Persistent Floating Desktop CTA (never obstructs mobile viewports) ===== */
@@ -2255,8 +2272,8 @@ html[lang="en"] .vault-mark{font-size:var(--ds-caption)}
 .final-say{font-size:var(--ds-h4);font-weight:600;line-height:1.35;color:var(--brand-yellow);margin:0 auto var(--ds-s5)}
 .final .hero-cta{min-height:52px;padding:0 var(--ds-s6);font-size:var(--ds-body)}
 
-footer{padding:clamp(24px,4vw,44px) 0 var(--ds-s8);text-align:center;color:#B2C4BC}
-.foot-rule{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 auto 28px;max-width:240px}
+footer{padding:8px 0 var(--ds-s7);text-align:center;color:#B2C4BC}
+.foot-rule{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 auto 22px;max-width:240px}
 .foot-rule::before,.foot-rule::after{content:"";height:1px;flex:1;background:rgba(245,196,81,.26)}
 .foot-rule span{color:#F5C451;font-size:var(--ds-small)}
 .foot-support-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:999px;border:1.5px solid rgba(245,196,81,.58);color:#FFFFFF;font-weight:500;font-size:var(--ds-body);text-decoration:none;transition:background var(--ds-dur) var(--ds-ease),color var(--ds-dur) var(--ds-ease),border-color var(--ds-dur) var(--ds-ease)}
