@@ -1969,12 +1969,8 @@ html[lang="en"] .a10-h2{letter-spacing:-.018em}
 }
 .a10-btn:focus-visible{outline:2px solid #F5C451;outline-offset:4px}
 
-/* Seamless atmospheric emerald-to-white transition into existing white Footer */
-.a10-foot-bridge{
-  height:clamp(80px,11vh,128px);width:100%;
-  background:linear-gradient(to bottom,#061A13 0%,#0E271E 22%,#314B41 46%,#8FA099 70%,#E7ECEA 88%,#FFFFFF 100%);
-}
-.foot-wrap{background:#FFFFFF}
+/* Seamless deep-emerald extension from Scene 10 into Footer */
+.foot-wrap{background:#061A13;color:#D4E0DA}
 
 @media(max-width:768px){
   .a10-film-box{width:min(96vw,640px)}
@@ -2269,24 +2265,24 @@ html[lang="en"] .vault-mark{font-size:var(--ds-caption)}
 .final-say{font-size:var(--ds-h4);font-weight:600;line-height:1.35;color:var(--brand-yellow);margin:0 auto var(--ds-s5)}
 .final .hero-cta{min-height:52px;padding:0 var(--ds-s6);font-size:var(--ds-body)}
 
-footer{padding:var(--ds-s7) 0 var(--ds-s8);text-align:center;color:var(--muted)}
-.foot-brand{background:var(--brand-ink);border-radius:20px;padding:24px;width:min(300px,100%);margin:0 auto 16px}
-.foot-brand img{width:100%;height:auto;display:block}
-.foot-sub{font-weight:600;color:var(--ink);font-size:var(--ds-body);line-height:1.4;margin:0 0 4px}
-.foot-rule{display:flex;align-items:center;justify-content:center;gap:12px;margin:16px auto;max-width:220px}
-.foot-rule::before,.foot-rule::after{content:"";height:1px;flex:1;background:var(--line)}
-.foot-rule span{color:var(--brand-yellow-text);font-size:var(--ds-small)}
-.foot-support-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;border:1.5px solid var(--brand-ink);color:var(--brand-ink);font-weight:500;font-size:var(--ds-body);text-decoration:none;transition:background var(--ds-dur) var(--ds-ease),color var(--ds-dur) var(--ds-ease)}
-.foot-support-btn:hover{background:var(--brand-ink);color:#FFFFFF}
-.foot-support-note{margin:12px auto 0;font-size:var(--ds-small);line-height:1.5;color:var(--muted);max-width:440px}
-.lang-switch{display:inline-flex;align-items:center;background:#FFFFFF;border:1px solid var(--line);border-radius:999px;padding:4px;margin:24px auto 0}
-.lang-switch button{border:0;background:transparent;color:var(--muted);font-size:var(--ds-small);font-weight:500;padding:8px 16px;border-radius:999px;min-height:36px;line-height:1;white-space:nowrap}
-.lang-switch button.on{background:var(--brand-ink);color:#FFFFFF}
-.foot-legal{margin-top:24px;display:flex;gap:12px;justify-content:center;align-items:center;font-size:var(--ds-small);line-height:1.5}
-.foot-legal a{color:var(--muted);text-decoration:none;font-weight:500}
-.foot-legal a:hover{color:var(--ink);text-decoration:underline}
-.foot-copy,.foot-meta{margin:8px 0 0;font-size:var(--ds-small);line-height:1.5;color:var(--muted)}
-.foot-meta a{color:var(--ink);text-decoration:none;font-weight:500}
+footer{padding:clamp(24px,4vw,44px) 0 var(--ds-s8);text-align:center;color:#B2C4BC}
+.foot-rule{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 auto 28px;max-width:240px}
+.foot-rule::before,.foot-rule::after{content:"";height:1px;flex:1;background:rgba(245,196,81,.26)}
+.foot-rule span{color:#F5C451;font-size:var(--ds-small)}
+.foot-support-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:999px;border:1.5px solid rgba(245,196,81,.58);color:#FFFFFF;font-weight:500;font-size:var(--ds-body);text-decoration:none;transition:background var(--ds-dur) var(--ds-ease),color var(--ds-dur) var(--ds-ease),border-color var(--ds-dur) var(--ds-ease)}
+.foot-support-btn:hover{background:#F5C451;border-color:#F5C451;color:#061A13}
+.foot-support-btn:focus-visible{outline:2px solid #F5C451;outline-offset:3px}
+.foot-support-note{margin:14px auto 0;font-size:var(--ds-small);line-height:1.55;color:#B8CBC2;max-width:440px}
+.lang-switch{display:inline-flex;align-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:4px;margin:28px auto 0}
+.lang-switch button{border:0;background:transparent;color:#CBDAD2;font-size:var(--ds-small);font-weight:500;padding:8px 16px;border-radius:999px;min-height:36px;line-height:1;white-space:nowrap}
+.lang-switch button:hover{color:#FFFFFF}
+.lang-switch button.on{background:#F5C451;color:#061A13;font-weight:600}
+.foot-legal{margin-top:26px;display:flex;gap:12px;justify-content:center;align-items:center;font-size:var(--ds-small);line-height:1.5;color:#8FA59B}
+.foot-legal a{color:#CBDAD2;text-decoration:none;font-weight:500}
+.foot-legal a:hover{color:#F5C451;text-decoration:underline;text-underline-offset:3px}
+.foot-copy,.foot-meta{margin:8px 0 0;font-size:var(--ds-small);line-height:1.55;color:#A8BDB3}
+.foot-meta a{color:#F5C451;text-decoration:none;font-weight:500}
+.foot-meta a:hover{text-decoration:underline;text-underline-offset:3px}
 
 /* Scroll reveal (gentle, 240ms standard) */
 .fx-js .fxr{opacity:.9;transform:translateY(12px);transition:opacity var(--ds-dur) var(--ds-ease),transform var(--ds-dur) var(--ds-ease)}
@@ -3380,15 +3376,12 @@ html.lang-switching .fxr{transition:none!important}
       </div>
     </div>
   </section>
-  <div class="a10-foot-bridge" aria-hidden="true"></div>
 
-  <!-- Part 03: Existing White Footer (100% preserved) -->
-  <div class="foot-wrap">
+  <!-- Part 03: Footer (seamless deep-emerald extension of Scene 10) -->
+  <div class="foot-wrap" data-dark-act="11">
     <div class="wrap">
       <!-- ===== Footer ===== -->
       <footer>
-        <div class="foot-brand"><img src="assets/brand/mrk-lockup-horizontal.svg?v=20261230" alt="Mr. K Scores" loading="lazy"></div>
-        <div class="foot-sub" data-i18n="footer.brandSub">凱爺抄譜</div>
         <div class="foot-rule" aria-hidden="true"><span>♪</span></div>
         <div>
           <a class="foot-support-btn" href="support/" data-i18n="footer.supportBtn">客服專區</a>
