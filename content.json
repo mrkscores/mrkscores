@@ -3221,6 +3221,34 @@
       "tc": "追蹤創辦人 Instagram · @yee.music",
       "sc": "关注创始人 Instagram · @yee.music",
       "en": "Follow @yee.music on Instagram"
+    },
+    "nav.ctaLogin": {
+      "section": "nav",
+      "label": "導覽列右上按鈕（未登入）",
+      "tc": "登入",
+      "sc": "登录",
+      "en": "Sign in"
+    },
+    "nav.ctaOrder": {
+      "section": "nav",
+      "label": "導覽列右上按鈕（已登入）",
+      "tc": "交譜",
+      "sc": "交谱",
+      "en": "Send Score"
+    },
+    "cta.loginAccount": {
+      "section": "nav",
+      "label": "主 CTA 按鈕（未登入）",
+      "tc": "登入帳號",
+      "sc": "登录账号",
+      "en": "Sign In"
+    },
+    "cta.orderNow": {
+      "section": "nav",
+      "label": "主 CTA 按鈕（已登入）",
+      "tc": "立即交譜",
+      "sc": "立即交谱",
+      "en": "Send Your Score"
     }
   }
 }
