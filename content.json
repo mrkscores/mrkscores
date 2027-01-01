@@ -50,6 +50,10 @@
       "label": "第九幕：常見問題 FAQ"
     },
     {
+      "id": "act10",
+      "label": "第十幕：品牌收尾與最後 CTA"
+    },
+    {
       "id": "colors",
       "label": "02 四色解法"
     },
@@ -3189,6 +3193,27 @@
       "tc": "全部收合",
       "sc": "全部收起",
       "en": "Collapse all"
+    },
+    "act10.h2": {
+      "section": "act10",
+      "label": "第十幕收尾主標題",
+      "tc": "讓每一份樂譜，真正屬於你。",
+      "sc": "让每一份乐谱，真正属于你。",
+      "en": "Make Every Score Yours."
+    },
+    "act10.sub": {
+      "section": "act10",
+      "label": "第十幕收尾副標",
+      "tc": "下一場演出，從這裡開始。",
+      "sc": "下一场演出，从这里开始。",
+      "en": "Your next performance starts here."
+    },
+    "act10.cta": {
+      "section": "act10",
+      "label": "第十幕主按鈕",
+      "tc": "交譜給凱爺 ↗",
+      "sc": "交谱给凯爷 ↗",
+      "en": "Start Preparing Your Score ↗"
     }
   }
 }

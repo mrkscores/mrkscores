@@ -1904,6 +1904,102 @@ html[lang="en"] .a9-title{letter-spacing:-.02em}
   .a9-ans-wrap,.a9-chev,.a9-all svg{transition:none}
 }
 
+/* ===== Act 10: Scene 10 — Brand Finale Animation × Final CTA × Seamless Footer Bridge ===== */
+.a10-top-bridge{
+  height:clamp(56px,7vh,88px);width:100%;
+  background:linear-gradient(to bottom,#F5F5F7 0%,#D5DAD8 28%,#546960 62%,#0E261D 86%,#061A13 100%);
+}
+section.act10-track{
+  position:relative;width:100%;height:340svh;padding:0!important;margin:0;
+  background:#061A13;color:#FFFFFF;
+}
+@media(max-width:768px){section.act10-track{height:300svh}}
+.act10-stage{
+  position:sticky;top:0;width:100%;height:100svh;min-height:540px;overflow:hidden;
+  background:radial-gradient(ellipse 68% 58% at 50% 44%,#0A241B 0%,#061A13 72%);
+  display:flex;align-items:center;justify-content:center;
+  isolation:isolate;
+}
+.a10-film-box{
+  position:relative;z-index:2;
+  width:min(92vw,860px,calc((100svh - 190px) * 16 / 9));
+  aspect-ratio:16 / 9;
+  will-change:transform;
+  -webkit-mask-image:
+    linear-gradient(to right,transparent 0%,rgba(0,0,0,.6) 7%,#000 15%,#000 85%,rgba(0,0,0,.6) 93%,transparent 100%),
+    linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.6) 9%,#000 18%,#000 82%,rgba(0,0,0,.6) 91%,transparent 100%);
+  -webkit-mask-composite:source-in;
+  mask-image:
+    linear-gradient(to right,transparent 0%,rgba(0,0,0,.6) 7%,#000 15%,#000 85%,rgba(0,0,0,.6) 93%,transparent 100%),
+    linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.6) 9%,#000 18%,#000 82%,rgba(0,0,0,.6) 91%,transparent 100%);
+  mask-composite:intersect;
+}
+.a10-canvas{display:block;width:100%;height:100%;pointer-events:none}
+.a10-poster{display:none;width:100%;height:100%;object-fit:contain;pointer-events:none}
+
+/* Part 02: Final CTA (emerges cleanly below the already-revealed Logo — zero duplicate logo) */
+.a10-cta-block{
+  position:absolute;left:0;right:0;top:55%;z-index:6;
+  display:flex;flex-direction:column;align-items:center;text-align:center;
+  padding:0 clamp(20px,5vw,48px);
+  opacity:0;transform:translate3d(0,28px,0);pointer-events:none;
+  will-change:transform,opacity;
+}
+.a10-cta-block.on{pointer-events:auto}
+.a10-h2{
+  margin:0 0 12px;font-size:clamp(28px,4.2vw,48px);font-weight:600;line-height:1.18;
+  color:#FFFFFF;letter-spacing:0;text-wrap:balance;
+}
+html[lang="en"] .a10-h2{letter-spacing:-.018em}
+.a10-sub{
+  margin:0 0 28px;font-size:clamp(17px,1.9vw,21px);font-weight:400;line-height:1.6;
+  color:#D4E0DA;max-width:560px;
+}
+.a10-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-height:52px;padding:0 32px;border-radius:999px;
+  background:#F5C451;color:#061A13;text-decoration:none;
+  font-size:16px;font-weight:600;line-height:1.25;white-space:nowrap;
+  box-shadow:0 10px 30px rgba(0,0,0,.28),0 0 24px rgba(245,196,81,.22);
+  transition:transform .24s cubic-bezier(.22,1,.36,1),background .24s ease,box-shadow .24s ease;
+}
+.a10-btn:hover{
+  background:#F8D270;transform:translateY(-1px);
+  box-shadow:0 14px 36px rgba(0,0,0,.32),0 0 32px rgba(245,196,81,.32);
+}
+.a10-btn:focus-visible{outline:2px solid #F5C451;outline-offset:4px}
+
+/* Seamless atmospheric emerald-to-white transition into existing white Footer */
+.a10-foot-bridge{
+  height:clamp(80px,11vh,128px);width:100%;
+  background:linear-gradient(to bottom,#061A13 0%,#0E271E 22%,#314B41 46%,#8FA099 70%,#E7ECEA 88%,#FFFFFF 100%);
+}
+.foot-wrap{background:#FFFFFF}
+
+@media(max-width:768px){
+  .a10-film-box{width:min(96vw,640px)}
+  .a10-cta-block{top:54%}
+  .a10-sub{margin-bottom:24px}
+}
+@media(max-width:359px),(max-height:670px){
+  .a10-cta-block{top:52%}
+  .a10-h2{font-size:25px;margin-bottom:8px}
+  .a10-sub{font-size:16px;margin-bottom:20px}
+  .a10-btn{padding:0 24px;min-height:48px}
+}
+@media(prefers-reduced-motion:reduce){
+  section.act10-track{height:auto}
+  .act10-stage{
+    position:relative;height:auto;min-height:0;overflow:visible;
+    flex-direction:column;gap:24px;
+    padding:clamp(68px,9vw,108px) clamp(20px,5vw,48px) clamp(56px,7vw,88px);
+  }
+  .a10-film-box{transform:none!important}
+  .a10-canvas{display:none}
+  .a10-poster{display:block}
+  .a10-cta-block{position:relative;top:auto;opacity:1!important;transform:none!important;pointer-events:auto!important;padding:0}
+}
+
 /* ===== Persistent Floating Desktop CTA (never obstructs mobile viewports) ===== */
 .float-cta{
   position:fixed;right:24px;bottom:24px;z-index:55;
@@ -3266,37 +3362,51 @@ html.lang-switching .fxr{transition:none!important}
     </div>
   </section>
 
-  <div class="wrap">
-    <!-- ===== 13 Final CTA ===== -->
-    <div class="final">
-      <img class="final-ava" src="assets/img-4c460909.webp" data-i18n-alt="hero.kaiyeAlt" alt="凱爺" loading="lazy">
-      <div class="eyebrow-row"><p class="mrk-eyebrow on-dark"><span class="no">13</span><span data-i18n="final.eyebrow">準備好下一首了嗎</span></p></div>
-      <h2 data-i18n-rich="final.h2"><span class="ph">下一首新曲目，</span><br><span class="ph">交給凱爺就好。</span></h2>
-      <div class="final-say" data-i18n="final.say">你負責唱。剩下的，交給凱爺。</div>
-      <a class="hero-cta" href="order/" data-i18n="final.cta">交譜給凱爺 →</a>
-    </div>
+  <!-- ===== Act 10: Scene 10 — Brand Finale Animation × Final CTA × Existing Footer ===== -->
+  <div class="a10-top-bridge" aria-hidden="true"></div>
+  <section class="act10-track" id="act10" data-dark-act="10" aria-label="Mr. K Scores — 品牌收尾與立即交譜">
+    <div class="act10-stage" id="act10Stage">
+      <!-- Part 01: Scroll-driven 16:9 Brand Finale Film (100 frames from GIF, zero duplicate logo) -->
+      <div class="a10-film-box" id="a10FilmBox">
+        <canvas class="a10-canvas" id="a10Canvas" width="560" height="315" aria-hidden="true"></canvas>
+        <img class="a10-poster" src="assets/act10/s10-end.webp" alt="Mr. K Scores" loading="lazy">
+      </div>
 
-    <!-- ===== Footer ===== -->
-    <footer>
-      <div class="foot-brand"><img src="assets/brand/mrk-lockup-horizontal.svg?v=20261230" alt="Mr. K Scores" loading="lazy"></div>
-      <div class="foot-sub" data-i18n="footer.brandSub">凱爺抄譜</div>
-      <div class="foot-rule" aria-hidden="true"><span>♪</span></div>
-      <div>
-        <a class="foot-support-btn" href="support/" data-i18n="footer.supportBtn">客服專區</a>
-        <div class="foot-support-note" data-i18n-rich="footer.supportNote"><span class="ph">付款或訂單有任何疑慮，</span><br><span class="ph">寫給凱爺，客服一個工作日內回覆。</span></div>
+      <!-- Part 02: Final CTA (emerges naturally underneath the already-revealed Logo) -->
+      <div class="a10-cta-block" id="a10Cta">
+        <h2 class="a10-h2" data-i18n="act10.h2">讓每一份樂譜，真正屬於你。</h2>
+        <p class="a10-sub" data-i18n="act10.sub">下一場演出，從這裡開始。</p>
+        <a class="a10-btn" href="order/" data-i18n="act10.cta">交譜給凱爺 ↗</a>
       </div>
-      <div class="lang-switch" role="group" aria-label="語言 / 语言 / Language">
-        <button type="button" data-lang="sc" aria-pressed="false" title="简体中文" lang="zh-Hans">简体</button>
-        <button type="button" data-lang="tc" aria-pressed="true" title="繁體中文" lang="zh-Hant">繁體</button>
-        <button type="button" data-lang="en" aria-pressed="false" title="English" lang="en">English</button>
-      </div>
-      <nav class="foot-legal" aria-label="Legal">
-        <a href="terms/" data-i18n="footer.terms">服務條款</a><span aria-hidden="true">·</span><a href="privacy/" data-i18n="footer.privacy">隱私政策</a>
-      </nav>
-      <p class="foot-copy" data-i18n="footer.copy">© 2026 凱爺抄譜 Mr. K Scores. All rights reserved.</p>
-      <p class="foot-meta">Michigan, USA · <a href="mailto:hello@mrkscores.com">hello@mrkscores.com</a></p>
-      <p class="foot-meta" data-i18n="footer.stripe">付款由 Stripe 安全處理，本站不儲存你的卡號</p>
-    </footer>
+    </div>
+  </section>
+  <div class="a10-foot-bridge" aria-hidden="true"></div>
+
+  <!-- Part 03: Existing White Footer (100% preserved) -->
+  <div class="foot-wrap">
+    <div class="wrap">
+      <!-- ===== Footer ===== -->
+      <footer>
+        <div class="foot-brand"><img src="assets/brand/mrk-lockup-horizontal.svg?v=20261230" alt="Mr. K Scores" loading="lazy"></div>
+        <div class="foot-sub" data-i18n="footer.brandSub">凱爺抄譜</div>
+        <div class="foot-rule" aria-hidden="true"><span>♪</span></div>
+        <div>
+          <a class="foot-support-btn" href="support/" data-i18n="footer.supportBtn">客服專區</a>
+          <div class="foot-support-note" data-i18n-rich="footer.supportNote"><span class="ph">付款或訂單有任何疑慮，</span><br><span class="ph">寫給凱爺，客服一個工作日內回覆。</span></div>
+        </div>
+        <div class="lang-switch" role="group" aria-label="語言 / 语言 / Language">
+          <button type="button" data-lang="sc" aria-pressed="false" title="简体中文" lang="zh-Hans">简体</button>
+          <button type="button" data-lang="tc" aria-pressed="true" title="繁體中文" lang="zh-Hant">繁體</button>
+          <button type="button" data-lang="en" aria-pressed="false" title="English" lang="en">English</button>
+        </div>
+        <nav class="foot-legal" aria-label="Legal">
+          <a href="terms/" data-i18n="footer.terms">服務條款</a><span aria-hidden="true">·</span><a href="privacy/" data-i18n="footer.privacy">隱私政策</a>
+        </nav>
+        <p class="foot-copy" data-i18n="footer.copy">© 2026 凱爺抄譜 Mr. K Scores. All rights reserved.</p>
+        <p class="foot-meta">Michigan, USA · <a href="mailto:hello@mrkscores.com">hello@mrkscores.com</a></p>
+        <p class="foot-meta" data-i18n="footer.stripe">付款由 Stripe 安全處理，本站不儲存你的卡號</p>
+      </footer>
+    </div>
   </div>
 </main>
 <a class="float-cta" id="floatCta" href="order/" data-i18n="hero.cta">立即交譜 →</a>
@@ -3846,7 +3956,7 @@ fetch('content.json?v=20261231',{cache:'no-cache'}).then(function(r){return r.ok
   var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var darkActs=[].slice.call(document.querySelectorAll('[data-dark-act]'));
   var cineTrack=document.getElementById('cineTrack');
-  var finalSec=document.querySelector('.final');
+  var finalSec=document.getElementById('act10')||document.querySelector('.final');
   var floatCta=document.getElementById('floatCta');
 
   function clamp01(v){return v<0?0:v>1?1:v;}
@@ -3860,7 +3970,7 @@ fetch('content.json?v=20261231',{cache:'no-cache'}).then(function(r){return r.ok
       if(r.top<=70 && r.bottom>70){overDark=true;break;}
     }
     var qs=new URLSearchParams(location.search);
-    if(qs.get('cineP')!==null||qs.get('act2P')!==null||qs.get('act3P')!==null||qs.get('act4P')!==null||qs.get('act5P')!==null||qs.get('act6P')!==null||qs.get('act7P')!==null)overDark=true;
+    if(qs.get('cineP')!==null||qs.get('act2P')!==null||qs.get('act3P')!==null||qs.get('act4P')!==null||qs.get('act5P')!==null||qs.get('act6P')!==null||qs.get('act7P')!==null||qs.get('act10P')!==null)overDark=true;
     document.body.classList.toggle('over-cine', overDark);
 
     if(floatCta && cineTrack){
@@ -5817,6 +5927,131 @@ fetch('content.json?v=20261231',{cache:'no-cache'}).then(function(r){return r.ok
     }
   }
 
+  // ===== Act 10: Scene 10 — Brand Finale (100-frame WebP sprite scroll-driven canvas + Final CTA) =====
+  var act10=document.getElementById('act10');
+  var a10Canvas=document.getElementById('a10Canvas');
+  var a10Ctx=a10Canvas?a10Canvas.getContext('2d'):null;
+  var a10FilmBox=document.getElementById('a10FilmBox');
+  var a10Cta=document.getElementById('a10Cta');
+  var act10InView=false, act10Manual=null, act10Cur=0, act10Target=0, act10Raf=0, act10LastIdx=-1;
+  var A10_FW=560, A10_FH=315, A10_FRAMES=100, A10_COLS=4, A10_PER=20, A10_VER='?v=20270101';
+  var a10Sheets=[], a10StartImg=null, a10EndImg=null, a10Loaded=false;
+
+  function loadAct10Sheets(){
+    if(a10Loaded||reduced||!act10)return;
+    a10Loaded=true;
+    a10StartImg=new Image(); a10StartImg.decoding='async';
+    a10StartImg.onload=function(){if(act10LastIdx<0)renderAct10(act10Manual!==null?act10Manual:act10Cur,true);};
+    a10StartImg.src='assets/act10/s10-start.webp'+A10_VER;
+    a10EndImg=new Image(); a10EndImg.decoding='async';
+    a10EndImg.onload=function(){if(act10Cur>=0.68)renderAct10(act10Manual!==null?act10Manual:act10Cur,true);};
+    a10EndImg.src='assets/act10/s10-end.webp'+A10_VER;
+    var numSheets=Math.ceil(A10_FRAMES/A10_PER);
+    for(var s=0;s<numSheets;s++){
+      (function(si){
+        var img=new Image(); img.decoding='async';
+        img.onload=function(){
+          var curF=Math.round(clamp01((act10Manual!==null?act10Manual:act10Cur)/0.70)*(A10_FRAMES-1));
+          if(Math.floor(curF/A10_PER)===si)renderAct10(act10Manual!==null?act10Manual:act10Cur,true);
+        };
+        img.src='assets/act10/s10-'+si+'.webp'+A10_VER;
+        a10Sheets[si]=img;
+      })(s);
+    }
+  }
+
+  function drawAct10Frame(idx, force){
+    if(!a10Ctx)return;
+    idx=Math.max(0,Math.min(A10_FRAMES-1,idx));
+    if(!force && idx===act10LastIdx)return;
+    var si=Math.floor(idx/A10_PER);
+    var sheet=a10Sheets[si];
+    if(sheet && sheet.complete && sheet.naturalWidth>0){
+      var loc=idx - si*A10_PER;
+      var col=loc % A10_COLS, row=Math.floor(loc / A10_COLS);
+      a10Ctx.drawImage(sheet, col*A10_FW, row*A10_FH, A10_FW, A10_FH, 0, 0, A10_FW, A10_FH);
+      act10LastIdx=idx;
+      return;
+    }
+    var fb=(idx>=A10_FRAMES-10 && a10EndImg && a10EndImg.complete && a10EndImg.naturalWidth>0) ? a10EndImg
+          :(a10StartImg && a10StartImg.complete && a10StartImg.naturalWidth>0) ? a10StartImg : null;
+    if(fb){
+      a10Ctx.drawImage(fb, 0, 0, A10_FW, A10_FH);
+    }else{
+      a10Ctx.fillStyle='#061A13';
+      a10Ctx.fillRect(0,0,A10_FW,A10_FH);
+    }
+  }
+
+  function renderAct10(p, force){
+    if(!act10||reduced)return;
+    p=clamp01(p);
+    var frameU=clamp01(p/0.70);
+    var idx=Math.round(frameU*(A10_FRAMES-1));
+    drawAct10Frame(idx, !!force);
+
+    // Part 02: After Logo is 100% revealed & held (0.70..0.77), smoothly lift Logo & fade in Final CTA (0.77..0.93)
+    var ctaU=seg(p, 0.77, 0.93);
+    var vh=window.innerHeight||720;
+    var shiftPx=Math.min(104, Math.max(54, vh*(vh<700?0.13:0.15)));
+    if(a10FilmBox){
+      a10FilmBox.style.transform='translate3d(0,'+(-ctaU*shiftPx).toFixed(1)+'px,0)';
+    }
+    if(a10Cta){
+      a10Cta.style.opacity=ctaU.toFixed(3);
+      a10Cta.style.transform='translate3d(0,'+((1-ctaU)*28).toFixed(1)+'px,0)';
+      a10Cta.classList.toggle('on', ctaU>0.45);
+    }
+  }
+
+  function readAct10P(){
+    if(!act10)return 0;
+    var r=act10.getBoundingClientRect();
+    var total=Math.max(1, act10.offsetHeight - window.innerHeight);
+    return clamp01(-r.top / total);
+  }
+  function act10Tick(){
+    act10Raf=0;
+    if(act10Manual!==null){renderAct10(act10Manual);return;}
+    var diff=act10Target-act10Cur;
+    if(Math.abs(diff)<0.0005){
+      act10Cur=act10Target;
+      renderAct10(act10Cur);
+      return;
+    }
+    var step=diff*0.24;
+    if(Math.abs(step)>0.055)step=(step>0?1:-1)*0.055;
+    act10Cur+=step;
+    renderAct10(act10Cur);
+    act10Raf=requestAnimationFrame(act10Tick);
+  }
+  function kickAct10(){
+    if(!act10Raf && !reduced && act10)act10Raf=requestAnimationFrame(act10Tick);
+  }
+
+  if(act10 && 'IntersectionObserver' in window){
+    new IntersectionObserver(function(es){
+      act10InView=es[0].isIntersecting;
+      if(act10InView){
+        loadAct10Sheets();
+        act10Target=readAct10P();
+        kickAct10();
+      }
+    },{rootMargin:'1200px'}).observe(act10);
+  }
+
+  if(q2.get('act10P')!==null && act10){
+    loadAct10Sheets();
+    act10Manual=clamp01(parseFloat(q2.get('act10P'))||0);
+    act10Cur=act10Manual;
+    renderAct10(act10Cur, true);
+  }else if(act10 && !reduced){
+    act10Target=readAct10P();
+    act10Cur=act10Target;
+    if(act10Cur>0)loadAct10Sheets();
+    renderAct10(act10Cur, true);
+  }
+
   function onScroll(){
     syncChrome();
     if(act2 && !reduced && act2Manual===null){
@@ -5847,6 +6082,10 @@ fetch('content.json?v=20261231',{cache:'no-cache'}).then(function(r){return r.ok
       act8Target=readAct8P();
       if(act8InView)kickAct8();
     }
+    if(act10 && !reduced && act10Manual===null){
+      act10Target=readAct10P();
+      if(act10InView)kickAct10();
+    }
   }
   window.addEventListener('scroll', onScroll, {passive:true});
   window.addEventListener('resize', function(){
@@ -5858,6 +6097,7 @@ fetch('content.json?v=20261231',{cache:'no-cache'}).then(function(r){return r.ok
     if(act6&&!reduced){resizeA6Canvas();renderAct6(act6Manual!==null?act6Manual:readAct6P());}
     if(act7&&!reduced){measureAct7Bio();renderAct7(act7Manual!==null?act7Manual:readAct7P());}
     if(act8&&!reduced){renderAct8(act8Manual!==null?act8Manual:readAct8P());}
+    if(act10&&!reduced){renderAct10(act10Manual!==null?act10Manual:readAct10P(),true);}
   });
   syncChrome();
 })();
