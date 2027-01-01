@@ -2336,8 +2336,7 @@ html.lang-switching .fxr{transition:none!important}
       <a class="nav-link" href="#pricing" data-i18n="nav.steps">流程</a>
       <a class="nav-link" href="#points-pricing" data-i18n="nav.pricing">定價</a>
       <a class="nav-link" href="#faq" data-i18n="nav.faq">問凱爺</a>
-      <button type="button" class="top-lang" id="topLangBtn" aria-label="Switch language">繁 · EN</button>
-      <a class="cta" id="topCta" href="order/"><span class="cta-long" data-i18n="nav.ctaLong">交譜給凱爺 →</span><span class="cta-short" data-i18n="nav.ctaShort">交譜 →</span></a>
+      <a class="cta" id="topCta" href="order/" data-i18n="nav.ctaLogin">登入</a>
       <button type="button" class="home-acct" id="homeAcct" hidden data-i18n-aria="nav.accountAria" aria-label="我的帳號">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
         <span class="home-acct-dot" id="homeAcctDot"></span>
@@ -2362,10 +2361,9 @@ html.lang-switching .fxr{transition:none!important}
       <div class="cine-vig-top" aria-hidden="true"></div>
       <div class="cine-vig-bot" aria-hidden="true"></div>
 
-      <!-- Top HUD: Chapter 01 Badge + Skip Animation -->
+      <!-- Top HUD: Chapter 01 Badge -->
       <div class="cine-hud-top">
         <div class="cine-chapter"><span class="no">01</span><span data-i18n="hero.kicker">四色誕生</span></div>
-        <a class="cine-skip" href="#langDemo" data-i18n="hero.skip">跳過動畫 ↓</a>
       </div>
 
       <!-- Stage 1: Kaiye Holding Fountain Pen — Opening Hero Header -->
@@ -2425,7 +2423,7 @@ html.lang-switching .fxr{transition:none!important}
           <button type="button" data-jump="0.96" style="--dc:#FAF8F4" aria-label="Stage 7: Official Mr. K Scores Logo"></button>
         </div>
         <div class="cine-cta-row">
-          <a class="hero-cta" href="order/" data-i18n="hero.cta">立即交譜 →</a>
+          <a class="hero-cta" href="order/" data-auth-cta="full" data-i18n="cta.loginAccount">登入帳號</a>
         </div>
       </div>
     </div>
@@ -3415,7 +3413,7 @@ html.lang-switching .fxr{transition:none!important}
       <div class="a10-cta-block" id="a10Cta">
         <h2 class="a10-h2" data-i18n="act10.h2">讓每一份樂譜，真正屬於你。</h2>
         <p class="a10-sub" data-i18n="act10.sub">下一場演出，從這裡開始。</p>
-        <a class="a10-btn" href="order/" data-i18n="act10.cta">交譜給凱爺 ↗</a>
+        <a class="a10-btn" href="order/" data-auth-cta="full" data-i18n="cta.loginAccount">登入帳號</a>
       </div>
     </div>
   </section>
@@ -3445,7 +3443,7 @@ html.lang-switching .fxr{transition:none!important}
     </div>
   </div>
 </main>
-<a class="float-cta" id="floatCta" href="order/" data-i18n="hero.cta">立即交譜 →</a>
+<a class="float-cta" id="floatCta" href="order/" data-auth-cta="full" data-i18n="cta.loginAccount">登入帳號</a>
 
 <script>
 // ===== Whole-Sentence i18n Engine (v2, content.json) =====
@@ -6390,8 +6388,25 @@ window.MrkInviteConfig={
     var tk="";try{tk=localStorage.getItem("mrk-token")||"";
       if(tk.indexOf("sim:")===0){localStorage.removeItem("mrk-token");tk="";window.__mrkHomeUser=null;}}catch(e){}
     var u=tk?window.__mrkHomeUser||null:null;
-    if(u){cta.hidden=true;btn.hidden=false;dot.textContent=String(u.points|0);}
-    else{cta.hidden=false;btn.hidden=true;}
+    var lang=(typeof currentLang==="string"&&currentLang)||"tc";
+    if(cta){
+      cta.hidden=false;
+      var k=u?"nav.ctaOrder":"nav.ctaLogin";
+      cta.setAttribute("data-i18n",k);
+      var item=(typeof COPY_ITEMS==="object"&&COPY_ITEMS&&COPY_ITEMS[k])||null;
+      var fb=u?{tc:"交譜",sc:"交谱",en:"Send Score"}:{tc:"登入",sc:"登录",en:"Sign in"};
+      cta.textContent=(item&&item[lang])||fb[lang]||fb.tc;
+    }
+    var fk=u?"cta.orderNow":"cta.loginAccount";
+    var fItem=(typeof COPY_ITEMS==="object"&&COPY_ITEMS&&COPY_ITEMS[fk])||null;
+    var fFb=u?{tc:"立即交譜",sc:"立即交谱",en:"Send Your Score"}:{tc:"登入帳號",sc:"登录账号",en:"Sign In"};
+    var fTxt=(fItem&&fItem[lang])||fFb[lang]||fFb.tc;
+    document.querySelectorAll('[data-auth-cta="full"]').forEach(function(el){
+      el.setAttribute("data-i18n",fk);
+      el.textContent=fTxt;
+    });
+    if(u){btn.hidden=false;dot.textContent=String(u.points|0);}
+    else{btn.hidden=true;}
   };
   btn.addEventListener("click",function(){if(window.MrkInvite)MrkInvite.openAccount();});
   document.addEventListener("mrk-invite-change",window.__mrkHomeAcctRefresh);
