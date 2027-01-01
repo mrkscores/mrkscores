@@ -1501,16 +1501,16 @@ html[lang="en"] .a6-title{letter-spacing:-.02em}
   .a6-scene{position:relative;inset:auto;padding:0;opacity:1!important;transform:none!important}
 }
 
-/* ===== Act 7: Scene 07 — The Creator Behind Mr. K Scores (Pure-GPU Scroll-Driven Editorial) ===== */
+/* ===== Act 7: Scene 07 — The Creator Behind Mr. K Scores (Pure-GPU Scroll-Driven Editorial, Bright Light Green) ===== */
 section.act7-track{
   position:relative;width:100%;height:560svh;padding:0!important;margin:0;
-  background:#061A13;color:#FFFFFF;border-top:1px solid rgba(245,196,81,.12);
+  background:#EBF3EF;color:#061A13;border-top:1px solid rgba(6,26,19,.08);
 }
 @media(max-width:768px){section.act7-track{height:610svh}}
 .act7-stage{
   position:sticky;top:0;width:100%;height:100svh;overflow:hidden;
   display:flex;align-items:center;justify-content:center;
-  background:radial-gradient(ellipse 74% 66% at 50% 48%, #0E3327 0%, #061A13 68%, #03100C 100%);
+  background:radial-gradient(ellipse 78% 68% at 50% 44%, #F4F9F6 0%, #EBF3EF 62%, #E0ECE6 100%);
   isolation:isolate;
 }
 .a7-portrait-wrap{
@@ -1522,8 +1522,8 @@ section.act7-track{
   position:relative;aspect-ratio:768 / 868;
   height:min(76svh,660px);width:auto;max-width:calc(100vw - 40px);
   border-radius:22px;overflow:hidden;
-  border:1px solid rgba(245,196,81,.26);
-  box-shadow:0 36px 96px rgba(0,0,0,.58),0 0 0 1px rgba(255,255,255,.06) inset;
+  border:1px solid rgba(6,26,19,.12);
+  box-shadow:0 28px 72px rgba(6,26,19,.14),0 2px 12px rgba(6,26,19,.06);
   will-change:transform,opacity;
   transform:translate3d(0,0,0) scale(.86);
   opacity:.18;
@@ -1533,11 +1533,11 @@ section.act7-track{
 }
 .a7-portrait-card::after{
   content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(180deg,rgba(6,26,19,.04) 0%,rgba(6,26,19,0) 62%,rgba(6,26,19,.28) 100%);
+  background:linear-gradient(180deg,rgba(235,243,239,.02) 0%,rgba(235,243,239,0) 64%,rgba(235,243,239,.18) 100%);
 }
 .a7-darken{
   position:absolute;inset:0;z-index:4;pointer-events:none;
-  background:radial-gradient(ellipse 80% 78% at 50% 48%, rgba(6,26,19,.86) 0%, rgba(4,19,14,.94) 100%);
+  background:radial-gradient(ellipse 84% 80% at 50% 48%, rgba(240,247,243,.88) 0%, rgba(232,242,237,.95) 100%);
   opacity:0;will-change:opacity;
 }
 .a7-hud{
@@ -1547,22 +1547,23 @@ section.act7-track{
 }
 .a7-kicker,.a7-badge{
   display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;
-  background:rgba(6,26,19,.66);border:1px solid rgba(245,196,81,.24);
-  font-size:14px;font-weight:500;line-height:1.3;color:rgba(255,255,255,.92);
+  background:rgba(255,255,255,.84);border:1px solid rgba(6,26,19,.14);
+  font-size:14px;font-weight:500;line-height:1.3;color:#061A13;
+  box-shadow:0 4px 14px rgba(6,26,19,.06);
 }
-.a7-kicker .dot{width:7px;height:7px;border-radius:50%;background:#F7D46F}
-.a7-badge{color:#F7D46F}
+.a7-kicker .dot{width:7px;height:7px;border-radius:50%;background:#107A57}
+.a7-badge{color:#7A5910}
 .a7-dots{
   position:absolute;right:clamp(14px,2.2vw,28px);top:50%;transform:translate3d(0,-50%,0);
   z-index:14;display:flex;flex-direction:column;gap:10px;
 }
 .a7-dots button{
   width:10px;height:10px;padding:0;border-radius:50%;cursor:pointer;
-  border:1px solid rgba(245,196,81,.48);background:rgba(255,255,255,.16);
+  border:1px solid rgba(6,26,19,.32);background:rgba(6,26,19,.12);
   transition:transform .25s ease,background .25s ease,border-color .25s ease;
 }
 .a7-dots button[aria-current="step"]{
-  background:#F7D46F;border-color:#F7D46F;transform:scale(1.35);
+  background:#061A13;border-color:#061A13;transform:scale(1.35);
 }
 .a7-layers{
   position:absolute;inset:0;z-index:8;pointer-events:none;
@@ -1575,33 +1576,33 @@ section.act7-track{
 }
 .a7-label-en{
   font-size:clamp(22px,3.2vw,38px);font-weight:600;line-height:1.25;
-  letter-spacing:.22em;color:#F7D46F;text-transform:uppercase;
+  letter-spacing:.22em;color:#7A5910;text-transform:uppercase;
 }
 .a7-rule{
   width:56px;height:1px;margin:20px auto;
-  background:linear-gradient(90deg,rgba(247,212,111,0),rgba(247,212,111,.78),rgba(247,212,111,0));
+  background:linear-gradient(90deg,rgba(122,89,16,0),rgba(122,89,16,.55),rgba(122,89,16,0));
 }
 .a7-label-sub{
   font-size:clamp(16px,1.8vw,20px);font-weight:400;line-height:1.55;
-  color:rgba(255,255,255,.86);margin:0;
+  color:#1D352B;margin:0;
 }
 .a7-overline{
-  font-size:14px;font-weight:500;line-height:1.35;letter-spacing:.2em;
-  color:#F7D46F;text-transform:uppercase;margin:0 0 16px;
+  font-size:14px;font-weight:600;line-height:1.35;letter-spacing:.2em;
+  color:#7A5910;text-transform:uppercase;margin:0 0 16px;
 }
 .a7-name{
   font-size:clamp(28px,4.2vw,50px);font-weight:600;line-height:1.2;
-  color:#FFFFFF;margin:0 0 22px;letter-spacing:0;
+  color:#061A13;margin:0 0 22px;letter-spacing:0;
 }
 html[lang="en"] .a7-name{letter-spacing:.06em}
 .a7-quote{
   font-family:var(--font-serif);font-style:italic;font-weight:500;
   font-size:clamp(22px,3.4vw,40px);line-height:1.34;
-  color:#F7D46F;margin:0 auto;max-width:26ch;
+  color:#6D4E0D;margin:0 auto;max-width:26ch;
 }
 .a7-quote-sub{
   font-size:clamp(16px,1.9vw,21px);font-weight:400;line-height:1.6;
-  color:rgba(255,255,255,.88);margin:18px auto 0;max-width:40ch;text-wrap:balance;
+  color:#1D352B;margin:18px auto 0;max-width:40ch;text-wrap:balance;
 }
 .a7-quote-sub:empty{display:none}
 
@@ -1621,34 +1622,34 @@ html[lang="en"] .a7-name{letter-spacing:.06em}
 }
 .a7-bio-title{
   font-size:15px;font-weight:600;line-height:1.4;letter-spacing:.15em;
-  color:#F7D46F;text-transform:uppercase;margin:0;
+  color:#7A5910;text-transform:uppercase;margin:0;
 }
 .a7-bio-rule{
-  width:48px;height:1px;background:rgba(247,212,111,.55);margin:0 0 6px;
+  width:48px;height:1px;background:rgba(122,89,16,.45);margin:0 0 6px;
 }
 .a7-bio-scroll p{
   margin:0;font-size:clamp(16px,1.45vw,18px);font-weight:400;line-height:1.72;
-  color:rgba(246,250,248,.95);text-shadow:0 1px 12px rgba(3,16,12,.55);
+  color:#162921;text-shadow:none;
 }
 .a7-bio-scroll p.a7-bio-turn{
-  color:#F7D46F;font-weight:500;font-size:clamp(17px,1.7vw,20px);line-height:1.6;
+  color:#6D4E0D;font-weight:600;font-size:clamp(17px,1.7vw,20px);line-height:1.6;
 }
 .a7-bio-foot{
-  margin-top:14px;padding-top:22px;border-top:1px solid rgba(245,196,81,.26);
+  margin-top:14px;padding-top:22px;border-top:1px solid rgba(6,26,19,.16);
   display:flex;flex-direction:column;gap:14px;
 }
 .a7-closing{
   font-family:var(--font-serif);font-style:italic;font-weight:500;
-  font-size:clamp(19px,2.2vw,24px);line-height:1.4;color:#FFFFFF;margin:0;
+  font-size:clamp(19px,2.2vw,24px);line-height:1.4;color:#061A13;margin:0;
 }
 .a7-sig{display:flex;flex-direction:column;gap:4px}
 .a7-sig-name{
   font-size:15px;font-weight:600;line-height:1.35;letter-spacing:.14em;
-  color:#F7D46F;text-transform:uppercase;
+  color:#7A5910;text-transform:uppercase;
 }
 .a7-sig-role{
   font-size:14px;font-weight:400;line-height:1.45;letter-spacing:.04em;
-  color:rgba(255,255,255,.78);
+  color:#344D42;
 }
 
 .a7-static{display:none}
@@ -1677,11 +1678,11 @@ html[lang="en"] .a7-name{letter-spacing:.06em}
   .a7-portrait-wrap,.a7-darken,.a7-layers,.a7-dots{display:none}
   .a7-hud{position:static;padding:0;width:100%;max-width:680px;justify-content:center}
   .a7-static{display:flex;flex-direction:column;align-items:center;gap:28px;width:100%;max-width:680px;text-align:center}
-  .a7-static-photo{width:min(420px,90vw);aspect-ratio:768 / 868;border-radius:20px;overflow:hidden;border:1px solid rgba(245,196,81,.26);box-shadow:0 24px 64px rgba(0,0,0,.45)}
+  .a7-static-photo{width:min(420px,90vw);aspect-ratio:768 / 868;border-radius:20px;overflow:hidden;border:1px solid rgba(6,26,19,.14);box-shadow:0 20px 56px rgba(6,26,19,.12)}
   .a7-static-photo img{width:100%;height:100%;object-fit:cover;display:block}
   .a7-static-bio{width:100%;text-align:left;display:flex;flex-direction:column;gap:18px;margin-top:8px}
-  .a7-static-bio p{margin:0;font-size:16px;line-height:1.7;color:rgba(244,248,246,.92)}
-  .a7-static-bio p.a7-bio-turn{color:#F7D46F;font-weight:500}
+  .a7-static-bio p{margin:0;font-size:16px;line-height:1.7;color:#162921}
+  .a7-static-bio p.a7-bio-turn{color:#6D4E0D;font-weight:600}
 }
 
 /* ===== Act 8: Scene 08 — Privacy & Trust (Pearl White / Soft Ivory, Fixed 2/3 Looping Video + 1/3 Bottom Caption Stage) ===== */
@@ -2793,7 +2794,7 @@ html.lang-switching .fxr{transition:none!important}
   </section>
 
   <!-- ===== Act 7: Scene 07 — The Creator Behind Mr. K Scores ===== -->
-  <section class="act7-track" id="founder" data-dark-act="7" aria-label="幕後創辦人 — 陳亭屹 Ting-Yi Chen">
+  <section class="act7-track" id="founder" aria-label="幕後創辦人 — 陳亭屹 Ting-Yi Chen">
     <div class="act7-stage" id="act7Stage">
       <div class="a7-hud" aria-hidden="true">
         <span class="a7-kicker"><span class="dot"></span><span>07 · <span data-i18n="act7.kicker">幕後創辦人</span></span></span>
@@ -2965,354 +2966,6 @@ html.lang-switching .fxr{transition:none!important}
   </section>
 
   <div class="wrap">
-    <!-- ===== Real Score Compare Slider (11 Annotation Languages) ===== -->
-    <div class="lang-demo" id="langDemo">
-      <div class="anno-picker" id="annoPicker">
-        <div class="anno-picker-head"><b id="annoPickerTitle">抄上譜的語言，你選</b></div>
-        <div class="anno-chips" id="annoChips" role="group" aria-label="Annotation language"></div>
-      </div>
-
-      <div class="demo" id="demo">
-        <div class="demo-head">
-          <span class="dot" style="background:#3B82F6"></span>
-          <span class="dot" style="background:#10B981"></span>
-          <span class="dot" style="background:#8B5CF6"></span>
-          <span class="dot" style="background:#F5C451"></span>
-          <span class="t" id="demoTitle">Schumann — Dichterliebe《詩人之戀》</span>
-        </div>
-        <div class="compare" id="compare" role="slider" aria-label="原譜與抄好版對比：左右拖動" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0">
-          <img id="cmpBefore" src="assets/score-orig-1.webp?v=20261228c" alt="" draggable="false">
-          <img id="cmpAfter" class="after" src="assets/score-tc-1.webp?v=20261228c" alt="" draggable="false">
-          <span class="cmp-label done" id="cmpDone">凱爺抄好了</span>
-          <span class="cmp-label orig" id="cmpOrig">原譜</span>
-          <div class="cmp-handle" id="cmpHandle"><span class="cmp-knob">&#8249;&#8250;</span></div>
-        </div>
-        <div class="demo-foot">
-          <span class="cmp-hint" id="cmpHint">拖動對比抄前抄後，點按鈕翻頁</span>
-          <span class="cmp-pager">
-            <button type="button" id="cmpPrev" aria-label="Previous page">&#8249;</button>
-            <span class="pg" id="cmpPage">1 / 4</span>
-            <button type="button" id="cmpNext" aria-label="Next page">&#8250;</button>
-          </span>
-          <div class="legend">
-            <span class="legend-item"><i style="background:#3B82F6"></i><span data-i18n-rich="demo.legendBlue"><span class="c-blue">藍字</span> 歌詞逐句翻譯</span></span>
-            <span class="legend-item"><i style="background:#10B981"></i><span data-i18n-rich="demo.legendGreen"><span class="c-green">綠字</span> 速度／表情術語</span></span>
-            <span class="legend-item"><i style="background:#8B5CF6"></i><span data-i18n-rich="demo.legendPurple"><span class="c-purple">紫字</span> IPA 音標</span></span>
-            <span class="legend-item"><i style="background:#F5C451"></i><span data-i18n-rich="demo.legendYellow"><span class="c-yellow">黃字</span> 角色高光</span></span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ===== 02 Four-Color Solution ===== -->
-    <section class="big-sec colors-sec stone-band">
-      <div class="eyebrow-row"><p class="mrk-eyebrow"><span class="no">02</span><span data-i18n="colors.eyebrow">四色解法</span></p></div>
-      <h2 data-i18n-rich="colors.h2"><span class="ph"><span class="c-blue">藍字</span>歌詞。</span><br><span class="ph"><span class="c-green">綠字</span>術語。</span><br><span class="ph"><span class="c-purple">紫字</span>音標。</span><br><span class="ph"><span class="c-yellow">黃字</span>角色。</span></h2>
-      <p class="one" data-i18n="colors.sub">藍綠抄在樂句上方，紫字緊貼歌詞下方，黃字標出你的樂句，不擋任何音符。</p>
-      <div class="tiles four">
-        <div class="tile" style="border-top:3px solid #3B82F6">
-          <div class="glyph" style="color:var(--brand-blue-text)" data-i18n="colors.blue.glyph">藍</div>
-          <div class="demo-box demo-blue"><span class="trans" data-i18n="colors.blue.demo">我心中不再感到</span><span class="orig">Nel cor più non mi sento</span></div>
-          <h3 data-i18n="colors.blue.h3">歌詞翻譯</h3>
-          <p data-i18n-rich="colors.blue.p"><span class="ph">你唱的每一句，</span><span class="ph">意思都在。</span></p>
-        </div>
-        <div class="tile" style="border-top:3px solid #10B981">
-          <div class="glyph" style="color:var(--brand-green-text)" data-i18n="colors.green.glyph">綠</div>
-          <div class="demo-box demo-green"><span class="tempo">Andante ♩= 72<span class="beat" aria-hidden="true"></span></span><span class="hair">＜ ＜ ＜</span></div>
-          <h3 data-i18n="colors.green.h3">術語翻譯</h3>
-          <p data-i18n-rich="colors.green.p"><span class="ph">速度、表情，</span><span class="ph">一眼看懂。</span></p>
-        </div>
-        <div class="tile" style="border-top:3px solid #8B5CF6">
-          <div class="glyph" style="color:var(--brand-purple-text)" data-i18n="colors.purple.glyph">紫</div>
-          <div class="demo-box demo-purple"><span class="orig">Excusez-moi</span><span class="ipa" aria-label="ɛk.sky.ze.mwa"><i>ɛ</i><i>k</i><i>.</i><i>s</i><i>k</i><i>y</i><i>.</i><i>z</i><i>e</i><i>.</i><i>m</i><i>w</i><i>a</i><span class="caret"></span></span></div>
-          <h3 data-i18n="colors.purple.h3">IPA 國際音標</h3>
-          <p data-i18n-rich="colors.purple.p"><span class="ph">逐音節對齊，</span><span class="ph">照著念就準。</span></p>
-        </div>
-        <div class="tile" style="border-top:3px solid #F5C451">
-          <div class="glyph" style="color:var(--brand-yellow-text)" data-i18n="colors.yellow.glyph">黃</div>
-          <div class="demo-box"><span class="hl-line" data-i18n="colors.yellow.demo">你要唱的這一句</span></div>
-          <h3 data-i18n="colors.yellow.h3">角色高光</h3>
-          <p data-i18n-rich="colors.yellow.p"><span class="ph">你要唱的樂句，</span><span class="ph">一眼找到。</span></p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== 03 Purple IPA ===== -->
-    <section id="ipa" class="big-sec ipa-sec">
-      <div class="ipa-grid">
-        <div>
-          <p class="mrk-eyebrow on-dark"><span class="no">03</span><span data-i18n="ipa.eyebrow">紫字 IPA・免費加選</span></p>
-          <h2 data-i18n-rich="ipa.h2"><span class="ph">依古典聲樂文獻，</span><br><span class="ph">逐音節精準驗算。</span></h2>
-          <div class="ipa-rule" aria-hidden="true"></div>
-          <ul class="ipa-points">
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2Zm0 0a2 2 0 0 0 2 2h13"/></svg><div><b data-i18n="ipa.p1.b">權威文獻為本</b><span data-i18n="ipa.p1.s">德文、義大利文、法文依 David Adams《A Handbook of Diction for Singers》轉寫；俄文與英文（美式）各有專門聲樂發音文獻依據，完整書單見下方常見問題。</span></div></li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg><div><b data-i18n="ipa.p2.b">逐音節精準驗算</b><span data-i18n="ipa.p2.s">每個音標緊貼對應音節正下方，交付前經過精準驗算，唱到哪裡、眼睛跟到哪裡。</span></div></li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5.5"/></svg><div><b data-i18n="ipa.p3.b">五語免費加選</b><span data-i18n="ipa.p3.s">支援德文、義大利文、法文、俄文、英文（美式）五種歌詞語言；交譜時勾選即可，同價、不加點。</span></div></li>
-          </ul>
-          <p class="ipa-free" data-i18n="ipa.free">勾選角色高光時，紫字 IPA 只標你的角色；未勾選時，全角色皆標。</p>
-        </div>
-        <div class="ipa-card">
-          <div class="lab" data-i18n="ipa.cardLab">紫字 IPA・逐音節對齊</div>
-          <div class="ipa-ex">
-            <div class="tr" data-i18n="ipa.cardTr">不好意思</div>
-            <div class="ipa-cols" aria-label="Excusez-moi, IPA ɛk.sky.ze.mwa">
-              <span class="o">Ex</span><span class="o">cu</span><span class="o">sez</span><span class="o">-moi</span>
-              <span class="i">ɛk</span><span class="i">sky</span><span class="i">ze</span><span class="i">mwa</span>
-            </div>
-          </div>
-          <p class="note" data-i18n="ipa.cardNote">藍字翻譯在上方，原文在中間，紫字 IPA 緊貼每個音節正下方。</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== 04 Who & What Scores ===== -->
-    <div class="who-scores-sec stone-band">
-      <section id="who" class="big-sec">
-        <div class="eyebrow-row"><p class="mrk-eyebrow"><span class="no">04</span><span data-i18n="who.eyebrow">為誰而抄</span></p></div>
-        <h2 data-i18n="who.h2">為歌手而抄。</h2>
-        <p class="one" data-i18n="who.sub">有歌詞的譜，就是凱爺的主場。</p>
-        <div class="tiles">
-          <div class="tile"><h3 data-i18n="who.c1.h3">歌手</h3><p data-i18n="who.c1.p">唱之前，先看懂。</p></div>
-          <div class="tile"><h3 data-i18n="who.c2.h3">老師・伴奏</h3><p data-i18n="who.c2.p">課堂時間，花在音樂上。</p></div>
-          <div class="tile"><h3 data-i18n="who.c3.h3">器樂朋友</h3><p data-i18n="who.c3.p">沒有歌詞？術語一樣抄。</p></div>
-        </div>
-      </section>
-
-      <section class="big-sec">
-        <h2 data-i18n="scores.h2">什麼譜都能交。</h2>
-        <p class="one" data-i18n="scores.sub">一首詠嘆調，到整部歌劇。</p>
-        <div class="tiles four">
-          <div class="tile img"><img data-score="score2" src="assets/score2-tc-1.webp?v=20261228c" alt="" loading="lazy"><div class="cap"><h3 data-i18n="scores.c1">歌劇詠嘆調</h3></div></div>
-          <div class="tile img"><img data-score="score4" src="assets/score4-tc-1.webp?v=20261228c" alt="" loading="lazy"><div class="cap"><h3 data-i18n="scores.c2">藝術歌曲</h3></div></div>
-          <div class="tile img"><img data-score="score" src="assets/score-tc-1.webp?v=20261228c" alt="" loading="lazy"><div class="cap"><h3 data-i18n="scores.c3">整套歌曲集</h3></div></div>
-          <div class="tile img"><img data-score="score3" src="assets/score3-tc-1.webp?v=20261228c" alt="" loading="lazy"><div class="cap"><h3 data-i18n="scores.c4">整部歌劇</h3></div></div>
-        </div>
-      </section>
-    </div>
-
-    <!-- ===== 05 Stats Desk (Both Cards Preserved) ===== -->
-    <section class="big-sec stats-sec">
-      <div class="eyebrow-row"><p class="mrk-eyebrow"><span class="no">05</span><span data-i18n="stats.eyebrow">凱爺的書桌</span></p></div>
-      <h2 data-i18n="stats.h2">每一天，凱爺…</h2>
-      <p class="one" data-i18n="stats.sub">還在書桌前，一份一份把譜標好。</p>
-      <div class="stats-card">
-        <img class="stats-bg" src="assets/kaiye-desk-full.webp" alt="" loading="lazy">
-        <div class="stats-shade" aria-hidden="true"></div>
-        <div class="stats-in">
-          <div class="stats-nums">
-            <div class="stat-cell">
-              <div class="lab" data-i18n="stats.scoresLab">已抄樂譜</div>
-              <div class="odo" data-odo data-stat="scores" data-start="362" aria-label="362"></div>
-              <div class="unit" data-i18n="stats.scoresUnit">份樂譜</div>
-            </div>
-            <div class="stat-cell">
-              <div class="lab" data-i18n="stats.singersLab">服務歌手</div>
-              <div class="odo" data-odo data-stat="singers" data-start="69" aria-label="69"></div>
-              <div class="unit" data-i18n="stats.singersUnit">位歌手</div>
-            </div>
-          </div>
-          <div class="stats-story">
-            <p data-i18n="stats.story">Johann Peter Kellner（1705–1772），巴哈的學生與抄譜員。三百年後，凱爺的精神延續在這裡，專為歌手把譜標好。</p>
-            <button type="button" onclick="document.getElementById('kaiyeMoreBtn').click()" data-i18n="stats.btn">認識凱爺 →</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== 06 Meet Mr. K + Brand Four-Color Panel ===== -->
-    <section id="about" class="big-sec">
-      <div class="eyebrow-row"><p class="mrk-eyebrow"><span class="no">06</span><img src="assets/img-4c460909.webp" alt="" aria-hidden="true"><span data-i18n="about.eyebrow">認識凱爺</span></p></div>
-      <div class="kaiye-big">
-        <img src="assets/img-2bef93f9.webp" data-i18n-alt="hero.kaiyeAlt" alt="凱爺" loading="lazy">
-        <div class="cap">
-          <div class="t" data-i18n="about.capT">巴哈的抄譜員。</div>
-          <div class="s" data-i18n="about.capS">三百年後，還在抄。Johann Peter Kellner（1705–1772）</div>
-        </div>
-      </div>
-      <div class="brand-panel">
-        <img class="brand-panel-lockup" src="assets/brand/mrk-lockup-horizontal.svg?v=20261230" alt="Mr. K Scores" loading="lazy">
-        <div class="brand-colors">
-          <span><i style="background:#3B82F6"></i><span data-i18n="about.cBlue">翻譯藍</span></span>
-          <span><i style="background:#10B981"></i><span data-i18n="about.cGreen">術語綠</span></span>
-          <span><i style="background:#F5C451"></i><span data-i18n="about.cYellow">高光黃</span></span>
-          <span><i style="background:#8B5CF6"></i><span data-i18n="about.cPurple">音標紫</span></span>
-        </div>
-        <p class="brand-panel-note" data-i18n="about.brandNote">一個音符，一個 K。四種顏色，就是凱爺抄進你譜裡的四件事。</p>
-      </div>
-      <button type="button" class="kaiye-more" id="kaiyeMoreBtn" aria-haspopup="dialog"><span data-i18n="about.moreBtn">認識凱爺</span><span class="kaiye-plus" aria-hidden="true">+</span></button>
-    </section>
-
-    <!-- Story Sheet Modal -->
-    <div class="kaiye-sheet-backdrop" id="kaiyeSheetBackdrop" hidden>
-      <div class="kaiye-sheet" role="dialog" aria-modal="true" data-i18n-aria="about.eyebrow" aria-label="認識凱爺">
-        <div class="kaiye-sheet-scroll">
-          <img class="kaiye-sheet-img" src="assets/kaiye-desk-full.webp" data-i18n-alt="hero.kaiyeAlt" alt="凱爺" loading="lazy">
-          <div class="kaiye-sheet-body">
-            <h3 data-i18n="about.sheetH3">三百年前，音樂靠一雙手流傳。</h3>
-            <p data-i18n="about.sheetP1">Johann Peter Kellner（1705–1772），德國管風琴家，巴哈的學生，也是巴哈的抄譜員。</p>
-            <p data-i18n="about.sheetP2">那個年代沒有影印機。巴哈寫好的手稿要流傳下去，靠的是抄譜員一筆一畫謄寫——音符、歌詞、記號，一個都不能錯。凱爺抄下的許多譜，成了後世保存巴哈作品的重要依據。</p>
-            <p data-i18n="about.sheetP3">抄譜員從來不是舞台上的人。但沒有他們，許多偉大的音樂，只會剩下一個名字。</p>
-            <p data-i18n-rich="about.sheetP4"><strong>三百年後，凱爺的精神延續在這裡。</strong>這一次，專為歌手把歌詞翻譯寫在樂句正上方、速度與表情術語貼在記號旁。</p>
-            <p data-i18n="about.sheetP5">加上免費選配的紫字 IPA 音標與黃字角色高光——每份譜全程加密、自動化處理，交付前經過精準驗算，不經真人逐份翻閱。</p>
-            <p class="kaiye-sheet-end" data-i18n="about.sheetEnd">你負責唱。剩下的，交給凱爺。</p>
-          </div>
-        </div>
-        <button type="button" class="kaiye-sheet-close" id="kaiyeSheetClose" data-i18n-aria="about.sheetCloseAria" aria-label="關閉">✕</button>
-      </div>
-    </div>
-
-    <!-- ===== 08 Three Formats + 09 Four Steps ===== -->
-    <div class="fmt-steps-sec stone-band">
-      <section id="formats" class="big-sec" style="padding-top:0">
-        <div class="eyebrow-row"><p class="mrk-eyebrow"><span class="no">08</span><span data-i18n="formats.eyebrow">三種格式</span></p></div>
-        <h2 data-i18n-rich="formats.h2"><span class="ph">抄好，</span><span class="ph">直接進你的譜架。</span></h2>
-        <p class="one" data-i18n="formats.sub">1 點抄 1 頁 PDF；PDF＋forScore 或 PDF＋GoodNotes 為 ×1.25，三版全要 ×1.40，總點五捨六入。</p>
-        <div class="fmt-grid">
-          <div class="fmt-card featured">
-            <div class="fmt-top"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M11 18h2"/></svg><span class="fmt-ext">.4sc</span></div>
-            <span class="fmt-badge" data-i18n="formats.fsBadge">iPad 讀譜首選 · ×1.25（含 PDF）</span>
-            <h3 data-i18n="formats.fsH3">forScore 原生</h3>
-            <p data-i18n="formats.fsP">藍字、綠字、紫字都是原生可編輯物件，點選就能改字、拖動、刪除；角色高光也能擦除或改色。</p>
-            <div class="fmt-feats">
-              <span><i class="fb"></i><span data-i18n="formats.fBlue">藍字歌詞翻譯</span></span>
-              <span><i class="fg"></i><span data-i18n="formats.fGreen">綠字術語翻譯</span></span>
-              <span><i class="fp"></i><span data-i18n="formats.fPurple">紫字 IPA 音標</span></span>
-              <span><i class="fy"></i><span data-i18n="formats.fYellow">黃字角色高光</span></span>
-            </div>
-          </div>
-          <div class="fmt-card">
-            <div class="fmt-top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/></svg><span class="fmt-ext">.pdf</span></div>
-            <span class="fmt-badge" data-i18n="formats.pdfBadge">基礎版 · ×1.00</span>
-            <h3 data-i18n="formats.pdfH3">萬用 PDF</h3>
-            <p data-i18n="formats.pdfP">定版成品，任何裝置打開就能唱，列印、演出當天都穩妥。</p>
-            <div class="fmt-feats">
-              <span><i class="fb"></i><span data-i18n="formats.fBlue">藍字歌詞翻譯</span></span>
-              <span><i class="fg"></i><span data-i18n="formats.fGreen">綠字術語翻譯</span></span>
-              <span><i class="fp"></i><span data-i18n="formats.fPurple">紫字 IPA 音標</span></span>
-              <span><i class="fy"></i><span data-i18n="formats.fYellow">黃字角色高光</span></span>
-            </div>
-          </div>
-          <div class="fmt-card">
-            <div class="fmt-top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5 5 5L8 21H3v-5Z"/><path d="m12 7 5 5"/></svg><span class="fmt-ext">.goodnotes</span></div>
-            <span class="fmt-badge" data-i18n="formats.gnBadge">可編輯版 · ×1.25（含 PDF）</span>
-            <h3 data-i18n="formats.gnH3">GoodNotes 編輯版</h3>
-            <p data-i18n="formats.gnP">藍字、綠字、紫字都是可編輯文字框，點選、拖動、改字，你的手寫筆記照常疊在上面。</p>
-            <div class="fmt-feats">
-              <span><i class="fb"></i><span data-i18n="formats.fBlue">藍字歌詞翻譯</span></span>
-              <span><i class="fg"></i><span data-i18n="formats.fGreen">綠字術語翻譯</span></span>
-              <span><i class="fp"></i><span data-i18n="formats.fPurple">紫字 IPA 音標</span></span>
-              <span><i class="fy"></i><span data-i18n="formats.fYellow">黃字角色高光</span></span>
-            </div>
-          </div>
-        </div>
-        <div class="price-strip" data-i18n-rich="formats.priceStrip"><strong>計價透明：</strong>1 點＝抄 1 頁 PDF（×1.00）；PDF＋forScore 或 PDF＋GoodNotes 總點 ×1.25；三版全要（PDF＋forScore＋GoodNotes）總點 ×1.40，皆採五捨六入、不出現小數點。藍字、綠字、紫字 IPA、黃字角色高光全含，不另外收點。</div>
-        <div class="fmt-cta-row">
-          <a class="btn-main" href="order/" data-i18n="formats.ctaPrimary">上傳樂譜，挑選格式 →</a>
-          <a class="btn-ghost-link" href="#langDemo" data-i18n="formats.ctaGhost">查看實譜對比</a>
-        </div>
-      </section>
-
-      <section id="pricing" class="big-sec">
-        <div class="eyebrow-row"><p class="mrk-eyebrow"><span class="no">09</span><span data-i18n="steps.eyebrow">交譜流程</span></p></div>
-        <h2 data-i18n-rich="steps.h2"><span class="ph">四步，</span><span class="ph">拿到成品。</span></h2>
-        <p class="one" data-i18n="steps.sub">交譜、選語言、精準驗算、收到成品。</p>
-        <div class="flow4">
-          <div class="tile"><span class="step-badge">1</span><h3 data-i18n="steps.s1.h3">交譜</h3><p data-i18n="steps.s1.p">上傳你的 PDF。</p></div>
-          <div class="tile"><span class="step-badge">2</span><h3 data-i18n="steps.s2.h3">選語言</h3><p data-i18n="steps.s2.p">抄成你的母語，免費加選 IPA。</p></div>
-          <div class="tile"><span class="step-badge">3</span><h3 data-i18n="steps.s3.h3">凱爺開抄</h3><p data-i18n="steps.s3.p">自動化標注、精準驗算。</p></div>
-          <div class="tile"><span class="step-badge">4</span><h3 data-i18n="steps.s4.h3">收到成品</h3><p data-i18n="steps.s4.p">一般歌曲 15 分鐘內交件。</p></div>
-        </div>
-        <div style="margin-top:28px"><a class="btn-main" href="order/" data-i18n="steps.cta">交譜給凱爺 →</a></div>
-      </section>
-    </div>
-
-    <!-- ===== 10 Pricing K Points ===== -->
-    <section id="points-pricing" class="big-sec">
-      <div class="eyebrow-row"><p class="mrk-eyebrow"><span class="no">10</span><img src="assets/img-4c460909.webp" alt="" aria-hidden="true"><span data-i18n="pricing.eyebrow">定價・K 點</span></p></div>
-      <h2 data-i18n-rich="pricing.h2"><span class="ph">先免費試，</span><br><span class="ph">合用再買點。</span></h2>
-      <p class="one" data-i18n="pricing.sub">註冊就送 10 點，夠抄十頁 PDF。點數不過期，慢慢用。</p>
-      <div class="free-strip">
-        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg><span data-i18n="pricing.free1">註冊送 10 點</span></span>
-        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg><span data-i18n="pricing.free2">邀請雙方各 +5 點（上限 5 次）</span></span>
-        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg><span data-i18n="pricing.free3">點數不過期</span></span>
-      </div>
-      <div class="price-grid">
-        <article class="price-card">
-          <span class="price-pts" data-i18n="pricing.p10.pts">10 K 點</span>
-          <div class="price-amt"><small>US$</small>9.5</div>
-          <div class="price-per" data-i18n="pricing.p10.per">每點 US$0.95</div>
-          <p class="price-for" data-i18n="pricing.p10.for">適合先試一首詠嘆調，看看凱爺抄得合不合你的譜架。</p>
-          <ul class="price-feats">
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg><span data-i18n="pricing.feat1">藍、綠、紫、黃四色全含，不加點</span></li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg><span data-i18n="pricing.feat2">PDF、forScore、GoodNotes 三格式</span></li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg><span data-i18n="pricing.feat3">點數不過期</span></li>
-          </ul>
-          <a class="price-cta" href="points/?pack=10" data-i18n="pricing.buyCta">買這檔 →</a>
-        </article>
-        <article class="price-card">
-          <span class="price-pts" data-i18n="pricing.p30.pts">30 K 點</span>
-          <div class="price-amt"><small>US$</small>25.5</div>
-          <div class="price-per" data-i18n="pricing.p30.per">每點 US$0.85</div>
-          <p class="price-for" data-i18n="pricing.p30.for">一套藝術歌曲剛好，整組一次抄完。</p>
-          <ul class="price-feats">
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg><span data-i18n="pricing.feat1">藍、綠、紫、黃四色全含，不加點</span></li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg><span data-i18n="pricing.feat2">PDF、forScore、GoodNotes 三格式</span></li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg><span data-i18n="pricing.feat3">點數不過期</span></li>
-          </ul>
-          <a class="price-cta" href="points/?pack=30" data-i18n="pricing.buyCta">買這檔 →</a>
-        </article>
-        <article class="price-card rec">
-          <span class="price-badge" data-i18n="pricing.rec">推薦</span>
-          <span class="price-pts" data-i18n="pricing.p50.pts">50 K 點</span>
-          <div class="price-amt"><small>US$</small>37.5</div>
-          <div class="price-per" data-i18n="pricing.p50.per">每點 US$0.75</div>
-          <p class="price-for" data-i18n="pricing.p50.for">常用曲目一次備齊，排練季不用臨時買點。</p>
-          <ul class="price-feats">
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg><span data-i18n="pricing.feat1">藍、綠、紫、黃四色全含，不加點</span></li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg><span data-i18n="pricing.feat2">PDF、forScore、GoodNotes 三格式</span></li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg><span data-i18n="pricing.feat3">點數不過期</span></li>
-          </ul>
-          <a class="price-cta" href="points/?pack=50" data-i18n="pricing.buyCta">買這檔 →</a>
-        </article>
-        <article class="price-card">
-          <span class="price-pts" data-i18n="pricing.p100.pts">100 K 點</span>
-          <div class="price-amt"><small>US$</small>70</div>
-          <div class="price-per" data-i18n="pricing.p100.per">每點 US$0.70</div>
-          <p class="price-for" data-i18n="pricing.p100.for">一學期的譜都交給凱爺，每點最划算。</p>
-          <ul class="price-feats">
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg><span data-i18n="pricing.feat1">藍、綠、紫、黃四色全含，不加點</span></li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg><span data-i18n="pricing.feat2">PDF、forScore、GoodNotes 三格式</span></li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg><span data-i18n="pricing.feat3">點數不過期</span></li>
-          </ul>
-          <a class="price-cta" href="points/?pack=100" data-i18n="pricing.buyCta">買這檔 →</a>
-        </article>
-      </div>
-      <div class="price-notes">
-        <div class="price-note-card"><span class="no">10-A</span><span data-i18n-rich="pricing.noteA"><strong>計價方式：</strong>1 點＝抄 1 頁 PDF（×1.00）；PDF＋forScore 或 PDF＋GoodNotes 總點 ×1.25；三版全要總點 ×1.40，皆採五捨六入。藍字、綠字、紫字 IPA、黃字角色高光全含，不另外收點。翻譯支援 11 種語言；紫字 IPA 支援德、義、法、俄、英（美式）五語，免費加選。</span></div>
-        <div class="price-note-card"><span class="no">10-B</span><span data-i18n-rich="pricing.noteB"><strong>交件承諾：</strong>一般歌曲 15 分鐘內交件；整部歌劇等大譜依頁數另計。遇系統維護順延，最遲 6 小時內交件。</span></div>
-      </div>
-      <div class="fmt-cta-row">
-        <a class="btn-main" href="order/" data-i18n="pricing.ctaTry">先用免費 10 點交譜 →</a>
-        <a class="btn-ghost-link" href="points/" data-i18n="pricing.ctaBuy">前往買點</a>
-      </div>
-    </section>
-
-    <!-- ===== 11 Privacy Promise ===== -->
-    <section id="privacy-promise" class="big-sec">
-      <div class="vault" id="vaultScene">
-        <div class="eyebrow-row"><p class="mrk-eyebrow"><span class="no">11</span><span data-i18n="privacy.eyebrow">隱私承諾</span></p></div>
-        <h2><span data-i18n="privacy.h2">你的譜，只屬於你。</span><span class="title-lock" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><g class="lock-tube" fill="none" stroke-linecap="round"><path d="M20 34 L20 15 A12 11 0 0 1 44 15 L44 21" stroke="#061A13" stroke-width="6.5"/></g><ellipse class="lock-end" cx="44" cy="21" rx="3.4" ry="1.5" fill="#F5C451"/><g class="lock-body"><rect x="13" y="31" width="38" height="27" rx="8" fill="#061A13"/><circle cx="32" cy="42.5" r="4" fill="#F5C451"/><path d="M32 45v6" stroke="#F5C451" stroke-width="4" stroke-linecap="round"/></g></svg></span></h2>
-        <p class="one" data-i18n-rich="privacy.sub"><span class="ph">全程加密、自動化處理，</span><span class="ph">不經真人逐份翻閱——</span><span class="ph">你的隱私，凱爺守好。</span></p>
-        <div class="vault-points">
-          <div class="vault-point"><span class="vault-mark" aria-hidden="true" data-i18n="privacy.p1.mark">密</span><div class="vault-card"><h3 data-i18n="privacy.p1.h3">全程加密</h3><p data-i18n="privacy.p1.p">上傳、下載到儲存，全程加密傳輸，檔案加密保存。</p></div></div>
-          <div class="vault-point"><span class="vault-mark" aria-hidden="true" data-i18n="privacy.p2.mark">自</span><div class="vault-card"><h3 data-i18n="privacy.p2.h3">自動化處理</h3><p data-i18n="privacy.p2.p">不經真人逐份翻閱。你的譜，不會被別人看見。</p></div></div>
-          <div class="vault-point"><span class="vault-mark" aria-hidden="true" data-i18n="privacy.p3.mark">信</span><div class="vault-card"><h3 data-i18n="privacy.p3.h3">Resend 寄信</h3><p data-i18n="privacy.p3.p">驗證碼與完成通知，由 Resend 提供技術服務，安全送達。</p></div></div>
-          <div class="vault-point"><span class="vault-mark" aria-hidden="true" data-i18n="privacy.p4.mark">付</span><div class="vault-card"><h3 data-i18n="privacy.p4.h3">Stripe 付款</h3><p data-i18n="privacy.p4.p">付款由 Stripe 安全處理，本站不經手、也不儲存你的卡號。</p></div></div>
-          <div class="vault-travel" aria-hidden="true"><div class="vault-env"><span class="vault-seal">♪</span></div></div>
-        </div>
-      </div>
-    </section>
-
     <!-- ===== 12 FAQ ===== -->
     <section id="faq" class="big-sec">
       <div class="eyebrow-row"><p class="mrk-eyebrow"><span class="no">12</span><span data-i18n="faq.eyebrow">常見問題</span></p></div>
@@ -5992,9 +5645,11 @@ fetch('content.json?v=20261231',{cache:'no-cache'}).then(function(r){return r.ok
     document.getElementById('cmpNext').disabled=cmpPage>=cmpSong.pages;
     compareEl.setAttribute('aria-label',t.aria);
   }
+  var cmpPrevEl=document.getElementById('cmpPrev'),cmpNextEl=document.getElementById('cmpNext');
+  if(!cmpPrevEl||!cmpNextEl||!compareEl)return;
   function cmpFlip(d){var n=Math.max(1,Math.min(cmpSong.pages,cmpPage+d));if(n!==cmpPage){cmpPage=n;refreshCompare();}}
-  document.getElementById('cmpPrev').addEventListener('click',function(){cmpFlip(-1);});
-  document.getElementById('cmpNext').addEventListener('click',function(){cmpFlip(1);});
+  cmpPrevEl.addEventListener('click',function(){cmpFlip(-1);});
+  cmpNextEl.addEventListener('click',function(){cmpFlip(1);});
 
   var dragging=false,downX=0,downY=0;
   function fromEvent(e){var r=compareEl.getBoundingClientRect();cmpSet((e.clientX-r.left)/r.width*100);}
