@@ -1489,6 +1489,189 @@ html[lang="en"] .a6-pkg-code{letter-spacing:.06em}
   .a6-static-block{width:100%;padding:24px 20px;border-radius:20px;background:rgba(255,255,255,.04);border:1px solid rgba(245,196,81,.24)}
 }
 
+/* ===== Act 7: Scene 07 — The Creator Behind Mr. K Scores (Pure-GPU Scroll-Driven Editorial) ===== */
+section.act7-track{
+  position:relative;width:100%;height:560svh;padding:0!important;margin:0;
+  background:#061A13;color:#FFFFFF;border-top:1px solid rgba(245,196,81,.12);
+}
+@media(max-width:768px){section.act7-track{height:610svh}}
+.act7-stage{
+  position:sticky;top:0;width:100%;height:100svh;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(ellipse 74% 66% at 50% 48%, #0E3327 0%, #061A13 68%, #03100C 100%);
+  isolation:isolate;
+}
+.a7-portrait-wrap{
+  position:absolute;inset:0;z-index:2;
+  display:flex;align-items:center;justify-content:center;
+  padding:78px 20px 44px;pointer-events:none;
+}
+.a7-portrait-card{
+  position:relative;aspect-ratio:768 / 868;
+  height:min(76svh,660px);width:auto;max-width:calc(100vw - 40px);
+  border-radius:22px;overflow:hidden;
+  border:1px solid rgba(245,196,81,.26);
+  box-shadow:0 36px 96px rgba(0,0,0,.58),0 0 0 1px rgba(255,255,255,.06) inset;
+  will-change:transform,opacity;
+  transform:translate3d(0,0,0) scale(.86);
+  opacity:.18;
+}
+.a7-portrait-card img{
+  width:100%;height:100%;object-fit:cover;object-position:50% 45%;display:block;
+}
+.a7-portrait-card::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(6,26,19,.04) 0%,rgba(6,26,19,0) 62%,rgba(6,26,19,.28) 100%);
+}
+.a7-darken{
+  position:absolute;inset:0;z-index:4;pointer-events:none;
+  background:radial-gradient(ellipse 80% 78% at 50% 48%, rgba(6,26,19,.86) 0%, rgba(4,19,14,.94) 100%);
+  opacity:0;will-change:opacity;
+}
+.a7-hud{
+  position:absolute;top:0;left:0;right:0;z-index:12;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:74px clamp(16px,3.6vw,44px) 0;pointer-events:none;
+}
+.a7-kicker,.a7-badge{
+  display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;
+  background:rgba(6,26,19,.66);border:1px solid rgba(245,196,81,.24);
+  font-size:14px;font-weight:500;line-height:1.3;color:rgba(255,255,255,.92);
+}
+.a7-kicker .dot{width:7px;height:7px;border-radius:50%;background:#F7D46F}
+.a7-badge{color:#F7D46F}
+.a7-dots{
+  position:absolute;right:clamp(14px,2.2vw,28px);top:50%;transform:translate3d(0,-50%,0);
+  z-index:14;display:flex;flex-direction:column;gap:10px;
+}
+.a7-dots button{
+  width:10px;height:10px;padding:0;border-radius:50%;cursor:pointer;
+  border:1px solid rgba(245,196,81,.48);background:rgba(255,255,255,.16);
+  transition:transform .25s ease,background .25s ease,border-color .25s ease;
+}
+.a7-dots button[aria-current="step"]{
+  background:#F7D46F;border-color:#F7D46F;transform:scale(1.35);
+}
+.a7-layers{
+  position:absolute;inset:0;z-index:8;pointer-events:none;
+}
+.a7-scene{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:96px clamp(20px,6vw,72px) 52px;text-align:center;
+  opacity:0;will-change:transform,opacity;
+}
+.a7-label-en{
+  font-size:clamp(22px,3.2vw,38px);font-weight:600;line-height:1.25;
+  letter-spacing:.22em;color:#F7D46F;text-transform:uppercase;
+}
+.a7-rule{
+  width:56px;height:1px;margin:20px auto;
+  background:linear-gradient(90deg,rgba(247,212,111,0),rgba(247,212,111,.78),rgba(247,212,111,0));
+}
+.a7-label-sub{
+  font-size:clamp(16px,1.8vw,20px);font-weight:400;line-height:1.55;
+  color:rgba(255,255,255,.86);margin:0;
+}
+.a7-overline{
+  font-size:14px;font-weight:500;line-height:1.35;letter-spacing:.2em;
+  color:#F7D46F;text-transform:uppercase;margin:0 0 16px;
+}
+.a7-name{
+  font-size:clamp(28px,4.2vw,50px);font-weight:600;line-height:1.2;
+  color:#FFFFFF;margin:0 0 22px;letter-spacing:0;
+}
+html[lang="en"] .a7-name{letter-spacing:.06em}
+.a7-quote{
+  font-family:var(--font-serif);font-style:italic;font-weight:500;
+  font-size:clamp(22px,3.4vw,40px);line-height:1.34;
+  color:#F7D46F;margin:0 auto;max-width:26ch;
+}
+.a7-quote-sub{
+  font-size:clamp(16px,1.9vw,21px);font-weight:400;line-height:1.6;
+  color:rgba(255,255,255,.88);margin:18px auto 0;max-width:40ch;text-wrap:balance;
+}
+.a7-quote-sub:empty{display:none}
+
+/* Scene 3: Editorial Biography Reading Viewport */
+.a7-scene.a7-scene-bio{
+  justify-content:flex-start;padding:112px clamp(20px,5vw,48px) 40px;text-align:left;
+}
+.a7-bio-viewport{
+  position:relative;width:100%;max-width:680px;height:100%;overflow:hidden;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 10%,#000 88%,transparent 100%);
+  mask-image:linear-gradient(180deg,transparent 0%,#000 10%,#000 88%,transparent 100%);
+}
+.a7-bio-scroll{
+  position:relative;width:100%;padding:28px 4px 64px;
+  display:flex;flex-direction:column;gap:20px;
+  will-change:transform;transform:translate3d(0,0,0);
+}
+.a7-bio-title{
+  font-size:15px;font-weight:600;line-height:1.4;letter-spacing:.15em;
+  color:#F7D46F;text-transform:uppercase;margin:0;
+}
+.a7-bio-rule{
+  width:48px;height:1px;background:rgba(247,212,111,.55);margin:0 0 6px;
+}
+.a7-bio-scroll p{
+  margin:0;font-size:clamp(16px,1.45vw,18px);font-weight:400;line-height:1.72;
+  color:rgba(246,250,248,.95);text-shadow:0 1px 12px rgba(3,16,12,.55);
+}
+.a7-bio-scroll p.a7-bio-turn{
+  color:#F7D46F;font-weight:500;font-size:clamp(17px,1.7vw,20px);line-height:1.6;
+}
+.a7-bio-foot{
+  margin-top:14px;padding-top:22px;border-top:1px solid rgba(245,196,81,.26);
+  display:flex;flex-direction:column;gap:14px;
+}
+.a7-closing{
+  font-family:var(--font-serif);font-style:italic;font-weight:500;
+  font-size:clamp(19px,2.2vw,24px);line-height:1.4;color:#FFFFFF;margin:0;
+}
+.a7-sig{display:flex;flex-direction:column;gap:4px}
+.a7-sig-name{
+  font-size:15px;font-weight:600;line-height:1.35;letter-spacing:.14em;
+  color:#F7D46F;text-transform:uppercase;
+}
+.a7-sig-role{
+  font-size:14px;font-weight:400;line-height:1.45;letter-spacing:.04em;
+  color:rgba(255,255,255,.78);
+}
+
+.a7-static{display:none}
+@media(max-width:768px){
+  .a7-hud{padding:64px 16px 0}
+  .a7-badge{display:none}
+  .a7-dots{display:none}
+  .a7-portrait-wrap{padding:72px 16px 36px}
+  .a7-portrait-card{width:min(88vw,430px);height:auto;max-height:74svh;border-radius:18px}
+  .a7-scene{padding:92px 20px 44px}
+  .a7-scene.a7-scene-bio{padding:106px 18px 28px}
+  .a7-bio-scroll{gap:16px;padding:22px 2px 56px}
+  .a7-bio-scroll p{font-size:16px;line-height:1.68}
+}
+@media(max-width:359px){
+  .a7-portrait-card{width:calc(100vw - 28px)}
+  .a7-scene{padding:86px 14px 36px}
+  .a7-scene.a7-scene-bio{padding:104px 14px 24px}
+  .a7-name{font-size:26px}
+  .a7-quote{font-size:21px}
+}
+/* Prefers-Reduced-Motion clean static minimalist creator portrait & biography */
+@media(prefers-reduced-motion:reduce){
+  section.act7-track{height:auto}
+  .act7-stage{position:relative;height:auto;min-height:0;padding:72px var(--ds-s4) 84px;display:flex;flex-direction:column;align-items:center;gap:32px}
+  .a7-portrait-wrap,.a7-darken,.a7-layers,.a7-dots{display:none}
+  .a7-hud{position:static;padding:0;width:100%;max-width:680px;justify-content:center}
+  .a7-static{display:flex;flex-direction:column;align-items:center;gap:28px;width:100%;max-width:680px;text-align:center}
+  .a7-static-photo{width:min(420px,90vw);aspect-ratio:768 / 868;border-radius:20px;overflow:hidden;border:1px solid rgba(245,196,81,.26);box-shadow:0 24px 64px rgba(0,0,0,.45)}
+  .a7-static-photo img{width:100%;height:100%;object-fit:cover;display:block}
+  .a7-static-bio{width:100%;text-align:left;display:flex;flex-direction:column;gap:18px;margin-top:8px}
+  .a7-static-bio p{margin:0;font-size:16px;line-height:1.7;color:rgba(244,248,246,.92)}
+  .a7-static-bio p.a7-bio-turn{color:#F7D46F;font-weight:500}
+}
+
 /* ===== Persistent Floating Desktop CTA (never obstructs mobile viewports) ===== */
 .float-cta{
   position:fixed;right:24px;bottom:24px;z-index:55;
@@ -2491,6 +2674,103 @@ html.lang-switching .fxr{transition:none!important}
     </div>
   </section>
 
+  <!-- ===== Act 7: Scene 07 — The Creator Behind Mr. K Scores ===== -->
+  <section class="act7-track" id="founder" data-dark-act="7" aria-label="幕後創辦人 — 陳亭屹 Ting-Yi Chen">
+    <div class="act7-stage" id="act7Stage">
+      <div class="a7-hud" aria-hidden="true">
+        <span class="a7-kicker"><span class="dot"></span><span>07 · <span data-i18n="act7.kicker">幕後創辦人</span></span></span>
+        <span class="a7-badge" data-i18n="act7.badge">創辦人介紹</span>
+      </div>
+
+      <div class="a7-portrait-wrap">
+        <div class="a7-portrait-card" id="a7PortraitRig">
+          <img id="a7PortraitImg" src="assets/act7/creator-portrait.webp?v=20261231" width="768" height="868" data-i18n-alt="act7.photoAlt" alt="Mr. K Scores 創辦人陳亭屹（Ting-Yi Chen）肖像" decoding="async">
+        </div>
+      </div>
+
+      <div class="a7-darken" id="a7Darken" aria-hidden="true"></div>
+
+      <div class="a7-layers" id="a7Layers">
+        <!-- Scene 1: Section Label -->
+        <div class="a7-scene" id="a7Scene1" data-a7-scene="1">
+          <div class="a7-label-en" data-i18n="act7.label">THE CREATOR</div>
+          <div class="a7-rule" aria-hidden="true"></div>
+          <p class="a7-label-sub" data-i18n="act7.labelSub">Mr. K Scores 幕後創辦人</p>
+        </div>
+
+        <!-- Scene 2: Name & Personal Headline -->
+        <div class="a7-scene" id="a7Scene2" data-a7-scene="2">
+          <p class="a7-overline" data-i18n="act7.label">THE CREATOR</p>
+          <h2 class="a7-name" data-i18n="act7.name">TING-YI CHEN 陳亭屹</h2>
+          <blockquote class="a7-quote" data-i18n="act7.headline">“I’m a singer. And I built the tool I always wanted.”</blockquote>
+          <p class="a7-quote-sub" data-i18n="act7.headlineSub">我是一名聲樂家。我打造了我一直以來渴望擁有的工具。</p>
+        </div>
+
+        <!-- Scene 3: Subheading & Full Official Biography -->
+        <div class="a7-scene a7-scene-bio" id="a7Scene3" data-a7-scene="3">
+          <div class="a7-bio-viewport" id="a7BioViewport">
+            <div class="a7-bio-scroll" id="a7BioScroll">
+              <h3 class="a7-bio-title" data-i18n="act7.bioTitle">A TOOL BORN FROM A SINGER’S NEED</h3>
+              <div class="a7-bio-rule" aria-hidden="true"></div>
+              <p data-i18n="act7.p1">我是 Ting-Yi Chen，一位來自台灣的男中音，目前在密西根州立大學攻讀聲樂演唱博士學位。</p>
+              <p data-i18n="act7.p2">在學習聲樂的這些年裡，我花了無數時間準備樂譜。每學習一首新的作品，我都需要查找外語歌詞的翻譯、確認音樂術語、整理國際音標（IPA），有時還要研究角色背景和戲劇詮釋。</p>
+              <p data-i18n="act7.p3">這些資料散落在不同的網站、字典、書籍和筆記裡。我常常需要在樂譜、瀏覽器和各種文件之間來回切換，再花很多時間把查到的資料整理回樂譜上。真正讓我困擾的，不只是工作繁瑣，而是這些時間本來應該可以用來練習、思考音樂和準備演出。</p>
+              <p data-i18n="act7.p4">我一直希望有一個工具，能把這些準備工作整合在一起，讓歌者不必花那麼多時間整理資料，而能更專注於音樂本身。</p>
+              <p class="a7-bio-turn" data-i18n="act7.p5">所以，我決定自己動手做。</p>
+              <p data-i18n="act7.p6">Mr. K Scores 就是從這個想法開始的。我把自己多年來準備聲樂作品的經驗，轉化成一套工具，讓歌者可以在樂譜上直接整理歌詞翻譯、音樂術語、IPA 發音標註，以及角色與戲劇詮釋。</p>
+              <p data-i18n="act7.p7">我不只是想做一個方便的線上工具，而是想解決一個我自己每天都可能遇到的問題。</p>
+              <p data-i18n="act7.p8">因為我也是使用者，所以我知道歌者真正需要什麼，也知道哪些細節能讓準備一首作品的過程變得更輕鬆。</p>
+              <div class="a7-bio-foot">
+                <p class="a7-closing" data-i18n="act7.closing">Mr. K Scores — Built by a singer, for singers.</p>
+                <div class="a7-sig">
+                  <span class="a7-sig-name" data-i18n="act7.sigName">TING-YI CHEN</span>
+                  <span class="a7-sig-role" data-i18n="act7.sigRole">Founder of Mr. K Scores</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="a7-dots" role="tablist" aria-label="創辦人章節進度">
+        <button type="button" data-act7-jump="0.10" aria-label="創辦人肖像" aria-current="step"></button>
+        <button type="button" data-act7-jump="0.31" aria-label="THE CREATOR"></button>
+        <button type="button" data-act7-jump="0.49" aria-label="TING-YI CHEN 陳亭屹"></button>
+        <button type="button" data-act7-jump="0.72" aria-label="創辦人簡介"></button>
+      </div>
+
+      <!-- Prefers-Reduced-Motion Static Editorial Layout -->
+      <div class="a7-static">
+        <div class="a7-static-photo">
+          <img src="assets/act7/creator-portrait.webp?v=20261231" width="768" height="868" data-i18n-alt="act7.photoAlt" alt="Mr. K Scores 創辦人陳亭屹（Ting-Yi Chen）肖像" loading="lazy">
+        </div>
+        <div class="a7-overline" style="margin-bottom:0" data-i18n="act7.label">THE CREATOR</div>
+        <h2 class="a7-name" style="margin-bottom:0" data-i18n="act7.name">TING-YI CHEN 陳亭屹</h2>
+        <blockquote class="a7-quote" data-i18n="act7.headline">“I’m a singer. And I built the tool I always wanted.”</blockquote>
+        <p class="a7-quote-sub" style="margin-top:0" data-i18n="act7.headlineSub">我是一名聲樂家。我打造了我一直以來渴望擁有的工具。</p>
+        <div class="a7-static-bio">
+          <h3 class="a7-bio-title" data-i18n="act7.bioTitle">A TOOL BORN FROM A SINGER’S NEED</h3>
+          <div class="a7-bio-rule" aria-hidden="true"></div>
+          <p data-i18n="act7.p1">我是 Ting-Yi Chen，一位來自台灣的男中音，目前在密西根州立大學攻讀聲樂演唱博士學位。</p>
+          <p data-i18n="act7.p2">在學習聲樂的這些年裡，我花了無數時間準備樂譜。每學習一首新的作品，我都需要查找外語歌詞的翻譯、確認音樂術語、整理國際音標（IPA），有時還要研究角色背景和戲劇詮釋。</p>
+          <p data-i18n="act7.p3">這些資料散落在不同的網站、字典、書籍和筆記裡。我常常需要在樂譜、瀏覽器和各種文件之間來回切換，再花很多時間把查到的資料整理回樂譜上。真正讓我困擾的，不只是工作繁瑣，而是這些時間本來應該可以用來練習、思考音樂和準備演出。</p>
+          <p data-i18n="act7.p4">我一直希望有一個工具，能把這些準備工作整合在一起，讓歌者不必花那麼多時間整理資料，而能更專注於音樂本身。</p>
+          <p class="a7-bio-turn" data-i18n="act7.p5">所以，我決定自己動手做。</p>
+          <p data-i18n="act7.p6">Mr. K Scores 就是從這個想法開始的。我把自己多年來準備聲樂作品的經驗，轉化成一套工具，讓歌者可以在樂譜上直接整理歌詞翻譯、音樂術語、IPA 發音標註，以及角色與戲劇詮釋。</p>
+          <p data-i18n="act7.p7">我不只是想做一個方便的線上工具，而是想解決一個我自己每天都可能遇到的問題。</p>
+          <p data-i18n="act7.p8">因為我也是使用者，所以我知道歌者真正需要什麼，也知道哪些細節能讓準備一首作品的過程變得更輕鬆。</p>
+          <div class="a7-bio-foot">
+            <p class="a7-closing" data-i18n="act7.closing">Mr. K Scores — Built by a singer, for singers.</p>
+            <div class="a7-sig">
+              <span class="a7-sig-name" data-i18n="act7.sigName">TING-YI CHEN</span>
+              <span class="a7-sig-role" data-i18n="act7.sigRole">Founder of Mr. K Scores</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <div class="wrap">
     <!-- ===== Real Score Compare Slider (11 Annotation Languages) ===== -->
     <div class="lang-demo" id="langDemo">
@@ -2667,35 +2947,6 @@ html.lang-switching .fxr{transition:none!important}
         <p class="brand-panel-note" data-i18n="about.brandNote">一個音符，一個 K。四種顏色，就是凱爺抄進你譜裡的四件事。</p>
       </div>
       <button type="button" class="kaiye-more" id="kaiyeMoreBtn" aria-haspopup="dialog"><span data-i18n="about.moreBtn">認識凱爺</span><span class="kaiye-plus" aria-hidden="true">+</span></button>
-    </section>
-
-    <!-- ===== 07 Founder ===== -->
-    <section id="founder" class="big-sec">
-      <div class="eyebrow-row"><p class="mrk-eyebrow"><span class="no">07</span><img src="assets/img-4c460909.webp" alt="" aria-hidden="true"><span data-i18n="founder.eyebrow">創辦人・凱爺背後的人</span></p></div>
-      <h2 data-i18n-rich="founder.h2"><span class="ph">凱爺，是被一個男中音</span><br><span class="ph">逼出來的。</span></h2>
-      <p class="one" data-i18n="founder.sub">因為他自己，也查字典查到半夜過。</p>
-      <div class="founder-card">
-        <div class="founder-side">
-          <img src="assets/img-2bef93f9.webp" data-i18n-alt="hero.kaiyeAlt" alt="凱爺頭像" loading="lazy">
-          <div class="founder-name" data-i18n="founder.name">陳亭屹 Ting-Yi Chen</div>
-          <div class="founder-role" data-i18n="founder.role">台灣男中音・凱爺抄譜創辦人</div>
-          <div class="cred-pills">
-            <span data-i18n="founder.cred1">MSU 聲樂表演 DMA</span>
-            <span data-i18n="founder.cred2">國立清華大學學士</span>
-            <span data-i18n="founder.cred3">曼尼斯音樂學院碩士</span>
-          </div>
-        </div>
-        <div class="founder-txt">
-          <p data-i18n="founder.p1">我是陳亭屹，來自台灣的男中音，現在在密西根州立大學攻讀聲樂表演博士（DMA），此前在國立清華大學與曼尼斯音樂學院受訓。</p>
-          <p data-i18n="founder.p2">做凱爺之前，我跟你一樣：新曲目到手，先查字典查到半夜，IPA 一個音一個音對，整部歌劇幾百頁自己慢慢標。唱歌的時間，全耗在查資料上。</p>
-          <p data-i18n="founder.p3">所以我把這件事交給凱爺——藍字譯歌詞、綠字標術語、紫字寫 IPA、黃字亮出你的樂句。你的譜全程加密、自動化處理，不經真人逐份翻閱。</p>
-          <p data-i18n="founder.p4">2028 年春天，我將回到國立清華大學任教。在那之前，先讓凱爺陪你把每一首唱懂。</p>
-          <figure class="founder-quote">
-            <img src="assets/img-4c460909.webp" alt="" aria-hidden="true">
-            <div><blockquote data-i18n="founder.quote">「你負責唱。剩下的，交給凱爺。」</blockquote><figcaption data-i18n="founder.sig">—— 陳亭屹，凱爺抄譜創辦人</figcaption></div>
-          </figure>
-        </div>
-      </div>
     </section>
 
     <!-- Story Sheet Modal -->
@@ -3081,6 +3332,7 @@ function applyLang(lang,persist,anchorEl){
     if(img.getAttribute('src')!==next)img.src=next;
   });
   if(window.syncAct5Lang)window.syncAct5Lang(lang);
+  if(window.syncAct7Layout)window.syncAct7Layout();
 
   if(window.refreshDynamicUI)window.refreshDynamicUI();
   document.documentElement.classList.remove('i18n-pending');
@@ -3521,7 +3773,7 @@ fetch('content.json?v=20261231',{cache:'no-cache'}).then(function(r){return r.ok
       if(r.top<=70 && r.bottom>70){overDark=true;break;}
     }
     var qs=new URLSearchParams(location.search);
-    if(qs.get('cineP')!==null||qs.get('act2P')!==null||qs.get('act3P')!==null||qs.get('act4P')!==null||qs.get('act5P')!==null||qs.get('act6P')!==null)overDark=true;
+    if(qs.get('cineP')!==null||qs.get('act2P')!==null||qs.get('act3P')!==null||qs.get('act4P')!==null||qs.get('act5P')!==null||qs.get('act6P')!==null||qs.get('act7P')!==null)overDark=true;
     document.body.classList.toggle('over-cine', overDark);
 
     if(floatCta && cineTrack){
@@ -5250,6 +5502,157 @@ fetch('content.json?v=20261231',{cache:'no-cache'}).then(function(r){return r.ok
     renderAct6(act6Cur);
   }
 
+  // ===== Act 7: Scene 07 — The Creator Behind Mr. K Scores (Pure-GPU Scroll-Driven Editorial) =====
+  // Intro (0.00-0.22): Portrait fades in & gently zooms in brightly, unobstructed
+  // Scene 1 (0.20-0.40): Portrait darkens into calm emerald veil; THE CREATOR glides up from bottom
+  // Scene 2 (0.38-0.59): TING-YI CHEN 陳亭屹 & Personal Headline glide up from bottom
+  // Scene 3 (0.56-1.00): A TOOL BORN FROM A SINGER'S NEED + full biography & signature glide smoothly upward
+  var act7=document.getElementById('founder');
+  var a7Portrait=document.getElementById('a7PortraitRig');
+  var a7Darken=document.getElementById('a7Darken');
+  var a7S1=document.getElementById('a7Scene1');
+  var a7S2=document.getElementById('a7Scene2');
+  var a7S3=document.getElementById('a7Scene3');
+  var a7BioViewport=document.getElementById('a7BioViewport');
+  var a7BioScroll=document.getElementById('a7BioScroll');
+  var a7Btns=act7?[].slice.call(act7.querySelectorAll('[data-act7-jump]')):[];
+  var act7InView=false, act7Manual=null, act7Cur=0, act7Target=0, act7Raf=0;
+  var a7BoxH=560, a7ScrollH=900;
+
+  function measureAct7Bio(){
+    if(!a7BioViewport||!a7BioScroll)return;
+    var bh=a7BioViewport.clientHeight||Math.max(320,window.innerHeight-136);
+    var sh=a7BioScroll.scrollHeight||bh;
+    a7BoxH=bh;
+    a7ScrollH=sh;
+  }
+
+  function renderAct7(p){
+    if(!act7)return;
+    p=clamp01(p);
+    var vh=window.innerHeight||720;
+
+    // 1. Portrait reveal & smooth zoom-in (pure GPU transform + opacity)
+    if(a7Portrait){
+      var introVis=seg(p,0.00,0.10);
+      var pOp=0.22+0.78*introVis;
+      var zoomIn=seg(p,0.00,0.23);
+      var drift=clamp01((p-0.23)/0.77);
+      var sc=0.86+0.16*zoomIn+0.05*drift;
+      a7Portrait.style.opacity=pOp.toFixed(3);
+      a7Portrait.style.transform='translate3d(0,0,0) scale('+sc.toFixed(4)+')';
+    }
+
+    // 2. Portrait darkening veil (pure GPU opacity)
+    if(a7Darken){
+      var dk=0.76*seg(p,0.19,0.29)+0.13*seg(p,0.54,0.63);
+      a7Darken.style.opacity=dk.toFixed(3);
+    }
+
+    // 3. Scene 1: Section Label (glides up from bottom edge -> center -> exits upward)
+    if(a7S1){
+      var in1=seg(p,0.20,0.29), out1=seg(p,0.34,0.40);
+      var op1=in1*(1-out1);
+      var y1=((1-in1)*0.52 - out1*0.34)*vh;
+      a7S1.style.opacity=op1.toFixed(3);
+      a7S1.style.transform='translate3d(0,'+y1.toFixed(1)+'px,0)';
+    }
+
+    // 4. Scene 2: Name & Personal Headline (glides up from bottom edge -> center -> exits upward)
+    if(a7S2){
+      var in2=seg(p,0.38,0.47), out2=seg(p,0.53,0.59);
+      var op2=in2*(1-out2);
+      var y2=((1-in2)*0.52 - out2*0.34)*vh;
+      a7S2.style.opacity=op2.toFixed(3);
+      a7S2.style.transform='translate3d(0,'+y2.toFixed(1)+'px,0)';
+    }
+
+    // 5. Scene 3: Subheading & Full Official Biography (glides up from bottom edge & scrolls cleanly)
+    if(a7S3 && a7BioScroll){
+      var op3=seg(p,0.56,0.62);
+      a7S3.style.opacity=op3.toFixed(3);
+      var yStart=a7BoxH*0.94;
+      var yTop=Math.max(18, a7BoxH*0.12);
+      var yEnd=Math.min(yTop, a7BoxH - a7ScrollH - Math.max(36, a7BoxH*0.14));
+      var bioY;
+      if(p<=0.64){
+        var in3=seg(p,0.56,0.64);
+        bioY=yStart+(yTop-yStart)*in3;
+      }else{
+        var uRead=clamp01((p-0.64)/0.31);
+        bioY=yTop+(yEnd-yTop)*uRead;
+      }
+      a7BioScroll.style.transform='translate3d(0,'+bioY.toFixed(1)+'px,0)';
+    }
+
+    // 6. Step dots sync
+    var active=p<0.21?0:p<0.39?1:p<0.57?2:3;
+    a7Btns.forEach(function(b,i){
+      if(i===active)b.setAttribute('aria-current','step');
+      else b.removeAttribute('aria-current');
+    });
+  }
+
+  function readAct7P(){
+    if(!act7)return 0;
+    var r=act7.getBoundingClientRect();
+    var total=Math.max(1, act7.offsetHeight - window.innerHeight);
+    return clamp01(-r.top/total);
+  }
+  function act7Tick(){
+    act7Raf=0;
+    if(act7Manual!==null){renderAct7(act7Manual);return;}
+    var diff=act7Target-act7Cur;
+    if(Math.abs(diff)<0.0005){
+      act7Cur=act7Target;
+      renderAct7(act7Cur);
+      return;
+    }
+    var step=diff*0.24;
+    if(Math.abs(step)>0.065)step=(step>0?1:-1)*0.065;
+    act7Cur+=step;
+    renderAct7(act7Cur);
+    act7Raf=requestAnimationFrame(act7Tick);
+  }
+  function kickAct7(){
+    if(!act7Raf && !reduced && act7)act7Raf=requestAnimationFrame(act7Tick);
+  }
+
+  a7Btns.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      if(!act7)return;
+      var jp=parseFloat(btn.getAttribute('data-act7-jump'))||0;
+      var maxS=Math.max(1, act7.offsetHeight - window.innerHeight);
+      window.scrollTo({top:act7.offsetTop + jp*maxS, behavior:'smooth'});
+    });
+  });
+
+  window.syncAct7Layout=function(){
+    if(!act7||reduced)return;
+    measureAct7Bio();
+    renderAct7(act7Manual!==null?act7Manual:act7Cur);
+  };
+
+  measureAct7Bio();
+  if(act7 && 'IntersectionObserver' in window){
+    new IntersectionObserver(function(es){
+      act7InView=es[0].isIntersecting;
+      if(act7InView){measureAct7Bio();act7Target=readAct7P();kickAct7();}
+    },{rootMargin:'600px'}).observe(act7);
+  }
+
+  if(q2.get('act7P')!==null && act7){
+    measureAct7Bio();
+    act7Manual=clamp01(parseFloat(q2.get('act7P'))||0);
+    act7Cur=act7Manual;
+    renderAct7(act7Cur);
+    document.body.classList.add('over-cine');
+  }else if(act7 && !reduced){
+    act7Target=readAct7P();
+    act7Cur=act7Target;
+    renderAct7(act7Cur);
+  }
+
   function onScroll(){
     syncChrome();
     if(act2 && !reduced && act2Manual===null){
@@ -5272,6 +5675,10 @@ fetch('content.json?v=20261231',{cache:'no-cache'}).then(function(r){return r.ok
       act6Target=readAct6P();
       if(act6InView)kickAct6();
     }
+    if(act7 && !reduced && act7Manual===null){
+      act7Target=readAct7P();
+      if(act7InView)kickAct7();
+    }
   }
   window.addEventListener('scroll', onScroll, {passive:true});
   window.addEventListener('resize', function(){
@@ -5281,6 +5688,7 @@ fetch('content.json?v=20261231',{cache:'no-cache'}).then(function(r){return r.ok
     if(act4&&!reduced){resizeA4Canvas();renderAct4(act4Manual!==null?act4Manual:readAct4P());}
     if(act5&&!reduced){resizeA5Canvas();renderAct5(act5Manual!==null?act5Manual:readAct5P());}
     if(act6&&!reduced){resizeA6Canvas();renderAct6(act6Manual!==null?act6Manual:readAct6P());}
+    if(act7&&!reduced){measureAct7Bio();renderAct7(act7Manual!==null?act7Manual:readAct7P());}
   });
   syncChrome();
 })();

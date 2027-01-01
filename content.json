@@ -38,6 +38,10 @@
       "label": "第六幕：每一點的價值（價格與點數系統）"
     },
     {
+      "id": "act7",
+      "label": "第七幕：幕後創辦人（陳亭屹）"
+    },
+    {
       "id": "colors",
       "label": "02 四色解法"
     },
@@ -1122,6 +1126,146 @@
       "tc": "{ph}把繁瑣查字典的深夜省下來，{/ph}{ph}讓每一點都化作台上的從容。{/ph}",
       "sc": "{ph}把繁琐查字典的深夜省下来，{/ph}{ph}让每一点都化作台上的从容。{/ph}",
       "en": "Turn hours of dictionary prep into stage-ready confidence — one clear point at a time."
+    },
+    "act7.kicker": {
+      "section": "act7",
+      "label": "第七幕章節標記",
+      "tc": "幕後創辦人",
+      "sc": "幕后创始人",
+      "en": "The Creator"
+    },
+    "act7.badge": {
+      "section": "act7",
+      "label": "第七幕右上角標記",
+      "tc": "創辦人介紹",
+      "sc": "创始人介绍",
+      "en": "Founder Portrait"
+    },
+    "act7.label": {
+      "section": "act7",
+      "label": "第一景區塊標籤",
+      "tc": "THE CREATOR",
+      "sc": "THE CREATOR",
+      "en": "THE CREATOR"
+    },
+    "act7.labelSub": {
+      "section": "act7",
+      "label": "第一景副標",
+      "tc": "Mr. K Scores 幕後創辦人",
+      "sc": "Mr. K Scores 幕后创始人",
+      "en": "Behind Mr. K Scores"
+    },
+    "act7.name": {
+      "section": "act7",
+      "label": "第二景創辦人姓名",
+      "tc": "TING-YI CHEN 陳亭屹",
+      "sc": "TING-YI CHEN 陈亭屹",
+      "en": "TING-YI CHEN"
+    },
+    "act7.headline": {
+      "section": "act7",
+      "label": "第二景個人標題引言",
+      "tc": "“I’m a singer. And I built the tool I always wanted.”",
+      "sc": "“I’m a singer. And I built the tool I always wanted.”",
+      "en": "“I’m a singer. And I built the tool I always wanted.”"
+    },
+    "act7.headlineSub": {
+      "section": "act7",
+      "label": "第二景個人標題中文譯文（英文版留空）",
+      "tc": "我是一名聲樂家。我打造了我一直以來渴望擁有的工具。",
+      "sc": "我是一名声乐家。我打造了我一直以来渴望拥有的工具。",
+      "en": ""
+    },
+    "act7.bioTitle": {
+      "section": "act7",
+      "label": "第三景簡介小標題",
+      "tc": "A TOOL BORN FROM A SINGER’S NEED",
+      "sc": "A TOOL BORN FROM A SINGER’S NEED",
+      "en": "A TOOL BORN FROM A SINGER’S NEED"
+    },
+    "act7.p1": {
+      "section": "act7",
+      "label": "第三景簡介第 1 段",
+      "tc": "我是 Ting-Yi Chen，一位來自台灣的男中音，目前在密西根州立大學攻讀聲樂演唱博士學位。",
+      "sc": "我是 Ting-Yi Chen，一位来自台湾的男中音，目前在密歇根州立大学攻读声乐演唱博士学位。",
+      "en": "I’m Ting-Yi Chen, a Taiwanese baritone currently pursuing my Doctor of Musical Arts in Vocal Performance at Michigan State University."
+    },
+    "act7.p2": {
+      "section": "act7",
+      "label": "第三景簡介第 2 段",
+      "tc": "在學習聲樂的這些年裡，我花了無數時間準備樂譜。每學習一首新的作品，我都需要查找外語歌詞的翻譯、確認音樂術語、整理國際音標（IPA），有時還要研究角色背景和戲劇詮釋。",
+      "sc": "在学习声乐的这些年里，我花了无数时间准备乐谱。每学习一首新的作品，我都需要查找外语歌词的翻译、确认音乐术语、整理国际音标（IPA），有时还要研究角色背景和戏剧诠释。",
+      "en": "Throughout my years of vocal study, I have spent countless hours preparing scores. Every time I learned a new piece, I had to look up foreign-language lyric translations, verify musical terms, organize International Phonetic Alphabet (IPA) transcriptions, and sometimes research character background and dramatic interpretation."
+    },
+    "act7.p3": {
+      "section": "act7",
+      "label": "第三景簡介第 3 段",
+      "tc": "這些資料散落在不同的網站、字典、書籍和筆記裡。我常常需要在樂譜、瀏覽器和各種文件之間來回切換，再花很多時間把查到的資料整理回樂譜上。真正讓我困擾的，不只是工作繁瑣，而是這些時間本來應該可以用來練習、思考音樂和準備演出。",
+      "sc": "这些资料散落在不同的网站、字典、书籍和笔记里。我常常需要在乐谱、浏览器和各种文件之间来回切换，再花很多时间把查到的资料整理回乐谱上。真正让我困扰的，不只是工作繁琐，而是这些时间本来应该可以用来练习、思考音乐和准备演出。",
+      "en": "All of that information was scattered across websites, dictionaries, books, and notes. I was constantly switching back and forth between my score, my browser, and piles of documents, then spending even more time copying everything back onto the page. What frustrated me most wasn’t just the tedious work—it was that those hours should have gone toward practicing, thinking about the music, and preparing for performance."
+    },
+    "act7.p4": {
+      "section": "act7",
+      "label": "第三景簡介第 4 段",
+      "tc": "我一直希望有一個工具，能把這些準備工作整合在一起，讓歌者不必花那麼多時間整理資料，而能更專注於音樂本身。",
+      "sc": "我一直希望有一个工具，能把这些准备工作整合在一起，让歌者不必花那么多时间整理资料，而能更专注于音乐本身。",
+      "en": "I always wished there were a single tool that could bring all of that preparation together, so singers could spend less time organizing reference material and more time focused on the music itself."
+    },
+    "act7.p5": {
+      "section": "act7",
+      "label": "第三景簡介第 5 段",
+      "tc": "所以，我決定自己動手做。",
+      "sc": "所以，我决定自己动手做。",
+      "en": "So I decided to build it myself."
+    },
+    "act7.p6": {
+      "section": "act7",
+      "label": "第三景簡介第 6 段",
+      "tc": "Mr. K Scores 就是從這個想法開始的。我把自己多年來準備聲樂作品的經驗，轉化成一套工具，讓歌者可以在樂譜上直接整理歌詞翻譯、音樂術語、IPA 發音標註，以及角色與戲劇詮釋。",
+      "sc": "Mr. K Scores 就是从这个想法开始的。我把自己多年来准备声乐作品的经验，转化成一套工具，让歌者可以在乐谱上直接整理歌词翻译、音乐术语、IPA 发音标注，以及角色与戏剧诠释。",
+      "en": "That idea became Mr. K Scores. I turned years of my own experience preparing vocal repertoire into a tool that brings lyric translations, musical terminology, IPA pronunciation, and character and dramatic notes directly onto the score."
+    },
+    "act7.p7": {
+      "section": "act7",
+      "label": "第三景簡介第 7 段",
+      "tc": "我不只是想做一個方便的線上工具，而是想解決一個我自己每天都可能遇到的問題。",
+      "sc": "我不只是想做一个方便的在线工具，而是想解决一个我自己每天都可能遇到的问题。",
+      "en": "I didn’t just want to create another convenient web app—I wanted to solve a problem I face myself every single day."
+    },
+    "act7.p8": {
+      "section": "act7",
+      "label": "第三景簡介第 8 段",
+      "tc": "因為我也是使用者，所以我知道歌者真正需要什麼，也知道哪些細節能讓準備一首作品的過程變得更輕鬆。",
+      "sc": "因为我也是使用者，所以我知道歌者真正需要什么，也知道哪些细节能让准备一首作品的过程变得更轻松。",
+      "en": "Because I’m a singer and a user myself, I know what singers truly need—and which small details make preparing a piece feel effortless."
+    },
+    "act7.closing": {
+      "section": "act7",
+      "label": "第三景結尾標語",
+      "tc": "Mr. K Scores — Built by a singer, for singers.",
+      "sc": "Mr. K Scores — Built by a singer, for singers.",
+      "en": "Mr. K Scores — Built by a singer, for singers."
+    },
+    "act7.sigName": {
+      "section": "act7",
+      "label": "署名姓名",
+      "tc": "TING-YI CHEN",
+      "sc": "TING-YI CHEN",
+      "en": "TING-YI CHEN"
+    },
+    "act7.sigRole": {
+      "section": "act7",
+      "label": "署名身分",
+      "tc": "Founder of Mr. K Scores",
+      "sc": "Founder of Mr. K Scores",
+      "en": "Founder of Mr. K Scores"
+    },
+    "act7.photoAlt": {
+      "section": "act7",
+      "label": "創辦人肖像圖片替代文字",
+      "tc": "Mr. K Scores 創辦人陳亭屹（Ting-Yi Chen）肖像",
+      "sc": "Mr. K Scores 创始人陈亭屹（Ting-Yi Chen）肖像",
+      "en": "Portrait of Ting-Yi Chen, Founder of Mr. K Scores"
     },
     "colors.eyebrow": {
       "section": "colors",
