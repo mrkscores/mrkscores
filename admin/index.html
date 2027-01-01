@@ -1,42 +1,47 @@
 <!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/svg+xml" href="../assets/brand/mrk-mark.svg?v=20261230">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/brand/favicon-192.png?v=20261230">
 <title>凱爺抄譜｜站長後台</title>
+<link rel="stylesheet" href="../assets/design-system.css?v=20261230b">
 <style>
-:root{--green:#123a2b;--brass:#c9a227;--cream:#f7efdb;--ink:#1d2b24}
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang TC","Noto Sans TC",sans-serif;background:#f4efe3;color:var(--ink)}
-.wrap{max-width:860px;margin:0 auto;padding:20px 16px 60px}
-.card{background:#fffdf6;border:1px solid #e3d9bd;border-radius:20px;padding:20px;margin:16px 0}
-h1{color:var(--green);font-size:26px;margin:0 0 6px}h2{color:var(--green);font-size:19px;margin:0 0 10px}
-.sub,.mut{color:#5c6a60;line-height:1.6;font-size:14px}
-input,select{width:100%;padding:11px;border:2px solid #d8cda6;border-radius:12px;font-size:15px;margin:6px 0;background:#fff}
-.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;padding:11px 18px;border:0;border-radius:13px;background:var(--green);color:var(--cream);
-font-size:15px;font-weight:800;cursor:pointer;margin:6px 6px 0 0;text-decoration:none}
-.btn.gold{background:var(--brass);color:#0b2a1f}.btn.ghost{background:transparent;color:var(--green);border:2px solid #d8cda6}
-.btn:disabled{opacity:.5}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px;margin-top:12px}
-.stat{background:#fff;border:2px solid #e3d9bd;border-radius:14px;padding:12px;text-align:center}
-.stat b{display:block;color:var(--green);font-size:24px;line-height:1.2}
-.stat span{color:#5c6a60;font-size:12px;font-weight:700}
-.stat.hot{border-color:var(--brass);background:#fff8e2}
-.stat.key{border:3px solid #c62828}
-.stat.key.hot{border-color:var(--brass)}
-.user{border:2px solid #e3d9bd;border-radius:14px;padding:13px 15px;margin-top:10px;background:#fff;cursor:pointer}
-.user.on{border-color:var(--brass);background:#fff8e2}.user b{color:var(--green)}
-.meta{color:#5c6a60;font-size:13px;line-height:1.65;word-break:break-all}
-.pill{display:inline-block;background:#e7f4e9;color:#17663a;border-radius:999px;padding:3px 11px;font-weight:800;font-size:12px}
-.pill.pts{background:#fdf3d7;color:#8a6d1a}
-.detail{margin-top:10px;border-top:1px dashed #d8cda6;padding-top:10px;cursor:default}
+:root{--green:#061A13;--brass:#F5C451;--cream:#FFFFFF;--ink:#171717}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--ds-font);font-size:var(--ds-body);line-height:1.65;background:var(--ds-bg-2);color:var(--ds-text)}
+.wrap{max-width:860px;margin:0 auto;padding:24px 16px 64px}
+.card{background:#FFFFFF;border:1px solid var(--ds-line);border-radius:20px;padding:24px;margin:16px 0;box-shadow:var(--ds-shadow)}
+h1{color:var(--ds-text);font-size:var(--ds-h2);font-weight:600;line-height:1.25;margin:0 0 8px}
+h2{color:var(--ds-text);font-size:var(--ds-h3);font-weight:600;line-height:1.3;margin:0 0 12px}
+.sub,.mut{color:var(--ds-text-2);line-height:1.6;font-size:var(--ds-body)}
+input,select{width:100%;padding:12px 16px;border:1px solid var(--ds-line);border-radius:12px;font-size:var(--ds-body);margin:8px 0;background:#FFFFFF;color:var(--ds-text)}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:8px 20px;border:0;border-radius:999px;background:var(--brand-ink);color:#FFFFFF;font-size:var(--ds-small);font-weight:600;cursor:pointer;margin:8px 8px 0 0;text-decoration:none}
+.btn.gold{background:var(--brand-yellow);color:var(--brand-ink)}.btn.ghost{background:#FFFFFF;color:var(--ds-text);border:1px solid var(--ds-line)}
+.btn:disabled{opacity:.45}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:12px;margin-top:16px}
+.stat{background:#FFFFFF;border:1px solid var(--ds-line);border-radius:16px;padding:16px 12px;text-align:center}
+.stat b{display:block;color:var(--brand-ink);font-size:var(--ds-h3);font-weight:600;line-height:1.2}
+.stat span{color:var(--ds-text-2);font-size:var(--ds-small);font-weight:500;line-height:1.4}
+.stat.hot{border-color:var(--brand-yellow);background:#FEF9C3}
+.stat.key{border:2px solid #B91C1C}
+.stat.key.hot{border-color:var(--brand-yellow)}
+.user{border:1px solid var(--ds-line);border-radius:16px;padding:16px;margin-top:12px;background:#FFFFFF;cursor:pointer}
+.user.on{border:2px solid var(--brand-ink);background:var(--ds-bg-2)}.user b{color:var(--ds-text);font-weight:600}
+.meta{color:var(--ds-text-2);font-size:var(--ds-small);line-height:1.5;word-break:break-all}
+.pill{display:inline-block;background:#ECFDF5;color:var(--brand-green-text);border-radius:999px;padding:4px 12px;font-weight:600;font-size:var(--ds-caption)}
+.pill.pts{background:#FEF9C3;color:var(--brand-yellow-text)}
+.detail{margin-top:12px;border-top:1px solid var(--ds-line);padding-top:12px;cursor:default}
 .phoneWrap{display:flex;gap:8px}.phoneWrap select{width:150px;flex:none}.phoneWrap input{flex:1;min-width:0}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row input{flex:1;min-width:140px;width:auto}
-label{font-size:13px;font-weight:700;color:var(--green)}
-</style></head><body>
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.row input{flex:1;min-width:140px;width:auto}
+label{font-size:var(--ds-small);font-weight:500;color:var(--ds-text)}
+</style></head><body data-page="admin">
 <div class="wrap">
 <section class="card">
 <h1>凱爺抄譜｜站長後台</h1>
-<p class="sub">全部訂單狀態與全部帳號狀態一頁看完。訂單的接件、上傳成品、完成交付在訂單管理頁。</p>
+<p class="sub">全部訂單狀態與全部帳號狀態一頁看完。訂單的接件、上傳成品、完成交付在訂單管理頁；首頁三語整句文案在文案編輯頁。</p>
 <div>
 <a class="btn gold" href="orders">訂單管理（接件／交付）</a>
+<a class="btn ghost" href="copy.html">三語文案編輯（content.json）</a>
 <button class="btn" id="load">重新載入</button>
 </div>
 <p class="sub" id="loginHint" hidden>先回首頁用管理員信箱登入，再回來。

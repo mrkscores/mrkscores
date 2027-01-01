@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/svg+xml" href="../assets/brand/mrk-mark.svg?v=20261230">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/brand/favicon-192.png?v=20261230">
+<title>凱爺抄譜｜三語文案編輯（整句版）</title>
+<link rel="stylesheet" href="../assets/design-system.css?v=20261230b">
+<style>
+:root{
+  --ink:#061A13;--ink2:#0D2B20;--blue:#3B82F6;--green:#10B981;--yellow:#F5C451;--purple:#8B5CF6;
+  --bg:var(--ds-bg-2);--surface:var(--ds-bg-2);--line:var(--ds-line);--text:var(--ds-text);--muted:var(--ds-text-2);--danger:#B91C1C;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--ds-font);font-size:var(--ds-body);line-height:1.6}
+.topbar{position:sticky;top:0;z-index:40;background:var(--brand-ink);color:#FFFFFF;border-bottom:1px solid rgba(255,255,255,.12)}
+.topin{max-width:1180px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:8px;font-family:var(--ds-font-serif);font-weight:600;font-size:18px;color:#FFFFFF;text-decoration:none;margin-right:auto}
+.brand img{width:28px;height:28px;border-radius:8px;display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:8px 16px;min-height:40px;border-radius:999px;border:0;font:inherit;font-size:var(--ds-small);font-weight:500;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn.gold{background:var(--brand-yellow);color:var(--brand-ink);font-weight:600}
+.btn.ghost{background:var(--brand-ink-2);color:#FFFFFF;border:1px solid rgba(255,255,255,.24)}
+.btn.light{background:#FFFFFF;color:var(--text);border:1px solid var(--line)}
+.wrap{max-width:1180px;margin:0 auto;padding:24px 16px 64px}
+.toolbar{background:#FFFFFF;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:16px;display:grid;gap:12px}
+.tool-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.tool-row input[type=search]{flex:1;min-width:200px;padding:12px 16px;border:1px solid var(--line);border-radius:12px;font:inherit;font-size:var(--ds-body)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text);font-size:var(--ds-small);font-weight:500;cursor:pointer}
+.tab.on{background:var(--brand-ink);border-color:var(--brand-ink);color:#FFFFFF}
+.status{font-size:var(--ds-small);color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;align-items:center;line-height:1.5}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:4px 12px;border-radius:999px;font-size:var(--ds-caption);font-weight:600;background:#ECFDF5;color:var(--brand-green-text)}
+.badge.warn{background:#FEF2F2;color:var(--danger)}
+.badge.dirty{background:#FEF9C3;color:var(--brand-yellow-text)}
+.sec-head{margin:24px 0 12px;font-size:var(--ds-h4);font-weight:600;color:var(--text);display:flex;align-items:center;gap:8px}
+.sec-head small{font-size:var(--ds-small);color:var(--muted);font-weight:500}
+.item{background:#FFFFFF;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.item.dirty{border-color:var(--brand-yellow);box-shadow:0 0 0 2px rgba(245,196,81,.35)}
+.item.flagged{border-color:#EF4444}
+.item-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.item-key{font-family:var(--ds-mono);font-size:var(--ds-caption);background:var(--surface);color:var(--text);padding:4px 8px;border-radius:6px;font-weight:600}
+.item-lbl{font-size:var(--ds-small);font-weight:600;color:var(--text)}
+.item-tag{font-size:var(--ds-caption);padding:2px 8px;border-radius:999px;background:#F3E8FF;color:var(--brand-purple-text);font-weight:600}
+.item-warn{font-size:var(--ds-small);color:var(--danger);font-weight:600;margin-left:auto}
+.langs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:860px){.langs{grid-template-columns:1fr}}
+.lang-col label{display:block;font-size:var(--ds-small);font-weight:500;color:var(--muted);margin-bottom:4px}
+.lang-col textarea{width:100%;min-height:80px;padding:12px;border:1px solid var(--line);border-radius:12px;font:inherit;font-size:var(--ds-body);line-height:1.55;resize:vertical;background:#FFFFFF;color:var(--text)}
+.lang-col textarea:focus{outline:none;border-color:var(--brand-ink)}
+.preview{margin-top:8px;padding:12px;border-radius:12px;background:var(--surface);font-size:var(--ds-small);line-height:1.5}
+.preview .c-blue{color:var(--brand-blue-text);font-weight:600}
+.preview .c-green{color:var(--brand-green-text);font-weight:600}
+.preview .c-purple{color:var(--brand-purple-text);font-weight:600}
+.preview .c-yellow{color:var(--brand-yellow-text);font-weight:600}
+.help{font-size:var(--ds-small);line-height:1.5;color:var(--muted);background:var(--surface);border-radius:12px;padding:12px 16px}
+.help code{background:#FFFFFF;padding:2px 6px;border-radius:4px;font-size:var(--ds-caption)}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topin">
+    <a class="brand" href="index.html"><img src="../assets/brand/mrk-mark.svg?v=20261230" alt="">凱爺抄譜｜三語文案編輯</a>
+    <a class="btn ghost" href="index.html">← 回站長後台</a>
+    <label class="btn ghost" style="margin:0"><input id="fileIn" type="file" accept=".json" hidden>匯入 JSON</label>
+    <button class="btn ghost" id="copyBtn" type="button">複製 JSON</button>
+    <button class="btn gold" id="dlBtn" type="button">下載 content.json</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="toolbar">
+    <div class="tool-row">
+      <input id="search" type="search" placeholder="搜尋 key、標籤或繁／簡／英文案…">
+      <button class="btn light" id="onlyDirtyBtn" type="button" aria-pressed="false">只看已修改</button>
+      <button class="btn light" id="onlyWarnBtn" type="button" aria-pressed="false">只看合規警示</button>
+      <button class="btn light" id="resetBtn" type="button">還原預設</button>
+    </div>
+    <div class="tabs" id="tabs"></div>
+    <div class="status" id="statusBar"></div>
+    <div class="help">
+      整句編輯模式（<code>content.json</code> v2）：每筆對應一個完整句子或段落，英文不需配合中文語序填空。支援安全排版標記：
+      <code>{br}</code> 換行、<code>{ph}...{/ph}</code> 語意不斷詞、<code>{strong}...{/strong}</code> 粗體、
+      <code>{b}...{/b}</code> 藍、<code>{g}...{/g}</code> 綠、<code>{p}...{/p}</code> 紫、<code>{y}...{/y}</code> 黃。
+      本頁為純前端工具（不動後端 API），編輯會自動暫存於瀏覽器，完成後點「下載 content.json」即可提交更新。
+    </div>
+  </div>
+  <div id="editor"></div>
+</div>
+
+<script>
+"use strict";
+const DRAFT_KEY = "mrk-copy-draft-v2";
+const FORBIDDEN = [
+  { re: /算法|algorithm/i, msg: "避免提及算法細節（改用「精準驗算」）" },
+  { re: /交叉核對|cross-?check/i, msg: "避免提及交叉核對等方法細節" },
+  { re: /親自收|親手抄寫|凱爺親自答|親自數|by human hands|leafs? through/i, msg: "檢查隱私口徑（不可暗示真人翻閱或親手抄寫）", allow: /不經真人逐份翻閱|never leafed through by human hands/i },
+  { re: /\bGoodnotes\b/, msg: "品牌拼寫應為 GoodNotes（大寫 N）" },
+  { re: /GoodNotes 版 ×1\.4|Goodnotes 版 ×1\.4/i, msg: "計價口徑：GoodNotes 單加為 ×1.25，三版全要為 ×1.40" }
+];
+
+let baseData = null;
+let data = null;
+let activeSec = "all";
+let onlyDirty = false;
+let onlyWarn = false;
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function renderRich(s){
+  return esc(s)
+    .replace(/\{br\}/g,"<br>")
+    .replace(/\{wbr\}/g,"<wbr>")
+    .replace(/\{ph\}/g,"<span>").replace(/\{\/ph\}/g,"</span>")
+    .replace(/\{b\}/g,'<span class="c-blue">').replace(/\{\/b\}/g,"</span>")
+    .replace(/\{g\}/g,'<span class="c-green">').replace(/\{\/g\}/g,"</span>")
+    .replace(/\{p\}/g,'<span class="c-purple">').replace(/\{\/p\}/g,"</span>")
+    .replace(/\{y\}/g,'<span class="c-yellow">').replace(/\{\/y\}/g,"</span>")
+    .replace(/\{strong\}/g,"<strong>").replace(/\{\/strong\}/g,"</strong>");
+}
+
+function checkWarnings(item){
+  const joined = [item.tc||"", item.sc||"", item.en||""].join(" | ");
+  const warns = [];
+  if (!item.tc || !item.sc || !item.en) warns.push("缺語系文案");
+  for (const rule of FORBIDDEN) {
+    if (rule.re.test(joined) && !(rule.allow && rule.allow.test(joined))) warns.push(rule.msg);
+  }
+  return warns;
+}
+
+function isDirty(key){
+  if (!baseData || !baseData.items[key]) return true;
+  const a = baseData.items[key], b = data.items[key];
+  return a.tc !== b.tc || a.sc !== b.sc || a.en !== b.en;
+}
+
+function saveDraft(){
+  try { localStorage.setItem(DRAFT_KEY, JSON.stringify(data)); } catch(e){}
+}
+
+function renderTabs(){
+  const secs = [{id:"all",label:"全部區塊"}].concat(data.sections || []);
+  $("tabs").innerHTML = secs.map(s =>
+    `<button type="button" class="tab${activeSec===s.id?" on":""}" data-sec="${esc(s.id)}">${esc(s.label)}</button>`
+  ).join("");
+  $("tabs").querySelectorAll(".tab").forEach(btn => {
+    btn.addEventListener("click", () => { activeSec = btn.dataset.sec; renderTabs(); renderList(); });
+  });
+}
+
+function renderStatus(){
+  const keys = Object.keys(data.items);
+  const dirtyCount = keys.filter(isDirty).length;
+  const warnCount = keys.filter(k => checkWarnings(data.items[k]).length > 0).length;
+  $("statusBar").innerHTML =
+    `<span class="badge">共 ${keys.length} 句整句條目</span>` +
+    (dirtyCount ? `<span class="badge dirty">已修改 ${dirtyCount} 筆（暫存於瀏覽器）</span>` : `<span>尚無未匯出修改</span>`) +
+    (warnCount ? `<span class="badge warn">合規警示 ${warnCount} 筆</span>` : `<span class="badge">合規檢查全數通過</span>`);
+}
+
+function renderList(){
+  const q = $("search").value.trim().toLowerCase();
+  const bySec = {};
+  for (const [key, item] of Object.entries(data.items)) {
+    if (activeSec !== "all" && item.section !== activeSec) continue;
+    if (onlyDirty && !isDirty(key)) continue;
+    const warns = checkWarnings(item);
+    if (onlyWarn && warns.length === 0) continue;
+    if (q) {
+      const hay = (key + " " + (item.label||"") + " " + (item.tc||"") + " " + (item.sc||"") + " " + (item.en||"")).toLowerCase();
+      if (!hay.includes(q)) continue;
+    }
+    (bySec[item.section] = bySec[item.section] || []).push([key, item, warns]);
+  }
+  const secMap = Object.fromEntries((data.sections||[]).map(s => [s.id, s.label]));
+  let html = "";
+  for (const sec of (data.sections || [])) {
+    const rows = bySec[sec.id];
+    if (!rows || !rows.length) continue;
+    html += `<h2 class="sec-head">${esc(secMap[sec.id] || sec.id)} <small>(${rows.length})</small></h2>`;
+    for (const [key, item, warns] of rows) {
+      const dirty = isDirty(key);
+      html += `
+        <article class="item${dirty?" dirty":""}${warns.length?" flagged":""}" data-key="${esc(key)}">
+          <div class="item-head">
+            <span class="item-key">${esc(key)}</span>
+            <span class="item-lbl">${esc(item.label || "")}</span>
+            ${item.rich ? '<span class="item-tag">富排版標記</span>' : ''}
+            ${warns.length ? `<span class="item-warn">⚠ ${esc(warns.join("；"))}</span>` : ''}
+          </div>
+          <div class="langs">
+            <div class="lang-col"><label>繁體中文 (tc)</label><textarea data-lang="tc">${esc(item.tc||"")}</textarea></div>
+            <div class="lang-col"><label>简体中文 (sc)</label><textarea data-lang="sc">${esc(item.sc||"")}</textarea></div>
+            <div class="lang-col"><label>English (en)</label><textarea data-lang="en">${esc(item.en||"")}</textarea></div>
+          </div>
+          ${item.rich ? `<div class="preview"><strong>即時預覽（TC）：</strong>${renderRich(item.tc||"")}</div>` : ""}
+        </article>`;
+    }
+  }
+  $("editor").innerHTML = html || `<p style="color:var(--muted);padding:24px;text-align:center">沒有符合條件的文案條目。</p>`;
+  $("editor").querySelectorAll("textarea").forEach(ta => {
+    ta.addEventListener("input", () => {
+      const art = ta.closest(".item");
+      const key = art.dataset.key;
+      const lang = ta.dataset.lang;
+      data.items[key][lang] = ta.value;
+      saveDraft();
+      art.classList.toggle("dirty", isDirty(key));
+      const warns = checkWarnings(data.items[key]);
+      art.classList.toggle("flagged", warns.length > 0);
+      let wEl = art.querySelector(".item-warn");
+      if (warns.length) {
+        if (!wEl) { wEl = document.createElement("span"); wEl.className = "item-warn"; art.querySelector(".item-head").appendChild(wEl); }
+        wEl.textContent = "⚠ " + warns.join("；");
+      } else if (wEl) wEl.remove();
+      if (lang === "tc") {
+        const pv = art.querySelector(".preview");
+        if (pv) pv.innerHTML = "<strong>即時預覽（TC）：</strong>" + renderRich(ta.value);
+      }
+      renderStatus();
+    });
+  });
+  renderStatus();
+}
+
+$("search").addEventListener("input", renderList);
+$("onlyDirtyBtn").addEventListener("click", () => {
+  onlyDirty = !onlyDirty;
+  $("onlyDirtyBtn").setAttribute("aria-pressed", String(onlyDirty));
+  $("onlyDirtyBtn").style.background = onlyDirty ? "var(--yellow)" : "#fff";
+  renderList();
+});
+$("onlyWarnBtn").addEventListener("click", () => {
+  onlyWarn = !onlyWarn;
+  $("onlyWarnBtn").setAttribute("aria-pressed", String(onlyWarn));
+  $("onlyWarnBtn").style.background = onlyWarn ? "#fee2e2" : "#fff";
+  renderList();
+});
+$("resetBtn").addEventListener("click", () => {
+  if (!confirm("確定清除瀏覽器暫存，還原為伺服器目前的 content.json？")) return;
+  localStorage.removeItem(DRAFT_KEY);
+  data = JSON.parse(JSON.stringify(baseData));
+  renderList();
+});
+$("dlBtn").addEventListener("click", () => {
+  const blob = new Blob([JSON.stringify(data, null, 2) + "\n"], { type: "application/json;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "content.json";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+});
+$("copyBtn").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(JSON.stringify(data, null, 2) + "\n");
+    $("copyBtn").textContent = "已複製 ✓";
+    setTimeout(() => $("copyBtn").textContent = "複製 JSON", 1600);
+  } catch (e) { alert("複製失敗，請改用下載按鈕。"); }
+});
+$("fileIn").addEventListener("change", e => {
+  const f = e.target.files && e.target.files[0];
+  if (!f) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    try {
+      const parsed = JSON.parse(rd.result);
+      if (!parsed || !parsed.items) throw new Error("格式不是 v2 content.json");
+      data = parsed;
+      saveDraft();
+      renderTabs();
+      renderList();
+    } catch (err) { alert("匯入失敗：" + err.message); }
+  };
+  rd.readAsText(f);
+});
+
+fetch("../content.json?v=" + Date.now(), { cache: "no-cache" })
+  .then(r => r.json())
+  .then(j => {
+    baseData = j;
+    try {
+      const saved = localStorage.getItem(DRAFT_KEY);
+      data = saved ? JSON.parse(saved) : JSON.parse(JSON.stringify(j));
+      if (!data.items) data = JSON.parse(JSON.stringify(j));
+    } catch(e) { data = JSON.parse(JSON.stringify(j)); }
+    renderTabs();
+    renderList();
+  })
+  .catch(() => {
+    $("editor").innerHTML = "<p style='color:var(--danger)'>無法載入 ../content.json。</p>";
+  });
+</script>
+</body>
+</html>

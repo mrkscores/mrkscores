@@ -1,26 +1,31 @@
 <!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="../assets/brand/mrk-mark.svg?v=20261230">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/brand/favicon-192.png?v=20261230">
 <title>凱爺抄譜｜我的訂單</title>
 <style>
-:root{--green:#123a2b;--green2:#0b2a1f;--brass:#c9a227;--gold:#f0d48a;--cream:#f7efdb;--ink:#1d2b24}
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang TC","Noto Sans TC","Noto Sans SC",sans-serif;background:#f4efe3;color:var(--ink)}
-.topbar{position:sticky;top:0;background:rgba(18,58,43,.96);color:var(--cream)}
-.topin{max-width:680px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:10px}
-.brand{font-weight:900;font-size:17px;margin-right:auto}.brand span{color:var(--gold)}
-.backpill{color:var(--cream);text-decoration:none;font-size:13px;font-weight:700;padding:7px 13px;border-radius:999px;border:1px solid rgba(240,212,138,.45)}
-.wrap{max-width:640px;margin:0 auto;padding:10px 16px 56px}.wrap>.card:first-child{margin-top:0}
-.card{background:#fffdf6;border:1px solid #e3d9bd;border-radius:24px;padding:22px;margin:10px 0;box-shadow:0 6px 24px rgba(18,58,43,.08)}
-h1{font-size:30px;color:var(--green);margin:0 0 8px}.sub,.mut{color:#5c6a60;line-height:1.65}
-.btn{display:flex;align-items:center;justify-content:center;text-align:center;width:100%;padding:15px;border:0;border-radius:16px;background:var(--green);color:var(--cream);font-size:17px;font-weight:800;cursor:pointer;margin-top:12px;text-align:center;text-decoration:none}
-.btn.gold{background:var(--brass);color:var(--green2)}.btn.ghost{background:transparent;color:var(--green);border:2px solid #d8cda6}
-.order{border:2px solid #e3d9bd;border-radius:18px;padding:18px;margin-top:14px;background:#fff}
-.order.focus{border-color:#c9a227;box-shadow:0 0 0 4px rgba(201,162,39,.35),0 10px 28px rgba(18,58,43,.18)}
-.order b{color:var(--green);word-break:break-all}.status{display:inline-block;background:#e7f4e9;color:#17663a;border-radius:999px;padding:4px 12px;font-weight:800;font-size:13px;margin:8px 0}
-.meta{color:#5c6a60;font-size:14px;line-height:1.7;word-break:break-all}
-.ledger{width:100%;border-collapse:collapse;font-size:14px}.ledger td,.ledger th{padding:8px 4px;border-bottom:1px solid #eee3c2;text-align:left}
-.ledger td:last-child,.ledger th:last-child{text-align:right}.plus{color:#17663a;font-weight:800}.minus{color:#a33;font-weight:800}
-.oid{display:inline-block;font:inherit;font-weight:800;color:var(--green);background:#f4efe3;border:1px solid #e3d9bd;border-radius:999px;padding:0 9px;cursor:pointer}.oid:active{background:#e9dfc4}
-</style><link rel="stylesheet" href="../assets/design-system.css?v=20261228d"></head>
+:root{--green:#061A13;--green2:#0D2B20;--brass:#F5C451;--gold:#F5C451;--cream:#FFFFFF;--ink:#171717}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--ds-font);font-size:var(--ds-body);line-height:1.65;background:var(--ds-bg-2);color:var(--ds-text)}
+.topbar{position:sticky;top:0;z-index:60;background:var(--brand-ink);color:#FFFFFF;border-bottom:1px solid rgba(255,255,255,.12)}
+.topin{max-width:680px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:12px}
+.brand{font-family:var(--ds-font-serif);font-weight:600;font-size:18px;line-height:1.2;margin-right:auto;color:#FFFFFF}.brand span{color:var(--brand-yellow)}
+.backpill{color:#FFFFFF;text-decoration:none;font-size:var(--ds-small);font-weight:500;line-height:1.2;padding:8px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.24);background:var(--brand-ink-2);white-space:nowrap}
+.wrap{max-width:640px;margin:0 auto;padding:16px 16px 64px}.wrap>.card:first-child{margin-top:0}
+.card{background:#FFFFFF;border:1px solid var(--ds-line);border-radius:20px;padding:24px;margin:16px 0;box-shadow:var(--ds-shadow)}
+h1{font-size:var(--ds-h1);font-weight:600;line-height:1.2;color:var(--ds-text);margin:0 0 8px}
+.sub,.mut{color:var(--ds-text-2);font-size:var(--ds-body);line-height:1.65}
+.btn{display:flex;align-items:center;justify-content:center;text-align:center;width:100%;min-height:48px;padding:12px 16px;border:0;border-radius:999px;background:var(--brand-ink);color:#FFFFFF;font-size:var(--ds-body);font-weight:600;cursor:pointer;margin-top:16px;text-decoration:none}
+.btn.gold{background:var(--brand-yellow);color:var(--brand-ink)}.btn.ghost{background:#FFFFFF;color:var(--ds-text);border:1px solid var(--ds-line)}
+.order{border:1px solid var(--ds-line);border-radius:16px;padding:16px;margin-top:16px;background:#FFFFFF}
+.order.focus{border:2px solid var(--brand-ink);box-shadow:var(--ds-shadow-lg)}
+.order b{color:var(--ds-text);font-weight:600;word-break:break-all}
+.status{display:inline-block;background:#ECFDF5;color:var(--brand-green-text);border-radius:999px;padding:4px 12px;font-weight:600;font-size:var(--ds-small);line-height:1.3;margin:8px 0}
+.meta{color:var(--ds-text-2);font-size:var(--ds-small);line-height:1.5;word-break:break-all}
+.ledger{width:100%;border-collapse:collapse;font-size:var(--ds-small);line-height:1.5}.ledger td,.ledger th{padding:12px 4px;border-bottom:1px solid var(--ds-line);text-align:left}
+.ledger td:last-child,.ledger th:last-child{text-align:right}.plus{color:var(--brand-green-text);font-weight:600}.minus{color:#B91C1C;font-weight:600}
+.oid{display:inline-block;font-family:var(--ds-mono);font-size:var(--ds-small);font-weight:600;color:var(--brand-ink);background:var(--ds-bg-2);border:1px solid var(--ds-line);border-radius:999px;padding:2px 12px;cursor:pointer}.oid:active{background:#E5E5E5}
+</style><link rel="stylesheet" href="../assets/design-system.css?v=20261230b"></head>
 <body data-page="orders">
 <header class="topbar"><div class="topin">
 <a class="backpill" href="../">← <span data-i18n="home">回主頁</span></a>
