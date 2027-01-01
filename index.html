@@ -1799,9 +1799,9 @@ html[lang="en"] .a8-title{letter-spacing:-.015em}
 }
 
 @media(max-width:768px){
-  .a8-hud{padding:66px 16px 0}
+  .a8-hud{padding:64px 16px 0}
   .a8-dots{display:none}
-  .a8-media-zone{flex:0 0 66svh;height:66svh;padding:0}
+  .a8-media-zone{flex:0 0 66svh;height:66svh;padding:64px 0 0}
   .a8-video-shell{width:100%;height:100%;aspect-ratio:auto;border-radius:0;border:0;box-shadow:none}
   .a8-media-zone::after{
     content:"";position:absolute;left:0;right:0;bottom:0;height:44px;pointer-events:none;
@@ -1811,6 +1811,9 @@ html[lang="en"] .a8-title{letter-spacing:-.015em}
   .a8-scene{padding:10px 20px max(16px,env(safe-area-inset-bottom))}
   .a8-title{font-size:clamp(21px,5.8vw,28px);margin-bottom:6px}
   .a8-body{font-size:16px;line-height:1.52}
+}
+@media(max-width:767px){
+  .a8-media-zone{padding:56px 0 0}
 }
 @media(max-width:359px),(max-height:670px){
   .a8-scene{padding:6px 14px max(10px,env(safe-area-inset-bottom))}
