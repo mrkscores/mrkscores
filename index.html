@@ -1817,6 +1817,207 @@ html[lang="en"] .a8-title{letter-spacing:-.015em}
   .a8-scene{position:relative;inset:auto;padding:0;opacity:1!important;transform:none!important;pointer-events:auto!important;text-align:left;align-items:flex-start}
 }
 
+/* ===== Act 9: Scene 09 — FAQ (Pearl White / Warm Ivory, Pure-Typography Sticky 4-Scene Interactive Accordion) ===== */
+section.act9-track{
+  position:relative;width:100%;height:460svh;padding:0!important;margin:0;
+  background:#FAF8F3;color:#1A1D1C;
+  border-top:1px solid rgba(122,89,16,.14);
+}
+@media(max-width:768px){section.act9-track{height:480svh}}
+.act9-stage{
+  position:sticky;top:0;width:100%;height:100svh;overflow:hidden;
+  background:radial-gradient(ellipse 88% 72% at 50% 24%,#FDFBF7 0%,#F8F5EE 60%,#F2EDE3 100%);
+  isolation:isolate;
+}
+.a9-hud{
+  position:absolute;top:0;left:0;right:0;z-index:12;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:74px clamp(16px,3.6vw,44px) 0;pointer-events:none;
+}
+.a9-kicker{
+  display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;
+  background:rgba(255,253,249,.88);border:1px solid rgba(122,89,16,.20);
+  font-size:14px;font-weight:500;line-height:1.3;color:#2A2E2C;
+  box-shadow:0 4px 16px rgba(26,29,28,.04);
+}
+.a9-kicker .dot{width:7px;height:7px;border-radius:50%;background:#B68928}
+
+.a9-dots{
+  position:absolute;right:clamp(14px,2.2vw,28px);top:50%;transform:translate3d(0,-50%,0);
+  z-index:14;display:flex;flex-direction:column;gap:10px;
+}
+.a9-dots button{
+  width:10px;height:10px;padding:0;border-radius:50%;cursor:pointer;
+  border:1px solid rgba(122,89,16,.44);background:rgba(26,29,28,.12);
+  transition:transform .25s ease,background .25s ease,border-color .25s ease;
+}
+.a9-dots button[aria-current="step"]{
+  background:#7A5910;border-color:#7A5910;transform:scale(1.35);
+}
+
+.a9-layers{
+  position:absolute;inset:0;z-index:8;pointer-events:none;
+}
+.a9-scene{
+  position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  padding:110px clamp(20px,6vw,72px) 40px;
+  opacity:0;pointer-events:none;
+  will-change:transform,opacity;
+}
+.a9-scene.active{pointer-events:auto}
+.a9-scene-in{
+  width:100%;max-width:820px;margin:0 auto;text-align:left;
+  display:flex;flex-direction:column;max-height:100%;
+}
+.a9-head{
+  margin-bottom:22px;flex:0 0 auto;
+}
+.a9-cat-en{
+  display:block;font-size:14px;font-weight:600;line-height:1.35;
+  letter-spacing:.16em;color:#7A5910;text-transform:uppercase;margin-bottom:6px;
+}
+.a9-cat-title{
+  margin:0;font-size:clamp(26px,3.6vw,40px);font-weight:600;line-height:1.2;
+  color:#1A1D1C;letter-spacing:0;
+}
+html[lang="en"] .a9-cat-title{letter-spacing:-.015em}
+
+/* Minimal Editorial Accordion List */
+.a9-list{
+  border-top:1px solid rgba(26,29,28,.13);
+  overflow-y:auto;overscroll-behavior:contain;
+  padding-right:4px;
+}
+.a9-item{
+  border-bottom:1px solid rgba(26,29,28,.13);
+  transition:background .25s ease;
+}
+/* Subtle visual distinction for Q01 (Native Editable Text) without turning into an ad card */
+.a9-item.featured{
+  border-left:2px solid #B68928;
+  padding-left:18px;
+  background:rgba(182,137,40,.045);
+}
+.a9-q-btn{
+  width:100%;background:none;border:0;padding:18px 4px 18px 0;margin:0;
+  display:flex;align-items:flex-start;justify-content:space-between;gap:16px;
+  text-align:left;cursor:pointer;font-family:inherit;color:#1A1D1C;
+}
+.a9-q-btn:focus-visible{
+  outline:2px solid #7A5910;outline-offset:2px;border-radius:6px;
+}
+.a9-q-main{
+  display:flex;align-items:baseline;gap:14px;min-width:0;flex:1;
+}
+.a9-num{
+  font-size:14px;font-weight:600;line-height:1.4;letter-spacing:.06em;
+  color:#7A5910;font-variant-numeric:tabular-nums;flex:0 0 auto;
+}
+.a9-q-wrap{display:flex;flex-direction:column;gap:6px;min-width:0}
+.a9-q-text{
+  font-size:clamp(17px,1.75vw,20px);font-weight:500;line-height:1.42;color:#1A1D1C;
+}
+.a9-item.featured .a9-q-text{font-weight:600}
+.a9-featured-pill{
+  display:inline-flex;align-items:center;align-self:flex-start;
+  padding:2px 10px;border-radius:999px;
+  background:rgba(182,137,40,.13);border:1px solid rgba(122,89,16,.28);
+  font-size:14px;font-weight:500;line-height:1.35;color:#6D4E0D;
+}
+.a9-plus{
+  position:relative;width:20px;height:20px;flex:0 0 20px;margin-top:4px;
+}
+.a9-plus::before,.a9-plus::after{
+  content:"";position:absolute;left:50%;top:50%;background:#7A5910;border-radius:2px;
+  transition:transform .28s cubic-bezier(.22,1,.36,1),opacity .22s ease;
+}
+.a9-plus::before{width:14px;height:1.5px;transform:translate(-50%,-50%)}
+.a9-plus::after{width:1.5px;height:14px;transform:translate(-50%,-50%)}
+.a9-q-btn[aria-expanded="true"] .a9-plus::after{
+  transform:translate(-50%,-50%) rotate(90deg);opacity:0;
+}
+
+/* Smooth Grid-Row Accordion Expansion */
+.a9-ans-wrap{
+  display:grid;grid-template-rows:0fr;opacity:0;
+  transition:grid-template-rows .32s cubic-bezier(.22,1,.36,1),opacity .26s ease;
+}
+.a9-item.open .a9-ans-wrap{
+  grid-template-rows:1fr;opacity:1;
+}
+.a9-ans-inner{overflow:hidden}
+.a9-ans{
+  padding:0 24px 20px 36px;
+  display:flex;flex-direction:column;gap:10px;
+}
+.a9-ans p{
+  margin:0;font-size:16px;font-weight:400;line-height:1.68;color:#3A413E;
+}
+.a9-ans ul{
+  margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;
+}
+.a9-ans li{
+  position:relative;padding-left:18px;
+  font-size:16px;font-weight:400;line-height:1.62;color:#2E3532;
+}
+.a9-ans li::before{
+  content:"—";position:absolute;left:0;top:0;color:#9A7422;
+}
+
+/* Closing Composition (STILL HAVE QUESTIONS?) */
+.a9-close{
+  text-align:center;align-items:center;
+}
+.a9-close-title{
+  margin:0 0 14px;font-size:clamp(28px,4.2vw,48px);font-weight:600;line-height:1.18;
+  color:#1A1D1C;letter-spacing:0;text-wrap:balance;
+}
+html[lang="en"] .a9-close-title{letter-spacing:.02em}
+.a9-close-sub{
+  margin:0 0 32px;font-size:clamp(17px,1.9vw,21px);font-weight:400;line-height:1.6;
+  color:#3A413E;
+}
+.a9-close-links{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 36px;
+}
+.a9-link{
+  display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:4px 2px;
+  font-size:17px;font-weight:500;line-height:1.4;color:#6D4E0D;
+  text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;
+  transition:color .2s ease;
+}
+.a9-link:hover{color:#3F2B04}
+.a9-link:focus-visible{outline:2px solid #7A5910;outline-offset:4px;border-radius:4px}
+
+@media(max-width:768px){
+  .a9-hud{padding:64px 16px 0}
+  .a9-dots{display:none}
+  .a9-scene{padding:100px 18px 28px}
+  .a9-head{margin-bottom:14px}
+  .a9-item.featured{padding-left:12px}
+  .a9-q-btn{padding:14px 2px 14px 0;gap:12px}
+  .a9-q-main{gap:10px}
+  .a9-ans{padding:0 4px 16px 26px}
+}
+@media(max-width:359px),(max-height:670px){
+  .a9-scene{padding:92px 14px 20px}
+  .a9-cat-title{font-size:23px}
+  .a9-q-btn{padding:12px 2px 12px 0}
+  .a9-q-text{font-size:16px}
+  .a9-ans{padding:0 2px 14px 22px}
+}
+/* Prefers-Reduced-Motion: clean static stacked FAQ with working accordions */
+@media(prefers-reduced-motion:reduce){
+  section.act9-track{height:auto}
+  .act9-stage{position:relative;height:auto;overflow:visible;padding:72px clamp(20px,5vw,48px) 84px}
+  .a9-hud{position:relative;padding:0;margin:0 auto 28px;max-width:820px}
+  .a9-dots{display:none}
+  .a9-layers{position:relative;display:flex;flex-direction:column;gap:56px;max-width:820px;margin:0 auto;pointer-events:auto}
+  .a9-scene{position:relative;inset:auto;padding:0;opacity:1!important;transform:none!important;pointer-events:auto!important}
+  .a9-list{overflow:visible}
+}
+
 /* ===== Persistent Floating Desktop CTA (never obstructs mobile viewports) ===== */
 .float-cta{
   position:fixed;right:24px;bottom:24px;z-index:55;
@@ -2965,67 +3166,274 @@ html.lang-switching .fxr{transition:none!important}
     </div>
   </section>
 
-  <div class="wrap">
-    <!-- ===== 12 FAQ ===== -->
-    <section id="faq" class="big-sec">
-      <div class="eyebrow-row"><p class="mrk-eyebrow"><span class="no">12</span><span data-i18n="faq.eyebrow">常見問題</span></p></div>
-      <h2 data-i18n="faq.h2">問凱爺。</h2>
-      <p class="one" data-i18n="faq.sub">五個最常被問的問題，一次講清楚。</p>
-      <div class="faq">
-        <details>
-          <summary data-i18n="faq.q1.q">字會擋住音符嗎？</summary>
-          <div class="a">
-            <p><b data-i18n="faq.q1.a1">不會。一個音符都不會被蓋住。</b></p>
-            <p data-i18n="faq.q1.a2">藍字翻譯就寫在你唱的那一句正上方，緊貼原句，眼睛一瞥就對得上。</p>
-            <p data-i18n="faq.q1.a3">綠字術語貼在原標記旁邊——意思就在記號旁邊，不用翻字典、不用猜。</p>
-            <p data-i18n="faq.q1.a4">紫字 IPA 音標寫在歌詞正下方，唱到哪、念到哪，一樣繞開所有記號，絕不擋譜。</p>
-            <p data-i18n="faq.q1.a5">音符、歌詞、力度記號、你自己的手寫筆記，每一條都繞開。樂句再擠，也絕不擋住你的譜。</p>
-            <p data-i18n="faq.q1.a6">交付前，每份樂譜皆經過精準驗算，逐頁確認無遺漏、不遮擋——讓你排練與演出都順暢。</p>
-          </div>
-        </details>
-        <details>
-          <summary data-i18n="faq.q2.q">是逐字直譯嗎？</summary>
-          <div class="a">
-            <p><b data-i18n="faq.q2.a1">不是，凱爺譯的是合理通順的語義，不是照字典硬翻。</b></p>
-            <p data-i18n="faq.q2.a2">每一首先對照原劇本與詩文，弄清這一句在上下文裡真正說什麼，再用你選的語言，逐句寫成自然好懂的話。</p>
-            <p data-i18n="faq.q2.a3">詩人省略的主詞與連接詞會補齊；古字、雙關、文化典故，用小字附註。</p>
-            <p data-i18n="faq.q2.a4">重複的樂句每次重新標注；宣敘調裡誰對誰說話，也看得出來。</p>
-            <p data-i18n="faq.q2.a5">目標只有一個：你唱到那一句時，心裡想的畫面和角色一樣。</p>
-          </div>
-        </details>
-        <details>
-          <summary data-i18n="faq.q3.q">forScore／GoodNotes 能改字嗎？</summary>
-          <div class="a">
-            <p><b data-i18n="faq.q3.a1">能。而且是真正的原生文字，不是貼上去的圖片。</b></p>
-            <p data-i18n="faq.q3.a2">forScore（.4sc）與 GoodNotes 版裡，每一條藍字、綠字、紫字都是獨立的可編輯文字框：點選就能改字、拖動位置、調整大小，不想要的整條刪掉也行。</p>
-            <p data-i18n="faq.q3.a3">你的手寫筆記、畫線、呼吸記號照常疊在上面，互不干擾。角色高光在 forScore 裡也可以擦除或改色。</p>
-            <p data-i18n="faq.q3.a4">PDF 版則是定版，適合列印與演出當天使用。</p>
-            <p data-i18n="faq.q3.a5">三種格式都在 iPad 上實測過，匯入就能用。</p>
-          </div>
-        </details>
-        <details>
-          <summary data-i18n="faq.q4.q">紫字 IPA 準嗎？要加錢嗎？</summary>
-          <div class="a">
-            <p><b data-i18n="faq.q4.a1">不加錢。交譜時勾選就好，同價、不加點。</b></p>
-            <p data-i18n="faq.q4.a2">藍字翻譯和綠字術語是每一份的標配；紫字 IPA 是免費加選，逐音節寫在歌詞正下方，照著念就不會念錯。目前支援德文、義大利文、法文、俄文、英文（美式）五種歌詞語言。</p>
-            <p data-i18n="faq.q4.a3">每種語言都有嚴謹的聲樂發音文獻依據並經精準驗算：義大利文、德文、法文依 David Adams《A Handbook of Diction for Singers》；英文依美式標準，以 Kathryn LaBouff《Singing and Communicating in English》（Oxford University Press）為主，並參考 Amanda Johnston《English and German Diction for Singers》與 Madeleine Marshall《The Singer's Manual of English Diction》；俄文依現代文學標準。是字典式 IPA，不是隨手拼讀。</p>
-            <p data-i18n="faq.q4.a4">選了角色高光，IPA 只寫你的角色；沒選，全角色都寫。在 forScore／GoodNotes 裡，紫字一樣是可編輯的原生文字框。</p>
-          </div>
-        </details>
-        <details>
-          <summary data-i18n="faq.q5.q">我的譜會被留下來嗎？</summary>
-          <div class="a">
-            <p><b data-i18n="faq.q5.a1">只為完成你的訂單，不作其他用途。</b></p>
-            <p data-i18n="faq.q5.a2">你的譜與訂單資料不會分享、不會出售，也不會拿去做別的事。原譜與成品全程加密、自動化處理，不經真人逐份翻閱。</p>
-            <p data-i18n="faq.q5.a3">上傳與下載全程加密傳輸，檔案加密儲存——從你交譜到取回成品，都走安全連線。</p>
-            <p data-i18n="faq.q5.a4">成品只留在你自己的帳號「我的訂單」裡，登入本人才能下載，隨時可以重新下載。</p>
-            <p data-i18n="faq.q5.a5">想刪除的話，隨時到「我的訂單」自己刪：原譜與成品一併移除，刪後不可復原。也可以到客服專區留言，客服會在一個工作日內刪掉並回覆確認。</p>
-            <p data-i18n="faq.q5.a6">付款由 Stripe 安全處理，本站不經手、也不儲存你的卡號。</p>
-          </div>
-        </details>
+  <!-- ===== Act 9: Scene 09 — Frequently Asked Questions (Pure-Typography Sticky 4-Scene Interactive Accordion) ===== -->
+  <section class="act9-track" id="faq" aria-label="常見問題 — FAQ">
+    <div class="act9-stage" id="act9Stage">
+      <div class="a9-hud" aria-hidden="true">
+        <span class="a9-kicker"><span class="dot"></span><span data-i18n="act9.kicker">09 · 常見問題</span></span>
       </div>
-    </section>
 
+      <div class="a9-layers" id="a9Layers">
+        <!-- Scene 1: FILES & EDITING (01–03) -->
+        <div class="a9-scene" id="a9Scene0" data-a9-scene="0">
+          <div class="a9-scene-in">
+            <header class="a9-head">
+              <span class="a9-cat-en" data-i18n="act9.s1.en">FILES &amp; EDITING</span>
+              <h2 class="a9-cat-title" data-i18n="act9.s1.title">檔案與編輯</h2>
+            </header>
+            <div class="a9-list" data-a9-group="1">
+              <!-- Q01 (Subtle Champagne-Gold Feature Emphasis: Native Editable Text) -->
+              <div class="a9-item featured">
+                <button type="button" class="a9-q-btn" aria-expanded="false" aria-controls="a9Ans01" id="a9Btn01">
+                  <span class="a9-q-main">
+                    <span class="a9-num">01</span>
+                    <span class="a9-q-wrap">
+                      <span class="a9-featured-pill" data-i18n="act9.q01.badge">原生可編輯文字</span>
+                      <span class="a9-q-text" data-i18n="act9.q01.q">forScore 和 GoodNotes 裡的標註可以自行編輯嗎？</span>
+                    </span>
+                  </span>
+                  <span class="a9-plus" aria-hidden="true"></span>
+                </button>
+                <div class="a9-ans-wrap" id="a9Ans01" role="region" aria-labelledby="a9Btn01">
+                  <div class="a9-ans-inner">
+                    <div class="a9-ans">
+                      <p data-i18n="act9.q01.a1">可以。標註是真正的原生可編輯文字，不是壓扁貼上的圖片。在 forScore（.4sc）與 GoodNotes 版本中，每一條藍字、綠字與紫字標註都是獨立的文字框：</p>
+                      <ul>
+                        <li data-i18n="act9.q01.b1">點選即可直接修改文字</li>
+                        <li data-i18n="act9.q01.b2">自由拖曳調整位置</li>
+                        <li data-i18n="act9.q01.b3">縮放調整字體大小</li>
+                        <li data-i18n="act9.q01.b4">刪除任何不需要的標註</li>
+                      </ul>
+                      <p data-i18n="act9.q01.a2">你也能照常在上方疊加自己的手寫筆記、畫線與呼吸記號，互不干擾；在 forScore 中，角色高光同樣可以擦除或改色。</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Q02 -->
+              <div class="a9-item">
+                <button type="button" class="a9-q-btn" aria-expanded="false" aria-controls="a9Ans02" id="a9Btn02">
+                  <span class="a9-q-main">
+                    <span class="a9-num">02</span>
+                    <span class="a9-q-text" data-i18n="act9.q02.q">我原本的手寫筆記和記號會被蓋掉嗎？</span>
+                  </span>
+                  <span class="a9-plus" aria-hidden="true"></span>
+                </button>
+                <div class="a9-ans-wrap" id="a9Ans02" role="region" aria-labelledby="a9Btn02">
+                  <div class="a9-ans-inner">
+                    <div class="a9-ans">
+                      <p data-i18n="act9.q02.a">不會。你原本留在樂譜上的手寫筆記、畫線與呼吸記號都會完整保留，匯入標註成品後也能繼續自由書寫與記號；在 forScore 版本中，角色高光亦可隨時擦除或改色。</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Q03 -->
+              <div class="a9-item">
+                <button type="button" class="a9-q-btn" aria-expanded="false" aria-controls="a9Ans03" id="a9Btn03">
+                  <span class="a9-q-main">
+                    <span class="a9-num">03</span>
+                    <span class="a9-q-text" data-i18n="act9.q03.q">PDF、forScore、GoodNotes 三種格式該怎麼選？</span>
+                  </span>
+                  <span class="a9-plus" aria-hidden="true"></span>
+                </button>
+                <div class="a9-ans-wrap" id="a9Ans03" role="region" aria-labelledby="a9Btn03">
+                  <div class="a9-ans-inner">
+                    <div class="a9-ans">
+                      <p data-i18n="act9.q03.a1">依照你的看譜習慣選擇即可；三種格式皆已在 iPad 上實測可正常匯入與使用：</p>
+                      <ul>
+                        <li data-i18n="act9.q03.b1">PDF：固定版面定版，最適合紙本列印與正式演出使用。</li>
+                        <li data-i18n="act9.q03.b2">forScore（.4sc）：可編輯格式，專為使用 forScore 的音樂家打造。</li>
+                        <li data-i18n="act9.q03.b3">GoodNotes：可編輯格式，專為使用 GoodNotes 的音樂家打造。</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scene 2: USING THE SERVICE (04–07) -->
+        <div class="a9-scene" id="a9Scene1" data-a9-scene="1">
+          <div class="a9-scene-in">
+            <header class="a9-head">
+              <span class="a9-cat-en" data-i18n="act9.s2.en">USING THE SERVICE</span>
+              <h2 class="a9-cat-title" data-i18n="act9.s2.title">點數與使用方式</h2>
+            </header>
+            <div class="a9-list" data-a9-group="2">
+              <!-- Q04 -->
+              <div class="a9-item">
+                <button type="button" class="a9-q-btn" aria-expanded="false" aria-controls="a9Ans04" id="a9Btn04">
+                  <span class="a9-q-main">
+                    <span class="a9-num">04</span>
+                    <span class="a9-q-text" data-i18n="act9.q04.q">如果有些標註我想微調，可以自己修改嗎？</span>
+                  </span>
+                  <span class="a9-plus" aria-hidden="true"></span>
+                </button>
+                <div class="a9-ans-wrap" id="a9Ans04" role="region" aria-labelledby="a9Btn04">
+                  <div class="a9-ans-inner">
+                    <div class="a9-ans">
+                      <p data-i18n="act9.q04.a">視你選擇的格式而定。forScore 與 GoodNotes 版本皆可自行編輯、移動、縮放或刪除個別標註文字框；PDF 版本則為固定版面，主要用於列印與正式演出。</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Q05 -->
+              <div class="a9-item">
+                <button type="button" class="a9-q-btn" aria-expanded="false" aria-controls="a9Ans05" id="a9Btn05">
+                  <span class="a9-q-main">
+                    <span class="a9-num">05</span>
+                    <span class="a9-q-text" data-i18n="act9.q05.q">我可以只選自己需要的標註項目嗎？</span>
+                  </span>
+                  <span class="a9-plus" aria-hidden="true"></span>
+                </button>
+                <div class="a9-ans-wrap" id="a9Ans05" role="region" aria-labelledby="a9Btn05">
+                  <div class="a9-ans-inner">
+                    <div class="a9-ans">
+                      <p data-i18n="act9.q05.a">可以。藍字歌詞翻譯與綠字音樂術語為每份樂譜的基本標配；下單時你可以自由選擇標註語言與交付格式，並依需求免費加選「紫色 IPA 音標」（支援德、義、法、俄、英五語）與「黃色角色高光」（適合歌劇譜）。</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Q06 -->
+              <div class="a9-item">
+                <button type="button" class="a9-q-btn" aria-expanded="false" aria-controls="a9Ans06" id="a9Btn06">
+                  <span class="a9-q-main">
+                    <span class="a9-num">06</span>
+                    <span class="a9-q-text" data-i18n="act9.q06.q">一次上傳多頁樂譜時，點數是怎麼計算的？</span>
+                  </span>
+                  <span class="a9-plus" aria-hidden="true"></span>
+                </button>
+                <div class="a9-ans-wrap" id="a9Ans06" role="region" aria-labelledby="a9Btn06">
+                  <div class="a9-ans-inner">
+                    <div class="a9-ans">
+                      <p data-i18n="act9.q06.a">系統會依照你的樂譜頁數與所選交付格式的倍率（PDF ×1.00、加選 forScore 或 GoodNotes ×1.25、三版全要 ×1.40，採五捨六入取整數）自動核算，並在你確認送出訂單前清楚顯示實際扣除點數。</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Q07 -->
+              <div class="a9-item">
+                <button type="button" class="a9-q-btn" aria-expanded="false" aria-controls="a9Ans07" id="a9Btn07">
+                  <span class="a9-q-main">
+                    <span class="a9-num">07</span>
+                    <span class="a9-q-text" data-i18n="act9.q07.q">購買的點數會有使用期限嗎？</span>
+                  </span>
+                  <span class="a9-plus" aria-hidden="true"></span>
+                </button>
+                <div class="a9-ans-wrap" id="a9Ans07" role="region" aria-labelledby="a9Btn07">
+                  <div class="a9-ans-inner">
+                    <div class="a9-ans">
+                      <p data-i18n="act9.q07.a">不會。所有點數永久有效，絕不過期，隨時準備新曲目都能安心使用。</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scene 3: PRIVACY & SUPPORT (08–10) -->
+        <div class="a9-scene" id="a9Scene2" data-a9-scene="2">
+          <div class="a9-scene-in">
+            <header class="a9-head">
+              <span class="a9-cat-en" data-i18n="act9.s3.en">PRIVACY &amp; SUPPORT</span>
+              <h2 class="a9-cat-title" data-i18n="act9.s3.title">隱私與客戶支援</h2>
+            </header>
+            <div class="a9-list" data-a9-group="3">
+              <!-- Q08 -->
+              <div class="a9-item">
+                <button type="button" class="a9-q-btn" aria-expanded="false" aria-controls="a9Ans08" id="a9Btn08">
+                  <span class="a9-q-main">
+                    <span class="a9-num">08</span>
+                    <span class="a9-q-text" data-i18n="act9.q08.q">別人會看到我上傳的樂譜嗎？</span>
+                  </span>
+                  <span class="a9-plus" aria-hidden="true"></span>
+                </button>
+                <div class="a9-ans-wrap" id="a9Ans08" role="region" aria-labelledby="a9Btn08">
+                  <div class="a9-ans-inner">
+                    <div class="a9-ans">
+                      <p data-i18n="act9.q08.a1">不會，你的樂譜始終屬於你自己：</p>
+                      <ul>
+                        <li data-i18n="act9.q08.b1">上傳、下載與儲存全程皆經過加密保護。</li>
+                        <li data-i18n="act9.q08.b2">標註流程採純自動化處理，不經真人逐份翻閱。</li>
+                        <li data-i18n="act9.q08.b3">樂譜與訂單資料絕不分享、絕不出售給第三方。</li>
+                        <li data-i18n="act9.q08.b4">成品僅留存在你本人帳號的「我的訂單」中。</li>
+                        <li data-i18n="act9.q08.b5">你隨時可在「我的訂單」自行永久刪除，或聯絡客服於一個工作日內移除並回覆確認。</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Q09 -->
+              <div class="a9-item">
+                <button type="button" class="a9-q-btn" aria-expanded="false" aria-controls="a9Ans09" id="a9Btn09">
+                  <span class="a9-q-main">
+                    <span class="a9-num">09</span>
+                    <span class="a9-q-text" data-i18n="act9.q09.q">手機、iPad 或電腦都可以正常使用嗎？</span>
+                  </span>
+                  <span class="a9-plus" aria-hidden="true"></span>
+                </button>
+                <div class="a9-ans-wrap" id="a9Ans09" role="region" aria-labelledby="a9Btn09">
+                  <div class="a9-ans-inner">
+                    <div class="a9-ans">
+                      <p data-i18n="act9.q09.a">可以。凱爺抄譜是一款純網頁版工具，無須安裝程式，原則上支援手機、平板與電腦等任何裝置的瀏覽器正常上傳與下單；交付的 PDF、forScore 與 GoodNotes 檔案也皆已在 iPad 上實測可用。</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Q10 -->
+              <div class="a9-item">
+                <button type="button" class="a9-q-btn" aria-expanded="false" aria-controls="a9Ans10" id="a9Btn10">
+                  <span class="a9-q-main">
+                    <span class="a9-num">10</span>
+                    <span class="a9-q-text" data-i18n="act9.q10.q">使用過程中遇到問題該怎麼聯絡？</span>
+                  </span>
+                  <span class="a9-plus" aria-hidden="true"></span>
+                </button>
+                <div class="a9-ans-wrap" id="a9Ans10" role="region" aria-labelledby="a9Btn10">
+                  <div class="a9-ans-inner">
+                    <div class="a9-ans">
+                      <p data-i18n="act9.q10.a">我們隨時為你提供協助。你可以直接前往站內的「客服專區」留言，或寄信至 hello@mrkscores.com，客服團隊目標於一個工作日內回覆並處理你的問題。</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scene 4: Closing Composition (STILL HAVE QUESTIONS?) -->
+        <div class="a9-scene" id="a9Scene3" data-a9-scene="3">
+          <div class="a9-scene-in a9-close">
+            <span class="a9-cat-en">STILL HAVE QUESTIONS?</span>
+            <h2 class="a9-close-title" data-i18n="act9.close.title">還有其他問題嗎？</h2>
+            <p class="a9-close-sub" data-i18n="act9.close.sub">我們很樂意為你解答。</p>
+            <div class="a9-close-links">
+              <a class="a9-link" href="support/" data-i18n="act9.close.support">前往客服專區 →</a>
+              <a class="a9-link" href="mailto:hello@mrkscores.com" data-i18n="act9.close.email">寄信給我們 →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Minimal Progress Dots -->
+      <div class="a9-dots" role="tablist" aria-label="常見問題章節進度">
+        <button type="button" data-act9-jump="0.09" aria-label="檔案與編輯 (01–03)" aria-current="step"></button>
+        <button type="button" data-act9-jump="0.39" aria-label="點數與使用方式 (04–07)"></button>
+        <button type="button" data-act9-jump="0.69" aria-label="隱私與客戶支援 (08–10)"></button>
+        <button type="button" data-act9-jump="0.93" aria-label="還有其他問題"></button>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
     <!-- ===== 13 Final CTA ===== -->
     <div class="final">
       <img class="final-ava" src="assets/img-4c460909.webp" data-i18n-alt="hero.kaiyeAlt" alt="凱爺" loading="lazy">
@@ -5544,6 +5952,115 @@ fetch('content.json?v=20261231',{cache:'no-cache'}).then(function(r){return r.ok
     renderAct8(act8Cur);
   }
 
+  // ===== Act 9: Scene 09 — FAQ (Pure-Typography Sticky 4-Scene Interactive Accordion) =====
+  var act9=document.getElementById('faq');
+  var a9Scenes=act9?[].slice.call(act9.querySelectorAll('[data-a9-scene]')):[];
+  var a9Btns=act9?[].slice.call(act9.querySelectorAll('[data-act9-jump]')):[];
+  var act9InView=false, act9Manual=null, act9Cur=0, act9Target=0, act9Raf=0;
+  // [inStart, inEnd, outStart, outEnd] for 3 FAQ groups + Closing composition
+  var A9_WIN=[
+    [0.00, 0.05, 0.24, 0.30], // Scene 1: FILES & EDITING (01–03)
+    [0.28, 0.34, 0.54, 0.60], // Scene 2: USING THE SERVICE (04–07)
+    [0.58, 0.64, 0.80, 0.86], // Scene 3: PRIVACY & SUPPORT (08–10)
+    [0.84, 0.90, 1.10, 1.20]  // Scene 4: Closing — STILL HAVE QUESTIONS? (holds calmly to 1.00)
+  ];
+
+  // Single-open-per-scene Accordion interaction (works identically in scroll mode & reduced-motion mode)
+  if(act9){
+    act9.querySelectorAll('.a9-q-btn').forEach(function(btn){
+      btn.addEventListener('click',function(){
+        var item=btn.closest('.a9-item');
+        var list=btn.closest('.a9-list');
+        if(!item||!list)return;
+        var willOpen=!item.classList.contains('open');
+        list.querySelectorAll('.a9-item.open').forEach(function(other){
+          if(other!==item){
+            other.classList.remove('open');
+            var ob=other.querySelector('.a9-q-btn');
+            if(ob)ob.setAttribute('aria-expanded','false');
+          }
+        });
+        item.classList.toggle('open', willOpen);
+        btn.setAttribute('aria-expanded', willOpen?'true':'false');
+      });
+    });
+  }
+
+  function renderAct9(p){
+    if(!act9||reduced)return;
+    p=clamp01(p);
+    var vh=window.innerHeight||720;
+    for(var i=0;i<a9Scenes.length;i++){
+      var w=A9_WIN[i];
+      var inU=i===0 ? (0.50 + 0.50*seg(p, w[0], w[1])) : seg(p, w[0], w[1]);
+      var outU=i===3 ? 0 : seg(p, w[2], w[3]);
+      var op=inU*(1-outU);
+      var y=i===0
+        ? ((1-seg(p, w[0], w[1]))*0.08 - outU*0.28)*vh
+        : ((1-inU)*0.36 - outU*0.28)*vh;
+      var el=a9Scenes[i];
+      el.style.opacity=op.toFixed(3);
+      el.style.transform='translate3d(0,'+y.toFixed(1)+'px,0)';
+      el.classList.toggle('active', op>0.45);
+    }
+    var active=p<0.29?0:p<0.59?1:p<0.85?2:3;
+    a9Btns.forEach(function(b,idx){
+      if(idx===active)b.setAttribute('aria-current','step');
+      else b.removeAttribute('aria-current');
+    });
+  }
+
+  function readAct9P(){
+    if(!act9)return 0;
+    var r=act9.getBoundingClientRect();
+    var total=Math.max(1, act9.offsetHeight - window.innerHeight);
+    return clamp01(-r.top / total);
+  }
+  function act9Tick(){
+    act9Raf=0;
+    if(act9Manual!==null){renderAct9(act9Manual);return;}
+    var diff=act9Target-act9Cur;
+    if(Math.abs(diff)<0.0005){
+      act9Cur=act9Target;
+      renderAct9(act9Cur);
+      return;
+    }
+    var step=diff*0.24;
+    if(Math.abs(step)>0.065)step=(step>0?1:-1)*0.065;
+    act9Cur+=step;
+    renderAct9(act9Cur);
+    act9Raf=requestAnimationFrame(act9Tick);
+  }
+  function kickAct9(){
+    if(!act9Raf && !reduced && act9)act9Raf=requestAnimationFrame(act9Tick);
+  }
+
+  a9Btns.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      if(!act9)return;
+      var jp=parseFloat(btn.getAttribute('data-act9-jump'))||0;
+      var maxS=Math.max(1, act9.offsetHeight - window.innerHeight);
+      window.scrollTo({top:act9.offsetTop + jp*maxS, behavior:'smooth'});
+    });
+  });
+
+  if(act9 && 'IntersectionObserver' in window){
+    new IntersectionObserver(function(es){
+      act9InView=es[0].isIntersecting;
+      if(act9InView){act9Target=readAct9P();kickAct9();}
+    },{rootMargin:'600px'}).observe(act9);
+  }
+
+  if(q2.get('act9P')!==null && act9){
+    act9Manual=clamp01(parseFloat(q2.get('act9P'))||0);
+    act9Cur=act9Manual;
+    renderAct9(act9Cur);
+  }else if(act9 && !reduced){
+    act9Target=readAct9P();
+    act9Cur=act9Target;
+    renderAct9(act9Cur);
+  }
+
   function onScroll(){
     syncChrome();
     if(act2 && !reduced && act2Manual===null){
@@ -5574,6 +6091,10 @@ fetch('content.json?v=20261231',{cache:'no-cache'}).then(function(r){return r.ok
       act8Target=readAct8P();
       if(act8InView)kickAct8();
     }
+    if(act9 && !reduced && act9Manual===null){
+      act9Target=readAct9P();
+      if(act9InView)kickAct9();
+    }
   }
   window.addEventListener('scroll', onScroll, {passive:true});
   window.addEventListener('resize', function(){
@@ -5585,6 +6106,7 @@ fetch('content.json?v=20261231',{cache:'no-cache'}).then(function(r){return r.ok
     if(act6&&!reduced){resizeA6Canvas();renderAct6(act6Manual!==null?act6Manual:readAct6P());}
     if(act7&&!reduced){measureAct7Bio();renderAct7(act7Manual!==null?act7Manual:readAct7P());}
     if(act8&&!reduced){renderAct8(act8Manual!==null?act8Manual:readAct8P());}
+    if(act9&&!reduced){renderAct9(act9Manual!==null?act9Manual:readAct9P());}
   });
   syncChrome();
 })();

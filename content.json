@@ -46,6 +46,10 @@
       "label": "第八幕：隱私與信任（你的樂譜，只屬於你）"
     },
     {
+      "id": "act9",
+      "label": "第九幕：常見問題 FAQ"
+    },
+    {
       "id": "colors",
       "label": "02 四色解法"
     },
@@ -1418,6 +1422,321 @@
       "tc": "閱讀完整隱私政策 →",
       "sc": "阅读完整隐私政策 →",
       "en": "Read our Privacy Policy →"
+    },
+    "act9.kicker": {
+      "section": "act9",
+      "label": "第九幕章節標記",
+      "tc": "09 · 常見問題",
+      "sc": "09 · 常见问题",
+      "en": "09 · FAQ"
+    },
+    "act9.s1.en": {
+      "section": "act9",
+      "label": "第一景英文分類標",
+      "tc": "FILES & EDITING",
+      "sc": "FILES & EDITING",
+      "en": "FILES & EDITING"
+    },
+    "act9.s1.title": {
+      "section": "act9",
+      "label": "第一景分類標題",
+      "tc": "檔案與編輯",
+      "sc": "文件与编辑",
+      "en": "Files & Editing"
+    },
+    "act9.s2.en": {
+      "section": "act9",
+      "label": "第二景英文分類標",
+      "tc": "USING THE SERVICE",
+      "sc": "USING THE SERVICE",
+      "en": "USING THE SERVICE"
+    },
+    "act9.s2.title": {
+      "section": "act9",
+      "label": "第二景分類標題",
+      "tc": "點數與使用方式",
+      "sc": "点数与使用方式",
+      "en": "Using the Service"
+    },
+    "act9.s3.en": {
+      "section": "act9",
+      "label": "第三景英文分類標",
+      "tc": "PRIVACY & SUPPORT",
+      "sc": "PRIVACY & SUPPORT",
+      "en": "PRIVACY & SUPPORT"
+    },
+    "act9.s3.title": {
+      "section": "act9",
+      "label": "第三景分類標題",
+      "tc": "隱私與客戶支援",
+      "sc": "隐私与客户支持",
+      "en": "Privacy & Support"
+    },
+    "act9.q01.badge": {
+      "section": "act9",
+      "label": "第 01 題重點標籤",
+      "tc": "原生可編輯文字",
+      "sc": "原生可编辑文字",
+      "en": "Native Editable Text"
+    },
+    "act9.q01.q": {
+      "section": "act9",
+      "label": "FAQ 01 問題",
+      "tc": "forScore 和 GoodNotes 裡的標註可以自行編輯嗎？",
+      "sc": "forScore 和 GoodNotes 里的标注可以自行编辑吗？",
+      "en": "Can I edit the annotations in forScore and GoodNotes?"
+    },
+    "act9.q01.a1": {
+      "section": "act9",
+      "label": "FAQ 01 答案首段",
+      "tc": "可以。標註是真正的原生可編輯文字，不是壓扁貼上的圖片。在 forScore（.4sc）與 GoodNotes 版本中，每一條藍字、綠字與紫字標註都是獨立的文字框：",
+      "sc": "可以。标注是真正的原生可编辑文字，不是压扁贴上的图片。在 forScore（.4sc）与 GoodNotes 版本中，每一条蓝字、绿字与紫字标注都是独立的文本框：",
+      "en": "Yes. The annotations are native, editable text — not flattened images. In both the forScore (.4sc) and GoodNotes versions, every blue, green, and purple annotation is an independent text box:"
+    },
+    "act9.q01.b1": {
+      "section": "act9",
+      "label": "FAQ 01 條列 1",
+      "tc": "點選即可直接修改文字",
+      "sc": "点选即可直接修改文字",
+      "en": "Tap to edit the text"
+    },
+    "act9.q01.b2": {
+      "section": "act9",
+      "label": "FAQ 01 條列 2",
+      "tc": "自由拖曳調整位置",
+      "sc": "自由拖曳调整位置",
+      "en": "Drag to move it"
+    },
+    "act9.q01.b3": {
+      "section": "act9",
+      "label": "FAQ 01 條列 3",
+      "tc": "縮放調整字體大小",
+      "sc": "缩放调整字体大小",
+      "en": "Resize it"
+    },
+    "act9.q01.b4": {
+      "section": "act9",
+      "label": "FAQ 01 條列 4",
+      "tc": "刪除任何不需要的標註",
+      "sc": "删除任何不需要的标注",
+      "en": "Delete any annotation you don’t need"
+    },
+    "act9.q01.a2": {
+      "section": "act9",
+      "label": "FAQ 01 答案末段",
+      "tc": "你也能照常在上方疊加自己的手寫筆記、畫線與呼吸記號，互不干擾；在 forScore 中，角色高光同樣可以擦除或改色。",
+      "sc": "你也能照常在上方叠加自己的手写笔记、画线与呼吸记号，互不干扰；在 forScore 中，角色高光同样可以擦除或改色。",
+      "en": "You can also add your own handwritten notes, markings, lines, and breathing marks on top without interfering with them. In forScore, character highlights can also be erased or recolored."
+    },
+    "act9.q02.q": {
+      "section": "act9",
+      "label": "FAQ 02 問題",
+      "tc": "我原本的手寫筆記和記號會被蓋掉嗎？",
+      "sc": "我原本的手写笔记和记号会被盖掉吗？",
+      "en": "Will my handwritten notes and markings remain intact?"
+    },
+    "act9.q02.a": {
+      "section": "act9",
+      "label": "FAQ 02 答案",
+      "tc": "不會。你原本留在樂譜上的手寫筆記、畫線與呼吸記號都會完整保留，匯入標註成品後也能繼續自由書寫與記號；在 forScore 版本中，角色高光亦可隨時擦除或改色。",
+      "sc": "不会。你原本留在乐谱上的手写笔记、画线与呼吸记号都会完整保留，导入标注成品后也能继续自由书写与记号；在 forScore 版本中，角色高光亦可随时擦除或改色。",
+      "en": "Yes. Your existing handwritten notes, markings, lines, and breathing marks remain part of your score, and you can continue writing and marking after importing the annotated file. In the forScore version, character highlights can also be erased or recolored."
+    },
+    "act9.q03.q": {
+      "section": "act9",
+      "label": "FAQ 03 問題",
+      "tc": "PDF、forScore、GoodNotes 三種格式該怎麼選？",
+      "sc": "PDF、forScore、GoodNotes 三种格式该怎么选？",
+      "en": "Which format should I choose: PDF, forScore, or GoodNotes?"
+    },
+    "act9.q03.a1": {
+      "section": "act9",
+      "label": "FAQ 03 答案首段",
+      "tc": "依照你的看譜習慣選擇即可；三種格式皆已在 iPad 上實測可正常匯入與使用：",
+      "sc": "依照你的看谱习惯选择即可；三种格式皆已在 iPad 上实测可正常导入与使用：",
+      "en": "It depends on how you prefer to use your music. All three formats have been tested on iPad to ensure they import and work smoothly:"
+    },
+    "act9.q03.b1": {
+      "section": "act9",
+      "label": "FAQ 03 條列 PDF",
+      "tc": "PDF：固定版面定版，最適合紙本列印與正式演出使用。",
+      "sc": "PDF：固定版面定版，最适合纸本打印与正式演出使用。",
+      "en": "PDF: A fixed layout, ideal for printing and performance."
+    },
+    "act9.q03.b2": {
+      "section": "act9",
+      "label": "FAQ 03 條列 forScore",
+      "tc": "forScore（.4sc）：可編輯格式，專為使用 forScore 的音樂家打造。",
+      "sc": "forScore（.4sc）：可编辑格式，专为使用 forScore 的音乐家打造。",
+      "en": "forScore (.4sc): An editable format built for musicians who use forScore."
+    },
+    "act9.q03.b3": {
+      "section": "act9",
+      "label": "FAQ 03 條列 GoodNotes",
+      "tc": "GoodNotes：可編輯格式，專為使用 GoodNotes 的音樂家打造。",
+      "sc": "GoodNotes：可编辑格式，专为使用 GoodNotes 的音乐家打造。",
+      "en": "GoodNotes: An editable format built for musicians who use GoodNotes."
+    },
+    "act9.q04.q": {
+      "section": "act9",
+      "label": "FAQ 04 問題",
+      "tc": "如果有些標註我想微調，可以自己修改嗎？",
+      "sc": "如果有些标注我想微调，可以自己修改吗？",
+      "en": "Can I change the annotations if something doesn’t look right?"
+    },
+    "act9.q04.a": {
+      "section": "act9",
+      "label": "FAQ 04 答案",
+      "tc": "視你選擇的格式而定。forScore 與 GoodNotes 版本皆可自行編輯、移動、縮放或刪除個別標註文字框；PDF 版本則為固定版面，主要用於列印與正式演出。",
+      "sc": "视你选择的格式而定。forScore 与 GoodNotes 版本皆可自行编辑、移动、缩放或删除个别标注文本框；PDF 版本则为固定版面，主要用于打印与正式演出。",
+      "en": "Yes, depending on the format you choose. The forScore and GoodNotes versions let you edit, move, resize, or delete individual annotation text boxes. The PDF version uses a fixed layout intended for printing and performance."
+    },
+    "act9.q05.q": {
+      "section": "act9",
+      "label": "FAQ 05 問題",
+      "tc": "我可以只選自己需要的標註項目嗎？",
+      "sc": "我可以只选自己需要的标注项目吗？",
+      "en": "Can I choose only the annotations I need?"
+    },
+    "act9.q05.a": {
+      "section": "act9",
+      "label": "FAQ 05 答案",
+      "tc": "可以。藍字歌詞翻譯與綠字音樂術語為每份樂譜的基本標配；下單時你可以自由選擇標註語言與交付格式，並依需求免費加選「紫色 IPA 音標」（支援德、義、法、俄、英五語）與「黃色角色高光」（適合歌劇譜）。",
+      "sc": "可以。蓝字歌词翻译与绿字音乐术语为每份乐谱的基本标配；下单时你可以自由选择标注语言与交付格式，并依需求免费加选「紫色 IPA 音标」（支持德、意、法、俄、英五语）与「黄色角色高光」（适合歌剧谱）。",
+      "en": "Yes. Blue lyric translations and green musical terminology are included by default. When placing your order, you choose your annotation language and output format, and optionally add free Purple IPA (German, Italian, French, Russian, and American English) and Yellow Role Highlights for opera scores."
+    },
+    "act9.q06.q": {
+      "section": "act9",
+      "label": "FAQ 06 問題",
+      "tc": "一次上傳多頁樂譜時，點數是怎麼計算的？",
+      "sc": "一次上传多页乐谱时，点数是怎么计算的？",
+      "en": "How are points deducted when I upload multiple pages?"
+    },
+    "act9.q06.a": {
+      "section": "act9",
+      "label": "FAQ 06 答案",
+      "tc": "系統會依照你的樂譜頁數與所選交付格式的倍率（PDF ×1.00、加選 forScore 或 GoodNotes ×1.25、三版全要 ×1.40，採五捨六入取整數）自動核算，並在你確認送出訂單前清楚顯示實際扣除點數。",
+      "sc": "系统会依照你的乐谱页数与所选交付格式的倍率（PDF ×1.00、加选 forScore 或 GoodNotes ×1.25、三版全要 ×1.40，采五舍六入取整数）自动核算，并在你确认送出订单前清楚显示实际扣除点数。",
+      "en": "Points are calculated from your page count and selected format multiplier (PDF ×1.00, PDF + forScore or GoodNotes ×1.25, or all three ×1.40, rounded to a whole integer). The exact point total is always displayed before you confirm your order."
+    },
+    "act9.q07.q": {
+      "section": "act9",
+      "label": "FAQ 07 問題",
+      "tc": "購買的點數會有使用期限嗎？",
+      "sc": "购买的点数会有使用期限吗？",
+      "en": "Do purchased points expire?"
+    },
+    "act9.q07.a": {
+      "section": "act9",
+      "label": "FAQ 07 答案",
+      "tc": "不會。所有點數永久有效，絕不過期，隨時準備新曲目都能安心使用。",
+      "sc": "不会。所有点数永久有效，绝不过期，随时准备新曲目都能安心使用。",
+      "en": "No. Purchased points never expire—use them whenever you need to prepare your next piece."
+    },
+    "act9.q08.q": {
+      "section": "act9",
+      "label": "FAQ 08 問題",
+      "tc": "別人會看到我上傳的樂譜嗎？",
+      "sc": "别人会看到我上传的乐谱吗？",
+      "en": "Can other people see the scores I upload?"
+    },
+    "act9.q08.a1": {
+      "section": "act9",
+      "label": "FAQ 08 答案首段",
+      "tc": "不會，你的樂譜始終屬於你自己：",
+      "sc": "不会，你的乐谱始终属于你自己：",
+      "en": "No. Your music stays private:"
+    },
+    "act9.q08.b1": {
+      "section": "act9",
+      "label": "FAQ 08 條列 1",
+      "tc": "上傳、下載與儲存全程皆經過加密保護。",
+      "sc": "上传、下载与储存全程皆经过加密保护。",
+      "en": "Files are encrypted during transmission and storage."
+    },
+    "act9.q08.b2": {
+      "section": "act9",
+      "label": "FAQ 08 條列 2",
+      "tc": "標註流程採純自動化處理，不經真人逐份翻閱。",
+      "sc": "标注流程采纯自动化处理，不经真人逐份翻阅。",
+      "en": "Annotation is automated and does not involve human staff browsing your scores."
+    },
+    "act9.q08.b3": {
+      "section": "act9",
+      "label": "FAQ 08 條列 3",
+      "tc": "樂譜與訂單資料絕不分享、絕不出售給第三方。",
+      "sc": "乐谱与订单资料绝不分享、绝不出售给第三方。",
+      "en": "Your files are never shared or sold to third parties."
+    },
+    "act9.q08.b4": {
+      "section": "act9",
+      "label": "FAQ 08 條列 4",
+      "tc": "成品僅留存在你本人帳號的「我的訂單」中。",
+      "sc": "成品仅留存在你本人账号的「我的订单」中。",
+      "en": "Completed files remain strictly in your personal My Orders history."
+    },
+    "act9.q08.b5": {
+      "section": "act9",
+      "label": "FAQ 08 條列 5",
+      "tc": "你隨時可在「我的訂單」自行永久刪除，或聯絡客服於一個工作日內移除並回覆確認。",
+      "sc": "你随时可在「我的订单」自行永久删除，或联系客服于一个工作日内移除并回复确认。",
+      "en": "You can permanently delete your files yourself anytime in My Orders, or contact support for removal within one business day."
+    },
+    "act9.q09.q": {
+      "section": "act9",
+      "label": "FAQ 09 問題",
+      "tc": "手機、iPad 或電腦都可以正常使用嗎？",
+      "sc": "手机、iPad 或电脑都可以正常使用吗？",
+      "en": "Can I use Mr. K Scores on my phone, iPad, or computer?"
+    },
+    "act9.q09.a": {
+      "section": "act9",
+      "label": "FAQ 09 答案",
+      "tc": "可以。凱爺抄譜是一款純網頁版工具，無須安裝程式，原則上支援手機、平板與電腦等任何裝置的瀏覽器正常上傳與下單；交付的 PDF、forScore 與 GoodNotes 檔案也皆已在 iPad 上實測可用。",
+      "sc": "可以。凯爷抄谱是一款纯网页版工具，无须安装程序，原则上支持手机、平板与电脑等任何设备的浏览器正常上传与下单；交付的 PDF、forScore 与 GoodNotes 文件也皆已在 iPad 上实测可用。",
+      "en": "Yes. Mr. K Scores is a web-based tool with nothing to install—you can upload scores and place orders from any modern browser on your phone, iPad, tablet, or computer. The PDF, forScore, and GoodNotes outputs have also been tested on iPad."
+    },
+    "act9.q10.q": {
+      "section": "act9",
+      "label": "FAQ 10 問題",
+      "tc": "使用過程中遇到問題該怎麼聯絡？",
+      "sc": "使用过程中遇到问题该怎么联系？",
+      "en": "What should I do if I encounter a problem?"
+    },
+    "act9.q10.a": {
+      "section": "act9",
+      "label": "FAQ 10 答案",
+      "tc": "我們隨時為你提供協助。你可以直接前往站內的「客服專區」留言，或寄信至 hello@mrkscores.com，客服團隊目標於一個工作日內回覆並處理你的問題。",
+      "sc": "我们随时为你提供协助。你可以直接前往站内的「客服专区」留言，或寄信至 hello@mrkscores.com，客服团队目标于一个工作日内回复并处理你的问题。",
+      "en": "We’re here to help. Reach out anytime through our Customer Support page or email hello@mrkscores.com directly—our support team aims to respond within one business day."
+    },
+    "act9.close.title": {
+      "section": "act9",
+      "label": "收尾主標",
+      "tc": "還有其他問題嗎？",
+      "sc": "还有其他问题吗？",
+      "en": "STILL HAVE QUESTIONS?"
+    },
+    "act9.close.sub": {
+      "section": "act9",
+      "label": "收尾副標",
+      "tc": "我們很樂意為你解答。",
+      "sc": "我们很乐意为你解答。",
+      "en": "We’re happy to help."
+    },
+    "act9.close.support": {
+      "section": "act9",
+      "label": "收尾客服連結",
+      "tc": "前往客服專區 →",
+      "sc": "前往客服专区 →",
+      "en": "Visit Customer Support →"
+    },
+    "act9.close.email": {
+      "section": "act9",
+      "label": "收尾寄信連結",
+      "tc": "寄信給我們 →",
+      "sc": "发邮件给我们 →",
+      "en": "Email Us →"
     },
     "colors.eyebrow": {
       "section": "colors",
