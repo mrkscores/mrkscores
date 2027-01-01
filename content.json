@@ -133,10 +133,10 @@
     },
     "nav.formats": {
       "section": "nav",
-      "label": "導覽：格式",
-      "tc": "格式",
-      "sc": "格式",
-      "en": "Formats"
+      "label": "導覽：功能",
+      "tc": "功能",
+      "sc": "功能",
+      "en": "Features"
     },
     "nav.steps": {
       "section": "nav",
@@ -154,10 +154,10 @@
     },
     "nav.faq": {
       "section": "nav",
-      "label": "導覽：常見問題",
-      "tc": "問凱爺",
-      "sc": "问凯爷",
-      "en": "FAQ"
+      "label": "導覽：Q&A",
+      "tc": "Q&A",
+      "sc": "Q&A",
+      "en": "Q&A"
     },
     "nav.ctaLong": {
       "section": "nav",
