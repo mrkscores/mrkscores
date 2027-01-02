@@ -3630,6 +3630,8 @@ function applyLang(lang,persist,anchorEl){
   var anchorTop=anchor?anchor.getBoundingClientRect().top:null;
   if(persist)document.documentElement.classList.add('lang-switching');
   currentLang=lang;
+  document.documentElement.dataset.lang=lang;
+  if(window.__mrkAct4RefreshLang)window.__mrkAct4RefreshLang();
   if(persist){try{localStorage.setItem('mrk-lang',lang);}catch(e){}}
   annoId=ANNO_DEFAULT[lang];
   document.documentElement.lang={tc:'zh-Hant',sc:'zh-Hans',en:'en'}[lang];
@@ -5111,7 +5113,7 @@ fetch('content.json?v=20270102c',{cache:'no-cache'}).then(function(r){return r.o
       if(phOp>0.02){
         var sylU=clamp01((p-0.50)/(0.64-0.50));
         var sylIdx=Math.min(A4_SYL_INFO.length-1, Math.floor(sylU*A4_SYL_INFO.length));
-        var langNow=(window.MRK_LANG||document.documentElement.dataset.lang||'tc');
+        var langNow=(typeof currentLang==='string'&&currentLang)||document.documentElement.dataset.lang||'tc';
         if(sylIdx!==act4LastSyl || langNow!==act4LastLang){
           act4LastSyl=sylIdx; act4LastLang=langNow;
           a4SylEls.forEach(function(el, i){el.classList.toggle('lit', i===sylIdx);});
@@ -5129,6 +5131,7 @@ fetch('content.json?v=20270102c',{cache:'no-cache'}).then(function(r){return r.o
       a4Btns.forEach(function(bEl, idx){bEl.classList.toggle('on', idx===stage);});
     }
   }
+  window.__mrkAct4RefreshLang=function(){if(act4&&!reduced)renderAct4(act4Manual!==null?act4Manual:act4Cur);};
 
   function readAct4P(){
     if(!act4)return 0;
