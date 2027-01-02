@@ -1536,6 +1536,55 @@
       "sc": "你也能照常在上方叠加自己的手写笔记、画线与呼吸记号，互不干扰；在 forScore 中，角色高光同样可以擦除或改色。",
       "en": "You can also add your own handwritten notes, markings, lines, and breathing marks on top without interfering with them. In forScore, character highlights can also be erased or recolored."
     },
+    "act9.q02b.q": {
+      "section": "act9",
+      "label": "FAQ 02 問題（IPA 文獻）",
+      "tc": "紫色 IPA 功能參考的文獻都有哪些？",
+      "sc": "紫色 IPA 功能参考的文献都有哪些？",
+      "en": "What references does the Purple IPA follow?"
+    },
+    "act9.q02b.a1": {
+      "section": "act9",
+      "label": "FAQ 02 答案首段（IPA 文獻）",
+      "tc": "每一種語言都有專門的聲樂發音文獻依據，紫字 IPA 依下列標準轉寫；若 Oxford Song 已有現成 IPA，會優先查證對照：",
+      "sc": "每一种语言都有专门的声乐发音文献依据，紫字 IPA 依下列标准转写；若 Oxford Song 已有现成 IPA，会优先查证对照：",
+      "en": "Each language follows dedicated vocal diction literature. Purple IPA is transcribed to the standards below, cross-checked against Oxford Song where a published transcription exists:"
+    },
+    "act9.q02b.b1": {
+      "section": "act9",
+      "label": "FAQ 02 條列 德義法",
+      "tc": "德文、義大利文、法文：David Adams《A Handbook of Diction for Singers》第三版（Oxford University Press，2022）",
+      "sc": "德文、意大利文、法文：David Adams《A Handbook of Diction for Singers》第三版（Oxford University Press，2022）",
+      "en": "German, Italian, French: David Adams, A Handbook of Diction for Singers, 3rd edition (Oxford University Press, 2022)"
+    },
+    "act9.q02b.b2": {
+      "section": "act9",
+      "label": "FAQ 02 條列 英文",
+      "tc": "英文（美式）：以 Kathryn LaBouff《Singing and Communicating in English》的美式標準為主，Amanda Johnston《English and German Diction for Singers》為輔，逐詞以 Merriam-Webster 查證",
+      "sc": "英文（美式）：以 Kathryn LaBouff《Singing and Communicating in English》的美式标准为主，Amanda Johnston《English and German Diction for Singers》为辅，逐词以 Merriam-Webster 查证",
+      "en": "American English: Kathryn LaBouff’s Singing and Communicating in English as the primary standard, Amanda Johnston’s English and German Diction for Singers in support, verified word by word against Merriam-Webster"
+    },
+    "act9.q02b.b3": {
+      "section": "act9",
+      "label": "FAQ 02 條列 俄文",
+      "tc": "俄文：現代文學標準，依 Piatak 等俄文聲樂 diction 文獻",
+      "sc": "俄文：现代文学标准，依 Piatak 等俄文声乐 diction 文献",
+      "en": "Russian: the modern literary standard, following Piatak and other Russian vocal diction references"
+    },
+    "act9.q02b.b4": {
+      "section": "act9",
+      "label": "FAQ 02 條列 西班牙文",
+      "tc": "西班牙文：Joan Wall《Diction for Singers》第二版與 Richard Sheil《A Singer’s Manual of Foreign Language Dictions》第六版；西班牙本土與 zarzuela 採 Castilian 標準，拉丁美洲曲目採 seseo，依曲目來源分流",
+      "sc": "西班牙文：Joan Wall《Diction for Singers》第二版与 Richard Sheil《A Singer’s Manual of Foreign Language Dictions》第六版；西班牙本土与 zarzuela 采 Castilian 标准，拉丁美洲曲目采 seseo，依曲目来源分流",
+      "en": "Spanish: Joan Wall’s Diction for Singers, 2nd edition, and Richard Sheil’s A Singer’s Manual of Foreign Language Dictions, 6th edition; Castilian for Peninsular and zarzuela repertoire, seseo for Latin American works, chosen by the piece’s origin"
+    },
+    "act9.q02b.a2": {
+      "section": "act9",
+      "label": "FAQ 02 答案末段（IPA 文獻）",
+      "tc": "是字典式、嚴格學術標準的 IPA，不是隨手拼讀——照著念，就不會念錯。",
+      "sc": "是字典式、严格学术标准的 IPA，不是随手拼读——照着念，就不会念错。",
+      "en": "True dictionary-grade IPA to a strict academic standard, not rough phonetics — sing it as written, and it will be right."
+    },
     "act9.q02.q": {
       "section": "act9",
       "label": "FAQ 02 問題",
