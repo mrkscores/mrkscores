@@ -227,6 +227,7 @@ section.cine-track{position:relative;height:660svh;padding:0!important;margin:0;
 }
 .hero-cta:hover{filter:brightness(1.05);transform:translateY(-1px)}
 .hero-cta:active{transform:scale(.98)}
+button.hero-cta{border:0;cursor:pointer;font-family:inherit}
 .cine-scroll-cue{
   display:inline-flex;align-items:center;gap:4px;
   font-size:var(--ds-small);font-weight:500;line-height:1.4;color:var(--on-dark-muted);
@@ -2482,9 +2483,8 @@ html.lang-switching .fxr{transition:none!important}
         <p class="outro-trust" data-i18n-rich="hero.outroSub"><span class="ph">註冊送 10 點</span> · <span class="ph">點數不過期</span> · <span class="ph">一般歌曲 15 分鐘內交件</span></p>
       </div>
 
-      <!-- Minimal Bottom Controls: Meet Mr. K + Scroll Cue + 7 Stage Segments + Persistent CTA -->
+      <!-- Minimal Bottom Controls: Scroll Cue + 7 Stage Segments + Persistent Meet Mr. K CTA -->
       <div class="cine-bottom">
-        <button type="button" class="cine-meet-btn" id="meetKaiyeBtn" data-i18n="hero.meetKaiye">認識凱爺</button>
         <div class="cine-scroll-cue" id="cineCue"><span data-i18n="hero.scrollHint">向下滑動探索</span><b>↓</b></div>
         <div class="cine-dots" id="cineDots" role="group" aria-label="Scene 01 progress">
           <button type="button" class="on" data-jump="0.00" style="--dc:#FAF8F4" aria-label="Stage 1: Mr. K poised to write"></button>
@@ -2496,7 +2496,7 @@ html.lang-switching .fxr{transition:none!important}
           <button type="button" data-jump="0.96" style="--dc:#FAF8F4" aria-label="Stage 7: Official Mr. K Scores Logo"></button>
         </div>
         <div class="cine-cta-row">
-          <a class="hero-cta" href="order/" data-auth-cta="full" data-i18n="cta.loginAccount">登入帳號</a>
+          <button type="button" class="hero-cta" id="meetKaiyeBtn" data-i18n="hero.meetKaiye">認識凱爺</button>
         </div>
       </div>
     </div>
@@ -4003,15 +4003,9 @@ fetch('content.json?v=20270101a',{cache:'no-cache'}).then(function(r){return r.o
       outroEl.style.transform='translateX(-50%) translate3d(0,'+(14*(1-outOp)).toFixed(1)+'px,0)';
     }
 
-    // Scroll Hint & Meet Mr. K button fade out gently once scrolling begins
+    // Scroll Hint fades out gently once scrolling begins
     if(cueEl){
-      var cueOp=1 - seg(p, 0.015, 0.075);
-      cueEl.style.opacity=cueOp.toFixed(3);
-      var meetBtn=document.getElementById('meetKaiyeBtn');
-      if(meetBtn){
-        meetBtn.style.opacity=cueOp.toFixed(3);
-        meetBtn.style.pointerEvents=cueOp>0.2?'auto':'none';
-      }
+      cueEl.style.opacity=(1 - seg(p, 0.015, 0.075)).toFixed(3);
     }
 
     // Stages 2-6 Understated Captions & 7 Stage Progress Dots
