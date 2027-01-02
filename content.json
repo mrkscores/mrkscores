@@ -601,9 +601,9 @@
       "section": "act3",
       "label": "階段 3 說明（紫字）",
       "rich": true,
-      "tc": "{ph}逐音節精準驗算，{/ph}{ph}支援德義法俄英五語免費加選。{/ph}",
-      "sc": "{ph}逐音节精准验算，{/ph}{ph}支持德意法俄英五语免费加选。{/ph}",
-      "en": "Precision-checked IPA in German, Italian, French, Russian, and English — included free."
+      "tc": "{ph}逐音節精準驗算，{/ph}{ph}支援德義法俄英西六語免費加選。{/ph}",
+      "sc": "{ph}逐音节精准验算，{/ph}{ph}支持德意法俄英西六语免费加选。{/ph}",
+      "en": "Precision-checked IPA in German, Italian, French, Russian, English, and Spanish — included free."
     },
     "act3.s4.tag": {
       "section": "act3",
@@ -659,9 +659,9 @@
     },
     "act4.langs": {
       "section": "act4",
-      "label": "第四幕五語免費標示",
-      "tc": "德・義・法・俄・英 五語免費加選",
-      "sc": "德・意・法・俄・英 五语免费加选",
+      "label": "第四幕六語免費標示",
+      "tc": "德・義・法・俄・英・西 六語免費加選",
+      "sc": "德・意・法・俄・英・西 六语免费加选",
       "en": "DE · IT · FR · RU · EN · Free add-on"
     },
     "act4.s1.tag": {
@@ -689,8 +689,8 @@
     "act4.s2.tag": {
       "section": "act4",
       "label": "階段 2 標籤（音標浮現）",
-      "tc": "德・義・法・俄・英 五語免費",
-      "sc": "德・意・法・俄・英 五语免费",
+      "tc": "德・義・法・俄・英・西 六語免費",
+      "sc": "德・意・法・俄・英・西 六语免费",
       "en": "Five Languages · Included Free"
     },
     "act4.s2.title": {
@@ -1049,9 +1049,9 @@
     "act6.add.ipaDesc": {
       "section": "act6",
       "label": "IPA 免費說明",
-      "tc": "德、義、法、俄、英五語自由加選，不額外扣點。",
-      "sc": "德、意、法、俄、英五语自由加选，不额外扣点。",
-      "en": "Optional for German, Italian, French, Russian, and English—zero extra points."
+      "tc": "德、義、法、俄、英、西六語自由加選，不額外扣點。",
+      "sc": "德、意、法、俄、英、西六语自由加选，不额外扣点。",
+      "en": "Optional for German, Italian, French, Russian, English, and Spanish—zero extra points."
     },
     "act6.add.hlTitle": {
       "section": "act6",
@@ -1609,9 +1609,9 @@
     "act9.q05.a": {
       "section": "act9",
       "label": "FAQ 05 答案",
-      "tc": "可以。藍字歌詞翻譯與綠字音樂術語為每份樂譜的基本標配；下單時你可以自由選擇標註語言與交付格式，並依需求免費加選「紫色 IPA 音標」（支援德、義、法、俄、英五語）與「黃色角色高光」（適合歌劇譜）。",
-      "sc": "可以。蓝字歌词翻译与绿字音乐术语为每份乐谱的基本标配；下单时你可以自由选择标注语言与交付格式，并依需求免费加选「紫色 IPA 音标」（支持德、意、法、俄、英五语）与「黄色角色高光」（适合歌剧谱）。",
-      "en": "Yes. Blue lyric translations and green musical terminology are included by default. When placing your order, you choose your annotation language and output format, and optionally add free Purple IPA (German, Italian, French, Russian, and American English) and Yellow Role Highlights for opera scores."
+      "tc": "可以。藍字歌詞翻譯與綠字音樂術語為每份樂譜的基本標配；下單時你可以自由選擇標註語言與交付格式，並依需求免費加選「紫色 IPA 音標」（支援德、義、法、俄、英、西六語）與「黃色角色高光」（適合歌劇譜）。",
+      "sc": "可以。蓝字歌词翻译与绿字音乐术语为每份乐谱的基本标配；下单时你可以自由选择标注语言与交付格式，并依需求免费加选「紫色 IPA 音标」（支持德、意、法、俄、英、西六语）与「黄色角色高光」（适合歌剧谱）。",
+      "en": "Yes. Blue lyric translations and green musical terminology are included by default. When placing your order, you choose your annotation language and output format, and optionally add free Purple IPA (German, Italian, French, Russian, American English, and Spanish) and Yellow Role Highlights for opera scores."
     },
     "act9.q06.q": {
       "section": "act9",
@@ -1916,8 +1916,8 @@
     "ipa.p3.b": {
       "section": "ipa",
       "label": "IPA 賣點 3 標題",
-      "tc": "五語免費加選",
-      "sc": "五语免费加选",
+      "tc": "六語免費加選",
+      "sc": "六语免费加选",
       "en": "Five languages, free add-on"
     },
     "ipa.p3.s": {
@@ -1925,7 +1925,7 @@
       "label": "IPA 賣點 3 說明",
       "tc": "支援德文、義大利文、法文、俄文、英文（美式）五種歌詞語言；交譜時勾選即可，同價、不加點。",
       "sc": "支持德文、意大利文、法文、俄文、英文（美式）五种歌词语言；交谱时勾选即可，同价、不加点。",
-      "en": "Available for German, Italian, French, Russian, and American English. Just check the box when ordering — no extra points."
+      "en": "Available for German, Italian, French, Russian, American English, and Spanish. Just check the box when ordering — no extra points."
     },
     "ipa.free": {
       "section": "ipa",
@@ -2728,9 +2728,9 @@
       "section": "pricing",
       "label": "計價方式附註（10-A）",
       "rich": true,
-      "tc": "{strong}計價方式：{/strong}1 點＝抄 1 頁 PDF（×1.00）；PDF＋forScore 或 PDF＋GoodNotes 總點 ×1.25；三版全要總點 ×1.40，皆採五捨六入。藍字、綠字、紫字 IPA、黃字角色高光全含，不另外收點。翻譯支援 11 種語言；紫字 IPA 支援德、義、法、俄、英（美式）五語，免費加選。",
-      "sc": "{strong}计价方式：{/strong}1 点＝抄 1 页 PDF（×1.00）；PDF＋forScore 或 PDF＋GoodNotes 总点 ×1.25；三版全要总点 ×1.40，皆采五舍六入。蓝字、绿字、紫字 IPA、黄字角色高光全含，不另外收点。翻译支持 11 种语言；紫字 IPA 支持德、意、法、俄、英（美式）五语，免费加选。",
-      "en": "{strong}How points work:{/strong} 1 point = 1 PDF page (×1.00). PDF + forScore or PDF + GoodNotes is ×1.25; all three formats together is ×1.40, rounded to whole points in your favor. Blue lyrics, green markings, purple IPA, and yellow role highlight are all included. 11 translation languages; free purple IPA for German, Italian, French, Russian, and American English."
+      "tc": "{strong}計價方式：{/strong}1 點＝抄 1 頁 PDF（×1.00）；PDF＋forScore 或 PDF＋GoodNotes 總點 ×1.25；三版全要總點 ×1.40，皆採五捨六入。藍字、綠字、紫字 IPA、黃字角色高光全含，不另外收點。翻譯支援 11 種語言；紫字 IPA 支援德、義、法、俄、英（美式）、西六語，免費加選。",
+      "sc": "{strong}计价方式：{/strong}1 点＝抄 1 页 PDF（×1.00）；PDF＋forScore 或 PDF＋GoodNotes 总点 ×1.25；三版全要总点 ×1.40，皆采五舍六入。蓝字、绿字、紫字 IPA、黄字角色高光全含，不另外收点。翻译支持 11 种语言；紫字 IPA 支持德、意、法、俄、英（美式）、西六语，免费加选。",
+      "en": "{strong}How points work:{/strong} 1 point = 1 PDF page (×1.00). PDF + forScore or PDF + GoodNotes is ×1.25; all three formats together is ×1.40, rounded to whole points in your favor. Blue lyrics, green markings, purple IPA, and yellow role highlight are all included. 11 translation languages; free purple IPA for German, Italian, French, Russian, American English, and Spanish."
     },
     "pricing.noteB": {
       "section": "pricing",
@@ -3033,7 +3033,7 @@
       "label": "FAQ 4 段落 2",
       "tc": "藍字翻譯和綠字術語是每一份的標配；紫字 IPA 是免費加選，逐音節寫在歌詞正下方，照著念就不會念錯。目前支援德文、義大利文、法文、俄文、英文（美式）五種歌詞語言。",
       "sc": "蓝字翻译和绿字术语是每一份的标配；紫字 IPA 是免费加选，逐音节写在歌词正下方，照着念就不会念错。目前支持德文、意大利文、法文、俄文、英文（美式）五种歌词语言。",
-      "en": "Blue lyrics and green markings come standard on every score. Purple IPA is a free add-on placed beneath each syllable for German, Italian, French, Russian, and American English."
+      "en": "Blue lyrics and green markings come standard on every score. Purple IPA is a free add-on placed beneath each syllable for German, Italian, French, Russian, American English, and Spanish."
     },
     "faq.q4.a3": {
       "section": "faq",

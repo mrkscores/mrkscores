@@ -2643,7 +2643,7 @@ html.lang-switching .fxr{transition:none!important}
         <div class="a3-cap" data-a3-cap="3">
           <span class="a3-pill" style="--a3-dot:#8B5CF6;--a3-fg:#C4B5FD;--a3-bd:rgba(139,92,246,.46)"><i></i><span data-i18n="act3.s3.tag">紫字・IPA 音標</span></span>
           <h2 data-i18n="act3.s3.title">音標跟著你唱。</h2>
-          <p data-i18n-rich="act3.s3.sub"><span class="ph">逐音節精準驗算，</span><span class="ph">支援德義法俄英五語免費加選。</span></p>
+          <p data-i18n-rich="act3.s3.sub"><span class="ph">逐音節精準驗算，</span><span class="ph">支援德義法俄英西六語免費加選。</span></p>
         </div>
         <div class="a3-cap" data-a3-cap="4">
           <span class="a3-pill" style="--a3-dot:#F5C451;--a3-fg:#FDE08A;--a3-bd:rgba(245,196,81,.46)"><i></i><span data-i18n="act3.s4.tag">黃字・角色高光</span></span>
@@ -2725,7 +2725,7 @@ html.lang-switching .fxr{transition:none!important}
       <!-- Quiet Chapter Indicator + 5-Language Free Add-on Tag -->
       <div class="a4-hud">
         <div class="a4-chapter"><span class="no">04</span><span data-i18n="act4.kicker">發音的科學</span></div>
-        <div class="a4-lang-tag"><i aria-hidden="true"></i><span data-i18n="act4.langs">德・義・法・俄・英 五語免費加選</span></div>
+        <div class="a4-lang-tag"><i aria-hidden="true"></i><span data-i18n="act4.langs">德・義・法・俄・英・西 六語免費加選</span></div>
       </div>
 
       <!-- 6 Minimalist Stage Captions -->
@@ -2736,7 +2736,7 @@ html.lang-switching .fxr{transition:none!important}
           <p data-i18n-rich="act4.s1.sub"><span class="ph">依古典聲樂發音學文獻轉寫，</span><span class="ph">讓每一個音都有根據。</span></p>
         </div>
         <div class="a4-cap" data-a4-cap="1">
-          <span class="a4-pill"><i></i><span data-i18n="act4.s2.tag">德・義・法・俄・英 五語免費</span></span>
+          <span class="a4-pill"><i></i><span data-i18n="act4.s2.tag">德・義・法・俄・英・西 六語免費</span></span>
           <h2 data-i18n-rich="act4.s2.title"><span class="ph">每個符號，</span><span class="ph">對應一種確切的共鳴。</span></h2>
           <p data-i18n-rich="act4.s2.sub"><span class="ph">跨語種精準驗算每一個音素，</span><span class="ph">交譜勾選不加收點數。</span></p>
         </div>
@@ -3020,7 +3020,7 @@ html.lang-switching .fxr{transition:none!important}
                   <span class="a6-add-name"><span class="a6-dot purple" aria-hidden="true"></span><span data-i18n="act6.add.ipaTitle">IPA 國際音標</span></span>
                   <span class="a6-free-tag" data-i18n="act6.add.freeBadge">免費 · +0 點</span>
                 </div>
-                <p class="a6-add-desc" data-i18n="act6.add.ipaDesc">德、義、法、俄、英五語自由加選，不額外扣點。</p>
+                <p class="a6-add-desc" data-i18n="act6.add.ipaDesc">德、義、法、俄、英、西六語自由加選，不額外扣點。</p>
               </div>
               <div class="a6-add-item">
                 <div class="a6-add-head">
@@ -3363,7 +3363,7 @@ html.lang-switching .fxr{transition:none!important}
                 <div class="a9-ans-wrap" id="a9Ans05" role="region" aria-labelledby="a9Btn05">
                   <div class="a9-ans-inner">
                     <div class="a9-ans">
-                      <p data-i18n="act9.q05.a">可以。藍字歌詞翻譯與綠字音樂術語為每份樂譜的基本標配；下單時你可以自由選擇標註語言與交付格式，並依需求免費加選「紫色 IPA 音標」（支援德、義、法、俄、英五語）與「黃色角色高光」（適合歌劇譜）。</p>
+                      <p data-i18n="act9.q05.a">可以。藍字歌詞翻譯與綠字音樂術語為每份樂譜的基本標配；下單時你可以自由選擇標註語言與交付格式，並依需求免費加選「紫色 IPA 音標」（支援德、義、法、俄、英、西六語）與「黃色角色高光」（適合歌劇譜）。</p>
                     </div>
                   </div>
                 </div>
@@ -3691,7 +3691,7 @@ document.querySelectorAll('.lang-switch button').forEach(function(btn){
   });
 })();
 
-fetch('content.json?v=20270101a',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).then(function(c){
+fetch('content.json?v=20270102a',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).then(function(c){
   if(c&&c.items){COPY_ITEMS=c.items;}
   applyLang(currentLang);
 }).catch(function(){applyLang(currentLang);});
