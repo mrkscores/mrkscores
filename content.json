@@ -691,7 +691,7 @@
       "label": "階段 2 標籤（音標浮現）",
       "tc": "德・義・法・俄・英・西 六語免費",
       "sc": "德・意・法・俄・英・西 六语免费",
-      "en": "Five Languages · Included Free"
+      "en": "Six Languages · Included Free"
     },
     "act4.s2.title": {
       "section": "act4",
@@ -707,7 +707,7 @@
       "rich": true,
       "tc": "{ph}跨語種精準驗算每一個音素，{/ph}{ph}交譜勾選不加收點數。{/ph}",
       "sc": "{ph}跨语种精准验算每一个音素，{/ph}{ph}交谱勾选不加收点数。{/ph}",
-      "en": "Verified phoneme by phoneme across five vocal languages at no extra points."
+      "en": "Verified phoneme by phoneme across six vocal languages at no extra points."
     },
     "act4.s3.tag": {
       "section": "act4",
@@ -1918,13 +1918,13 @@
       "label": "IPA 賣點 3 標題",
       "tc": "六語免費加選",
       "sc": "六语免费加选",
-      "en": "Five languages, free add-on"
+      "en": "Six languages, free add-on"
     },
     "ipa.p3.s": {
       "section": "ipa",
       "label": "IPA 賣點 3 說明",
-      "tc": "支援德文、義大利文、法文、俄文、英文（美式）五種歌詞語言；交譜時勾選即可，同價、不加點。",
-      "sc": "支持德文、意大利文、法文、俄文、英文（美式）五种歌词语言；交谱时勾选即可，同价、不加点。",
+      "tc": "支援德文、義大利文、法文、俄文、英文（美式）、西班牙文六種歌詞語言；交譜時勾選即可，同價、不加點。",
+      "sc": "支持德文、意大利文、法文、俄文、英文（美式）、西班牙文六种歌词语言；交谱时勾选即可，同价、不加点。",
       "en": "Available for German, Italian, French, Russian, American English, and Spanish. Just check the box when ordering — no extra points."
     },
     "ipa.free": {
@@ -3031,16 +3031,16 @@
     "faq.q4.a2": {
       "section": "faq",
       "label": "FAQ 4 段落 2",
-      "tc": "藍字翻譯和綠字術語是每一份的標配；紫字 IPA 是免費加選，逐音節寫在歌詞正下方，照著念就不會念錯。目前支援德文、義大利文、法文、俄文、英文（美式）五種歌詞語言。",
-      "sc": "蓝字翻译和绿字术语是每一份的标配；紫字 IPA 是免费加选，逐音节写在歌词正下方，照着念就不会念错。目前支持德文、意大利文、法文、俄文、英文（美式）五种歌词语言。",
+      "tc": "藍字翻譯和綠字術語是每一份的標配；紫字 IPA 是免費加選，逐音節寫在歌詞正下方，照著念就不會念錯。目前支援德文、義大利文、法文、俄文、英文（美式）、西班牙文六種歌詞語言。",
+      "sc": "蓝字翻译和绿字术语是每一份的标配；紫字 IPA 是免费加选，逐音节写在歌词正下方，照着念就不会念错。目前支持德文、意大利文、法文、俄文、英文（美式）、西班牙文六种歌词语言。",
       "en": "Blue lyrics and green markings come standard on every score. Purple IPA is a free add-on placed beneath each syllable for German, Italian, French, Russian, American English, and Spanish."
     },
     "faq.q4.a3": {
       "section": "faq",
       "label": "FAQ 4 段落 3（保留書單，移除方法描述）",
-      "tc": "每種語言都有嚴謹的聲樂發音文獻依據並經精準驗算：義大利文、德文、法文依 David Adams《A Handbook of Diction for Singers》；英文依美式標準，以 Kathryn LaBouff《Singing and Communicating in English》（Oxford University Press）為主，並參考 Amanda Johnston《English and German Diction for Singers》與 Madeleine Marshall《The Singer's Manual of English Diction》；俄文依現代文學標準。是字典式 IPA，不是隨手拼讀。",
-      "sc": "每种语言都有严谨的声乐发音文献依据并经精准验算：意大利文、德文、法文依 David Adams《A Handbook of Diction for Singers》；英文依美式标准，以 Kathryn LaBouff《Singing and Communicating in English》（Oxford University Press）为主，并参考 Amanda Johnston《English and German Diction for Singers》与 Madeleine Marshall《The Singer's Manual of English Diction》；俄文依现代文学标准。是字典式 IPA，不是随手拼读。",
-      "en": "Every language is grounded in standard vocal diction literature and precision-verified: Italian, German, and French follow David Adams’s A Handbook of Diction for Singers; American English follows Kathryn LaBouff’s Singing and Communicating in English (Oxford University Press), alongside Amanda Johnston’s English and German Diction for Singers and Madeleine Marshall’s The Singer’s Manual of English Diction; Russian follows modern literary diction. True dictionary-grade IPA, not rough phonetics."
+      "tc": "每種語言都有嚴謹的聲樂發音文獻依據並經精準驗算：義大利文、德文、法文依 David Adams《A Handbook of Diction for Singers》；英文依美式標準，以 Kathryn LaBouff《Singing and Communicating in English》（Oxford University Press）為主，並參考 Amanda Johnston《English and German Diction for Singers》與 Madeleine Marshall《The Singer's Manual of English Diction》；俄文依現代文學標準；西班牙文依 Joan Wall《Diction for Singers》與 Richard Sheil《A Singer's Manual of Foreign Language Dictions》。是字典式 IPA，不是隨手拼讀。",
+      "sc": "每种语言都有严谨的声乐发音文献依据并经精准验算：意大利文、德文、法文依 David Adams《A Handbook of Diction for Singers》；英文依美式标准，以 Kathryn LaBouff《Singing and Communicating in English》（Oxford University Press）为主，并参考 Amanda Johnston《English and German Diction for Singers》与 Madeleine Marshall《The Singer's Manual of English Diction》；俄文依现代文学标准；西班牙文依 Joan Wall《Diction for Singers》与 Richard Sheil《A Singer's Manual of Foreign Language Dictions》。是字典式 IPA，不是随手拼读。",
+      "en": "Every language is grounded in standard vocal diction literature and precision-verified: Italian, German, and French follow David Adams’s A Handbook of Diction for Singers; American English follows Kathryn LaBouff’s Singing and Communicating in English (Oxford University Press), alongside Amanda Johnston’s English and German Diction for Singers and Madeleine Marshall’s The Singer’s Manual of English Diction; Russian follows modern literary diction; Spanish follows Joan Wall’s Diction for Singers and Richard Sheil’s A Singer’s Manual of Foreign Language Dictions. True dictionary-grade IPA, not rough phonetics."
     },
     "faq.q4.a4": {
       "section": "faq",
