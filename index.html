@@ -235,6 +235,79 @@ section.cine-track{position:relative;height:660svh;padding:0!important;margin:0;
 .cine-scroll-cue b{display:inline-block;animation:cueBob 1.9s ease-in-out infinite;color:var(--brand-yellow);font-weight:600}
 @keyframes cueBob{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
 
+/* Gold "Meet Mr. K" Pill Button above Scroll Cue (Stage 1) */
+.cine-meet-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-height:40px;padding:0 22px;border-radius:999px;cursor:pointer;
+  background:linear-gradient(135deg,#F5C451 0%,#E2AB34 100%);
+  color:#061A13;border:1px solid rgba(255,245,214,.55);
+  font-family:inherit;font-size:15px;font-weight:600;line-height:1.25;
+  box-shadow:0 8px 24px rgba(245,196,81,.24),0 2px 8px rgba(0,0,0,.24);
+  transition:transform .22s ease,filter .22s ease,opacity .24s ease;
+}
+.cine-meet-btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.cine-meet-btn:active{transform:scale(.98)}
+.cine-meet-btn:focus-visible{outline:2px solid #F5C451;outline-offset:3px}
+
+/* Meet Mr. K Popup Story Modal */
+.km-backdrop{
+  position:fixed;inset:0;z-index:220;
+  display:flex;align-items:center;justify-content:center;padding:16px;
+  background:rgba(4,16,12,.76);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  opacity:0;pointer-events:none;
+  transition:opacity .26s cubic-bezier(.22,1,.36,1);
+}
+.km-backdrop.open{opacity:1;pointer-events:auto}
+.km-backdrop[hidden]{display:none}
+.km-card{
+  position:relative;width:min(620px,100%);max-height:min(88svh,780px);
+  display:flex;flex-direction:column;overflow:hidden;border-radius:24px;
+  background:linear-gradient(180deg,#0A251B 0%,#061A13 100%);
+  border:1px solid rgba(245,196,81,.34);
+  box-shadow:0 28px 80px rgba(0,0,0,.58);
+  color:#FFFFFF;
+  transform:translate3d(0,18px,0) scale(.97);
+  transition:transform .3s cubic-bezier(.22,1,.36,1);
+}
+.km-backdrop.open .km-card{transform:translate3d(0,0,0) scale(1)}
+.km-close{
+  position:absolute;top:12px;right:12px;z-index:10;
+  width:40px;height:40px;border-radius:50%;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;
+  background:rgba(6,26,19,.78);border:1px solid rgba(245,196,81,.42);
+  color:#FFFFFF;font-size:20px;line-height:1;
+  transition:background .2s ease,color .2s ease;
+}
+.km-close:hover{background:#F5C451;color:#061A13}
+.km-close:focus-visible{outline:2px solid #F5C451;outline-offset:2px}
+.km-scroll{overflow-y:auto;-webkit-overflow-scrolling:touch}
+.km-media{position:relative;width:100%;aspect-ratio:800 / 342;background:#081E16;overflow:hidden}
+.km-video,.km-poster{width:100%;height:100%;object-fit:cover;display:block}
+.km-poster{display:none}
+.km-body{
+  padding:clamp(22px,4vw,34px) clamp(20px,4.5vw,36px) clamp(28px,4vw,36px);
+  display:flex;flex-direction:column;gap:14px;text-align:left;
+}
+.km-eyebrow{
+  display:block;font-size:14px;font-weight:600;line-height:1.35;
+  letter-spacing:.16em;color:#F5C451;text-transform:uppercase;
+}
+.km-title{
+  margin:0;font-size:clamp(21px,3.2vw,28px);font-weight:600;line-height:1.28;color:#FFFFFF;
+}
+.km-rule{width:44px;height:1px;background:rgba(245,196,81,.45);margin:2px 0 4px}
+.km-body p{margin:0;font-size:16px;font-weight:400;line-height:1.72;color:#D6E2DC}
+.km-closing{
+  margin:6px 0 0!important;padding-top:16px;border-top:1px solid rgba(245,196,81,.22);
+  font-size:18px!important;font-weight:600!important;line-height:1.5!important;color:#F5C451!important;
+}
+@media(prefers-reduced-motion:reduce){
+  .km-video{display:none}
+  .km-poster{display:block}
+  .km-backdrop,.km-card{transition:none}
+}
+
 /* Portrait Tablet & Mobile: place opening header cleanly ABOVE the uncropped 16:9 Kaiye frame */
 @media(max-aspect-ratio:115/100),(max-width:768px){
   .cine-hud-top{top:62px;padding:0 var(--ds-s4)}
@@ -2409,8 +2482,9 @@ html.lang-switching .fxr{transition:none!important}
         <p class="outro-trust" data-i18n-rich="hero.outroSub"><span class="ph">註冊送 10 點</span> · <span class="ph">點數不過期</span> · <span class="ph">一般歌曲 15 分鐘內交件</span></p>
       </div>
 
-      <!-- Minimal Bottom Controls: Scroll Cue + 7 Stage Segments + Persistent CTA -->
+      <!-- Minimal Bottom Controls: Meet Mr. K + Scroll Cue + 7 Stage Segments + Persistent CTA -->
       <div class="cine-bottom">
+        <button type="button" class="cine-meet-btn" id="meetKaiyeBtn" data-i18n="hero.meetKaiye">認識凱爺</button>
         <div class="cine-scroll-cue" id="cineCue"><span data-i18n="hero.scrollHint">向下滑動探索</span><b>↓</b></div>
         <div class="cine-dots" id="cineDots" role="group" aria-label="Scene 01 progress">
           <button type="button" class="on" data-jump="0.00" style="--dc:#FAF8F4" aria-label="Stage 1: Mr. K poised to write"></button>
@@ -3444,6 +3518,30 @@ html.lang-switching .fxr{transition:none!important}
 </main>
 <a class="float-cta" id="floatCta" href="order/" data-auth-cta="full" data-i18n="cta.loginAccount">登入帳號</a>
 
+<!-- ===== Meet Mr. K Popup Story Card ===== -->
+<div class="km-backdrop" id="kaiyeModal" hidden role="dialog" aria-modal="true" aria-labelledby="kmTitle">
+  <div class="km-card">
+    <button type="button" class="km-close" id="kaiyeModalClose" data-i18n-aria="kaiyeCard.closeAria" aria-label="關閉認識凱爺卡片">×</button>
+    <div class="km-scroll">
+      <div class="km-media">
+        <video class="km-video" id="kaiyeModalVid" src="assets/kaiye-copying.mp4?v=20270102" poster="assets/kaiye-copying-poster.webp?v=20270102" autoplay loop muted playsinline preload="metadata"></video>
+        <img class="km-poster" src="assets/kaiye-copying-poster.webp?v=20270102" alt="凱爺抄譜" loading="lazy">
+      </div>
+      <div class="km-body">
+        <span class="km-eyebrow" data-i18n="kaiyeCard.eyebrow">WHO IS MR. K</span>
+        <h3 class="km-title" id="kmTitle" data-i18n="kaiyeCard.title">三百年前，音樂靠一雙手流傳。</h3>
+        <div class="km-rule" aria-hidden="true"></div>
+        <p data-i18n="kaiyeCard.p1">Johann Peter Kellner（1705–1772），德國管風琴家，巴哈的學生，也是巴哈的抄譜員。</p>
+        <p data-i18n="kaiyeCard.p2">那個年代沒有影印機。巴哈寫好的手稿要流傳下去，靠的是抄譜員一筆一畫謄寫——音符、歌詞、記號，一個都不能錯。凱爺抄下的許多譜，成了後世保存巴哈作品的重要依據。</p>
+        <p data-i18n="kaiyeCard.p3">抄譜員從來不是舞台上的人。但沒有他們，許多偉大的音樂，只會剩下一個名字。</p>
+        <p data-i18n="kaiyeCard.p4">三百年後，凱爺還在抄。只是現在，他為歌手抄——把歌詞的意思，抄到你唱的那一句正上方。</p>
+        <p data-i18n="kaiyeCard.p5">現在凱爺還多抄一樣：紫字 IPA 發音，逐音節寫在歌詞正下方，依學術文獻嚴格轉寫。意思懂了，發音也準了。</p>
+        <p class="km-closing" data-i18n="kaiyeCard.closing">你負責唱。剩下的，交給凱爺。</p>
+      </div>
+    </div>
+  </div>
+</div>
+
 <script>
 // ===== Whole-Sentence i18n Engine (v2, content.json) =====
 var COPY_ITEMS = {};
@@ -3905,9 +4003,15 @@ fetch('content.json?v=20270101a',{cache:'no-cache'}).then(function(r){return r.o
       outroEl.style.transform='translateX(-50%) translate3d(0,'+(14*(1-outOp)).toFixed(1)+'px,0)';
     }
 
-    // Scroll Hint fades out gently once scrolling begins
+    // Scroll Hint & Meet Mr. K button fade out gently once scrolling begins
     if(cueEl){
-      cueEl.style.opacity=(1 - seg(p, 0.015, 0.075)).toFixed(3);
+      var cueOp=1 - seg(p, 0.015, 0.075);
+      cueEl.style.opacity=cueOp.toFixed(3);
+      var meetBtn=document.getElementById('meetKaiyeBtn');
+      if(meetBtn){
+        meetBtn.style.opacity=cueOp.toFixed(3);
+        meetBtn.style.pointerEvents=cueOp>0.2?'auto':'none';
+      }
     }
 
     // Stages 2-6 Understated Captions & 7 Stage Progress Dots
@@ -6252,6 +6356,38 @@ fetch('content.json?v=20270101a',{cache:'no-cache'}).then(function(r){return r.o
     refreshCompare();
   };
   window.refreshDynamicUI();
+})();
+
+// ===== Meet Mr. K Popup Story Card =====
+(function(){
+  var btn=document.getElementById('meetKaiyeBtn'),
+      bd=document.getElementById('kaiyeModal'),
+      cl=document.getElementById('kaiyeModalClose'),
+      vid=document.getElementById('kaiyeModalVid');
+  if(!btn||!bd||!cl)return;
+  function openModal(){
+    var sc=bd.querySelector('.km-scroll');
+    if(sc)sc.scrollTop=0;
+    bd.hidden=false;
+    requestAnimationFrame(function(){
+      if(sc)sc.scrollTop=0;
+      bd.classList.add('open');
+    });
+    document.body.style.overflow='hidden';
+    if(vid && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+      try{vid.play().catch(function(){});}catch(e){}
+    }
+  }
+  function closeModal(){
+    bd.classList.remove('open');
+    document.body.style.overflow='';
+    if(vid){try{vid.pause();}catch(e){}}
+    setTimeout(function(){bd.hidden=true;},280);
+  }
+  btn.addEventListener('click',openModal);
+  cl.addEventListener('click',closeModal);
+  bd.addEventListener('click',function(e){if(e.target===bd)closeModal();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!bd.hidden)closeModal();});
 })();
 
 // ===== Mr. K Story Sheet =====

@@ -14,6 +14,10 @@
       "label": "第一幕：四色誕生"
     },
     {
+      "id": "kaiyeCard",
+      "label": "認識凱爺彈跳卡片"
+    },
+    {
       "id": "demo",
       "label": "實譜對比示範"
     },
@@ -3249,6 +3253,76 @@
       "tc": "立即交譜",
       "sc": "立即交谱",
       "en": "Send Your Score"
+    },
+    "hero.meetKaiye": {
+      "section": "hero",
+      "label": "第一幕：認識凱爺按鈕",
+      "tc": "認識凱爺",
+      "sc": "认识凯爷",
+      "en": "Meet Mr. K"
+    },
+    "kaiyeCard.eyebrow": {
+      "section": "kaiyeCard",
+      "label": "卡片眉標",
+      "tc": "WHO IS MR. K",
+      "sc": "WHO IS MR. K",
+      "en": "WHO IS MR. K"
+    },
+    "kaiyeCard.title": {
+      "section": "kaiyeCard",
+      "label": "卡片主標題",
+      "tc": "三百年前，音樂靠一雙手流傳。",
+      "sc": "三百年前，音乐靠一双手流传。",
+      "en": "Three hundred years ago, music survived by hand."
+    },
+    "kaiyeCard.p1": {
+      "section": "kaiyeCard",
+      "label": "卡片第一段",
+      "tc": "Johann Peter Kellner（1705–1772），德國管風琴家，巴哈的學生，也是巴哈的抄譜員。",
+      "sc": "Johann Peter Kellner（1705–1772），德国管风琴家，巴赫的学生，也是巴赫的抄谱员。",
+      "en": "Johann Peter Kellner (1705–1772) was a German organist, a student of Johann Sebastian Bach, and one of his devoted copyists."
+    },
+    "kaiyeCard.p2": {
+      "section": "kaiyeCard",
+      "label": "卡片第二段",
+      "tc": "那個年代沒有影印機。巴哈寫好的手稿要流傳下去，靠的是抄譜員一筆一畫謄寫——音符、歌詞、記號，一個都不能錯。凱爺抄下的許多譜，成了後世保存巴哈作品的重要依據。",
+      "sc": "那个年代没有复印机。巴赫写好的手稿要流传下去，靠的是抄谱员一笔一画誊写——音符、歌词、记号，一个都不能错。凯爷抄下的许多谱，成了后世保存巴赫作品的重要依据。",
+      "en": "Long before photocopiers existed, Bach’s manuscripts lived on only because copyists transcribed them stroke by stroke—every note, every lyric, every marking, without a single slip. Many of the scores Kellner copied became vital sources preserving Bach’s legacy for the world."
+    },
+    "kaiyeCard.p3": {
+      "section": "kaiyeCard",
+      "label": "卡片第三段",
+      "tc": "抄譜員從來不是舞台上的人。但沒有他們，許多偉大的音樂，只會剩下一個名字。",
+      "sc": "抄谱员从来不是舞台上的人。但没有他们，许多伟大的音乐，只会剩下一个名字。",
+      "en": "Copyists never stood in the spotlight. Yet without them, much of the greatest music ever written would be nothing more than a forgotten name."
+    },
+    "kaiyeCard.p4": {
+      "section": "kaiyeCard",
+      "label": "卡片第四段",
+      "tc": "三百年後，凱爺還在抄。只是現在，他為歌手抄——把歌詞的意思，抄到你唱的那一句正上方。",
+      "sc": "三百年后，凯爷还在抄。只是现在，他为歌手抄——把歌词的意思，抄到你唱的那一句正上方。",
+      "en": "Three centuries later, Mr. K is still copying. Only now, he copies for singers—placing the meaning of every phrase directly above the line you sing."
+    },
+    "kaiyeCard.p5": {
+      "section": "kaiyeCard",
+      "label": "卡片第五段",
+      "tc": "現在凱爺還多抄一樣：紫字 IPA 發音，逐音節寫在歌詞正下方，依學術文獻嚴格轉寫。意思懂了，發音也準了。",
+      "sc": "现在凯爷还多抄一样：紫字 IPA 发音，逐音节写在歌词正下方，依学术文献严格转写。意思懂了，发音也准了。",
+      "en": "And today, he adds one more layer: purple IPA transcriptions placed syllable by syllable beneath the text, prepared with scholarly rigor. You know what you’re singing—and exactly how it sounds."
+    },
+    "kaiyeCard.closing": {
+      "section": "kaiyeCard",
+      "label": "卡片結語",
+      "tc": "你負責唱。剩下的，交給凱爺。",
+      "sc": "你负责唱。剩下的，交给凯爷。",
+      "en": "You sing. Mr. K handles the rest."
+    },
+    "kaiyeCard.closeAria": {
+      "section": "kaiyeCard",
+      "label": "關閉按鈕無障礙標籤",
+      "tc": "關閉認識凱爺卡片",
+      "sc": "关闭认识凯爷卡片",
+      "en": "Close Meet Mr. K card"
     }
   }
 }
