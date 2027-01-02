@@ -1185,9 +1185,9 @@
     "act7.headline": {
       "section": "act7",
       "label": "第二景個人標題引言",
-      "tc": "“I’m a singer. And I built the tool I always wanted.”",
-      "sc": "“I’m a singer. And I built the tool I always wanted.”",
-      "en": "“I’m a singer. And I built the tool I always wanted.”"
+      "tc": "“I’m a singer.{br}And I built the tool I always wanted.”",
+      "sc": "“I’m a singer.{br}And I built the tool I always wanted.”",
+      "en": "“I’m a singer.{br}And I built the tool I always wanted.”"
     },
     "act7.headlineSub": {
       "section": "act7",

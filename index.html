@@ -1599,7 +1599,7 @@ html[lang="en"] .a7-name{letter-spacing:.06em}
 .a7-quote{
   font-family:var(--font-serif);font-style:italic;font-weight:500;
   font-size:clamp(22px,3.4vw,40px);line-height:1.34;
-  color:#6D4E0D;margin:0 auto;max-width:26ch;
+  color:#6D4E0D;margin:0 auto;max-width:38ch;text-wrap:balance;
 }
 .a7-quote-sub{
   font-size:clamp(16px,1.9vw,21px);font-weight:400;line-height:1.6;
@@ -3026,7 +3026,7 @@ html.lang-switching .fxr{transition:none!important}
         <div class="a7-scene" id="a7Scene2" data-a7-scene="2">
           <p class="a7-overline" data-i18n="act7.label">THE CREATOR</p>
           <h2 class="a7-name" data-i18n="act7.name">TING-YI CHEN 陳亭屹</h2>
-          <blockquote class="a7-quote" data-i18n="act7.headline">“I’m a singer. And I built the tool I always wanted.”</blockquote>
+          <blockquote class="a7-quote" data-i18n-rich="act7.headline">“I’m a singer.<br>And I built the tool I always wanted.”</blockquote>
           <p class="a7-quote-sub" data-i18n="act7.headlineSub">我是一名聲樂家。我打造了我一直以來渴望擁有的工具。</p>
         </div>
 
@@ -3077,7 +3077,7 @@ html.lang-switching .fxr{transition:none!important}
         </div>
         <div class="a7-overline" style="margin-bottom:0" data-i18n="act7.label">THE CREATOR</div>
         <h2 class="a7-name" style="margin-bottom:0" data-i18n="act7.name">TING-YI CHEN 陳亭屹</h2>
-        <blockquote class="a7-quote" data-i18n="act7.headline">“I’m a singer. And I built the tool I always wanted.”</blockquote>
+        <blockquote class="a7-quote" data-i18n-rich="act7.headline">“I’m a singer.<br>And I built the tool I always wanted.”</blockquote>
         <p class="a7-quote-sub" style="margin-top:0" data-i18n="act7.headlineSub">我是一名聲樂家。我打造了我一直以來渴望擁有的工具。</p>
         <div class="a7-static-bio">
           <h3 class="a7-bio-title" data-i18n="act7.bioTitle">A TOOL BORN FROM A SINGER’S NEED</h3>
@@ -3593,7 +3593,7 @@ document.querySelectorAll('.lang-switch button').forEach(function(btn){
   });
 })();
 
-fetch('content.json?v=20261231',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).then(function(c){
+fetch('content.json?v=20270101a',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).then(function(c){
   if(c&&c.items){COPY_ITEMS=c.items;}
   applyLang(currentLang);
 }).catch(function(){applyLang(currentLang);});
