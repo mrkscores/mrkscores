@@ -3296,6 +3296,31 @@ html.lang-switching .fxr{transition:none!important}
                 </div>
               </div>
 
+
+              <!-- Q02b: IPA references -->
+              <div class="a9-item">
+                <button type="button" class="a9-q-btn" aria-expanded="false" aria-controls="a9Ans02b" id="a9Btn02b">
+                  <span class="a9-q-main">
+                    <span class="a9-q-text" data-i18n="act9.q02b.q">紫色 IPA 功能參考的文獻都有哪些？</span>
+                  </span>
+                  <span class="a9-chev" aria-hidden="true"><svg viewBox="0 0 20 20" width="20" height="20"><path d="M4.5 7.5 10 13l5.5-5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </button>
+                <div class="a9-ans-wrap" id="a9Ans02b" role="region" aria-labelledby="a9Btn02b">
+                  <div class="a9-ans-inner">
+                    <div class="a9-ans">
+                      <p data-i18n="act9.q02b.a1">每一種語言都有專門的聲樂發音文獻依據，紫字 IPA 依下列標準轉寫；若 Oxford Song 已有現成 IPA，會優先查證對照：</p>
+                      <ul>
+                        <li data-i18n="act9.q02b.b1">德文、義大利文、法文：David Adams《A Handbook of Diction for Singers》第三版（Oxford University Press，2022）</li>
+                        <li data-i18n="act9.q02b.b2">英文（美式）：以 Kathryn LaBouff《Singing and Communicating in English》的美式標準為主，Amanda Johnston《English and German Diction for Singers》為輔，逐詞以 Merriam-Webster 查證</li>
+                        <li data-i18n="act9.q02b.b3">俄文：現代文學標準，依 Piatak 等俄文聲樂 diction 文獻</li>
+                        <li data-i18n="act9.q02b.b4">西班牙文：Joan Wall《Diction for Singers》第二版與 Richard Sheil《A Singer’s Manual of Foreign Language Dictions》第六版；西班牙本土與 zarzuela 採 Castilian 標準，拉丁美洲曲目採 seseo，依曲目來源分流</li>
+                      </ul>
+                      <p data-i18n="act9.q02b.a2">是字典式、嚴格學術標準的 IPA，不是隨手拼讀——照著念，就不會念錯。</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
               <!-- Q02 -->
               <div class="a9-item">
                 <button type="button" class="a9-q-btn" aria-expanded="false" aria-controls="a9Ans02" id="a9Btn02">
@@ -3691,7 +3716,7 @@ document.querySelectorAll('.lang-switch button').forEach(function(btn){
   });
 })();
 
-fetch('content.json?v=20270102b',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).then(function(c){
+fetch('content.json?v=20270102c',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).then(function(c){
   if(c&&c.items){COPY_ITEMS=c.items;}
   applyLang(currentLang);
 }).catch(function(){applyLang(currentLang);});
