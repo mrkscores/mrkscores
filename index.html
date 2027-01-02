@@ -3691,7 +3691,7 @@ document.querySelectorAll('.lang-switch button').forEach(function(btn){
   });
 })();
 
-fetch('content.json?v=20270102a',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).then(function(c){
+fetch('content.json?v=20270102b',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).then(function(c){
   if(c&&c.items){COPY_ITEMS=c.items;}
   applyLang(currentLang);
 }).catch(function(){applyLang(currentLang);});
